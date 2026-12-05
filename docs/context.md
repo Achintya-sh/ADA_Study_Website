@@ -238,13 +238,16 @@ Everything is in the browser's `localStorage` as JSON, under these keys:
 | `ada-mock`, `ada-mock3` | mock state, including a running clock | |
 | `ada-endsem-date` | date string | |
 | `ada-quick`, `ada-theme2` | preferences | per device |
+| `ada-focus` | Focus mode and reading preferences: `{on, accent, sound, motion, font, size, spacing, measure, lineFocus, rate}` | per device, not exported (Export/Import lists its keys explicitly in `store.js`); any missing or invalid field falls back to its default (v7) |
 | `ada-cf-ticks`, `ada-todo-newton-v2` | legacy | the first is migrated; the second is dead |
+
+Focus mode also keeps the current answer streak in **`sessionStorage`** under `ada-fm-streak` (an integer), so the streak carries across pages within one browser session and resets when the tab closes. It is not progress and is never exported.
 
 **Compatibility rule:** never rename these keys or change their shapes without a migration; they hold the user's progress.
 
 ### 5.5 Technical constraints
 
-- No server and no network calls other than the font stylesheet.
+- No server and no network calls other than the font stylesheet. The optional Lexend and IBM Plex Sans stylesheets (Focus mode reading settings, v7) also come from Google Fonts, and only load when the reader picks that font.
 - Dark and light themes via CSS variables; layout is responsive down to a phone; reduced-motion is respected.
 - Code samples target Python 3.8+ except where marked: `bit_count` and `pairwise` need 3.10, and `bisect` with `key=` needs 3.10.
 

@@ -1,5 +1,5 @@
 # Verification suite for the v5 Multi-Page Site Redesign (filesystem, DOM parity, and JS runtime).
-import os, sys, json, re, subprocess
+import os, sys, json, re, shutil, subprocess
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,6 +22,7 @@ def main():
         os.path.join(DIST, 'assets', 'site.css'),
         os.path.join(DIST, 'assets', 'store.js'),
         os.path.join(DIST, 'assets', 'site_shell.js'),
+        os.path.join(DIST, 'assets', 'focus_mode.js'),
         os.path.join(DIST, 'data', 'ladder.json'),
         os.path.join(DIST, 'data', 'quizzes.json'),
         os.path.join(DIST, 'data', 'drills.json'),
@@ -204,6 +205,240 @@ def main():
     sw_js = open(os.path.join(DIST, 'sw.js'), encoding='utf-8').read()
     check('./stops/ch12.html' in sw_js and './exam/mock.html' in sw_js,
           '[SYNC-1] dist/sw.js pre-caches stop and exam routes')
+
+    # 4d. Focus mode and reading settings (v7)
+    # [FOC-1] every route loads focus_mode.js right after site_shell.js
+    foc_order_bad = []
+    for rel_page in all_rel_pages:
+        raw = open(os.path.join(DIST, rel_page), encoding='utf-8').read()
+        if not re.search(r'<script src="(?:\.\./)?assets/site_shell\.js"></script>\s*<script src="(?:\.\./)?assets/focus_mode\.js"></script>', raw):
+            foc_order_bad.append(rel_page)
+    check(len(foc_order_bad) == 0,
+          f'[FOC-1] all {len(all_rel_pages)} routes load assets/focus_mode.js right after assets/site_shell.js (bad: {foc_order_bad[:5]})')
+
+    # [FOC-2] the topbar has the Focus button and streak chip, before the theme button
+    for name, raw in (('ch12.html', ch12_html), ('hub.html', hub_html)):
+        check('id="focusBtn"' in raw and 'id="fmStreak"' in raw and
+              'id="topThemeBtn"' in raw and raw.index('id="focusBtn"') < raw.index('id="topThemeBtn"'),
+              f'[FOC-2] {name} has #fmStreak and #focusBtn in the topbar, before #topThemeBtn')
+
+    # [FOC-3] a pre-paint script in <head> reads ada-focus and sets the focus attributes before site.css loads
+    prepaint_bad = []
+    for rel_page in all_rel_pages:
+        raw = open(os.path.join(DIST, rel_page), encoding='utf-8').read()
+        head = raw[:raw.find('</head>')] if '</head>' in raw else ''
+        m = re.search(r'<script>(?:(?!</script>).)*?"ada-focus"(?:(?!</script>).)*</script>', head, re.S)
+        css_at = head.find('assets/site.css"')
+        if not (m and '"data-focus"' in m.group(0) and '"data-focus-accent"' in m.group(0)
+                and css_at != -1 and m.start() < css_at):
+            prepaint_bad.append(rel_page)
+    check(len(prepaint_bad) == 0,
+          f'[FOC-3] all {len(all_rel_pages)} routes set data-focus / data-focus-accent from "ada-focus" in <head> before site.css (bad: {prepaint_bad[:5]})')
+
+    # [FOC-4] the service worker precaches focus_mode.js under the new cache name
+    check("'./assets/focus_mode.js'" in sw_js and "CACHE_NAME = 'ada-atlas-v7'" in sw_js,
+          "[FOC-4] sw.js precaches ./assets/focus_mode.js and uses CACHE_NAME 'ada-atlas-v7'")
+
+    # [FOC-5] focus palettes for light, explicit dark, system dark, and calm overrides
+    check('html[data-focus="1"]' in site_css and 'html[data-focus="1"][data-theme="dark"]' in site_css and
+          'html[data-focus="1"]:not([data-theme="light"])' in site_css and '[data-focus-accent="calm"]' in site_css,
+          '[FOC-5] site.css has the light, dark, system-dark and calm Focus palette selectors')
+
+    # [FOC-6] programmatic WCAG AA contrast on the colours site.css actually declares
+    def _css_blocks(css):
+        """Innermost rule blocks as (selector list, enclosing @-rule preludes, declarations)."""
+        css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+        out, stack, buf = [], [], ''
+        for ch in css:
+            if ch == '{':
+                stack.append([buf.strip(), False])
+                buf = ''
+            elif ch == '}':
+                if stack:
+                    prelude, has_child = stack.pop()
+                    if not has_child and not prelude.startswith('@'):
+                        out.append((prelude, [p for p, _ in stack], buf))
+                    if stack:
+                        stack[-1][1] = True
+                buf = ''
+            else:
+                buf += ch
+        return out
+
+    def _split_selectors(sel):
+        parts, depth, cur = [], 0, ''
+        for ch in sel:
+            if ch in '([':
+                depth += 1
+            elif ch in ')]':
+                depth -= 1
+            if ch == ',' and depth == 0:
+                parts.append(cur)
+                cur = ''
+            else:
+                cur += ch
+        parts.append(cur)
+        return [p for p in (re.sub(r'\s+', ' ', x).strip() for x in parts) if p]
+
+    def _canon_sel(sel):
+        # html / :root followed only by [attr] and :not([attr]) parts: order of the parts does not matter
+        sel = re.sub(r'\s+', ' ', sel.strip()).replace("'", '"')
+        m = re.fullmatch(r'(html|:root)((?:\[[^\]]+\]|:not\(\[[^\]]+\]\))*)', sel)
+        if not m:
+            return sel
+        return m.group(1) + ''.join(sorted(re.findall(r'\[[^\]]+\]|:not\(\[[^\]]+\]\)', m.group(2))))
+
+    css_blocks = _css_blocks(site_css)
+
+    def css_vars(selector, system_dark=False):
+        """Custom properties declared for exactly `selector` (later blocks win).
+        system_dark=False: blocks outside any prefers-color-scheme media query.
+        system_dark=True: blocks inside @media (prefers-color-scheme: dark)."""
+        want = _canon_sel(selector)
+        found = {}
+        for sel_list, preludes, decls in css_blocks:
+            if want not in (_canon_sel(s) for s in _split_selectors(sel_list)):
+                continue
+            in_dark = any(p.startswith('@media') and 'prefers-color-scheme' in p and 'dark' in p for p in preludes)
+            in_scheme = any(p.startswith('@media') and 'prefers-color-scheme' in p for p in preludes)
+            if (system_dark and not in_dark) or (not system_dark and in_scheme):
+                continue
+            for name, val in re.findall(r'(--[\w-]+)\s*:\s*([^;]+)', decls):
+                found[name] = val.replace('!important', '').strip()
+        return found
+
+    def _hex(vals, name, where):
+        v = vals.get(name)
+        if v is None:
+            check(False, f'[FOC-6] {where}: {name} is not declared in site.css')
+            return None
+        m = re.fullmatch(r'#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})', v)
+        if not m:
+            check(False, f'[FOC-6] {where}: {name} is "{v}", not a #hex colour')
+            return None
+        h = m.group(1)
+        return '#' + (''.join(c * 2 for c in h) if len(h) == 3 else h)
+
+    def _pairs(where, vals, pairs):
+        for fg, bg in pairs:
+            a, b = _hex(vals, fg, where), _hex(vals, bg, where)
+            if a and b:
+                ratio = _contrast(a, b)
+                check(ratio >= 4.5, f'[FOC-6] {where}: {fg} on {bg} contrast {ratio:.2f}:1 >= 4.5:1')
+
+    canvas_pairs = [('--fs-text', '--fs-ground'), ('--fs-text', '--fs-surface'), ('--fs-muted', '--fs-raised'),
+                    ('--code-c', '--code-bg'), ('--code-ink', '--code-bg')]
+    calm_pairs = [('--good', '--good-bg'), ('--bad', '--bad-bg'), ('--warn', '--warn-bg')] + \
+                 [('--on-lc', '--l-' + k) for k in ('found', 'trees', 'bt', 'graph', 'dp', 'exam', 'contest')]
+    fm_pairs = [('--fm-on-ok', '--fm-ok-solid'), ('--fm-on-accent', '--fm-accent'), ('--fm-on-gold', '--fm-gold')]
+
+    _pairs('focus light canvas', css_vars('html[data-focus="1"]'), canvas_pairs)
+    _pairs('focus dark canvas', css_vars('html[data-focus="1"][data-theme="dark"]'), canvas_pairs)
+    _pairs('focus system-dark canvas', css_vars('html[data-focus="1"]:not([data-theme="light"])', system_dark=True), canvas_pairs)
+    _pairs('calm light', css_vars('html[data-focus="1"][data-focus-accent="calm"]'), calm_pairs)
+    _pairs('calm dark', css_vars('html[data-focus="1"][data-focus-accent="calm"][data-theme="dark"]'), calm_pairs)
+    _pairs('calm system-dark', css_vars('html[data-focus="1"][data-focus-accent="calm"]:not([data-theme="light"])', system_dark=True), calm_pairs)
+    _pairs('Vivid+ light', css_vars(':root'), fm_pairs)
+    _pairs('Vivid+ dark', css_vars('html[data-theme="dark"]'), fm_pairs)
+    _pairs('Vivid+ system-dark', css_vars(':root:not([data-theme="light"])', system_dark=True), fm_pairs)
+
+    # [FOC-7] reading settings and the reduced-motion override
+    check(all(a in site_css for a in ('data-read-font', 'data-read-size', 'data-read-spacing', 'data-read-measure')) and
+          'html[data-fm-motion="reduce"]' in site_css,
+          '[FOC-7] site.css has data-read-font/size/spacing/measure rules and html[data-fm-motion="reduce"]')
+
+    # [FOC-8] the never-loaded "IBM Plex Mono" is gone (var(--f-mono) is JetBrains Mono, which is loaded)
+    plex_left = [rel for rel, raw in (('dist/assets/site.css', site_css), ('dist/assets/site_shell.js', shell_src),
+                                      ('dist/stops/ch12.html', ch12_html)) if 'IBM Plex Mono' in raw]
+    check(len(plex_left) == 0, f'[FOC-8] no "IBM Plex Mono" left in site.css, site_shell.js or ch12.html (found in: {plex_left})')
+
+    # [FOC-9] focus_mode.js exposes the API and handles storage, speech and reduced motion
+    focus_src = open(os.path.join(DIST, 'assets', 'focus_mode.js'), encoding='utf-8').read()
+    check(re.search(r'window\.ADAFocus\s*=', focus_src) is not None and 'sanitize' in focus_src and
+          all(s in focus_src for s in ('ada-focus', 'ada-fm-streak', 'speechSynthesis', 'prefers-reduced-motion')),
+          '[FOC-9] focus_mode.js defines window.ADAFocus with sanitize and uses ada-focus, ada-fm-streak, speechSynthesis, prefers-reduced-motion')
+
+    # [FOC-10] behaviour: sanitize() in Node with minimal browser stubs
+    if shutil.which('node') is None:
+        print('skip [FOC-10] node is not installed; focus_mode.js sanitize() behaviour not tested')
+    else:
+        focus_node = r"""
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const code = fs.readFileSync(path.join(process.argv[1], 'dist', 'assets', 'focus_mode.js'), 'utf8');
+function store() {
+  const m = {};
+  return { getItem: (k) => Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null,
+           setItem: (k, v) => { m[k] = String(v); }, removeItem: (k) => { delete m[k]; } };
+}
+function el() {
+  const attrs = {};
+  return {
+    style: { setProperty() {}, removeProperty() {} },
+    classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } },
+    dataset: {},
+    getAttribute: (a) => Object.prototype.hasOwnProperty.call(attrs, a) ? attrs[a] : null,
+    setAttribute: (a, v) => { attrs[a] = String(v); },
+    removeAttribute: (a) => { delete attrs[a]; },
+    hasAttribute: (a) => Object.prototype.hasOwnProperty.call(attrs, a),
+    appendChild: (c) => c, removeChild: (c) => c, insertBefore: (c) => c, remove() {},
+    addEventListener() {}, removeEventListener() {},
+    querySelector: () => null, querySelectorAll: () => [], closest: () => null,
+    getBoundingClientRect: () => ({ top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }),
+    getClientRects: () => [], focus() {}, animate: () => ({ onfinish: null, cancel() {}, finished: Promise.resolve() })
+  };
+}
+const sandbox = {
+  console, setTimeout, clearTimeout, Promise, JSON, Math, Date,
+  localStorage: store(), sessionStorage: store(),
+  matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }),
+  getComputedStyle: () => ({ getPropertyValue: () => '', lineHeight: 'normal', fontSize: '17px' }),
+  requestAnimationFrame: (f) => setTimeout(f, 0), cancelAnimationFrame: () => {},
+  performance: { now: () => Date.now() },
+  addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; },
+  navigator: { userAgent: 'node' },
+  innerHeight: 800, innerWidth: 1200
+};
+sandbox.window = sandbox; sandbox.self = sandbox;
+sandbox.document = {
+  readyState: 'loading',
+  documentElement: el(), head: el(), body: el(),
+  getElementById: () => null, querySelector: () => null, querySelectorAll: () => [],
+  createElement: () => el(), createTextNode: () => el(),
+  addEventListener() {}, removeEventListener() {}
+};
+let failed = false;
+function ok(cond, msg) { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!cond) failed = true; }
+try {
+  vm.createContext(sandbox);
+  vm.runInContext(code, sandbox, { filename: 'focus_mode.js' });
+} catch (e) {
+  console.log('FAIL [FOC-10] focus_mode.js throws while loading with minimal stubs: ' + (e && e.stack || e));
+  process.exit(1);
+}
+const api = sandbox.ADAFocus;
+ok(api && typeof api.sanitize === 'function', '[FOC-10] window.ADAFocus.sanitize is a function');
+if (!api || typeof api.sanitize !== 'function') process.exit(1);
+const DEF = { on: false, accent: 'vivid', sound: false, motion: 'system', font: 'default', size: 'default',
+              spacing: 'normal', measure: 'default', lineFocus: false, rate: 1 };
+function same(got, want) { return got && typeof got === 'object' && Object.keys(want).every((k) => got[k] === want[k]); }
+for (const [label, input] of [['null', null], ['a string', 'calm'], ['a number', 42], ['an array', [1, 2]]]) {
+  let got; try { got = api.sanitize(input); } catch (e) { got = 'threw ' + e; }
+  ok(same(got, DEF), '[FOC-10] sanitize(' + label + ') returns the defaults (' + JSON.stringify(got) + ')');
+}
+let mixed; try { mixed = api.sanitize({ accent: 'calm', size: '20', rate: 1.15, on: true, font: 'bad' }); } catch (e) { mixed = 'threw ' + e; }
+ok(same(mixed, Object.assign({}, DEF, { accent: 'calm', size: '20', rate: 1.15, on: true })),
+   '[FOC-10] sanitize keeps valid fields (accent, size, rate, on) and defaults an invalid font (' + JSON.stringify(mixed) + ')');
+let wrong; try { wrong = api.sanitize({ on: 'yes', rate: 2, size: '19', lineFocus: 1, motion: 'fast', spacing: 'huge' }); } catch (e) { wrong = 'threw ' + e; }
+ok(same(wrong, DEF), '[FOC-10] sanitize rejects wrong types and unlisted values (' + JSON.stringify(wrong) + ')');
+process.exit(failed ? 1 : 0);
+"""
+        fres = subprocess.run(['node', '-e', focus_node, ROOT], capture_output=True, text=True)
+        if fres.stdout:
+            print(fres.stdout.strip())
+        if fres.returncode != 0:
+            if fres.stderr:
+                print(fres.stderr)
+            fails.append('[FOC-10] focus_mode.js sanitize() behaviour check failed')
 
     # 5. Execute interactive JS tests on site_shell.js + store.js in Node
     node_script = r"""

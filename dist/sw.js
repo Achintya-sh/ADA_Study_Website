@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ada-atlas-v6-1';
+const CACHE_NAME = 'ada-atlas-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   './assets/site.css',
   './assets/store.js',
   './assets/site_shell.js',
+  './assets/focus_mode.js',
   './assets/search-text.js',
   './assets/runtime-1.js',
   './assets/runtime-2.js',

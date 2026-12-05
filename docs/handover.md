@@ -1,8 +1,8 @@
 # Handover
 
-Last updated: 2026-12-05 (v5, multi-page site). Written for whoever picks this project up next: the user in a new session, a new AI chat, or another developer.
+Last updated: 2026-12-06 (v7, Focus mode). Written for whoever picks this project up next: the user in a new session, a new AI chat, or another developer.
 
-Read `context.md` first (what the project is and the rules it follows). `roadmap.md` says where it's going. This file says **where things stand and how to work on them**. Sections 4, 5, 8 and 12 still describe the content pipeline accurately; section 13 describes the v5 site layer on top of it.
+Read `context.md` first (what the project is and the rules it follows). `roadmap.md` says where it's going. This file says **where things stand and how to work on them**. Sections 4, 5, 8 and 12 still describe the content pipeline accurately; section 13 describes the v5 site layer on top of it; sections 14 and 15 cover the v6 content and the v7 Focus mode.
 
 ---
 
@@ -17,6 +17,7 @@ Read `context.md` first (what the project is and the rules it follows). `roadmap
 | Hosting | **Done**: Vercel serves the committed `dist/` (`vercel.json`) |
 | Export / Import progress | **Done** (Backup / Sync dialog, `src/js/store.js`, tested by `tests/test_store.py`) |
 | Offline (PWA) | **Done**: `dist/sw.js` precaches every route (~2.3 MB); disabled on localhost |
+| Focus mode and reading settings | **Done** (v7, section 15): calm layout, optional Vivid+ feedback, font/size/spacing/line length, read aloud |
 | Automatic cross-device sync | **Not started** (roadmap P3) |
 | Known defects | Section 7 |
 | Unverified facts | Section 8 |
@@ -90,7 +91,8 @@ ADA_Study_Website/
 │   │   ├── lc_mocks.js, c_extra.js   LeetCode mocks, extra items
 │   │   ├── g_widgets.js           v6 labs: topo sort, 0-1 BFS, Bellman–Ford, Floyd, MST, union-find, mono stack, deque
 │   │   ├── store.js               v5 storage wrapper and Export/Import (copied to dist/assets)
-│   │   └── site_shell.js          v5 shell: top bar, search, Workbench, rails, SW registration
+│   │   ├── site_shell.js          v5 shell: top bar, search, Workbench, rails, SW registration
+│   │   └── focus_mode.js          v7 Focus mode, Vivid+ feedback, reading settings, read aloud (copied to dist/assets)
 │   └── stops/                     GENERATED section extracts; do not edit
 ├── tests/                         see the commands above
 ├── dist/                          GENERATED, committed (section 13)
@@ -193,13 +195,16 @@ Done since v4: git repository, hosting (Vercel), Export/Import, PWA/offline, Lad
 - Vault solutions: tested against their brute forces (Chakravyuh Reversed over every possible graph for n ≤ 5; Frozen Middle over every permutation for n ≤ 6 and every k).
 - Every route (Hub, Ladder, 29 stops, 8 exam pages) loads with no script errors, builds the full sidebar, and mounts its code blocks, labs and quizzes (browser check, 2026-12-05).
 - Codeforces ratings: each was read from a Codeforces problem list.
+- Focus mode (v7): `tests/chk_site.py` [FOC-1]–[FOC-10] check the wiring on every route, WCAG AA contrast (≥ 4.5:1) of every Focus palette pair as declared in `site.css`, and `ADAFocus.sanitize()` in Node.
 
 **Not verified**
 - About 128 LeetCode and 54 CSES links were typed from memory; none were opened. A wrong slug gives a 404.
 - Ratings for those problems are **estimates** (shown with ≈).
 - About 20 Codeforces hints came from memory of the standard solutions.
 - The "late" labels on contest problems rest on the reading of the orange 2x badge.
-- Offline behaviour on the deployed site after the v5-4 cache change.
+- Offline behaviour on the deployed site after the v5-4 cache change (and the v7 bump to `ada-atlas-v7`).
+- Focus mode with a screen reader, on phones, or in every browser; read-aloud voices differ by browser and operating system.
+- The research behind Focus mode (`docs/research/focus-mode.md`) is summarised from the papers; nothing in it was re-tested on this site's users.
 
 If you deliver changes, say plainly which of these categories each new fact falls into.
 
@@ -299,3 +304,50 @@ Researched content for weighted graphs and monotonic structures. Research notes 
 - *Jumps.* Cross-page view transitions (`@view-transition` in `site_redesign.css`; Chrome/Edge 126+, Safari 18.2+, others unchanged); the top bar and Study map keep still while the page fades. The Study map keeps its scroll position between pages (`prepareStudyMapRail`, called from the inline route script before first paint) instead of re-centring every time. In-page jumps flash the heading you land on (`:target`).
 - Gotcha: anything with a `view-transition-name` (the top bar) paints above page-level fixed layers, so the progress bar lives inside `#siteTopBar`. Chrome DevTools viewport emulation suppresses cross-document view transitions; test at the window's real size.
 
+---
+
+## 15. What v7 changed (2026-12-06)
+
+**Focus mode and reading settings.** A ◎ Focus button in the top bar (or the **F** key) opens a small panel. Research notes, with sources, are in `docs/research/focus-mode.md`.
+
+- **Focus mode (on/off).** Hides the Study map, the right sidebar, the resizers and most top-bar buttons (only Focus, the streak chip and the theme button stay), narrows the text column to 860 px and switches to a quieter canvas palette in light and dark. The inline "Mark understood" button and the stop pager stay. Workbench mode is left alone.
+- **Feedback: Calm or Vivid+.** Calm also mutes the chapter and good/bad colours. Vivid+ keeps the normal colours and adds sparks, a streak chip (×N), short toasts and optional sound, but only on the reader's own actions and only while Focus mode is on. The step progress track under steppers shows in both.
+- **Reading settings (with or without Focus mode).** Font (Atkinson Hyperlegible, Lexend, IBM Plex Sans, system), text size (17/18/20/22 px), wider letter and word spacing, shorter lines (64 characters), a line focus band that follows the mouse, and read aloud with four speeds.
+
+**Files**
+| File | What changed |
+|---|---|
+| `src/js/focus_mode.js` | New. Panel, state, Vivid+ engine, step tracks, line focus band, read aloud, keyboard shortcut. Copied to `dist/assets/focus_mode.js`; loaded on every route right after `site_shell.js`. Public API: `window.ADAFocus` (`getState`, `setState`, `toggle`, `reward`, `miss`, `sanitize`) |
+| `src/css/site_redesign.css` | Focus palettes, declutter rules, reading-setting rules, feedback styles, panel styles, reduced-motion override |
+| `build_site.py` | `#fmStreak` and `#focusBtn` in the top bar; `FOCUS_PREPAINT_SCRIPT` in `<head>`; copies `focus_mode.js`; script tag; SW asset list and cache name |
+| `tests/chk_site.py` | Checks [FOC-1]–[FOC-10] |
+
+**Storage** (see `context.md` §5.4). `localStorage` `ada-focus` holds `{on, accent, sound, motion, font, size, spacing, measure, lineFocus, rate}`; every missing or invalid field falls back to its default (`ADAFocus.sanitize`). It is a per-device preference and is not part of Export/Import. The streak lives in `sessionStorage` `ada-fm-streak`, so it survives page changes but not a closed tab.
+
+**`<html>` attributes.** `data-focus="1"` (only when on), `data-focus-accent="calm|vivid"` (always), `data-read-font`, `data-read-size`, `data-read-spacing="wide"`, `data-read-measure="64"`, `data-fm-motion="reduce"` (each absent at its default). `FOCUS_PREPAINT_SCRIPT` sets them from `ada-focus` before `site.css` paints, so a page never flashes the full layout before collapsing; `focus_mode.js` keeps them in sync afterwards. CSS keys everything off these attributes.
+
+**How it hooks into the runtime.** The notebook runtime (`nb.html`, `e_widgets.js`, `g_widgets.js`, `ladder.js`) is not modified. `focus_mode.js` listens instead:
+- quiz answers: a document click listener reads the classes the runtime sets on `button.opt` (`ok` / `no`) and celebrates a finished `.quiz` or `#drill` once;
+- labs: a `MutationObserver` watches `.cap` elements turning `cap good`, and only rewards when the reader touched that lab in the last 2 s;
+- steppers: a thin `.fm-steptrack` is inserted after each `div.stp`, and its `span.pos` text ("Step i / n") is observed;
+- "Got it" in the flashcards, `.done-btn` turning `on`, and Ladder ticks (capture-phase `change` plus the `ada-ladder-change` event).
+
+These are delegated or observed rather than attached per element because labs are built after load, cloned into the Workbench dock, and rebuilt on reset; a per-element listener would miss them or fire twice.
+
+**Also in this release**
+- **"IBM Plex Mono" removed.** The site asked for it in four CSS rules, one inline style in `site_shell.js` and the import textarea in `build_site.py`, but never loaded it, so those spots fell back to the system monospace. They now use `var(--f-mono)` (JetBrains Mono, which is loaded).
+- **Service worker cache** bumped to `ada-atlas-v7`, with `./assets/focus_mode.js` precached.
+
+**How to test it**
+1. `python3 build_site.py && python3 tests/chk_site.py` (needs Node for [FOC-10]; without Node that one check is skipped with a note).
+2. `python3 -m http.server 8765 --directory dist`, open a stop with a quiz, a lab and a stepper (Stop 12 has all three). Press **F**: the sidebars go and the palette calms. Open the panel, pick Vivid+, answer a quiz question, step a walkthrough to the end, mark the stop understood. Switch to Calm: the same actions should be quiet.
+3. Try each reading setting with Focus mode off; reload to confirm nothing flashes. Try "Reduce motion" and the system reduced-motion setting: no sparks or shakes, only a brief ring.
+4. Click "Read this page aloud": each block highlights as it is read; Pause, Resume and Stop work.
+
+**Gotchas**
+- `focus_mode.js` relies on runtime details: the `ok` / `no` classes on `.q .opt`, `.cap` becoming `cap good` / `cap bad`, `.done-btn` gaining `on`, the exact "Step i / n" text in `.stp span.pos`, a flashcard button whose text is exactly "Got it", and `ada-ladder-change` being dispatched synchronously inside the checkbox change handler. Renaming any of these silently switches the matching effect off; nothing else breaks.
+- Reduced motion: the effects check both the panel's "Reduce motion" switch (`data-fm-motion="reduce"`) and the system `prefers-reduced-motion` setting. With either one, nothing moves.
+- Read aloud uses the browser's `speechSynthesis`. Where it is missing the button and speed menu are hidden and a note says so. Voices differ by browser and operating system.
+- Lexend and IBM Plex Sans load from Google Fonts **only when chosen** (`<link id="fmFontLink">`); they are not precached (the service worker only keeps a copy after one online use), so offline they can fall back to the next font in the stack, like the other Google fonts (defect 2).
+- Do not change `--c1`…`--c5`, `--accent` or `--cur` in the Focus palettes: lab legends name those colours.
+- The Focus palette colours are checked for contrast by [FOC-6], which reads them out of `site.css`. If you change a palette colour, rerun `chk_site.py`.

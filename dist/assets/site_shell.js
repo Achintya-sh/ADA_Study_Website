@@ -966,7 +966,7 @@
           var href = resolveInternalHref('#ladder', ctx) + '?q=' + encodeURIComponent(cleanQ);
           return '<a class="stb-btn" style="justify-content:space-between;font-size:11.5px;height:28px;" href="' + href + '">' +
             '<span style="overflow:hidden;text-overflow:ellipsis;">' + escHtml(p.t) + '</span>' +
-            '<span style="color:var(--fs-muted);font-family:\'IBM Plex Mono\',monospace;">' + escHtml(p.src || 'LC') + '</span></a>';
+            '<span style="color:var(--fs-muted);font-family:var(--f-mono);">' + escHtml(p.src || 'LC') + '</span></a>';
         }).join('');
       } else {
         otsLadBox.innerHTML = '';

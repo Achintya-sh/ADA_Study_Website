@@ -232,7 +232,7 @@ body {
 }
 
 code, pre, .badge, .num, .qscore, .stat, .tb b, .wb-code-pre {
-  font-family: "IBM Plex Mono", var(--f-mono, monospace);
+  font-family: var(--f-mono, monospace);
   font-variant-numeric: tabular-nums;
 }
 
@@ -392,7 +392,7 @@ body.atlas-shell #readBar {
   border-radius: 5px;
   background: var(--fs-accent);
   color: #ffffff;
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--f-mono);
   font-size: 12px;
   font-weight: 600;
 }
@@ -446,7 +446,7 @@ html[data-theme="dark"] .stb-mark {
 }
 
 .stb-kbd {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--f-mono);
   font-size: 11px;
   padding: 1px 5px;
   border-radius: 4px;
@@ -990,7 +990,7 @@ html[data-theme="dark"] .wb-tab.active {
 }
 
 .hub-kpi-val {
-  font-family: "IBM Plex Mono", monospace;
+  font-family: var(--f-mono);
   font-size: 24px;
   font-weight: 400;
   color: var(--fs-text);
@@ -1398,5 +1398,691 @@ html.nav-pending a {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+}
+
+/* ============ Focus mode (v7) ============ */
+/* State lives on <html> (set before first paint by build_site.py, kept in sync by
+   assets/focus_mode.js): data-focus="1", data-focus-accent="calm|vivid",
+   data-read-font, data-read-size, data-read-spacing, data-read-measure, data-fm-motion.
+   Specificity notes: the base theme rules are :root[data-theme="dark"] (0,2,0),
+   html[data-theme] (0,1,1) and :root:not([data-theme="light"]) inside the dark media
+   query (0,2,0). The focus canvas selectors below are one step stronger in each case. */
+
+/* ---------- Focus tokens read by focus_mode.js (getComputedStyle on <html>) ---------- */
+:root {
+  --fm-spark-1: #0e7490;
+  --fm-spark-2: #6d28d9;
+  --fm-spark-3: #c2410c;
+  --fm-spark-4: #15803d;
+  --fm-spark-5: #d97706;
+  --fm-ok-solid: #15803d;
+  --fm-on-ok: #ffffff;
+  --fm-bad: #b42318;
+  --fm-accent: #0e7490;
+  --fm-on-accent: #ffffff;
+  --fm-gold: #b45309;
+  --fm-on-gold: #ffffff;
+  /* Text on a var(--fs-accent) fill (pressed controls, #focusBtn.is-on). */
+  --fm-on-fs-accent: #ffffff;
+}
+
+html[data-theme="dark"] {
+  --fm-spark-1: #22d3ee;
+  --fm-spark-2: #a78bfa;
+  --fm-spark-3: #fb923c;
+  --fm-spark-4: #4ade80;
+  --fm-spark-5: #fbbf24;
+  --fm-ok-solid: #4ade80;
+  --fm-on-ok: #052e14;
+  --fm-bad: #fca5a5;
+  --fm-accent: #22d3ee;
+  --fm-on-accent: #062a33;
+  --fm-gold: #fbbf24;
+  --fm-on-gold: #3a2503;
+  --fm-on-fs-accent: #13171b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fm-spark-1: #22d3ee;
+    --fm-spark-2: #a78bfa;
+    --fm-spark-3: #fb923c;
+    --fm-spark-4: #4ade80;
+    --fm-spark-5: #fbbf24;
+    --fm-ok-solid: #4ade80;
+    --fm-on-ok: #052e14;
+    --fm-bad: #fca5a5;
+    --fm-accent: #22d3ee;
+    --fm-on-accent: #062a33;
+    --fm-gold: #fbbf24;
+    --fm-on-gold: #3a2503;
+    --fm-on-fs-accent: #13171b;
+  }
+}
+
+/* ---------- Focus canvas: light (0,1,1 beats :root; ties html[data-theme="light"] and wins by order) ---------- */
+html[data-focus="1"] {
+  --fs-ground: #f4f2ec;
+  --fs-surface: #faf9f5;
+  --fs-raised: #efece4;
+  --fs-active: #e6e2d8;
+  --fs-border: #dcd7cb;
+  --fs-rule: #e7e3da;
+  --fs-text: #2a2d33;
+  --fs-muted: #585e69;
+  --hl: #f1e3ad;
+  --idea-bg: #eceee9;
+  --anal-bg: #eeeaf1;
+  --code-bg: #23262e;
+  --code-ink: #e3e6ec;
+  --code-c: #9aa3b2;
+}
+
+/* ---------- Focus canvas: dark (explicit 0,2,1 beats :root[data-theme="dark"] 0,2,0) ---------- */
+html[data-focus="1"][data-theme="dark"] {
+  --fs-ground: #17191d;
+  --fs-surface: #1c1f24;
+  --fs-raised: #22262c;
+  --fs-active: #2a2e35;
+  --fs-border: #30353e;
+  --fs-rule: #252930;
+  --fs-text: #d6dae0;
+  --fs-muted: #9aa1ae;
+  --hl: #4a4128;
+  --idea-bg: #23272d;
+  --anal-bg: #27232e;
+  --code-bg: #121418;
+  --code-ink: #d3d7de;
+  --code-c: #8b94a3;
+}
+
+/* System dark (0,2,1 beats :root:not([data-theme="light"]) 0,2,0) */
+@media (prefers-color-scheme: dark) {
+  html[data-focus="1"]:not([data-theme="light"]) {
+    --fs-ground: #17191d;
+    --fs-surface: #1c1f24;
+    --fs-raised: #22262c;
+    --fs-active: #2a2e35;
+    --fs-border: #30353e;
+    --fs-rule: #252930;
+    --fs-text: #d6dae0;
+    --fs-muted: #9aa1ae;
+    --hl: #4a4128;
+    --idea-bg: #23272d;
+    --anal-bg: #27232e;
+    --code-bg: #121418;
+    --code-ink: #d3d7de;
+    --code-c: #8b94a3;
+  }
+}
+
+/* ---------- Calm accent: muted chapter and feedback colours (--c1..--c5, --accent, --cur untouched) ---------- */
+html[data-focus="1"][data-focus-accent="calm"] {
+  --l-found: #45609e;
+  --l-trees: #3d6b4c;
+  --l-bt: #64529a;
+  --l-graph: #9a5034;
+  --l-dp: #3d6e7a;
+  --l-exam: #94455e;
+  --l-contest: #7d6224;
+  --on-lc: #ffffff;
+  --good: #2f6b42;
+  --good-bg: #e4ece3;
+  --bad: #9a3b33;
+  --bad-bg: #f3e4e0;
+  --warn: #74510f;
+  --warn-bg: #f4ebd3;
+  --fs-accent: #3d6e7a;
+}
+
+html[data-focus="1"][data-focus-accent="calm"][data-theme="dark"] {
+  --l-found: #8fa3d6;
+  --l-trees: #86b897;
+  --l-bt: #a99ad0;
+  --l-graph: #d39a7c;
+  --l-dp: #7fb0bb;
+  --l-exam: #cf8fa5;
+  --l-contest: #c9ab6a;
+  --on-lc: #13171b;
+  --good: #8fc29d;
+  --good-bg: #1f2a23;
+  --bad: #dc9d95;
+  --bad-bg: #2e2221;
+  --warn: #d9bd7a;
+  --warn-bg: #2e2818;
+  --fs-accent: #7fb0bb;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-focus="1"][data-focus-accent="calm"]:not([data-theme="light"]) {
+    --l-found: #8fa3d6;
+    --l-trees: #86b897;
+    --l-bt: #a99ad0;
+    --l-graph: #d39a7c;
+    --l-dp: #7fb0bb;
+    --l-exam: #cf8fa5;
+    --l-contest: #c9ab6a;
+    --on-lc: #13171b;
+    --good: #8fc29d;
+    --good-bg: #1f2a23;
+    --bad: #dc9d95;
+    --bad-bg: #2e2221;
+    --warn: #d9bd7a;
+    --warn-bg: #2e2818;
+    --fs-accent: #7fb0bb;
+  }
+}
+
+/* ---------- Declutter: one centred column, no sidebars ---------- */
+@media (min-width: 901px) {
+  /* (0,4,2): ties the collapse rules above and wins by source order */
+  html[data-focus="1"] body.atlas-shell:not(.workbench-mode) .shell,
+  html[data-focus="1"] body.atlas-shell:not(.workbench-mode) .app {
+    --eff-left-w: 0px;
+    --eff-left-resizer-w: 0px;
+    --eff-right-resizer-w: 0px;
+    --eff-right-w: 0px;
+  }
+
+  html[data-focus="1"] body.atlas-shell:not(.workbench-mode) #rail,
+  html[data-focus="1"] body.atlas-shell:not(.workbench-mode) #leftRailResizer,
+  html[data-focus="1"] body.atlas-shell:not(.workbench-mode) #rightRailResizer,
+  html[data-focus="1"] body.atlas-shell:not(.workbench-mode) #onThisStop {
+    display: none;
+  }
+
+  /* (0,4,2) ties html[data-ots-collapsed="1"] body.atlas-shell:not(.workbench-mode) .col (1080px) and wins by order */
+  html[data-focus="1"] body.atlas-shell:not(.workbench-mode) .col {
+    max-width: min(860px, 100%);
+  }
+}
+
+html[data-focus="1"] #leftRailToggleBtn,
+html[data-focus="1"] .stb-actions > :not(#focusBtn, #fmStreak, #topThemeBtn) {
+  display: none;
+}
+
+/* Keep a way out of the Workbench if it was open when Focus mode was switched on. */
+html[data-focus="1"] body.workbench-mode .stb-actions > #workbenchBtn {
+  display: inline-flex;
+}
+
+/* ---------- Reading settings (apply with or without Focus mode) ---------- */
+html[data-read-font="lexend"] body.atlas-shell main,
+html[data-read-font="lexend"] body.atlas-shell main :where(p, li, h2, h3, h4, .cap, .why, .opt, button, label, td, th, figcaption, .box, .lbl):not(code, pre, kbd, samp, .mono, .num, .n, .badge, .qscore, .stat, .ac, .blk, .chip, .idx, .tg, .bar, .log, .mat td, .mat th) {
+  font-family: "Lexend", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+html[data-read-font="plex"] body.atlas-shell main,
+html[data-read-font="plex"] body.atlas-shell main :where(p, li, h2, h3, h4, .cap, .why, .opt, button, label, td, th, figcaption, .box, .lbl):not(code, pre, kbd, samp, .mono, .num, .n, .badge, .qscore, .stat, .ac, .blk, .chip, .idx, .tg, .bar, .log, .mat td, .mat th) {
+  font-family: "IBM Plex Sans", "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+html[data-read-font="system"] body.atlas-shell main,
+html[data-read-font="system"] body.atlas-shell main :where(p, li, h2, h3, h4, .cap, .why, .opt, button, label, td, th, figcaption, .box, .lbl):not(code, pre, kbd, samp, .mono, .num, .n, .badge, .qscore, .stat, .ac, .blk, .chip, .idx, .tg, .bar, .log, .mat td, .mat th) {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Atkinson Hyperlegible", sans-serif;
+}
+
+html[data-read-size="18"] body.atlas-shell main .topic { font-size: 18px; }
+html[data-read-size="20"] body.atlas-shell main .topic { font-size: 20px; }
+html[data-read-size="22"] body.atlas-shell main .topic { font-size: 22px; }
+
+html[data-read-spacing="wide"] body.atlas-shell main .topic :is(p, li, .why, .cap, .opt) {
+  letter-spacing: 0.06em;
+  word-spacing: 0.16em;
+}
+html[data-read-spacing="wide"] body.atlas-shell main .topic :is(p, li, .why, .cap, .opt) :is(code, pre, kbd) {
+  letter-spacing: 0;
+  word-spacing: 0;
+}
+
+/* (0,3,3) beats body.atlas-shell .topic p (0,2,2) at 74ch */
+html[data-read-measure="64"] body.atlas-shell .topic p,
+html[data-read-measure="64"] body.atlas-shell .topic li {
+  max-width: 64ch;
+}
+
+/* Block currently being read aloud: calm highlight, no layout shift */
+.fm-reading {
+  background: var(--hl);
+  box-shadow: 0 0 0 4px var(--hl);
+  border-radius: 4px;
+}
+
+/* ---------- Feedback (Vivid+ only; JS runs the motion) ---------- */
+html[data-focus="1"][data-focus-accent="vivid"] .q .opt.right,
+html[data-focus="1"][data-focus-accent="vivid"] .q .opt.ok {
+  background: var(--fm-ok-solid);
+  color: var(--fm-on-ok);
+  border-color: var(--fm-ok-solid);
+}
+html[data-focus="1"][data-focus-accent="vivid"] .q .opt.right .k,
+html[data-focus="1"][data-focus-accent="vivid"] .q .opt.ok .k {
+  color: inherit;
+}
+html[data-focus="1"][data-focus-accent="vivid"] .cap.good {
+  border-left-width: 6px;
+  border-left-color: var(--fm-ok-solid);
+}
+
+/* Stepper progress track (inserted after every div.stp) */
+.fm-steptrack {
+  display: none;
+}
+html[data-focus="1"] .fm-steptrack {
+  display: block;
+  height: 4px;
+  margin: 8px 0 0;
+  border-radius: 99px;
+  background: var(--fs-active);
+  overflow: hidden;
+}
+.fm-steptrack > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fs-accent);
+  transition: width 300ms ease;
+}
+html[data-focus="1"][data-focus-accent="vivid"] .fm-steptrack > i {
+  background: var(--fm-accent);
+}
+html[data-focus="1"][data-focus-accent="vivid"] .fm-steptrack.fm-step-done > i {
+  background: var(--fm-ok-solid);
+}
+html[data-focus="1"][data-focus-accent="vivid"] .fm-steptrack.fm-tick > i {
+  animation: fm-tick 180ms ease-out;
+}
+@keyframes fm-tick {
+  50% { transform: scaleY(1.6); filter: brightness(1.25); }
+}
+
+/* Effects layer, sparks, toast, live region */
+#fmFx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1001;
+  overflow: hidden;
+}
+.fm-spark {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+/* Centred with auto margins (not a transform) so JS transform animations cannot break it */
+.fm-toast {
+  position: fixed;
+  top: calc(var(--fs-topbar-h) + 14px);
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--fm-accent);
+  color: var(--fm-on-accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  z-index: 1001;
+  pointer-events: none;
+}
+#fmLive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Line focus band (follows the mouse over main) */
+#fmBand {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  background: color-mix(in srgb, var(--fm-accent) 10%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--fm-accent) 35%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--fm-accent) 35%, transparent);
+  transition: opacity 120ms ease;
+}
+#fmBand.is-on {
+  opacity: 1;
+}
+
+/* Read-aloud control pill */
+#fmReadBar {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--fs-border);
+  background: var(--fs-surface);
+  color: var(--fs-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+#fmReadBar button {
+  font: inherit;
+  font-size: 12.5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--fs-border);
+  background: var(--fs-raised);
+  color: var(--fs-text);
+  cursor: pointer;
+}
+#fmReadBar button:hover {
+  border-color: var(--fs-accent);
+}
+
+/* Streak chip in the top bar */
+.fm-streak {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--fm-accent);
+  color: var(--fm-on-accent);
+}
+.fm-streak[data-tier="2"] {
+  background: var(--fm-ok-solid);
+  color: var(--fm-on-ok);
+}
+.fm-streak[data-tier="3"] {
+  background: var(--fm-gold);
+  color: var(--fm-on-gold);
+}
+html:not([data-focus="1"]) #fmStreak,
+html[data-focus-accent="calm"] #fmStreak {
+  display: none;
+}
+
+/* [hidden] must win over the display values set above (.stb-btn is inline-flex) */
+#fmPanel[hidden],
+#fmReadBar[hidden],
+.fm-streak[hidden],
+.fm-panel [hidden] {
+  display: none !important;
+}
+
+/* Top-bar Focus button */
+#focusBtn.is-on {
+  background: var(--fs-accent);
+  border-color: var(--fs-accent);
+  color: var(--fm-on-fs-accent);
+  font-weight: 700;
+}
+#focusBtn[aria-expanded="true"]:not(.is-on) {
+  border-color: var(--fs-accent);
+  background: var(--fs-active);
+}
+
+/* ---------- Focus panel ---------- */
+.fm-panel {
+  position: fixed;
+  top: calc(var(--fs-topbar-h) + 8px);
+  right: 12px;
+  width: min(320px, calc(100vw - 24px));
+  max-height: calc(100vh - var(--fs-topbar-h) - 24px);
+  max-height: calc(100dvh - var(--fs-topbar-h) - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  z-index: 1002;
+  color: var(--fs-text);
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+.fm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+#fmPanelTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fs-text);
+}
+.fm-switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--fs-muted);
+  background: var(--fs-raised);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.fm-switch > span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fs-muted);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.fm-switch[aria-checked="true"] {
+  background: var(--fs-accent);
+  border-color: var(--fs-accent);
+}
+.fm-switch[aria-checked="true"] > span {
+  transform: translateX(16px);
+  background: var(--fm-on-fs-accent);
+}
+.fm-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 12px 0 4px;
+}
+.fm-lbl {
+  font-weight: 600;
+}
+.fm-seg {
+  display: inline-flex;
+}
+.fm-seg > button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border: 1px solid var(--fs-muted);
+  background: var(--fs-raised);
+  color: var(--fs-text);
+  cursor: pointer;
+}
+.fm-seg > button:first-child {
+  border-radius: 7px 0 0 7px;
+}
+.fm-seg > button:last-child {
+  border-radius: 0 7px 7px 0;
+}
+.fm-seg > button + button {
+  border-left-width: 0;
+}
+.fm-seg > button[aria-pressed="true"] {
+  background: var(--fs-accent);
+  border-color: var(--fs-accent);
+  color: var(--fm-on-fs-accent);
+}
+.fm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0;
+  cursor: pointer;
+}
+.fm-check input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--fs-accent);
+}
+.fm-field {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.fm-field select {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--fs-muted);
+  background: var(--fs-raised);
+  color: var(--fs-text);
+}
+.fm-sub {
+  margin: 16px 0 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--fs-rule);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--fs-text);
+}
+.fm-note {
+  margin: 4px 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--fs-muted);
+}
+.fm-note.fm-small {
+  margin-top: -2px;
+  font-size: 12px;
+}
+.fm-read {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 6px;
+}
+.fm-read #fmReadBtn {
+  flex: none;
+}
+.fm-read .fm-field {
+  flex: 1 1 110px;
+  margin: 0;
+}
+.fm-link {
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--fs-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.fm-panel :focus-visible,
+#focusBtn:focus-visible,
+#fmReadBar button:focus-visible {
+  outline: 2px solid var(--fs-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Motion ---------- */
+html[data-fm-motion="reduce"],
+html[data-fm-motion="reduce"] *,
+html[data-fm-motion="reduce"] *::before,
+html[data-fm-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+html[data-fm-motion="reduce"]::view-transition-group(*),
+html[data-fm-motion="reduce"]::view-transition-old(*),
+html[data-fm-motion="reduce"]::view-transition-new(*) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-steptrack > i {
+    transition: none;
+  }
+  html[data-focus="1"][data-focus-accent="vivid"] .fm-steptrack.fm-tick > i {
+    animation: none;
+  }
+}
+
+/* ---------- Forced colours and print ---------- */
+@media (forced-colors: active) {
+  #focusBtn.is-on,
+  .fm-switch[aria-checked="true"],
+  .fm-seg > button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+  .fm-switch[aria-checked="true"] > span {
+    forced-color-adjust: none;
+    background: HighlightText;
+  }
+  .fm-reading {
+    outline: 2px solid Highlight;
+  }
+}
+@media print {
+  #fmFx,
+  #fmBand,
+  #fmReadBar,
+  #fmPanel,
+  #fmStreak,
+  .fm-steptrack {
+    display: none !important;
   }
 }

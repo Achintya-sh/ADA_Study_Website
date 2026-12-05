@@ -4,7 +4,7 @@ Builds the full-fledged multi-page ADA Exam Notebook v5 site into dist/:
 - Runs build.py first to assemble the canonical notebook HTML (saved at dist/v4-classic.html)
 - Extracts every stop into src/stops/<id>.html
 - Extracts structured JSON datasets into dist/data/{ladder,quizzes,drills}.json
-- Writes modular assets into dist/assets/{site.css,store.js,site_shell.js}
+- Writes modular assets into dist/assets/{site.css,store.js,site_shell.js,focus_mode.js,runtime-N.js,search-text.js}
 - Generates multi-page routes:
     dist/hub.html & dist/index.html (Command Hub)
     dist/ladder.html
@@ -74,6 +74,29 @@ REQUIRED_OFFSTAGE_IDS = {
     'mockStart', 'mockBox', 'mockResult', 'mockScore', 'mockLive',
     'deckSummary', 'deckGo', 'deckBox', 'deckClear'
 }
+
+
+# Focus mode pre-paint bootstrap (v7). Plain string, not an f-string, so braces stay single.
+# Reads localStorage "ada-focus" and sets the <html> attributes focus_mode.js keeps in sync, before
+# site.css paints. Only the listed values are accepted; anything else falls back to the default.
+FM_FONT_URLS = {
+    'lexend': 'https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap',
+    'plex': 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap',
+}
+FOCUS_PREPAINT_SCRIPT = (
+    '<script>try{var d=document.documentElement,f=JSON.parse(localStorage.getItem("ada-focus")||"null");'
+    'if(!f||typeof f!=="object"||Array.isArray(f))f={};'
+    'if(f.on===true)d.setAttribute("data-focus","1");'
+    'd.setAttribute("data-focus-accent",f.accent==="calm"?"calm":"vivid");'
+    'var fo=f.font;if(fo==="lexend"||fo==="plex"||fo==="system")d.setAttribute("data-read-font",fo);'
+    'if(f.size==="18"||f.size==="20"||f.size==="22")d.setAttribute("data-read-size",f.size);'
+    'if(f.spacing==="wide")d.setAttribute("data-read-spacing","wide");'
+    'if(f.measure==="64")d.setAttribute("data-read-measure","64");'
+    'if(f.motion==="reduce")d.setAttribute("data-fm-motion","reduce");'
+    'if(fo==="lexend"||fo==="plex"){var l=document.createElement("link");l.id="fmFontLink";l.rel="stylesheet";'
+    'l.href=fo==="lexend"?"' + FM_FONT_URLS['lexend'] + '":"' + FM_FONT_URLS['plex'] + '";document.head.appendChild(l);}'
+    '}catch(_){try{document.documentElement.setAttribute("data-focus-accent","vivid");}catch(__){}}</script>'
+)
 
 
 def extract_sections(html):
@@ -220,6 +243,8 @@ def build_top_bar_html(page_kind, active_num, active_title):
     <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" title="Toggle Split Workbench (\\)">⧉ <span class="stb-lbl-md">Workbench Split</span></button>
     <button type="button" id="rightRailToggleBtn" class="stb-btn stb-icon-btn" aria-expanded="true" title="Toggle Right Sidebar (])" aria-label="Toggle Right Sidebar">◨</button>
     <button type="button" id="exportImportBtn" class="stb-btn" title="Export or Import Progress JSON">⇅ <span class="stb-lbl-md">Backup / Sync</span></button>
+    <span id="fmStreak" class="fm-streak" hidden aria-live="polite"></span>
+    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" title="Focus mode and reading settings (F)">◎ <span class="stb-lbl-md">Focus</span></button>
     <button type="button" id="topThemeBtn" class="stb-btn stb-icon-btn" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button>
   </div>
 </div>'''
@@ -255,7 +280,7 @@ def build_dialogs_html():
       <button type="button" id="downloadExportBtn" class="stb-btn">⬇ Download Progress (.json)</button>
       <button type="button" id="applyImportBtn" class="stb-btn">⬆ Merge Imported JSON</button>
     </div>
-    <textarea id="importJsonTextarea" rows="7" placeholder=\'{"app":"ada-notebook","schema":1,"data":{...}}\' style="width:100%;font-family:\'IBM Plex Mono\',monospace;font-size:12px;padding:10px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);"></textarea>
+    <textarea id="importJsonTextarea" rows="7" placeholder=\'{"app":"ada-notebook","schema":1,"data":{...}}\' style="width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);"></textarea>
     <div id="importFeedbackMsg" style="margin-top:8px;font-size:13px;font-weight:500;"></div>
   </div>
 </dialog>
@@ -478,9 +503,11 @@ def render_route_page(base_html, sections_map, active_ids, page_kind, page_title
     """Assemble a standalone multi-page HTML document for a specific route."""
     prefix = '../' if page_kind in ('stop', 'exam') else ''
 
-    # 1. Inject <meta name="color-scheme" content="light dark">, pre-paint ada-theme2 + sidebar state bootstrap, and site.css
+    # 1. Inject <meta name="color-scheme" content="light dark">, pre-paint ada-theme2 + sidebar state bootstrap,
+    #    the Focus mode / reading settings pre-paint (FOCUS_PREPAINT_SCRIPT), and site.css
     head_inject = f'''<meta name="color-scheme" content="light dark">
 <script>try{{var r=document.documentElement,t=JSON.parse(localStorage.getItem("ada-theme2"));if(!t)t=localStorage.getItem("color-scheme");if(t==="dark"||t==="light"){{r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}}var lc=localStorage.getItem("ada-left-collapsed");if(lc==="1")r.setAttribute("data-left-collapsed","1");var oc=localStorage.getItem("ada-ots-collapsed");if(oc==="1"||oc==="0")r.setAttribute("data-ots-collapsed",oc);var lw=parseInt(localStorage.getItem("ada-left-rail-w")||"",10);if(lw>=180&&lw<=420)r.style.setProperty("--user-left-rail-w",lw+"px");var ow=parseInt(localStorage.getItem("ada-ots-w")||"",10);if(ow>=200&&ow<=380)r.style.setProperty("--user-ots-w",ow+"px");var ww=localStorage.getItem("ada-wb-w");if(ww&&/^(\\d{{3,4}}px|\\d{{2}}vw)$/.test(ww))r.style.setProperty("--user-wb-w",ww);}}catch(_){{}}</script>
+{FOCUS_PREPAINT_SCRIPT}
 <link rel="manifest" href="{prefix}manifest.json">
 <link rel="stylesheet" href="{prefix}assets/site.css">'''
 
@@ -551,7 +578,7 @@ def render_route_page(base_html, sections_map, active_ids, page_kind, page_title
     right_rails = build_right_rails_html(page_kind)
     h = h[:main_close] + '\n' + right_rails + '\n' + h[main_close:]
 
-    # 5. Patch runtime scripts and inject dialogs + store.js + site_shell.js + sidebar multi-page link enhancer
+    # 5. Patch runtime scripts and inject dialogs + store.js + site_shell.js + focus_mode.js + sidebar multi-page link enhancer
     h = patch_runtime_scripts(h)
     h, runtime_bodies = externalize_runtime_scripts(h, prefix)
     _record_runtime(runtime_bodies)
@@ -559,6 +586,7 @@ def render_route_page(base_html, sections_map, active_ids, page_kind, page_title
     nav_rewrite_js = f'''<script async src="{prefix}assets/search-text.js"></script>
 <script src="{prefix}assets/store.js"></script>
 <script src="{prefix}assets/site_shell.js"></script>
+<script src="{prefix}assets/focus_mode.js"></script>
 <script>
 (function(){{
   var ctx = "{page_kind}";
@@ -605,7 +633,7 @@ def write_pwa_files():
     # Routes are small now (shared runtime lives in assets/runtime-N.js), so precaching
     # every page keeps the whole atlas usable offline for roughly 1-2 MB in total.
     # dist/data/*.json are export artefacts, not read by any page, so they are not precached.
-    sw_code = f"""const CACHE_NAME = 'ada-atlas-v6-1';
+    sw_code = f"""const CACHE_NAME = 'ada-atlas-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -615,6 +643,7 @@ const CORE_ASSETS = [
   './assets/site.css',
   './assets/store.js',
   './assets/site_shell.js',
+  './assets/focus_mode.js',
   './assets/search-text.js',
   {extra_assets}
 ];
@@ -687,6 +716,7 @@ def main():
     open(P('dist', 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n\n' + redesign_css)
     shutil.copyfile(P('src', 'js', 'store.js'), P('dist', 'assets', 'store.js'))
     shutil.copyfile(P('src', 'js', 'site_shell.js'), P('dist', 'assets', 'site_shell.js'))
+    shutil.copyfile(P('src', 'js', 'focus_mode.js'), P('dist', 'assets', 'focus_mode.js'))
 
     # 5. Save byte-identical v4 single file at dist/v4-classic.html
     shutil.copyfile(P('dist', 'index.html'), P('dist', 'v4-classic.html'))
