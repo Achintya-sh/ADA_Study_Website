@@ -10,6 +10,7 @@
   var DEFAULTS = {
     on: false,
     accent: 'vivid',
+    palette: 'focus',
     sound: false,
     motion: 'system',
     font: 'default',
@@ -22,6 +23,7 @@
 
   var ENUMS = {
     accent: ['calm', 'vivid'],
+    palette: ['focus', 'site'],
     motion: ['system', 'reduce'],
     font: ['default', 'lexend', 'plex', 'system'],
     size: ['default', '18', '20', '22'],
@@ -187,6 +189,7 @@
     if (!root) return;
     setAttr(root, 'data-focus', state.on ? '1' : null);
     setAttr(root, 'data-focus-accent', state.accent);
+    setAttr(root, 'data-focus-palette', state.palette === 'site' ? 'site' : null);
     setAttr(root, 'data-read-font', state.font === 'default' ? null : state.font);
     setAttr(root, 'data-read-size', state.size === 'default' ? null : state.size);
     setAttr(root, 'data-read-spacing', state.spacing === 'wide' ? 'wide' : null);
@@ -944,6 +947,7 @@
     var vividBtn = el('button', { type: 'button', 'data-accent': 'vivid', 'aria-pressed': 'false', text: 'Vivid+' });
     ui.seg = [calmBtn, vividBtn];
 
+    ui.palette = el('input', { type: 'checkbox', id: 'fmPalette' });
     ui.sound = el('input', { type: 'checkbox', id: 'fmSound' });
     ui.motion = el('input', { type: 'checkbox', id: 'fmMotion' });
 
@@ -997,6 +1001,7 @@
         el('div', { className: 'fm-seg', role: 'group', 'aria-label': 'Feedback style' }, [calmBtn, vividBtn])
       ]),
       el('p', { className: 'fm-note fm-small', text: 'Vivid+ adds sparks, streaks and sound to correct answers. Only while Focus mode is on.' }),
+      check(ui.palette, 'Keep site colours'),
       check(ui.sound, 'Sound effects'),
       check(ui.motion, 'Reduce motion')
     ];
@@ -1025,6 +1030,7 @@
     ui.seg.forEach(function (b) {
       b.addEventListener('click', function () { setState({ accent: b.getAttribute('data-accent') }); });
     });
+    ui.palette.addEventListener('change', function () { setState({ palette: ui.palette.checked ? 'site' : 'focus' }); });
     ui.sound.addEventListener('change', function () { setState({ sound: !!ui.sound.checked }); });
     ui.motion.addEventListener('change', function () { setState({ motion: ui.motion.checked ? 'reduce' : 'system' }); });
     ui.font.addEventListener('change', function () { setState({ font: ui.font.value }); });
@@ -1049,6 +1055,7 @@
     ui.seg.forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-accent') === state.accent ? 'true' : 'false');
     });
+    if (ui.palette) ui.palette.checked = state.palette === 'site';
     if (ui.sound) ui.sound.checked = !!state.sound;
     if (ui.motion) ui.motion.checked = state.motion === 'reduce';
     if (ui.font) ui.font.value = state.font;

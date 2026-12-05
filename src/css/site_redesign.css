@@ -1461,8 +1461,9 @@ html[data-theme="dark"] {
   }
 }
 
+/* "Keep site colours" (data-focus-palette="site") skips the three canvas blocks below. */
 /* ---------- Focus canvas: light (0,1,1 beats :root; ties html[data-theme="light"] and wins by order) ---------- */
-html[data-focus="1"] {
+html[data-focus="1"]:not([data-focus-palette="site"]) {
   --fs-ground: #f4f2ec;
   --fs-surface: #faf9f5;
   --fs-raised: #efece4;
@@ -1480,7 +1481,7 @@ html[data-focus="1"] {
 }
 
 /* ---------- Focus canvas: dark (explicit 0,2,1 beats :root[data-theme="dark"] 0,2,0) ---------- */
-html[data-focus="1"][data-theme="dark"] {
+html[data-focus="1"][data-theme="dark"]:not([data-focus-palette="site"]) {
   --fs-ground: #17191d;
   --fs-surface: #1c1f24;
   --fs-raised: #22262c;
@@ -1499,7 +1500,7 @@ html[data-focus="1"][data-theme="dark"] {
 
 /* System dark (0,2,1 beats :root:not([data-theme="light"]) 0,2,0) */
 @media (prefers-color-scheme: dark) {
-  html[data-focus="1"]:not([data-theme="light"]) {
+  html[data-focus="1"]:not([data-theme="light"]):not([data-focus-palette="site"]) {
     --fs-ground: #17191d;
     --fs-surface: #1c1f24;
     --fs-raised: #22262c;

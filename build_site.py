@@ -88,6 +88,7 @@ FOCUS_PREPAINT_SCRIPT = (
     'if(!f||typeof f!=="object"||Array.isArray(f))f={};'
     'if(f.on===true)d.setAttribute("data-focus","1");'
     'd.setAttribute("data-focus-accent",f.accent==="calm"?"calm":"vivid");'
+    'if(f.palette==="site")d.setAttribute("data-focus-palette","site");'
     'var fo=f.font;if(fo==="lexend"||fo==="plex"||fo==="system")d.setAttribute("data-read-font",fo);'
     'if(f.size==="18"||f.size==="20"||f.size==="22")d.setAttribute("data-read-size",f.size);'
     'if(f.spacing==="wide")d.setAttribute("data-read-spacing","wide");'

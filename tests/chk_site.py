@@ -332,9 +332,9 @@ def main():
                  [('--on-lc', '--l-' + k) for k in ('found', 'trees', 'bt', 'graph', 'dp', 'exam', 'contest')]
     fm_pairs = [('--fm-on-ok', '--fm-ok-solid'), ('--fm-on-accent', '--fm-accent'), ('--fm-on-gold', '--fm-gold')]
 
-    _pairs('focus light canvas', css_vars('html[data-focus="1"]'), canvas_pairs)
-    _pairs('focus dark canvas', css_vars('html[data-focus="1"][data-theme="dark"]'), canvas_pairs)
-    _pairs('focus system-dark canvas', css_vars('html[data-focus="1"]:not([data-theme="light"])', system_dark=True), canvas_pairs)
+    _pairs('focus light canvas', css_vars('html[data-focus="1"]:not([data-focus-palette="site"])'), canvas_pairs)
+    _pairs('focus dark canvas', css_vars('html[data-focus="1"][data-theme="dark"]:not([data-focus-palette="site"])'), canvas_pairs)
+    _pairs('focus system-dark canvas', css_vars('html[data-focus="1"]:not([data-theme="light"]):not([data-focus-palette="site"])', system_dark=True), canvas_pairs)
     _pairs('calm light', css_vars('html[data-focus="1"][data-focus-accent="calm"]'), calm_pairs)
     _pairs('calm dark', css_vars('html[data-focus="1"][data-focus-accent="calm"][data-theme="dark"]'), calm_pairs)
     _pairs('calm system-dark', css_vars('html[data-focus="1"][data-focus-accent="calm"]:not([data-theme="light"])', system_dark=True), calm_pairs)
