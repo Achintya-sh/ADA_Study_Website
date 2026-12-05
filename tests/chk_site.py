@@ -5,6 +5,355 @@ from html.parser import HTMLParser
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, 'dist')
 
+SW_NODE_TEST = r"""// Unit-style check of dist/sw.js: evaluates the generated service worker in Node with mocked
+// self / caches / fetch / timers and drives its install, activate and fetch handlers.
+const fs = require('fs');
+const path = require('path');
+const swPath = path.join(process.argv[1], 'dist', 'sw.js');
+const code = fs.readFileSync(swPath, 'utf8');
+let failures = 0;
+function ok(cond, msg) { console.log((cond ? 'ok   ' : 'FAIL ') + 'SW: ' + msg); if (!cond) failures++; }
+
+const keyOf = (r) => new URL(typeof r === 'string' ? r : r.url, 'https://ada.test/').href;  // relative strings resolve against the worker scope, like the real Cache API
+class MockCache {
+  constructor() { this.map = new Map(); this.puts = []; }
+  async match(r) { const hit = this.map.get(keyOf(r)); return hit ? hit.clone() : undefined; }
+  async put(r, res) { this.puts.push(keyOf(r)); this.map.set(keyOf(r), res); }
+  async addAll(urls) { urls.forEach((u) => this.map.set(new URL(u, 'https://ada.test/').href, new Response('precached ' + u))); this.added = urls; }
+}
+function makeEnv() {
+  const stores = new Map();
+  const listeners = {};
+  const timers = [];
+  const env = {
+    stores, listeners, timers, fetchCalls: [], fetchImpl: null,
+    caches: {
+      async open(n) { if (!stores.has(n)) stores.set(n, new MockCache()); return stores.get(n); },
+      async keys() { return [...stores.keys()]; },
+      async delete(n) { return stores.delete(n); },
+      async match(r) { for (const c of stores.values()) { const h = await c.match(r); if (h) return h; } return undefined; },
+    },
+    self: { addEventListener(t, fn) { listeners[t] = fn; }, skipWaiting() { return Promise.resolve(); }, clients: { claim() { return Promise.resolve(); } } },
+  };
+  env.fetch = (...a) => { env.fetchCalls.push(a); return env.fetchImpl(...a); };
+  env.setTimeout = (fn, ms) => { const t = { fn, ms, cleared: false }; timers.push(t); return t; };
+  env.clearTimeout = (t) => { if (t) t.cleared = true; };
+  new Function('self', 'caches', 'fetch', 'setTimeout', 'clearTimeout', code)(env.self, env.caches, env.fetch, env.setTimeout, env.clearTimeout);
+  return env;
+}
+async function lifecycle(env, type) {
+  const waits = [];
+  env.listeners[type]({ waitUntil: (p) => waits.push(p) });
+  await Promise.all(waits);
+}
+function mkReq(url, o = {}) {
+  return { method: o.method || 'GET', url, mode: o.mode || 'no-cors', cache: o.cache || 'default', headers: new Headers(o.headers || {}) };
+}
+async function dispatch(env, req) {
+  const ev = { request: req, waits: [], responded: null, respondWith(p) { this.responded = Promise.resolve(p); }, waitUntil(p) { this.waits.push(p); } };
+  env.listeners.fetch(ev);
+  return ev;
+}
+const settle = async (ev) => { await Promise.allSettled(ev.waits); };
+const text = async (res) => res.text();
+
+const CDN = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js';
+const PYO = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.asm.wasm';
+
+(async () => {
+  // --- constants and install
+  ok(/const CACHE_NAME = 'ada-atlas-v8'/.test(code), "CACHE_NAME is 'ada-atlas-v8'");
+  ok(/const CDN_CACHE = 'ada-cdn-v1'/.test(code), "CDN_CACHE is a separate cache named 'ada-cdn-v1'");
+  let env = makeEnv();
+  await lifecycle(env, 'install');
+  const added = env.stores.get('ada-atlas-v8').added;
+  ok(added.includes('./sandbox.html'), 'install precaches ./sandbox.html');
+  ok(['./assets/icon.svg', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png', './assets/apple-touch-icon.png'].every((a) => added.includes(a)), 'install precaches the icons');
+  ok(added.includes('./assets/route_init.js') && added.includes('./hub.html') && added.includes('./stops/ch12.html'), 'install precaches route_init.js, the hub and stop pages');
+  ok(!env.stores.has('ada-cdn-v1') || env.stores.get('ada-cdn-v1').map.size === 0, 'install does not precache CDN files');
+
+  // --- activate keeps the CDN cache, removes old atlas caches
+  env = makeEnv();
+  await env.caches.open('ada-atlas-v7'); await env.caches.open('ada-atlas-v6'); await env.caches.open('ada-cdn-v1'); await env.caches.open('ada-atlas-v8');
+  await lifecycle(env, 'activate');
+  const names = [...env.stores.keys()].sort();
+  ok(JSON.stringify(names) === JSON.stringify(['ada-atlas-v8', 'ada-cdn-v1']), 'activate deletes old ada-atlas-* caches but keeps ada-cdn-v1 and the current cache (left: ' + names.join(',') + ')');
+
+  // --- CDN: cache first, CORS re-request, only complete 200s stored
+  env = makeEnv();
+  env.fetchImpl = async () => new Response('monaco-loader-body', { status: 200 });
+  let ev = await dispatch(env, mkReq(CDN, { mode: 'no-cors' }));
+  ok(ev.responded !== null, 'CDN GET is handled by the service worker');
+  let res = await ev.responded; await settle(ev);
+  ok((await text(res)) === 'monaco-loader-body', 'CDN first request is served from the network');
+  ok(env.fetchCalls.length === 1 && env.fetchCalls[0][0] === CDN && env.fetchCalls[0][1] && env.fetchCalls[0][1].mode === 'cors' && env.fetchCalls[0][1].credentials === 'omit', 'CDN request is repeated in CORS mode without credentials (readable status, no opaque cache entry)');
+  ok(env.stores.get('ada-cdn-v1').map.has(CDN) && !env.stores.has('ada-atlas-v8'), 'CDN response is stored in ada-cdn-v1 only');
+  env.fetchCalls.length = 0;
+  env.fetchImpl = async () => { throw new TypeError('offline'); };
+  ev = await dispatch(env, mkReq(CDN, { mode: 'no-cors' })); res = await ev.responded;
+  ok((await text(res)) === 'monaco-loader-body' && env.fetchCalls.length === 0, 'cached CDN file is served cache-first, offline, with no network call');
+
+  // --- CDN: 206 / error / opaque responses are not cached
+  env = makeEnv();
+  env.fetchImpl = async () => new Response('partial', { status: 206 });
+  ev = await dispatch(env, mkReq(PYO, { mode: 'cors' })); await ev.responded; await settle(ev);
+  ok(!(env.stores.get('ada-cdn-v1') && env.stores.get('ada-cdn-v1').map.has(PYO)), 'CDN 206 partial response is not cached');
+  env.fetchImpl = async () => new Response('nope', { status: 404 });
+  ev = await dispatch(env, mkReq(PYO, { mode: 'cors' })); res = await ev.responded; await settle(ev);
+  ok(res.status === 404 && !env.stores.get('ada-cdn-v1').map.has(PYO), 'CDN 404 is passed through and not cached');
+  env.fetchImpl = async () => { const r = new Response('x', { status: 200 }); Object.defineProperty(r, 'type', { value: 'opaque' }); return r; };
+  ev = await dispatch(env, mkReq(PYO, { mode: 'no-cors' })); await ev.responded; await settle(ev);
+  ok(!env.stores.get('ada-cdn-v1').map.has(PYO), 'CDN opaque response is not cached');
+
+  // --- CDN: CORS request fails -> original request is used, uncached; offline and uncached -> error
+  env = makeEnv();
+  let n = 0;
+  env.fetchImpl = async (r) => { n++; if (n === 1) throw new TypeError('cors'); return new Response('passthrough', { status: 200 }); };
+  ev = await dispatch(env, mkReq(CDN, { mode: 'no-cors' })); res = await ev.responded; await settle(ev);
+  ok((await text(res)) === 'passthrough' && !env.stores.get('ada-cdn-v1').map.has(CDN), 'if the CORS request fails the original request is passed through, uncached');
+  env.fetchImpl = async () => { throw new TypeError('offline'); };
+  ev = await dispatch(env, mkReq(PYO, { mode: 'no-cors' }));
+  let failed = false; try { await ev.responded; } catch (_) { failed = true; }
+  ok(failed, 'offline and not cached: the CDN request fails (no hang, no bogus response)');
+
+  // --- requests the worker must leave alone
+  env = makeEnv(); env.fetchImpl = async () => new Response('x');
+  ev = await dispatch(env, mkReq(CDN, { headers: { range: 'bytes=0-99' } }));
+  ok(ev.responded === null, 'Range request to the CDN is not intercepted');
+  ev = await dispatch(env, mkReq('https://ada.test/hub.html', { headers: { Range: 'bytes=0-1' } }));
+  ok(ev.responded === null, 'Range request to the site is not intercepted');
+  ev = await dispatch(env, mkReq(CDN, { method: 'POST' }));
+  ok(ev.responded === null, 'non-GET request is not intercepted');
+  ev = await dispatch(env, mkReq('chrome-extension://abc/x.js'));
+  ok(ev.responded === null, 'non-http(s) request is not intercepted');
+  ev = await dispatch(env, mkReq('https://ada.test/hub.html', { cache: 'only-if-cached', mode: 'no-cors' }));
+  ok(ev.responded === null, 'only-if-cached cross-mode request is not intercepted (would throw)');
+
+  // --- same-origin: network first, caches 200 only
+  env = makeEnv();
+  env.fetchImpl = async () => new Response('fresh page', { status: 200 });
+  ev = await dispatch(env, mkReq('https://ada.test/stops/ch3.html', { mode: 'navigate' })); res = await ev.responded; await settle(ev);
+  ok((await text(res)) === 'fresh page' && env.stores.get('ada-atlas-v8').map.has('https://ada.test/stops/ch3.html'), 'same-origin page is network first and its 200 is cached');
+  env.fetchImpl = async () => new Response('partial', { status: 206 });
+  ev = await dispatch(env, mkReq('https://ada.test/assets/x.js')); await ev.responded; await settle(ev);
+  ok(!env.stores.get('ada-atlas-v8').map.has('https://ada.test/assets/x.js'), 'same-origin 206 response is not cached');
+  env.fetchImpl = async () => new Response('err', { status: 500 });
+  ev = await dispatch(env, mkReq('https://ada.test/assets/y.js')); await ev.responded; await settle(ev);
+  ok(!env.stores.get('ada-atlas-v8').map.has('https://ada.test/assets/y.js'), 'same-origin 500 response is not cached');
+
+  // --- same-origin offline fallbacks
+  env.fetchImpl = async () => { throw new TypeError('offline'); };
+  ev = await dispatch(env, mkReq('https://ada.test/stops/ch3.html', { mode: 'navigate' })); res = await ev.responded;
+  ok((await text(res)) === 'fresh page', 'offline: a cached page is served');
+  await (await env.caches.open('ada-atlas-v8')).put(mkReq('https://ada.test/hub.html'), new Response('hub fallback'));
+  ev = await dispatch(env, mkReq('https://ada.test/stops/never-seen.html', { mode: 'navigate' })); res = await ev.responded;
+  ok((await text(res)) === 'hub fallback', 'offline: an uncached navigation falls back to the cached hub');
+  ev = await dispatch(env, mkReq('https://ada.test/assets/never.js'));
+  failed = false; try { await ev.responded; } catch (_) { failed = true; }
+  ok(failed, 'offline: an uncached sub-resource fails cleanly');
+
+  // --- same-origin slow network: the timer serves the cached copy
+  env = makeEnv();
+  await (await env.caches.open('ada-atlas-v8')).put(mkReq('https://ada.test/ladder.html'), new Response('cached ladder'));
+  env.fetchImpl = () => new Promise(() => {});
+  ev = await dispatch(env, mkReq('https://ada.test/ladder.html', { mode: 'navigate' }));
+  ok(env.timers.length === 1 && env.timers[0].ms === 3500, 'slow network: a 3500 ms timeout is armed');
+  env.timers[0].fn(); res = await ev.responded;
+  ok((await text(res)) === 'cached ladder', 'slow network: the cached copy is served when the timeout fires');
+
+  if (failures) { console.error(failures + ' service worker check(s) failed'); process.exit(1); }
+})().catch((e) => { console.error('SW test crashed:', e); process.exit(1); });
+"""
+
+TOPBAR_IDS = ['leftRailToggleBtn', 'rightRailToggleBtn', 'cmdSearchBtn', 'workbenchBtn', 'exportImportBtn', 'focusBtn', 'topThemeBtn']
+
+
+def check_build_pwa(check, ROOT, DIST, all_rel_pages, ladder_data, runtime_js):
+    """v8 checks: CSES sandbox, service worker, deferred scripts, meta and icons, naming, top bar a11y, patch robustness."""
+    read = lambda *a: open(os.path.join(DIST, *a), encoding='utf-8').read()
+
+    # [SBX] the sandbox page and its link with the Ladder
+    sandbox = read('sandbox.html')
+    m = re.search(r'var CSES = (\[.*?\]);\n', sandbox, re.S)
+    sandbox_rows = json.loads(m.group(1).replace('<\\/', '</')) if m else []
+    ladder_cses = [p for p in ladder_data if str(p.get('k', '')).startswith('cses:')]
+    check(len(sandbox_rows) > 0, '[SBX-1] dist/sandbox.html has a non-empty CSES problem list (%d)' % len(sandbox_rows))
+    check(len(sandbox_rows) == len(ladder_cses),
+          '[SBX-2] sandbox problem count (%d) equals the CSES count in the Ladder data (%d)' % (len(sandbox_rows), len(ladder_cses)))
+    sandbox_ids = {str(r['id']) for r in sandbox_rows}
+    check("'sandbox.html#' + p.k.slice(5)" in runtime_js and "p.src === 'CSES'" in runtime_js,
+          "[SBX-3] ladder.js builds every CSES row's \"Code here\" link as sandbox.html#<id> (the part of the key after 'cses:')")
+    unresolved = [p['k'] for p in ladder_cses if p['k'][5:] not in sandbox_ids]
+    check(not unresolved, '[SBX-4] every Ladder CSES row\'s "Code here" hash resolves to a sandbox problem id (unresolved: %s)' % unresolved[:5])
+    check(all(p.get('src') == 'CSES' for p in ladder_cses),
+          '[SBX-5] every cses: row in the Ladder data has src "CSES", so each one gets a "Code here" link')
+
+    # [PWA] service worker
+    sw = read('sw.js')
+    check("'./sandbox.html'" in sw, '[PWA-1] sw.js precaches ./sandbox.html')
+    check("CACHE_NAME = 'ada-atlas-v8'" in sw and "CDN_CACHE = 'ada-cdn-v1'" in sw and 'cdn.jsdelivr.net' in sw,
+          '[PWA-2] sw.js uses CACHE_NAME ada-atlas-v8 and a separate CDN_CACHE ada-cdn-v1 for cdn.jsdelivr.net')
+    precached = re.findall(r"'(\./[^']*)'", sw[sw.index('CORE_ASSETS'):sw.index('];', sw.index('CORE_ASSETS'))])
+    missing = [a for a in precached if a != './' and not os.path.isfile(os.path.join(DIST, a[2:]))]
+    check(precached and not missing, '[PWA-3] every file the service worker precaches exists in dist/ (missing: %s)' % missing[:5])
+    if shutil.which('node') is None:
+        print('skip [PWA-4] node is not installed; service worker logic not exercised')
+    else:
+        res = subprocess.run(['node', '-e', SW_NODE_TEST, ROOT], capture_output=True, text=True)
+        if res.stdout:
+            print(res.stdout.strip())
+        check(res.returncode == 0, '[PWA-4] service worker install/activate/fetch logic passes in Node with mocked caches and fetch (not run in a real browser)')
+        if res.returncode != 0:
+            print(res.stderr)
+
+    # [META] manifest, icons, description, theme colour, Open Graph on every page, including the sandbox
+    manifest = json.loads(read('manifest.json'))
+    check('GOD OF ADA' in manifest.get('name', '') and manifest.get('short_name') == 'GOD OF ADA',
+          '[META-1] manifest names the product GOD OF ADA')
+    icons = manifest.get('icons', [])
+    purposes = {(i['sizes'], i['purpose']) for i in icons}
+    check({('192x192', 'any'), ('512x512', 'any'), ('512x512', 'maskable')} <= purposes and any(i['src'].endswith('.svg') for i in icons),
+          '[META-2] manifest lists 192 and 512 icons, a maskable icon and the SVG icon with sizes and purpose')
+    check(all(os.path.isfile(os.path.join(DIST, i['src'])) for i in icons), '[META-3] every icon in the manifest exists in dist/')
+    for i in icons:
+        if i['src'].endswith('.png'):
+            with open(os.path.join(DIST, i['src']), 'rb') as fh:
+                head = fh.read(24)
+            w, h = int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')
+            check(head[:8] == b'\x89PNG\r\n\x1a\n' and '%dx%d' % (w, h) == i['sizes'],
+                  '[META-4] %s is a PNG of the declared size %s' % (i['src'], i['sizes']))
+    with open(os.path.join(DIST, 'assets', 'apple-touch-icon.png'), 'rb') as fh:
+        head = fh.read(24)
+    check(int.from_bytes(head[16:20], 'big') == 180 and int.from_bytes(head[20:24], 'big') == 180, '[META-5] apple-touch-icon.png is 180x180')
+    bad_meta, descs = [], set()
+    for rel in all_rel_pages + ['sandbox.html']:
+        raw = read(rel)
+        head_html = raw[:raw.index('</head>')]
+        d = re.search(r'<meta name="description" content="([^"]+)">', head_html)
+        if not (d and len(d.group(1)) > 30 and len(d.group(1)) <= 200 and '<meta name="theme-color" content="#1b6c80">' in head_html
+                and re.search(r'<meta property="og:title" content="[^"]+">', head_html)
+                and re.search(r'<meta property="og:description" content="[^"]+">', head_html)
+                and re.search(r'<link rel="icon" href="(?:\.\./)?assets/icon\.svg"', head_html)
+                and re.search(r'<link rel="apple-touch-icon" href="(?:\.\./)?assets/apple-touch-icon\.png">', head_html)
+                and re.search(r'<link rel="manifest" href="(?:\.\./)?manifest\.json">', head_html)):
+            bad_meta.append(rel)
+        elif rel.startswith(('stops/', 'exam/')):
+            descs.add(d.group(1))
+    check(not bad_meta, '[META-6] every page (and the sandbox) has description, theme-color, Open Graph, icon, apple-touch-icon and manifest links (bad: %s)' % bad_meta[:5])
+    n_unique = len([r for r in all_rel_pages if r.startswith(('stops/', 'exam/'))])
+    check(len(descs) == n_unique, '[META-7] stop and exam pages each have their own description (%d unique of %d)' % (len(descs), n_unique))
+
+    # [NAME] one product name
+    hub = read('hub.html')
+    check('<h1 style="font-size:24px;font-weight:600;margin:2px 0 0;">GOD OF ADA</h1>' in hub and 'ADA Study Command Center' not in hub,
+          '[NAME-1] the hub heading is GOD OF ADA (no "ADA Study Command Center")')
+    stale = [r for r in all_rel_pages + ['sandbox.html'] if '<title>' in read(r) and not re.search(r'<title>[^<]*GOD OF ADA</title>', read(r))]
+    check(not stale, '[NAME-2] every page title ends with GOD OF ADA (bad: %s)' % stale[:5])
+
+    # [DEFER] script loading: every shared script is deferred, in order; bootstraps stay synchronous
+    order = [f'assets/runtime-{i}.js' for i in range(1, 9)] + ['assets/route_init.js', 'assets/store.js', 'assets/site_shell.js', 'assets/focus_mode.js']
+    bad_defer, bad_sync = [], []
+    for rel in all_rel_pages:
+        raw = read(rel)
+        pref = '../' if rel.startswith(('stops/', 'exam/')) else ''
+        pos = []
+        for a in order:
+            tag = '<script defer src="%s%s"></script>' % (pref, a)
+            pos.append(raw.find(tag) if raw.count(tag) == 1 else -1)
+        if -1 in pos or pos != sorted(pos):
+            bad_defer.append(rel)
+        srcs = re.findall(r'<script\b([^>]*)\bsrc="([^"]+)"', raw)
+        if [src for attrs, src in srcs if 'defer' not in attrs and 'async' not in attrs]:
+            bad_sync.append(rel)
+        head_html = raw[:raw.index('</head>')]
+        inline_head = [b for b in re.findall(r'<script>(.*?)</script>', head_html, re.S)]
+        if not (any('ada-theme2' in b for b in inline_head) and any('ada-focus' in b for b in inline_head)) or re.search(r'<script[^>]*\bsrc=', head_html):
+            bad_sync.append(rel + ' (pre-paint scripts)')
+        tail = raw[raw.index('</main>'):]
+        if any('ADASiteShell' in b or 'ADAStore' in b for b in re.findall(r'<script>(.*?)</script>', tail, re.S)):
+            bad_sync.append(rel + ' (inline script needs deferred globals)')
+    check(not bad_defer, '[DEFER-1] all 12 shared scripts load with defer, in order (runtime-1..8, route_init, store, site_shell, focus_mode) on every route (bad: %s)' % bad_defer[:5])
+    check(not bad_sync, '[DEFER-2] no parser-blocking external script remains; the two pre-paint bootstraps stay inline in <head>; no inline script needs deferred globals (bad: %s)' % bad_sync[:5])
+    route_init = read('assets', 'route_init.js')
+    check('DOMContentLoaded' in route_init and 'resolveInternalHref' in route_init and "classList.add('active')" in route_init,
+          '[DEFER-3] route_init.js marks the active Study map link now and rewrites the map hrefs at DOMContentLoaded')
+
+    # [A11Y] skip link and top bar names
+    bad_a11y = []
+    for rel in all_rel_pages:
+        raw = read(rel)
+        body_at = raw.index('<body')
+        after_body = raw[raw.index('>', body_at) + 1:].lstrip()
+        if not after_body.startswith('<a class="skip-link" href="#main">Skip to content</a>') or 'id="main" tabindex="-1"' not in raw:
+            bad_a11y.append(rel + ' (skip link)')
+        bar = raw[raw.index('id="siteTopBar"'):raw.index('id="siteTopBar"') + 4000]
+        bar = bar[:bar.index('<dialog') if '<dialog' in bar else len(bar)]
+        for el in re.findall(r'<(?:button|a)\b[^>]*>', bar):
+            if ('stb-btn' in el or 'stb-search-btn' in el or 'stb-brand' in el) and 'aria-label=' not in el and 'cmdSearchBtn' not in el and 'stb-brand' not in el:
+                bad_a11y.append(rel + ' ' + el[:60])
+        for bid in TOPBAR_IDS:
+            el = re.search(r'<[a-z]+\b[^>]*id="%s"[^>]*>' % bid, bar)
+            if not el or ('aria-label=' not in el.group(0) and bid != 'cmdSearchBtn') or 'title=' not in el.group(0):
+                bad_a11y.append(rel + ' #' + bid)
+    check(not bad_a11y, '[A11Y-1] every top bar button/link has an aria-label (the search button keeps its visible text) and a title, and each page starts with a skip link to #main (bad: %s)' % bad_a11y[:5])
+    check('.skip-link:focus' in read('assets', 'site.css'), '[A11Y-2] site.css styles the skip link so it only shows on focus')
+
+    # [ROBUST] patches fail loudly
+    sys.path.insert(0, ROOT)
+    import importlib, tempfile
+    bs = importlib.import_module('build_site')
+    def raises(fn, exc, needle):
+        try:
+            fn()
+        except exc as e:
+            return needle in str(e)
+        return False
+    check(raises(lambda: bs.replace_once('abc', 'x', 'y', 'my-patch'), bs.PatchError, 'my-patch'),
+          '[ROBUST-1] replace_once raises PatchError naming the patch when nothing matches')
+    check(raises(lambda: bs.replace_once('xx', 'x', 'y', 'dup-patch'), bs.PatchError, 'dup-patch'),
+          '[ROBUST-2] replace_once also raises when the target matches more than once')
+    for name, old, _new in bs.RUNTIME_PATCHES:
+        broken = open(os.path.join(DIST, 'v4-classic.html'), encoding='utf-8').read().replace(old, old + ' /*changed*/ ', 1)
+        broken = broken.replace(old, 'CHANGED')  # no occurrence left, whichever way the target text drifted
+        check(raises(lambda: bs.patch_runtime_scripts(broken), bs.PatchError, name),
+              '[ROBUST-3] patch_runtime_scripts fails the build naming "%s" when its target text is gone' % name)
+    classic = open(os.path.join(DIST, 'v4-classic.html'), encoding='utf-8').read()
+    try:
+        patched = bs.patch_runtime_scripts(classic)
+        check(all(new in patched for _n, _o, new in bs.RUNTIME_PATCHES), '[ROBUST-4] on the real notebook HTML all %d runtime patches apply' % len(bs.RUNTIME_PATCHES))
+    except bs.PatchError as e:
+        check(False, '[ROBUST-4] on the real notebook HTML all runtime patches apply (%s)' % e)
+
+    # build_sandbox() must raise on zero rows and on a count that differs from the Ladder data
+    def sandbox_in_tmp(mutate_ladder_js, mutate_ladder_json=None):
+        tmp = tempfile.mkdtemp()
+        try:
+            for sub in ('src/js', 'src/sandbox', 'dist/data'):
+                os.makedirs(os.path.join(tmp, sub))
+            lad = open(os.path.join(ROOT, 'src', 'js', 'ladder.js'), encoding='utf-8').read()
+            open(os.path.join(tmp, 'src', 'js', 'ladder.js'), 'w', encoding='utf-8').write(mutate_ladder_js(lad))
+            shutil.copy(os.path.join(ROOT, 'src', 'sandbox', 'sandbox.html'), os.path.join(tmp, 'src', 'sandbox', 'sandbox.html'))
+            lj = list(ladder_data)
+            if mutate_ladder_json:
+                lj = mutate_ladder_json(lj)
+            json.dump(lj, open(os.path.join(tmp, 'dist', 'data', 'ladder.json'), 'w', encoding='utf-8'))
+            old_root = bs.ROOT
+            bs.ROOT = tmp
+            try:
+                return bs.build_sandbox()
+            finally:
+                bs.ROOT = old_root
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    check(sandbox_in_tmp(lambda s: s) == len(ladder_cses), '[ROBUST-5] build_sandbox() succeeds on the real sources and returns the CSES count')
+    check(raises(lambda: sandbox_in_tmp(lambda s: re.sub(r"\bS\(", 'Q(', s)), RuntimeError, 'zero'),
+          '[ROBUST-6] build_sandbox() raises when it parses zero rows')
+    check(raises(lambda: sandbox_in_tmp(lambda s: s.replace("S(1640, 'Sum of Two Values'", "Q(1640, 'Sum of Two Values'")), RuntimeError, 'parsed'),
+          '[ROBUST-7] build_sandbox() raises when the parsed count differs from the Ladder\'s CSES count')
+    check(raises(lambda: sandbox_in_tmp(lambda s: s, lambda lj: [p for p in lj if p.get('k') != 'cses:1640']), RuntimeError, 'parsed'),
+          '[ROBUST-8] build_sandbox() raises when the Ladder data has a CSES row the sandbox does not')
+
+
 def main():
     fails = []
     def check(cond, msg):
@@ -23,6 +372,14 @@ def main():
         os.path.join(DIST, 'assets', 'store.js'),
         os.path.join(DIST, 'assets', 'site_shell.js'),
         os.path.join(DIST, 'assets', 'focus_mode.js'),
+        os.path.join(DIST, 'assets', 'route_init.js'),
+        os.path.join(DIST, 'assets', 'icon.svg'),
+        os.path.join(DIST, 'assets', 'icon-192.png'),
+        os.path.join(DIST, 'assets', 'icon-512.png'),
+        os.path.join(DIST, 'assets', 'icon-maskable-192.png'),
+        os.path.join(DIST, 'assets', 'icon-maskable-512.png'),
+        os.path.join(DIST, 'assets', 'apple-touch-icon.png'),
+        os.path.join(DIST, 'sandbox.html'),
         os.path.join(DIST, 'data', 'ladder.json'),
         os.path.join(DIST, 'data', 'quizzes.json'),
         os.path.join(DIST, 'data', 'drills.json'),
@@ -211,7 +568,7 @@ def main():
     foc_order_bad = []
     for rel_page in all_rel_pages:
         raw = open(os.path.join(DIST, rel_page), encoding='utf-8').read()
-        if not re.search(r'<script src="(?:\.\./)?assets/site_shell\.js"></script>\s*<script src="(?:\.\./)?assets/focus_mode\.js"></script>', raw):
+        if not re.search(r'<script defer src="(?:\.\./)?assets/site_shell\.js"></script>\s*<script defer src="(?:\.\./)?assets/focus_mode\.js"></script>', raw):
             foc_order_bad.append(rel_page)
     check(len(foc_order_bad) == 0,
           f'[FOC-1] all {len(all_rel_pages)} routes load assets/focus_mode.js right after assets/site_shell.js (bad: {foc_order_bad[:5]})')
@@ -236,8 +593,8 @@ def main():
           f'[FOC-3] all {len(all_rel_pages)} routes set data-focus / data-focus-accent from "ada-focus" in <head> before site.css (bad: {prepaint_bad[:5]})')
 
     # [FOC-4] the service worker precaches focus_mode.js under the new cache name
-    check("'./assets/focus_mode.js'" in sw_js and "CACHE_NAME = 'ada-atlas-v7'" in sw_js,
-          "[FOC-4] sw.js precaches ./assets/focus_mode.js and uses CACHE_NAME 'ada-atlas-v7'")
+    check("'./assets/focus_mode.js'" in sw_js and "CACHE_NAME = 'ada-atlas-v8'" in sw_js,
+          "[FOC-4] sw.js precaches ./assets/focus_mode.js and uses CACHE_NAME 'ada-atlas-v8'")
 
     # [FOC-5] focus palettes for light, explicit dark, system dark, and calm overrides
     check('html[data-focus="1"]' in site_css and 'html[data-focus="1"][data-theme="dark"]' in site_css and
@@ -622,6 +979,10 @@ assert(window.ADASiteShell.resolveInternalHref('#v-chakravyuh', 'stop') === '../
     if res.returncode != 0:
         print(res.stderr)
         fails.append('Node JS runtime check failed')
+
+
+    # 5. v8: sandbox, offline service worker, defer, meta/icons, naming, top bar accessibility, build robustness
+    check_build_pwa(check, ROOT, DIST, all_rel_pages, ladder_data, runtime_js)
 
     if fails:
         print('\nFAILED:', fails)

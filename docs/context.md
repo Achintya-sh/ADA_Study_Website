@@ -147,7 +147,7 @@ Stops 3, 4, 5, 6, 8 and 10 end with a section of that name (and stops 11–14 ar
 
 ### 4.3 The Ladder
 
-354 problems in 12 tabs (All, Arrays and search, Sorting, BST, Heaps, Monotonic stack, Backtracking, Graphs, Graphs II, DP, Greedy, Vault).
+380 problems in 12 tabs (All, Arrays and search, Sorting, BST, Heaps, Monotonic stack, Backtracking, Graphs, Graphs II, DP, Greedy, Vault).
 
 **Rating system.** Each problem has a Codeforces rating (`cf`), a LeetCode contest rating (`lc`), or an estimate (`est`). Display: `CF 1600`, `LC 2000`, and for anything without a CF rating `≈CF 1600`. The effective rating used for tiers is the CF rating if present, else `LC rating − 400`, else the estimate. The `−400` rule is a heuristic of this project, not an official conversion; it comes from the project's earlier note that CF 1600 corresponds roughly to LC 1900–2100.
 
@@ -155,11 +155,11 @@ Stops 3, 4, 5, 6, 8 and 10 end with a section of that name (and stops 11–14 ar
 
 | Tier | Effective rating | XP per solve | Problems |
 |---|---|---|---|
-| Warm-up | below 1200 | 1 | 45 |
-| Foundation | 1200–1399 | 2 | 117 |
-| Exam rung | 1400–1699 | 4 | 97 |
-| Climb | 1700–1899 | 8 | 55 |
-| Summit | 1900–2399 | 16 | 28 |
+| Warm-up | below 1200 | 1 | 55 |
+| Foundation | 1200–1399 | 2 | 122 |
+| Exam rung | 1400–1699 | 4 | 104 |
+| Climb | 1700–1899 | 8 | 56 |
+| Summit | 1900–2399 | 16 | 31 |
 | Ego | 2400 and up | 32 | 12 |
 
 Ranks run Newcomer, Apprentice, Contestant, Specialist, Expert, Candidate Master, Master, International Master, Grandmaster of ADA, with thresholds at 0, 3, 8, 16, 28, 42, 58, 75 and 92 percent of the total available XP. A streak counts consecutive days with a dated tick. "Surprise me" picks from the six easiest unsolved problems in the current view.
@@ -235,6 +235,8 @@ Everything is in the browser's `localStorage` as JSON, under these keys:
 | `ada-done` | array of stop ids marked "understood" | |
 | `ada-ladder-v2` | map problem-key → tick time in ms (older ticks are `1`) | keys: LeetCode id as a string; `cf:<id>`; `cses:<id>`; `orig:<name>` |
 | `ada-deck` | map item-id → `{n, at}` | the My mistakes deck |
+| `ada-sbx:<id>` | `{code, tests:[{i,o}], notes, at?}` per CSES problem | the sandbox (`dist/sandbox.html`); **exported** in the optional `data['ada-sbx']` field, merged newest-wins by `at`; an old file without the field leaves it untouched |
+| `ada-sbx-settings`, `ada-sbx-layout`, `ada-sbx-timer` | sandbox preferences | per device, not exported |
 | `ada-mock`, `ada-mock3` | mock state, including a running clock | |
 | `ada-endsem-date` | date string | |
 | `ada-quick`, `ada-theme2` | preferences | per device |
@@ -263,7 +265,7 @@ Focus mode also keeps the current answer streak in **`sessionStorage`** under `a
 - The Codeforces public API (`problemset.problems`, `user.status`) exists and is the right way to automate verification; the build sandbox couldn't reach it.
 
 **Not verified.**
-- About 128 LeetCode and 54 CSES links were typed from memory and have not been opened.
+- **Links (checked 2026-12-06, see `docs/research/link-check-2026-12.md`):** all 54 CSES pages were fetched and match; all 256 LeetCode slugs resolve through the public GraphQL endpoint (the problem pages themselves return 403 to scripts, so none was opened as a page); all 64 Codeforces rows match the official API. 137 LeetCode rows still use estimates because the community dataset has no rating for them. Re-run with `python3 tools/check_links.py` and `python3 tools/verify_cf.py`.
 - About 20 Codeforces hints were written from knowledge of the standard solutions, not read from editorials this session.
 - The Contest-1/Contest-2/mid-sem "late" labels rely on the badge inference in section 2.
 

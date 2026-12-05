@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSES Sandbox — GOD OF ADA</title>
+<meta name="description" content="Write and run Python for the 54 CSES problems on the GOD OF ADA Ladder, in your browser. Monaco editor and Pyodide; nothing is uploaded.">
+<meta name="theme-color" content="#1b6c80">
+<meta property="og:site_name" content="GOD OF ADA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CSES Sandbox — GOD OF ADA">
+<meta property="og:description" content="Write and run Python for the 54 CSES problems on the GOD OF ADA Ladder, in your browser. Monaco editor and Pyodide; nothing is uploaded.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<!-- Built on two open-source projects, loaded unmodified from jsDelivr:
+     Monaco Editor (MIT, the editor inside VS Code) and Pyodide (MPL-2.0, CPython compiled to WebAssembly).
+     Code runs entirely in this browser, in a Web Worker. Nothing is sent to a server. -->
+<script>
+try { var t = JSON.parse(localStorage.getItem('ada-theme2') || 'null'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (_) {}
+</script>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --raised: #f0efea; --line: #dcdad3; --ink: #1d2026; --muted: #5c6370;
+  --accent: #0e7490; --on-accent: #fff; --ok: #15803d; --bad: #b91c1c; --warn: #a16207;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0e12; --panel: #14171c; --raised: #1b1f26; --line: #2a2f38; --ink: #e2e5ea; --muted: #9aa2ae;
+    --accent: #22d3ee; --on-accent: #062a33; --ok: #4ade80; --bad: #f87171; --warn: #fbbf24;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0e12; --panel: #14171c; --raised: #1b1f26; --line: #2a2f38; --ink: #e2e5ea; --muted: #9aa2ae;
+  --accent: #22d3ee; --on-accent: #062a33; --ok: #4ade80; --bad: #f87171; --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--sans); display: flex; flex-direction: column; overflow: hidden; }
+a { color: var(--accent); }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { background: var(--raised); border: 1px solid var(--line); border-radius: 7px; padding: 5px 11px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
+button.ghost { background: transparent; }
+button:disabled { opacity: .55; cursor: default; }
+select, input[type=number] { background: var(--raised); border: 1px solid var(--line); border-radius: 7px; padding: 4px 8px; }
+textarea { width: 100%; background: var(--raised); border: 1px solid var(--line); border-radius: 7px; padding: 8px; font: 13px/1.45 var(--mono); resize: vertical; }
+kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; color: var(--muted); }
+
+header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+header .brand { font-weight: 700; text-decoration: none; color: var(--ink); margin-right: 4px; white-space: nowrap; }
+header .sp { flex: 1; }
+#pick { max-width: 320px; }
+#timer { font: 600 14px var(--mono); min-width: 64px; text-align: center; }
+#status { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 36ch; min-width: 0; }
+.notice { display: flex; gap: 10px; align-items: center; padding: 7px 12px; background: color-mix(in srgb, var(--warn) 16%, var(--panel)); border-bottom: 1px solid var(--warn); font-size: 14px; }
+.notice[hidden] { display: none; }
+.notice span { flex: 1; }
+.errbox { border: 1px solid var(--bad); border-radius: 8px; padding: 10px 12px; background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.errbox p { margin: 6px 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+main { flex: 1; display: grid; grid-template-columns: var(--left, 34%) 6px 1fr; min-height: 0; }
+.pane { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--panel); }
+.split-v { cursor: col-resize; background: var(--bg); touch-action: none; }
+.split-h { cursor: row-resize; background: var(--bg); height: 6px; flex: none; touch-action: none; }
+.split-v:hover, .split-h:hover, .dragging { background: var(--accent); }
+#left { overflow: auto; padding: 16px 18px; gap: 12px; }
+#left h1 { font-size: 20px; margin: 0; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--muted); }
+.chip { border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; }
+.note { font-size: 13.5px; color: var(--muted); background: var(--raised); border-radius: 8px; padding: 10px 12px; }
+.note p { margin: 0 0 6px; } .note p:last-child { margin: 0; }
+#right { display: flex; flex-direction: column; }
+#edWrap { flex: 1; min-height: 120px; position: relative; }
+#editor { position: absolute; inset: 0; }
+#fallback { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; resize: none; font-size: 14px; display: none; }
+.edbar { display: flex; gap: 6px; align-items: center; padding: 5px 8px; border-bottom: 1px solid var(--line); font-size: 13px; flex-wrap: wrap; }
+.edbar .sp { flex: 1; }
+#bottom { height: var(--bottom, 38%); display: flex; flex-direction: column; min-height: 90px; }
+.tabs { display: flex; gap: 2px; padding: 4px 8px 0; border-bottom: 1px solid var(--line); align-items: flex-end; overflow-x: auto; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 5px 10px; color: var(--muted); white-space: nowrap; }
+.tabs button.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+.tabbody { flex: 1; overflow: auto; padding: 10px 12px; }
+.cases { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
+.cases button { padding: 3px 10px; font-size: 13px; }
+.cases button.on { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.cases .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: var(--line); vertical-align: 1px; }
+.dot.ok { background: var(--ok); } .dot.bad { background: var(--bad); } .dot.warn { background: var(--warn); } .dot.run { background: var(--muted); }
+.lbl { font-size: 12px; color: var(--muted); margin: 8px 0 3px; text-transform: uppercase; letter-spacing: .04em; }
+pre.out { margin: 0; background: var(--raised); border-radius: 7px; padding: 8px; font: 13px/1.45 var(--mono); white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: auto; }
+pre.out .diff { background: color-mix(in srgb, var(--bad) 22%, transparent); }
+pre.out .diff::after { content: "  \25C0 differs"; font-size: 11px; color: var(--muted); }
+.verdict { font-size: 18px; font-weight: 700; }
+.verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); } .verdict.warn { color: var(--warn); } .verdict.run { color: var(--ink); }
+dialog { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; max-width: min(560px, 92vw); padding: 18px; }
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog h2 { margin: 0 0 8px; font-size: 17px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.mini { font-size: 12.5px; color: var(--muted); }
+label.chk { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+@media (pointer: coarse) { .split-h { height: 14px; } button { min-height: 34px; } }
+@media (max-width: 860px) {
+  body { overflow: auto; height: auto; min-height: 100%; }
+  main { display: flex; flex-direction: column; flex: none; }
+  .split-v { display: none; }
+  #left { max-height: none; overflow: visible; }
+  #right { height: 92vh; height: 92dvh; min-height: 480px; }
+  #pick { max-width: 100%; flex: 1 1 200px; min-width: 0; }
+  header .sp { display: none; }
+  header { position: sticky; top: 0; z-index: 5; }
+}
+</style>
+<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1'){navigator.serviceWorker.register('sw.js').catch(function(){});}</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="ladder.html" title="Back to the Ladder">← Ladder</a>
+  <select id="pick" aria-label="CSES problem"></select>
+  <span class="sp"></span>
+  <button id="timerBtn" class="ghost" title="Start or pause the stopwatch" aria-label="Start stopwatch">⏱</button><span id="timer" role="timer" aria-label="Stopwatch" aria-live="off">00:00</span>
+  <button id="timerReset" class="ghost" title="Reset the stopwatch" aria-label="Reset stopwatch">↺</button>
+  <span id="status" role="status">Loading…</span>
+  <button id="runBtn" class="pri" title="Run every test case (Ctrl/⌘ + Enter)">▶ Run</button>
+  <button id="setBtn" title="Editor settings" aria-label="Editor settings">⚙</button>
+</header>
+<div id="notice" class="notice" role="alert" hidden><span id="noticeTxt"></span><button id="noticeX" class="ghost" aria-label="Dismiss this notice">✕</button></div>
+
+<main id="main">
+  <section id="left" class="pane" aria-label="Problem">
+    <h1 id="ptitle">CSES</h1>
+    <div class="meta" id="pmeta"></div>
+    <div class="row" style="margin-top:0">
+      <a id="plink" href="#" target="_blank" rel="noopener">Open the statement on CSES ↗</a>
+      <span class="sp"></span>
+      <label class="chk"><input type="checkbox" id="solved"> Solved (ticks it on the Ladder)</label>
+    </div>
+    <div class="note">
+      <p><strong>How this works.</strong> Read the statement on CSES, paste its example into a test case (<em>Paste example</em> parses the whole block), write Python, then press Run. Each case is checked the way CSES checks: whitespace between tokens does not matter.</p>
+      <p>Code runs in this browser (Pyodide, CPython 3.12 in WebAssembly). It is roughly 2–3× slower than CSES, so the time limit defaults to 3 s. Hidden CSES tests are not here: once you pass the examples, submit on CSES, or download a failing test from its Tests tab and paste it in as a new case.</p>
+    </div>
+    <div>
+      <label class="lbl" for="notes" style="display:block">Your notes (saved per problem)</label>
+      <textarea id="notes" rows="7" placeholder="Idea, complexity, edge cases…"></textarea>
+    </div>
+    <p class="mini">Shortcuts: <kbd>Ctrl/⌘</kbd>+<kbd>Enter</kbd> run · <kbd>Ctrl/⌘</kbd>+<kbd>S</kbd> save · <kbd>Ctrl/⌘</kbd>+<kbd>/</kbd> comment · <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> format indentation · <kbd>Ctrl/⌘</kbd>+<kbd>F</kbd> find · <kbd>Ctrl/⌘</kbd>+<kbd>D</kbd> next match · <kbd>F1</kbd> all commands. The “Tab: indent” button above the editor switches the Tab key to move focus out of the editor instead (keyboard users). Code, tests and notes autosave in this browser.</p>
+  </section>
+  <div class="split-v" id="splitV" role="separator" aria-orientation="vertical" aria-label="Resize problem and code panels (arrow keys)" aria-valuemin="18" aria-valuemax="60" aria-valuenow="34" tabindex="0"></div>
+  <section id="right" class="pane" aria-label="Code">
+    <div class="edbar">
+      <strong>Python 3</strong>
+      <span class="sp"></span>
+      <button id="tabBtn" class="ghost" aria-pressed="false" title="While on, the Tab key moves focus out of the editor instead of indenting">Tab: indent</button>
+      <button id="copyBtn" class="ghost" title="Copy code">Copy</button>
+      <button id="dlBtn" class="ghost" title="Download as .py">Download</button>
+      <button id="resetBtn" class="ghost" title="Replace the code with the starter template">Reset code</button>
+    </div>
+    <div id="edWrap"><div id="editor"></div><textarea id="fallback" spellcheck="false" aria-label="Code (plain text editor; press Escape then Tab, or use the Tab button, to leave the box)"></textarea></div>
+    <div class="split-h" id="splitH" role="separator" aria-orientation="horizontal" aria-label="Resize test panel (arrow keys)" aria-valuemin="15" aria-valuemax="75" aria-valuenow="38" tabindex="0"></div>
+    <div id="bottom">
+      <div class="tabs" role="tablist" aria-label="Test panel">
+        <button data-tab="tc" id="t-tc" class="on" role="tab" aria-controls="tab-tc" aria-selected="true">Testcase</button>
+        <button data-tab="res" id="t-res" role="tab" aria-controls="tab-res" aria-selected="false" tabindex="-1">Test result</button>
+        <button data-tab="con" id="t-con" role="tab" aria-controls="tab-con" aria-selected="false" tabindex="-1">Console</button>
+      </div>
+      <div class="tabbody" id="tab-tc" role="tabpanel" aria-labelledby="t-tc"></div>
+      <div class="tabbody" id="tab-res" role="tabpanel" aria-labelledby="t-res" hidden><p class="mini">Press Run to see results.</p></div>
+      <div class="tabbody" id="tab-con" role="tabpanel" aria-labelledby="t-con" hidden><pre class="out" id="console">No output yet.</pre></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="pasteDlg" aria-labelledby="pasteH">
+  <h2 id="pasteH">Paste the example from CSES</h2>
+  <p class="mini">Copy the whole Example block (from “Input:” to the end of the output) and paste it here. It is split into input and expected output.</p>
+  <textarea id="pasteTxt" rows="9" aria-label="CSES example to paste" placeholder="Input:&#10;5&#10;2 3 1 5&#10;&#10;Output:&#10;4"></textarea>
+  <div class="row"><button id="pasteOk" class="pri">Add as new case</button><button id="pasteCancel">Cancel</button></div>
+</dialog>
+
+<dialog id="setDlg" aria-labelledby="setH">
+  <h2 id="setH">Settings</h2>
+  <div class="row"><label>Font size <input type="number" id="sFont" min="11" max="24" style="width:64px"></label>
+    <label>Tab size <select id="sTab"><option>2</option><option>4</option></select></label>
+    <label>Time limit <input type="number" id="sTl" min="1" max="30" step="0.5" style="width:64px"> s</label></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="sWrap"> Word wrap</label>
+    <label class="chk"><input type="checkbox" id="sMini"> Minimap</label>
+    <label class="chk"><input type="checkbox" id="sLig"> Relative line numbers</label></div>
+  <div class="row"><button id="setOk" class="pri">Done</button></div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  /* ---------- data ---------- */
+  var CSES = [{"id": 1640, "t": "Sum of Two Values", "topic": "Arrays and search", "pat": "hash map or two pointers", "est": 1000}, {"id": 1643, "t": "Maximum Subarray Sum", "topic": "Arrays and search", "pat": "Kadane", "est": 1000}, {"id": 1141, "t": "Playlist", "topic": "Arrays and search", "pat": "sliding window", "est": 1200}, {"id": 1660, "t": "Subarray Sums I", "topic": "Arrays and search", "pat": "two pointers", "est": 1100}, {"id": 1661, "t": "Subarray Sums II", "topic": "Arrays and search", "pat": "prefix sums + dictionary", "est": 1300}, {"id": 1621, "t": "Distinct Numbers", "topic": "Sorting", "pat": "sort + scan", "est": 900}, {"id": 1074, "t": "Stick Lengths", "topic": "Sorting", "pat": "the median minimises", "est": 1000}, {"id": 1091, "t": "Concert Tickets", "topic": "Heaps", "pat": "sorted list + bisect", "est": 1500}, {"id": 1076, "t": "Sliding Window Median", "topic": "Heaps", "pat": "two heaps + lazy deletion", "est": 2000}, {"id": 1645, "t": "Nearest Smaller Values", "topic": "Monotonic stack", "pat": "previous smaller", "est": 1400}, {"id": 1142, "t": "Advertisement", "topic": "Monotonic stack", "pat": "histogram stack", "est": 1700}, {"id": 1622, "t": "Creating Strings", "topic": "Backtracking", "pat": "permutations of a multiset", "est": 1200}, {"id": 1623, "t": "Apple Division", "topic": "Backtracking", "pat": "every subset", "est": 1300}, {"id": 1624, "t": "Chessboard and Queens", "topic": "Backtracking", "pat": "N-Queens with blocked cells", "est": 1400}, {"id": 1628, "t": "Meet in the Middle", "topic": "Backtracking", "pat": "two halves of 2^(n/2)", "est": 1900}, {"id": 1625, "t": "Grid Path Description", "topic": "Backtracking", "pat": "pruned search", "est": 2000}, {"id": 1192, "t": "Counting Rooms", "topic": "Graphs", "pat": "grid components", "est": 1100}, {"id": 1666, "t": "Building Roads", "topic": "Graphs", "pat": "components", "est": 1100}, {"id": 1667, "t": "Message Route", "topic": "Graphs", "pat": "BFS with parents", "est": 1200}, {"id": 1193, "t": "Labyrinth", "topic": "Graphs", "pat": "BFS path on a grid", "est": 1300}, {"id": 1668, "t": "Building Teams", "topic": "Graphs", "pat": "bipartite", "est": 1300}, {"id": 1669, "t": "Round Trip", "topic": "Graphs", "pat": "cycle in an undirected graph", "est": 1500}, {"id": 1194, "t": "Monsters", "topic": "Graphs", "pat": "multi-source BFS", "est": 1700}, {"id": 1751, "t": "Planets Cycles", "topic": "Graphs", "pat": "functional graph (your Chakravyuh)", "est": 1700}, {"id": 1750, "t": "Planets Queries I", "topic": "Graphs", "pat": "binary lifting", "est": 1700}, {"id": 1160, "t": "Planets Queries II", "topic": "Graphs", "pat": "functional graph queries", "est": 2200}, {"id": 1671, "t": "Shortest Routes I", "topic": "Graphs II", "pat": "Dijkstra", "est": 1400}, {"id": 1672, "t": "Shortest Routes II", "topic": "Graphs II", "pat": "Floyd–Warshall", "est": 1500}, {"id": 1679, "t": "Course Schedule", "topic": "Graphs II", "pat": "Kahn", "est": 1300}, {"id": 1680, "t": "Longest Flight Route", "topic": "Graphs II", "pat": "DAG DP", "est": 1500}, {"id": 1675, "t": "Road Reparation", "topic": "Graphs II", "pat": "Kruskal", "est": 1500}, {"id": 1195, "t": "Flight Discount", "topic": "Graphs II", "pat": "Dijkstra on (node, pass used)", "est": 1600}, {"id": 1673, "t": "High Score", "topic": "Graphs II", "pat": "Bellman–Ford, positive cycle", "est": 1700}, {"id": 1682, "t": "Flight Routes Check", "topic": "Graphs II", "pat": "strongly connected components", "est": 1700}, {"id": 1683, "t": "Planets and Kingdoms", "topic": "Graphs II", "pat": "strongly connected components", "est": 1800}, {"id": 1633, "t": "Dice Combinations", "topic": "DP", "pat": "counting", "est": 1000}, {"id": 1634, "t": "Minimizing Coins", "topic": "DP", "pat": "fewest items", "est": 1200}, {"id": 1635, "t": "Coin Combinations I", "topic": "DP", "pat": "orderings", "est": 1300}, {"id": 1636, "t": "Coin Combinations II", "topic": "DP", "pat": "combinations", "est": 1400}, {"id": 1637, "t": "Removing Digits", "topic": "DP", "pat": "greedy-looking DP", "est": 1200}, {"id": 1638, "t": "Grid Paths I", "topic": "DP", "pat": "grid DP", "est": 1200}, {"id": 1158, "t": "Book Shop", "topic": "DP", "pat": "0/1 knapsack", "est": 1400}, {"id": 1639, "t": "Edit Distance", "topic": "DP", "pat": "two strings", "est": 1500}, {"id": 1145, "t": "Increasing Subsequence", "topic": "DP", "pat": "LIS with bisect", "est": 1500}, {"id": 1745, "t": "Money Sums", "topic": "DP", "pat": "subset sum", "est": 1400}, {"id": 1746, "t": "Array Description", "topic": "DP", "pat": "DP over values", "est": 1600}, {"id": 1744, "t": "Rectangle Cutting", "topic": "DP", "pat": "interval DP", "est": 1700}, {"id": 1093, "t": "Two Sets II", "topic": "DP", "pat": "counting subset sums", "est": 1800}, {"id": 1097, "t": "Removal Game", "topic": "DP", "pat": "interval game DP", "est": 2000}, {"id": 1629, "t": "Movie Festival", "topic": "Greedy", "pat": "sort by end", "est": 1200}, {"id": 1630, "t": "Tasks and Deadlines", "topic": "Greedy", "pat": "shortest first", "est": 1100}, {"id": 1084, "t": "Apartments", "topic": "Greedy", "pat": "two pointers after sorting", "est": 1200}, {"id": 1090, "t": "Ferris Wheel", "topic": "Greedy", "pat": "two pointers after sorting", "est": 1200}, {"id": 1073, "t": "Towers", "topic": "Greedy", "pat": "bisect on the tops", "est": 1400}];
+  var MONACO = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs';
+  var PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+  var LOAD_TIMEOUT = 90000;      // give up on loading Python after this long and offer Retry
+  var OUT_LIMIT = 2000000;       // characters of program output kept (a runaway print loop must not freeze the page)
+  var SHOW_LIMIT = 20000;        // characters of one output shown in the panel
+  var TEMPLATE = 'import sys\n\n\ndef main():\n    data = sys.stdin.buffer.read().split()\n    # n = int(data[0])\n    \n\n\nmain()\n';
+  var LADDER_KEY = 'ada-ladder-v2';
+  var $ = function (id) { return document.getElementById(id); };
+  var get = function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (_) { return d; } };
+  var set = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; } };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var num = function (v, d, lo, hi) { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d; };
+  var plural = function (n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); };
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Stored prefs are per device and may be hand-edited or stale: clamp everything.
+  var rawSet = get('ada-sbx-settings', {}); if (!rawSet || typeof rawSet !== 'object') rawSet = {};
+  var settings = { font: num(rawSet.font, 14, 11, 24), tab: Number(rawSet.tab) === 2 ? 2 : 4, tl: num(rawSet.tl, 3, 1, 30),
+    wrap: !!rawSet.wrap, mini: !!rawSet.mini, rel: !!rawSet.rel };
+  var cur = null, st = null, editor = null, activeCase = 0, results = [], resIdx = 0, resNote = null;
+
+  /* ---------- status line ---------- */
+  var pyState = 'loading', pyErr = '', busy = false, stepI = 0, stepN = 0, flashT = null;
+  function setStatus(s) { $('status').textContent = s; $('status').title = s; }
+  function idleStatus() { return pyState === 'ready' ? 'Ready' : pyState === 'failed' ? 'Python failed to load' : 'Loading Python…'; }
+  function refreshStatus() {
+    setStatus(busy ? (pyState === 'ready' ? 'Running case ' + (stepI + 1) + ' / ' + stepN + '…' : pyState === 'failed' ? idleStatus() : 'Loading Python…') : idleStatus());
+  }
+  function flash(s) { setStatus(s); clearTimeout(flashT); flashT = setTimeout(function () { if (!busy && $('status').textContent === s) setStatus(idleStatus()); }, 2500); }
+  function showNotice(msg) { $('noticeTxt').textContent = msg; $('notice').hidden = false; }
+  function hideNotice() { $('notice').hidden = true; $('noticeTxt').textContent = ''; }
+  $('noticeX').onclick = function () { hideNotice(); $('pick').focus(); };
+
+  /* ---------- problem picker ---------- */
+  CSES.sort(function (a, b) { return a.est - b.est || a.id - b.id; });
+  CSES.forEach(function (p) {
+    var o = document.createElement('option'); o.value = p.id; o.textContent = p.t + '  (≈' + p.est + ')'; $('pick').appendChild(o);
+  });
+  // '#1068' and '#cses:1068' name a problem. Returns { p } when it is on the Ladder, { missing: text } when it is not, {} when there is no hash.
+  function resolveHash() {
+    var raw = String(location.hash).replace(/^#/, '');
+    try { raw = decodeURIComponent(raw); } catch (_) {}
+    raw = raw.trim();
+    if (!raw) return {};
+    var m = /^(?:cses:)?(\d+)$/i.exec(raw), id = m ? Number(m[1]) : NaN;
+    var p = CSES.find(function (x) { return x.id === id; });
+    return p ? { p: p } : { missing: m ? m[1] : raw.slice(0, 40) };
+  }
+  function missingText(missing, shown) {
+    return (/^\d+$/.test(missing) ? 'Problem ' + missing + ' is' : '“' + missing + '” is') + ' not on the Ladder; showing ' + shown.t + '.';
+  }
+  function storeKey() { return 'ada-sbx:' + cur.id; }
+
+  // Every edit goes through touch(): it stamps the entry (so Backup / Sync can tell which copy is newer) and schedules a save.
+  // Entries are not written at all until the first edit, so merely opening a problem leaves no data behind.
+  var dirty = false, saveTimer = null;
+  function touch() { if (!cur) return; st.at = Date.now(); dirty = true; clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); }
+  function save() {
+    clearTimeout(saveTimer);
+    if (!cur || !dirty) return true;
+    st.code = getCode();
+    var ok = set(storeKey(), st);
+    if (ok) dirty = false; else setStatus('Could not save: browser storage is full or blocked. Download your code to keep it.');
+    return ok;
+  }
+  function cleanState(v) {
+    var o = { code: TEMPLATE, tests: [], notes: '' };
+    if (v && typeof v === 'object') {
+      if (typeof v.code === 'string') o.code = v.code;
+      if (typeof v.notes === 'string') o.notes = v.notes;
+      if (Array.isArray(v.tests)) v.tests.forEach(function (t) {
+        if (t && typeof t === 'object') o.tests.push({ i: typeof t.i === 'string' ? t.i : '', o: typeof t.o === 'string' ? t.o : '' });
+      });
+      if (Number(v.at) > 0) o.at = Number(v.at);
+    }
+    if (!o.tests.length) o.tests = [{ i: '', o: '' }];
+    return o;
+  }
+
+  function load(p, missing) {
+    save(); cancelRun();
+    cur = p; activeCase = 0; results = []; resIdx = 0; resNote = null; dirty = false;
+    st = cleanState(get(storeKey(), null));
+    $('pick').value = p.id;
+    $('ptitle').textContent = p.t;
+    document.title = p.t + ' — CSES Sandbox';
+    $('pmeta').innerHTML = '<span class="chip">CSES ' + p.id + '</span><span class="chip">≈CF ' + p.est + '</span><span class="chip">' + esc(p.topic) + '</span><span class="chip">' + esc(p.pat) + '</span>';
+    $('plink').href = 'https://cses.fi/problemset/task/' + p.id;
+    $('notes').value = st.notes;
+    var done = get(LADDER_KEY, {}); $('solved').checked = !!(done && done['cses:' + p.id]);
+    setCode(st.code);
+    // Keep the URL honest: it always names the problem that is actually shown.
+    if (location.hash !== '#' + p.id) history.replaceState(null, '', '#' + p.id);
+    if (missing) showNotice(missingText(missing, p)); else hideNotice();
+    paintCases(); paintResults(); showTab('tc');
+  }
+  $('pick').addEventListener('change', function () {
+    var p = CSES.find(function (x) { return x.id === Number($('pick').value); });
+    if (p) load(p);
+  });
+  window.addEventListener('hashchange', function () {
+    var h = resolveHash();
+    if (h.p) { if (h.p !== cur) load(h.p); }
+    else if (h.missing) { showNotice(missingText(h.missing, cur)); history.replaceState(null, '', '#' + cur.id); }
+    else history.replaceState(null, '', '#' + cur.id);   // hash was cleared: stay where we are
+  });
+  $('notes').addEventListener('input', function () { st.notes = $('notes').value; touch(); });
+  $('solved').addEventListener('change', function () {
+    var done = get(LADDER_KEY, {}); if (!done || typeof done !== 'object' || Array.isArray(done)) done = {};
+    if ($('solved').checked) done['cses:' + cur.id] = Date.now(); else delete done['cses:' + cur.id];
+    if (!set(LADDER_KEY, done)) { flash('Could not save the tick: browser storage is blocked'); $('solved').checked = !$('solved').checked; }
+  });
+
+  /* ---------- editor (Monaco, textarea fallback) ---------- */
+  var pendingCode = null, silent = 0, fallbackOn = false, tabMoves = false;
+  $('tabBtn').onclick = function () {
+    tabMoves = !tabMoves;
+    $('tabBtn').setAttribute('aria-pressed', tabMoves ? 'true' : 'false'); $('tabBtn').textContent = tabMoves ? 'Tab: move focus' : 'Tab: indent';
+    if (editor) editor.updateOptions({ tabFocusMode: tabMoves });
+    flash(tabMoves ? 'Tab now moves focus out of the editor' : 'Tab now indents');
+  };
+  function getCode() { return editor ? editor.getValue() : $('fallback').value; }
+  // Programmatic loads must not count as edits.
+  function setCode(c) {
+    silent++;
+    try { if (editor) editor.setValue(c); else { $('fallback').value = c; pendingCode = c; } } finally { silent--; }
+  }
+  function useFallback() {
+    if (fallbackOn) return; fallbackOn = true;
+    var fb = $('fallback'), trap = true;
+    fb.style.display = 'block';
+    fb.addEventListener('input', function () { st.code = fb.value; touch(); });
+    fb.addEventListener('keydown', function (e) {
+      // Tab indents, but Escape releases it for one keypress so keyboard users can leave the box.
+      if (e.key === 'Escape') { trap = false; return; }
+      if (e.key === 'Tab' && trap && !tabMoves && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault(); var s = fb.selectionStart; fb.setRangeText('    ', s, fb.selectionEnd, 'end'); st.code = fb.value; touch();
+      }
+      if (e.key !== 'Escape') trap = true;
+    });
+  }
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function edOptions() {
+    return { fontSize: settings.font, tabSize: Number(settings.tab), insertSpaces: true, wordWrap: settings.wrap ? 'on' : 'off',
+      minimap: { enabled: !!settings.mini }, lineNumbers: settings.rel ? 'relative' : 'on' };
+  }
+  var loaderScript = document.createElement('script');
+  loaderScript.src = MONACO + '/loader.js';
+  loaderScript.onerror = function () { useFallback(); flash('Editor offline: plain text mode'); };
+  loaderScript.onload = function () {
+    window.MonacoEnvironment = { getWorkerUrl: function () {
+      return URL.createObjectURL(new Blob(["self.MonacoEnvironment={baseUrl:'" + MONACO + "/../'};importScripts('" + MONACO + "/base/worker/workerMain.js');"], { type: 'text/javascript' }));
+    } };
+    window.require.config({ paths: { vs: MONACO } });
+    window.require(['vs/editor/editor.main'], function () {
+      var m = window.monaco;
+      editor = m.editor.create($('editor'), Object.assign({
+        value: pendingCode !== null ? pendingCode : getCode() || st.code, language: 'python', theme: isDark() ? 'vs-dark' : 'vs',
+        automaticLayout: true, scrollBeyondLastLine: false, bracketPairColorization: { enabled: true },
+        guides: { bracketPairs: true, indentation: true }, autoClosingBrackets: 'always', autoIndent: 'full',
+        renderWhitespace: 'selection', smoothScrolling: !reduceMotion, cursorBlinking: reduceMotion ? 'solid' : 'smooth', stickyScroll: { enabled: true },
+        padding: { top: 8 }, fontFamily: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace', ariaLabel: 'Python code for this problem', tabFocusMode: tabMoves
+      }, edOptions()));
+      editor.onDidChangeModelContent(function () { if (silent) return; st.code = editor.getValue(); touch(); });
+      editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.Enter, runAll);
+      editor.addCommand(m.KeyMod.CtrlCmd | m.KeyCode.KeyS, function () { save(); flash('Saved'); });
+      // Light autocomplete: Python keywords, builtins and the competitive-programming idioms used on this site.
+      var WORDS = ('and as assert break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield ' +
+        'abs all any bin bool chr dict divmod enumerate filter float frozenset hex int isinstance len list map max min next oct ord pow print range reversed round set sorted str sum tuple zip ' +
+        'sys heapq bisect collections deque defaultdict Counter itertools accumulate permutations combinations product functools lru_cache cache reduce math gcd inf sqrt isqrt ' +
+        'heappush heappop heapify bisect_left bisect_right setrecursionlimit stdin readline buffer').split(' ');
+      m.languages.registerCompletionItemProvider('python', { provideCompletionItems: function (model, pos) {
+        var w = model.getWordUntilPosition(pos), range = { startLineNumber: pos.lineNumber, endLineNumber: pos.lineNumber, startColumn: w.startColumn, endColumn: w.endColumn };
+        var seen = {}, out = [];
+        WORDS.concat(model.getValue().match(/[A-Za-z_]\w{2,}/g) || []).forEach(function (s) {
+          if (seen[s]) return; seen[s] = 1; out.push({ label: s, kind: m.languages.CompletionItemKind.Text, insertText: s, range: range });
+        });
+        out.push({ label: 'fastio', kind: m.languages.CompletionItemKind.Snippet, documentation: 'Fast input', insertTextRules: 4, range: range,
+          insertText: 'import sys\ninput = sys.stdin.readline\n' });
+        out.push({ label: 'readints', kind: m.languages.CompletionItemKind.Snippet, documentation: 'Read a line of ints', insertTextRules: 4, range: range,
+          insertText: '${1:a} = list(map(int, input().split()))' });
+        return { suggestions: out };
+      } });
+      refreshStatus();
+    }, function () { useFallback(); flash('Editor failed to load: plain text mode'); });
+  };
+  document.head.appendChild(loaderScript);
+
+  /* ---------- Python runner: Pyodide in a Web Worker, killed on timeout ---------- */
+  var HARNESS = [
+    'import sys, io, traceback',
+    'sys.stdin = io.TextIOWrapper(io.BytesIO(__in.encode()), encoding="utf-8")',
+    '__o, __e = io.StringIO(), io.StringIO()',
+    'sys.stdout, sys.stderr = __o, __e',
+    '__ok = True',
+    'try:',
+    '    exec(compile(__src, "solution.py", "exec"), {"__name__": "__main__"})',
+    'except SystemExit as ex:',
+    '    if ex.code not in (None, 0): __ok = False; print("SystemExit:", ex.code, file=__e)',
+    'except BaseException:',
+    '    __ok = False',
+    '    traceback.print_exc(file=__e)',
+    'finally:',
+    '    sys.stdout.flush(); sys.stdout, sys.stderr = sys.__stdout__, sys.__stderr__',
+    'sys.setrecursionlimit(1000)'
+  ].join('\n');
+  // The worker reports 'ready', 'fail' (Python could not be loaded), 'done' and 'error' (the run itself blew up).
+  var WORKER_SRC = [
+    "var py = null, loadErr = '', LIM = " + OUT_LIMIT + ";",
+    "function msg(e) { return String(e && e.message ? e.message : e); }",
+    "var ready;",
+    "try {",
+    "  importScripts('" + PYODIDE + "pyodide.js');",
+    "  ready = loadPyodide({ indexURL: '" + PYODIDE + "' }).then(function (p) { py = p; postMessage({ type: 'ready' }); }, function (e) { loadErr = msg(e); postMessage({ type: 'fail', msg: loadErr }); });",
+    "} catch (e) { loadErr = msg(e); postMessage({ type: 'fail', msg: loadErr }); ready = Promise.resolve(); }",
+    "self.addEventListener('unhandledrejection', function (ev) { postMessage({ type: 'error', msg: msg(ev.reason) }); });",
+    "onmessage = function (e) {",
+    "  var d = e.data;",
+    "  ready.then(function () {",
+    "    if (!py) { postMessage({ type: 'error', id: d.id, msg: loadErr || 'Python is not loaded' }); return; }",
+    "    try {",
+    "      py.globals.set('__src', d.code); py.globals.set('__in', d.input);",
+    "      py.runPython('import sys\\nsys.setrecursionlimit(' + Number(d.rec) + ')');",
+    "      var t0 = performance.now(); py.runPython(" + JSON.stringify(HARNESS) + "); var ms = performance.now() - t0;",
+    "      var o = py.globals.get('__o'), er = py.globals.get('__e'), out = o.getvalue(), err = er.getvalue(), ok = py.globals.get('__ok');",
+    "      o.destroy(); er.destroy();",
+    "      var cut = out.length > LIM; if (cut) out = out.slice(0, LIM);",
+    "      postMessage({ type: 'done', id: d.id, ok: ok, out: out, err: err.slice(0, 20000), ms: ms, cut: cut });",
+    "    } catch (ex) { postMessage({ type: 'error', id: d.id, msg: msg(ex) }); }",
+    "  });",
+    "};"
+  ].join('\n');
+  var WORKER_URL = null;
+  try { WORKER_URL = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })); } catch (_) {}
+  var worker = null, running = null, queued = null, runSeq = 0, runGen = 0, loadTimer = null;
+
+  function startWorker() {
+    if (worker) { worker.onmessage = worker.onerror = worker.onmessageerror = null; worker.terminate(); worker = null; }
+    clearTimeout(loadTimer);
+    pyState = 'loading'; pyErr = '';
+    var w;
+    try { w = worker = new Worker(WORKER_URL); } catch (e) { loadFailed('This browser blocked the Python worker (' + (e && e.message || e) + ').'); return; }
+    w.onmessage = function (e) {
+      if (w !== worker) return;
+      var d = e.data || {};
+      if (d.type === 'ready') {
+        pyState = 'ready'; clearTimeout(loadTimer); refreshStatus();
+        if (queued) { var q = queued; queued = null; q.go(); }
+      } else if (d.type === 'fail') loadFailed(d.msg);
+      else if (d.type === 'done' && running && running.id === d.id) { var r = running; running = null; clearTimeout(r.timer); r.resolve(d); }
+      else if (d.type === 'error') {
+        if (running && (d.id === undefined || d.id === running.id)) {
+          var rr = running; running = null; clearTimeout(rr.timer);
+          rr.resolve({ crashed: true, ok: false, out: '', err: 'The Python runner stopped with an error:\n' + d.msg, ms: 0 });
+          if (d.id === undefined) { startWorker(); refreshStatus(); }
+        }
+      }
+    };
+    // importScripts failing (offline, blocked CDN) and crashes of a running worker both arrive here.
+    w.onerror = function (ev) {
+      if (w !== worker) return;
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var m = (ev && ev.message) ? ev.message : 'the worker stopped unexpectedly';
+      if (pyState === 'loading') { loadFailed(m); return; }
+      var r = running; running = null;
+      startWorker(); flash('Restarting Python…');
+      if (r) { clearTimeout(r.timer); r.resolve({ crashed: true, ok: false, out: '', err: 'The Python runner crashed (' + m + '). It was restarted.', ms: 0 }); }
+    };
+    w.onmessageerror = w.onerror;
+    loadTimer = setTimeout(function () {
+      if (w === worker && pyState === 'loading') loadFailed('Loading Python took longer than ' + LOAD_TIMEOUT / 1000 + ' seconds.');
+    }, LOAD_TIMEOUT);
+  }
+  function loadFailed(msg) {
+    pyState = 'failed'; pyErr = String(msg || 'unknown error'); clearTimeout(loadTimer);
+    if (worker) { worker.onmessage = worker.onerror = worker.onmessageerror = null; worker.terminate(); worker = null; }
+    refreshStatus();
+    if (queued) { var q = queued; queued = null; q.fail(pyErr); }
+  }
+  function crashed(msg, extra) { return Object.assign({ crashed: true, ok: false, out: '', err: msg, ms: 0 }, extra || {}); }
+  function runOne(code, input) {
+    return new Promise(function (resolve) {
+      var go = function () {
+        var id = ++runSeq;
+        running = { id: id, resolve: resolve, timer: setTimeout(function () {
+          if (!running || running.id !== id) return;
+          running = null; startWorker(); flash('Restarting Python after time limit…');
+          resolve({ tle: true, out: '', err: '', ms: settings.tl * 1000 });
+        }, settings.tl * 1000 + 250) };
+        try { worker.postMessage({ id: id, code: code, input: input, rec: 100000 }); }
+        catch (e) { clearTimeout(running.timer); running = null; resolve(crashed('Could not start the run (' + (e && e.message || e) + ').')); }
+      };
+      if (pyState === 'ready') go();
+      else if (pyState === 'failed') resolve(crashed(pyErr, { loadFail: true }));
+      else queued = { go: go, fail: function (m) { resolve(crashed(m, { loadFail: true })); }, cancel: function () { resolve({ cancelled: true }); } };
+    });
+  }
+  startWorker();
+
+  /* ---------- judging ---------- */
+  var toks = function (s) { return String(s).trim().split(/\s+/).filter(Boolean); };
+  // [label, class]: class is ok / bad / warn for real outcomes and 'run' (neutral) when there was nothing to compare against.
+  function verdictOf(r, expected) {
+    if (r.crashed) return ['Runner error', 'bad'];
+    if (r.tle || r.ms > settings.tl * 1000) return ['Time Limit Exceeded', 'warn'];
+    if (!r.ok) return ['Runtime Error', 'bad'];
+    if (!String(expected).trim()) return ['Ran (no expected output)', 'run'];
+    var a = toks(r.out), b = toks(expected);
+    return a.length === b.length && a.every(function (x, i) { return x === b[i]; }) ? ['Accepted', 'ok'] : ['Wrong Answer', 'bad'];
+  }
+  // One place decides the wording, so the panel and the status line always agree.
+  function summarize(rs) {
+    var s = { n: rs.length, pass: 0, checked: 0, ranOnly: 0, broken: 0, firstBad: null };
+    rs.forEach(function (r) {
+      var cls = r.v[1], hasExp = !!String(r.t.o).trim();
+      if (hasExp) s.checked++;
+      if (cls === 'ok') s.pass++;
+      else if (cls === 'run') s.ranOnly++;
+      else { if (r.v[0] !== 'Wrong Answer') s.broken++; if (!s.firstBad) s.firstBad = r; }
+    });
+    s.failed = !!s.firstBad;
+    if (!s.checked) {
+      s.text = s.broken ? plural(s.broken, 'case') + ' did not run cleanly (no expected output to compare)'
+        : plural(s.n, 'case') + ' ran (no expected output to compare)';
+      s.cls = s.broken ? s.firstBad.v[1] : 'run';
+      s.head = s.broken ? s.firstBad.v[0] : 'Ran, nothing to compare';
+    } else {
+      s.text = s.pass + ' / ' + s.checked + ' cases passed';
+      if (s.ranOnly) s.text += ' · ' + plural(s.ranOnly, 'case') + ' ran without expected output';
+      var brokenNoExp = rs.filter(function (r) { return r.v[1] !== 'ok' && r.v[1] !== 'run' && r.v[0] !== 'Wrong Answer' && !String(r.t.o).trim(); }).length;
+      if (brokenNoExp) s.text += ' · ' + plural(brokenNoExp, 'case') + ' without expected output did not run cleanly';
+      s.cls = s.failed ? s.firstBad.v[1] : 'ok';
+      s.head = s.failed ? s.firstBad.v[0] : 'Accepted';
+    }
+    return s;
+  }
+  function setRunBtn() {
+    $('runBtn').textContent = busy ? '■ Stop' : '▶ Run';
+    $('runBtn').title = busy ? 'Stop the run' : 'Run every test case (Ctrl/⌘ + Enter)';
+  }
+  function finishRun() { busy = false; setRunBtn(); }
+  function cancelRun() {
+    if (!busy) return;
+    runGen++; resNote = null;
+    if (queued) { var q = queued; queued = null; q.cancel(); }
+    if (running) { var r = running; running = null; clearTimeout(r.timer); startWorker(); r.resolve({ cancelled: true }); }
+    finishRun();
+  }
+  function runAll() {
+    if (busy || !cur) return;
+    busy = true; setRunBtn(); save();
+    var gen = ++runGen;
+    if (pyState === 'failed') startWorker();   // Run after a failed load is itself a retry
+    var code = getCode(), tests = st.tests.map(function (t) { return { i: t.i, o: t.o }; });
+    var res = results = [], i = 0, logs = [];
+    resIdx = 0; resNote = pyState === 'ready' ? null : { type: 'loading' };
+    if (resNote) { paintResults(); showTab('res'); }
+    (function next() {
+      if (i >= tests.length) {
+        finishRun();
+        $('console').textContent = clip(logs.join('\n'), 200000) || 'No output.';
+        var s = summarize(res);
+        setStatus(s.failed ? s.head + ' · ' + s.text : !s.checked ? 'Ran ' + plural(res.length, 'case') + ', no expected output to compare'
+          : 'All ' + plural(s.checked, 'checked case') + ' accepted');
+        paintResults(); paintCases(); showTab('res'); return;
+      }
+      stepI = i; stepN = tests.length; refreshStatus();
+      runOne(code, tests[i].i).then(function (r) {
+        if (gen !== runGen || r.cancelled) return;
+        if (r.loadFail) {
+          finishRun(); results = []; resNote = { type: 'loadfail', msg: r.err }; refreshStatus();
+          paintResults(retryClicked); retryClicked = false; paintCases(); showTab('res'); return;
+        }
+        resNote = null;
+        r.t = tests[i]; r.v = verdictOf(r, tests[i].o); res.push(r);
+        logs.push('── Case ' + (i + 1) + ' · ' + r.v[0] + ' · ' + Math.round(r.ms) + ' ms ──\n' + (r.out || '') + (r.cut ? '\n[output cut at ' + OUT_LIMIT + ' characters]' : '') + (r.err ? '\n[stderr]\n' + r.err : ''));
+        i++; next();
+      });
+    })();
+  }
+  var retryClicked = false;
+  function retryPython() { retryClicked = true; resNote = null; startWorker(); refreshStatus(); runAll(); }
+  $('runBtn').addEventListener('click', function () {
+    if (!busy) { runAll(); return; }
+    cancelRun(); flash('Run stopped'); paintResults(); paintCases();
+  });
+  function clip(s, n) { s = String(s); return s.length > n ? s.slice(0, n) + '\n… (' + (s.length - n) + ' more characters not shown)' : s; }
+
+  /* ---------- test cases ---------- */
+  function paintCases(focus) {
+    var b = $('tab-tc'); b.innerHTML = '';
+    var bar = document.createElement('div'); bar.className = 'cases';
+    st.tests.forEach(function (t, k) {
+      var r = results[k], dot = r ? (r.v[1] || '') : '';
+      var x = document.createElement('button'); x.className = k === activeCase ? 'on' : '';
+      x.setAttribute('aria-pressed', k === activeCase ? 'true' : 'false');
+      x.setAttribute('aria-label', 'Case ' + (k + 1) + (r ? ', ' + r.v[0] : ''));
+      x.innerHTML = '<span class="dot ' + dot + '" aria-hidden="true"></span>Case ' + (k + 1);
+      x.onclick = function () { activeCase = k; paintCases(true); };
+      bar.appendChild(x);
+    });
+    var add = document.createElement('button'); add.textContent = '＋'; add.title = 'Add a case (copies the current input)'; add.setAttribute('aria-label', 'Add a case, copying the current input');
+    add.onclick = function () { st.tests.push({ i: st.tests[activeCase] ? st.tests[activeCase].i : '', o: '' }); activeCase = st.tests.length - 1; touch(); paintCases(true); };
+    var paste = document.createElement('button'); paste.textContent = 'Paste example'; paste.onclick = function () { $('pasteTxt').value = ''; $('pasteDlg').showModal(); };
+    bar.appendChild(add); bar.appendChild(paste);
+    if (st.tests.length > 1) {
+      var del = document.createElement('button'); del.textContent = 'Delete case ' + (activeCase + 1); del.className = 'ghost';
+      del.onclick = function () {
+        var c = st.tests[activeCase];
+        if ((c.i.trim() || c.o.trim()) && !confirm('Delete case ' + (activeCase + 1) + ' and its input and expected output?')) return;
+        st.tests.splice(activeCase, 1); results.splice(activeCase, 1); activeCase = Math.max(0, activeCase - 1); touch(); paintCases(true);
+      };
+      bar.appendChild(del);
+    }
+    b.appendChild(bar);
+    var t = st.tests[activeCase];
+    [['Input (stdin)', 'i', 5], ['Expected output (optional)', 'o', 3]].forEach(function (f) {
+      var l = document.createElement('label'); l.className = 'lbl'; l.style.display = 'block'; l.textContent = f[0] + ' · case ' + (activeCase + 1); l.htmlFor = 'tc-' + f[1];
+      var ta = document.createElement('textarea'); ta.id = 'tc-' + f[1]; ta.rows = f[2]; ta.spellcheck = false; ta.value = t[f[1]] || '';
+      ta.oninput = function () { t[f[1]] = ta.value; touch(); };
+      b.appendChild(l); b.appendChild(ta);
+    });
+    if (focus) { var on = bar.querySelector('button.on'); if (on) on.focus(); }
+  }
+  $('pasteOk').addEventListener('click', function () {
+    var s = $('pasteTxt').value.replace(/\r/g, '');
+    var m = s.split(/^\s*Output\s*:?\s*$/im);
+    var inp = (m[0] || '').replace(/^\s*Input\s*:?\s*$/im, '').replace(/^\n+|\s+$/g, '');
+    var out = (m[1] || '').replace(/^\n+|\s+$/g, '');
+    if (!inp && !out) { $('pasteTxt').focus(); return; }
+    inp += '\n';
+    var blank = st.tests.length === 1 && !st.tests[0].i.trim() && !st.tests[0].o.trim();
+    if (blank) st.tests[0] = { i: inp, o: out }; else st.tests.push({ i: inp, o: out });
+    activeCase = st.tests.length - 1; touch(); $('pasteDlg').close(); paintCases(true); showTab('tc');
+  });
+  $('pasteCancel').addEventListener('click', function () { $('pasteDlg').close(); });
+
+  function firstDiffLine(a, b) {
+    var x = String(a).replace(/\s+$/, '').split('\n'), y = String(b).replace(/\s+$/, '').split('\n');
+    for (var i = 0; i < Math.max(x.length, y.length); i++) if (toks(x[i] || '').join(' ') !== toks(y[i] || '').join(' ')) return i;
+    return -1;
+  }
+  function pre(text, diffLine) {
+    var s = String(text).replace(/\s+$/, ''), cut = s.length > SHOW_LIMIT;
+    if (cut) s = s.slice(0, SHOW_LIMIT);
+    var lines = s.split('\n');
+    return '<pre class="out">' + (lines.map(function (l, i) { return i === diffLine ? '<span class="diff">' + esc(l || ' ') + '</span>' : esc(l); }).join('\n') || '<span class="mini">(empty)</span>') +
+      (cut ? '\n<span class="mini">… output shortened for display</span>' : '') + '</pre>';
+  }
+  function paintResults(focus) {
+    var b = $('tab-res');
+    if (resNote && resNote.type === 'loadfail') {
+      b.innerHTML = '<div class="errbox" role="alert"><strong>Python could not be loaded, so nothing was run.</strong>' +
+        '<p>The first run downloads the Python runtime (about 10 MB) from cdn.jsdelivr.net. Your browser could not get it: you may be offline, or a blocker or firewall is stopping the download. Your code and tests are safe.</p>' +
+        '<div class="row" style="margin-top:6px"><button id="retryPy" class="pri">Retry loading Python</button></div>' +
+        '<details class="mini" style="margin-top:8px"><summary>Technical details</summary><pre class="out">' + esc(resNote.msg) + '</pre></details></div>';
+      $('retryPy').onclick = retryPython;
+      if (focus) $('retryPy').focus();
+      return;
+    }
+    if (resNote && resNote.type === 'loading') {
+      b.innerHTML = '<p class="mini" role="status">Loading Python… the first run downloads the runtime (about 10 MB) and is cached afterwards. Press Stop to cancel.</p>';
+      return;
+    }
+    if (!results.length) { b.innerHTML = '<p class="mini">Press Run (Ctrl/⌘ + Enter) to run every case.</p>'; return; }
+    resIdx = Math.min(resIdx, results.length - 1);
+    var s = summarize(results);
+    var html = '<div class="verdict ' + s.cls + '">' + esc(s.head) + '</div>' +
+      '<p class="mini">' + esc(s.text) + ' · slowest ' + Math.round(Math.max.apply(null, results.map(function (r) { return r.ms; }))) + ' ms (limit ' + settings.tl + ' s)</p><div class="cases">';
+    results.forEach(function (r, k) {
+      html += '<button data-k="' + k + '" class="' + (k === resIdx ? 'on' : '') + '" aria-pressed="' + (k === resIdx) + '" aria-label="Case ' + (k + 1) + ', ' + esc(r.v[0]) + '"><span class="dot ' + r.v[1] + '" aria-hidden="true"></span>Case ' + (k + 1) + '</button>';
+    });
+    html += '</div>';
+    var r = results[resIdx], t = r.t, dl = r.v[0] === 'Wrong Answer' ? firstDiffLine(r.out, t.o) : -1;
+    html += '<p class="mini">Case ' + (resIdx + 1) + ': ' + esc(r.v[0]) + ' · ' + Math.round(r.ms) + ' ms' + (r.cut ? ' · output cut' : '') + '</p>';
+    html += '<div class="lbl">Input</div>' + pre(t.i, -1);
+    html += '<div class="lbl">Your output</div>' + pre(r.tle ? '(stopped at the time limit)' : r.out, dl);
+    if (String(t.o).trim()) html += '<div class="lbl">Expected</div>' + pre(t.o, dl);
+    if (r.err) html += '<div class="lbl">Error</div>' + pre(r.err, -1);
+    b.innerHTML = html;
+    b.querySelectorAll('button[data-k]').forEach(function (x) { x.onclick = function () { resIdx = Number(x.getAttribute('data-k')); paintResults(true); }; });
+    if (focus) { var on = b.querySelector('button.on'); if (on) on.focus(); }
+  }
+  var TABS = ['tc', 'res', 'con'];
+  function showTab(name) {
+    document.querySelectorAll('.tabs button').forEach(function (x) {
+      var on = x.getAttribute('data-tab') === name;
+      x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+    });
+    TABS.forEach(function (n) { $('tab-' + n).hidden = n !== name; });
+  }
+  document.querySelectorAll('.tabs button').forEach(function (x) {
+    x.onclick = function () { showTab(x.getAttribute('data-tab')); };
+    x.addEventListener('keydown', function (e) {
+      var i = TABS.indexOf(x.getAttribute('data-tab')), j = -1;
+      if (e.key === 'ArrowRight') j = (i + 1) % TABS.length; else if (e.key === 'ArrowLeft') j = (i + TABS.length - 1) % TABS.length;
+      else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = TABS.length - 1;
+      if (j < 0) return; e.preventDefault(); showTab(TABS[j]); $('t-' + TABS[j]).focus();
+    });
+  });
+
+  /* ---------- toolbar ---------- */
+  $('copyBtn').onclick = function () {
+    var ok = function () { flash('Copied'); }, no = function () { flash('Could not copy: select the code and press Ctrl/⌘+C'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(getCode()).then(ok, no); else no();
+  };
+  $('dlBtn').onclick = function () {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([getCode()], { type: 'text/x-python' }));
+    a.download = 'cses_' + cur.id + '.py'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $('resetBtn').onclick = function () {
+    if (!confirm('Replace your code with the starter template? Your current code will be lost.')) return;
+    setCode(TEMPLATE); st.code = TEMPLATE; touch(); save();
+    if (editor) editor.focus(); else $('fallback').focus();
+  };
+
+  /* stopwatch */
+  var sw0 = get('ada-sbx-timer', {}); if (!sw0 || typeof sw0 !== 'object') sw0 = {};
+  var sw = { acc: num(sw0.acc, 0, 0, 1e11), at: num(sw0.at, 0, 0, 1e14) };
+  function swNow() { return sw.acc + (sw.at ? Math.max(0, Date.now() - sw.at) : 0); }
+  function swPaint() {
+    var s = Math.floor(swNow() / 1000), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+    var t = h ? h + ':' + String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') : String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+    if ($('timer').textContent !== t) $('timer').textContent = t;
+    var lbl = sw.at ? 'Pause stopwatch' : 'Start stopwatch';
+    $('timerBtn').textContent = sw.at ? '⏸' : '⏱'; $('timerBtn').setAttribute('aria-label', lbl); $('timerBtn').title = lbl;
+  }
+  $('timerBtn').onclick = function () { if (sw.at) { sw.acc += Date.now() - sw.at; sw.at = 0; } else sw.at = Date.now(); set('ada-sbx-timer', sw); swPaint(); };
+  $('timerReset').onclick = function () { sw = { acc: 0, at: 0 }; set('ada-sbx-timer', sw); swPaint(); };
+  setInterval(swPaint, 500); swPaint();
+
+  /* settings */
+  $('setBtn').onclick = function () {
+    $('sFont').value = settings.font; $('sTab').value = String(settings.tab); $('sTl').value = settings.tl;
+    $('sWrap').checked = settings.wrap; $('sMini').checked = settings.mini; $('sLig').checked = settings.rel; $('setDlg').showModal();
+  };
+  $('setOk').onclick = function () {
+    settings.font = num($('sFont').value, 14, 11, 24); settings.tab = Number($('sTab').value) === 2 ? 2 : 4;
+    settings.tl = num($('sTl').value, 3, 1, 30);
+    settings.wrap = $('sWrap').checked; settings.mini = $('sMini').checked; settings.rel = $('sLig').checked;
+    set('ada-sbx-settings', settings); if (editor) { editor.updateOptions(edOptions()); editor.getModel().updateOptions({ tabSize: settings.tab }); }
+    $('setDlg').close();
+  };
+
+  /* keyboard outside the editor */
+  document.addEventListener('keydown', function (e) {
+    if (document.querySelector('dialog[open]')) return;
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); runAll(); }
+    else if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); save(); flash('Saved'); }
+  });
+  // Flush on every way a page can go away (pagehide and visibilitychange cover mobile browsers, where beforeunload is unreliable).
+  window.addEventListener('beforeunload', save);
+  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+
+  /* keep two tabs (or an import done in another tab) from overwriting each other */
+  window.addEventListener('storage', function (e) {
+    if (!cur) return;
+    if (e.key === LADDER_KEY || e.key === null) { var d = get(LADDER_KEY, {}); $('solved').checked = !!(d && d['cses:' + cur.id]); }
+    if (e.key !== storeKey()) return;
+    var raw = get(storeKey(), null); if (!raw || typeof raw !== 'object') return;
+    var inc = cleanState(raw);
+    if (!(inc.at > (st.at || 0))) return;     // only ever adopt a newer, stamped copy
+    clearTimeout(saveTimer); dirty = false; st = inc; results = []; resNote = null; resIdx = 0;
+    activeCase = Math.min(activeCase, st.tests.length - 1);
+    $('notes').value = st.notes; setCode(st.code); paintCases(); paintResults();
+    flash('Updated from another tab');
+  });
+
+  /* resizable panels (pointer drag and arrow keys) */
+  var layout0 = get('ada-sbx-layout', {}); if (!layout0 || typeof layout0 !== 'object') layout0 = {};
+  var layout = { left: num(layout0.left, 34, 18, 60), bottom: num(layout0.bottom, 38, 15, 75) };
+  function applyLayout() {
+    $('main').style.setProperty('--left', layout.left + '%'); $('right').style.setProperty('--bottom', layout.bottom + '%');
+    $('splitV').setAttribute('aria-valuenow', Math.round(layout.left)); $('splitH').setAttribute('aria-valuenow', Math.round(layout.bottom));
+  }
+  function drag(handle, onMove) {
+    handle.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); handle.setPointerCapture(e.pointerId); handle.classList.add('dragging');
+      var mv = function (ev) { onMove(ev); }, up = function () {
+        handle.classList.remove('dragging'); handle.removeEventListener('pointermove', mv);
+        handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); set('ada-sbx-layout', layout);
+      };
+      handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+    });
+  }
+  function keys(handle, dec, inc, step, apply) {
+    handle.addEventListener('keydown', function (e) {
+      var d = e.key === dec ? -step : e.key === inc ? step : 0;
+      if (!d) return; e.preventDefault(); apply(d); applyLayout(); set('ada-sbx-layout', layout);
+    });
+  }
+  drag($('splitV'), function (e) { layout.left = num(e.clientX / window.innerWidth * 100, 34, 18, 60); applyLayout(); });
+  drag($('splitH'), function (e) { var r = $('right').getBoundingClientRect(); layout.bottom = num((r.bottom - e.clientY) / r.height * 100, 38, 15, 75); applyLayout(); });
+  keys($('splitV'), 'ArrowLeft', 'ArrowRight', 2, function (d) { layout.left = num(layout.left + d, 34, 18, 60); });
+  keys($('splitH'), 'ArrowDown', 'ArrowUp', 3, function (d) { layout.bottom = num(layout.bottom + d, 38, 15, 75); });
+  applyLayout();
+
+  if (!CSES.length) { setStatus('No CSES problems found'); $('runBtn').disabled = true; return; }
+  var h0 = resolveHash();
+  load(h0.p || CSES[0], h0.missing);
+})();
+</script>
+</body>
+</html>

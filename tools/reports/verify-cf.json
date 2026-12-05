@@ -1,0 +1,1114 @@
+{
+ "api_data_from": "cache",
+ "counts": {
+  "ok": 64
+ },
+ "hints_unverifiable": [
+  "1373D",
+  "1418C",
+  "1418D",
+  "1594D",
+  "1702E",
+  "1731D",
+  "1833E",
+  "472D",
+  "500B",
+  "653E",
+  "659E",
+  "698B",
+  "715B",
+  "722C",
+  "723D",
+  "723E",
+  "730J",
+  "731C",
+  "732D",
+  "732F"
+ ],
+ "results": {
+  "1368D": {
+   "api_name": "AND, OR and square sum",
+   "api_rating": 1700,
+   "api_tags": [
+    "bitmasks",
+    "greedy",
+    "math"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1368D AND, OR and Square Sum"
+  },
+  "1368E": {
+   "api_name": "Ski Accidents",
+   "api_rating": 2500,
+   "api_tags": [
+    "constructive algorithms",
+    "graphs",
+    "greedy"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2500,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1368E Ski Accidents"
+  },
+  "1373D": {
+   "api_name": "Maximum Sum on Even Positions",
+   "api_rating": 1600,
+   "api_tags": [
+    "divide and conquer",
+    "dp",
+    "greedy",
+    "implementation"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1373D Maximum Sum on Even Positions"
+  },
+  "1373E": {
+   "api_name": "Sum of Digits",
+   "api_rating": 2200,
+   "api_tags": [
+    "brute force",
+    "constructive algorithms",
+    "dp",
+    "greedy"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2200,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1373E Sum of Digits"
+  },
+  "1373F": {
+   "api_name": "Network Coverage",
+   "api_rating": 2400,
+   "api_tags": [
+    "binary search",
+    "constructive algorithms",
+    "data structures",
+    "greedy"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2400,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1373F Network Coverage"
+  },
+  "1418C": {
+   "api_name": "Mortal Kombat Tower",
+   "api_rating": 1500,
+   "api_tags": [
+    "dp",
+    "graphs",
+    "greedy",
+    "shortest paths"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1500,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dp",
+    "graphs",
+    "greedy",
+    "shortest paths"
+   ],
+   "title_in_ladder": "CF 1418C Mortal Kombat Tower"
+  },
+  "1418D": {
+   "api_name": "Trash Problem",
+   "api_rating": 2100,
+   "api_tags": [
+    "data structures",
+    "implementation"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 2100,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "data structures",
+    "implementation"
+   ],
+   "title_in_ladder": "CF 1418D Trash Problem"
+  },
+  "1418E": {
+   "api_name": "Expected Damage",
+   "api_rating": 2400,
+   "api_tags": [
+    "binary search",
+    "combinatorics",
+    "probabilities"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2400,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1418E Expected Damage"
+  },
+  "1430G": {
+   "api_name": "Yet Another DAG Problem",
+   "api_rating": 2600,
+   "api_tags": [
+    "bitmasks",
+    "dfs and similar",
+    "dp",
+    "flows",
+    "graphs",
+    "math"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "bitmasks",
+    "dfs and similar",
+    "dp",
+    "flows",
+    "graphs",
+    "math"
+   ],
+   "title_in_ladder": "CF 1430G Yet Another DAG Problem"
+  },
+  "1431B": {
+   "api_name": "Polycarp and the Language of Gods",
+   "api_rating": 1400,
+   "api_tags": [
+    "*special",
+    "implementation",
+    "two pointers"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1400,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1431B Polycarp and the Language of Gods"
+  },
+  "1431D": {
+   "api_name": "Used Markers",
+   "api_rating": 1500,
+   "api_tags": [
+    "*special",
+    "greedy"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1500,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1431D Used Markers"
+  },
+  "1431F": {
+   "api_name": "Neural Network Problem",
+   "api_rating": 2100,
+   "api_tags": [
+    "*special",
+    "binary search",
+    "greedy"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2100,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1431F Neural Network Problem"
+  },
+  "1431G": {
+   "api_name": "Number Deletion Game",
+   "api_rating": 2100,
+   "api_tags": [
+    "*special",
+    "dp",
+    "games",
+    "greedy"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2100,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1431G Number Deletion Game"
+  },
+  "1431H": {
+   "api_name": "Rogue-like Game",
+   "api_rating": 2600,
+   "api_tags": [
+    "*special",
+    "brute force",
+    "greedy",
+    "two pointers"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1431H Rogue-like Game"
+  },
+  "1469F": {
+   "api_name": "Power Sockets",
+   "api_rating": 2600,
+   "api_tags": [
+    "binary search",
+    "data structures",
+    "greedy"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1469F Power Sockets"
+  },
+  "1594D": {
+   "api_name": "The Number of Imposters",
+   "api_rating": 1700,
+   "api_tags": [
+    "constructive algorithms",
+    "dfs and similar",
+    "dp",
+    "dsu",
+    "graphs"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "constructive algorithms",
+    "dfs and similar",
+    "dp",
+    "dsu",
+    "graphs"
+   ],
+   "title_in_ladder": "CF 1594D The Number of Imposters"
+  },
+  "1609D": {
+   "api_name": "Social Network",
+   "api_rating": 1600,
+   "api_tags": [
+    "dsu",
+    "graphs",
+    "greedy",
+    "implementation",
+    "trees"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1609D Social Network"
+  },
+  "1702E": {
+   "api_name": "Split Into Two Sets",
+   "api_rating": 1600,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs"
+   ],
+   "title_in_ladder": "CF 1702E Split Into Two Sets"
+  },
+  "1731D": {
+   "api_name": "Valiant's New Map",
+   "api_rating": 1700,
+   "api_tags": [
+    "binary search",
+    "brute force",
+    "data structures",
+    "dp",
+    "two pointers"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1731D Valiant’s New Map"
+  },
+  "1829E": {
+   "api_name": "The Lakes",
+   "api_rating": 1100,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "implementation"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1100,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "implementation"
+   ],
+   "title_in_ladder": "CF 1829E The Lakes"
+  },
+  "1833E": {
+   "api_name": "Round Dance",
+   "api_rating": 1600,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "shortest paths"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "shortest paths"
+   ],
+   "title_in_ladder": "CF 1833E Round Dance"
+  },
+  "1845E": {
+   "api_name": "Boxes and Balls",
+   "api_rating": 2500,
+   "api_tags": [
+    "dp",
+    "implementation",
+    "math"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2500,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1845E Boxes and Balls"
+  },
+  "1848D": {
+   "api_name": "Vika and Bonuses",
+   "api_rating": 2200,
+   "api_tags": [
+    "binary search",
+    "brute force",
+    "math",
+    "ternary search"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2200,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1848D Vika and Bonuses"
+  },
+  "1901D": {
+   "api_name": "Yet Another Monster Fight",
+   "api_rating": 1700,
+   "api_tags": [
+    "binary search",
+    "dp",
+    "greedy",
+    "implementation",
+    "math"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1901D Yet Another Monster Fight"
+  },
+  "1901E": {
+   "api_name": "Compressed Tree",
+   "api_rating": 2200,
+   "api_tags": [
+    "dfs and similar",
+    "dp",
+    "graphs",
+    "greedy",
+    "sortings",
+    "trees"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2200,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1901E Compressed Tree"
+  },
+  "1913C": {
+   "api_name": "Game with Multiset",
+   "api_rating": 1300,
+   "api_tags": [
+    "binary search",
+    "bitmasks",
+    "brute force",
+    "greedy"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1300,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1913C Game with Multiset"
+  },
+  "1989E": {
+   "api_name": "Distance to Different",
+   "api_rating": 2300,
+   "api_tags": [
+    "combinatorics",
+    "dp",
+    "math"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2300,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 1989E Distance to Different"
+  },
+  "2027D1": {
+   "api_name": "The Endspeaker (Easy Version)",
+   "api_rating": 1700,
+   "api_tags": [
+    "binary search",
+    "dp",
+    "graphs",
+    "greedy",
+    "implementation",
+    "two pointers"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 2027D1 The Endspeaker (Easy Version)"
+  },
+  "2027D2": {
+   "api_name": "The Endspeaker (Hard Version)",
+   "api_rating": 2200,
+   "api_tags": [
+    "binary search",
+    "data structures",
+    "dp",
+    "greedy",
+    "implementation",
+    "two pointers"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2200,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 2027D2 The Endspeaker (Hard Version)"
+  },
+  "2104D": {
+   "api_name": "Array and GCD",
+   "api_rating": 1400,
+   "api_tags": [
+    "binary search",
+    "greedy",
+    "math",
+    "number theory"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1400,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 2104D Array and GCD"
+  },
+  "2132C2": {
+   "api_name": "The Cunning Seller (hard version)",
+   "api_rating": 1400,
+   "api_tags": [
+    "binary search",
+    "greedy",
+    "math"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1400,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 2132C2 The Cunning Seller (hard version)"
+  },
+  "472D": {
+   "api_name": "Design Tutorial: Inverse the Problem",
+   "api_rating": 1900,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "shortest paths",
+    "trees"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1900,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "shortest paths",
+    "trees"
+   ],
+   "title_in_ladder": "CF 472D Design Tutorial: Inverse the Problem"
+  },
+  "490B": {
+   "api_name": "Queue",
+   "api_rating": 1500,
+   "api_tags": [
+    "dsu",
+    "implementation"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1500,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dsu",
+    "implementation"
+   ],
+   "title_in_ladder": "CF 490B Queue"
+  },
+  "500B": {
+   "api_name": "New Year Permutation",
+   "api_rating": 1600,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "math",
+    "sortings"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "math",
+    "sortings"
+   ],
+   "title_in_ladder": "CF 500B New Year Permutation"
+  },
+  "500E": {
+   "api_name": "New Year Domino",
+   "api_rating": 2300,
+   "api_tags": [
+    "data structures",
+    "dp",
+    "dsu"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2300,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 500E New Year Domino"
+  },
+  "652E": {
+   "api_name": "Pursuit For Artifacts",
+   "api_rating": 2300,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "trees"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2300,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "trees"
+   ],
+   "title_in_ladder": "CF 652E Pursuit For Artifacts"
+  },
+  "653E": {
+   "api_name": "Bear and Forgotten Tree 2",
+   "api_rating": 2400,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "trees"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 2400,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "trees"
+   ],
+   "title_in_ladder": "CF 653E Bear and Forgotten Tree 2"
+  },
+  "659E": {
+   "api_name": "New Reform",
+   "api_rating": 1600,
+   "api_tags": [
+    "data structures",
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "data structures",
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy"
+   ],
+   "title_in_ladder": "CF 659E New Reform"
+  },
+  "659F": {
+   "api_name": "Polycarp and Hay",
+   "api_rating": 2000,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "sortings"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2000,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "sortings"
+   ],
+   "title_in_ladder": "CF 659F Polycarp and Hay"
+  },
+  "670E": {
+   "api_name": "Correct Bracket Sequence Editor",
+   "api_rating": 1700,
+   "api_tags": [
+    "data structures",
+    "dsu",
+    "strings"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "data structures",
+    "dsu",
+    "strings"
+   ],
+   "title_in_ladder": "CF 670E Correct Bracket Sequence Editor"
+  },
+  "698B": {
+   "api_name": "Fix a Tree",
+   "api_rating": 1700,
+   "api_tags": [
+    "constructive algorithms",
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "trees"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "constructive algorithms",
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "trees"
+   ],
+   "title_in_ladder": "CF 698B Fix a Tree"
+  },
+  "715B": {
+   "api_name": "Complete The Graph",
+   "api_rating": 2300,
+   "api_tags": [
+    "binary search",
+    "constructive algorithms",
+    "graphs",
+    "shortest paths"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 2300,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "binary search",
+    "constructive algorithms",
+    "graphs",
+    "shortest paths"
+   ],
+   "title_in_ladder": "CF 715B Complete The Graph"
+  },
+  "715C": {
+   "api_name": "Digit Tree",
+   "api_rating": 2700,
+   "api_tags": [
+    "dfs and similar",
+    "divide and conquer",
+    "dsu",
+    "trees"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 715C Digit Tree"
+  },
+  "722C": {
+   "api_name": "Destroying Array",
+   "api_rating": 1600,
+   "api_tags": [
+    "data structures",
+    "dsu"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "data structures",
+    "dsu"
+   ],
+   "title_in_ladder": "CF 722C Destroying Array"
+  },
+  "723D": {
+   "api_name": "Lakes in Berland",
+   "api_rating": 1600,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "implementation"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "implementation"
+   ],
+   "title_in_ladder": "CF 723D Lakes in Berland"
+  },
+  "723E": {
+   "api_name": "One-Way Reform",
+   "api_rating": 2200,
+   "api_tags": [
+    "constructive algorithms",
+    "dfs and similar",
+    "flows",
+    "graphs",
+    "greedy"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 2200,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "constructive algorithms",
+    "dfs and similar",
+    "flows",
+    "graphs",
+    "greedy"
+   ],
+   "title_in_ladder": "CF 723E One-Way Reform"
+  },
+  "723F": {
+   "api_name": "st-Spanning Tree",
+   "api_rating": 2300,
+   "api_tags": [
+    "dsu",
+    "graphs",
+    "greedy",
+    "implementation"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2300,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 723F st-Spanning Tree"
+  },
+  "730J": {
+   "api_name": "Bottles",
+   "api_rating": 1900,
+   "api_tags": [
+    "dp"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1900,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dp"
+   ],
+   "title_in_ladder": "CF 730J Bottles"
+  },
+  "731C": {
+   "api_name": "Socks",
+   "api_rating": 1600,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 731C Socks"
+  },
+  "732D": {
+   "api_name": "Exams",
+   "api_rating": 1700,
+   "api_tags": [
+    "binary search",
+    "greedy",
+    "sortings"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 1700,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 732D Exams"
+  },
+  "732E": {
+   "api_name": "Sockets",
+   "api_rating": 2100,
+   "api_tags": [
+    "greedy",
+    "sortings"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2100,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 732E Sockets"
+  },
+  "732F": {
+   "api_name": "Tourist Reform",
+   "api_rating": 2300,
+   "api_tags": [
+    "dfs and similar",
+    "graphs"
+   ],
+   "has_hint": true,
+   "rating_in_ladder": 2300,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "graphs"
+   ],
+   "title_in_ladder": "CF 732F Tourist Reform"
+  },
+  "733C": {
+   "api_name": "Epidemic in Monstropolis",
+   "api_rating": 1800,
+   "api_tags": [
+    "constructive algorithms",
+    "dp",
+    "greedy",
+    "two pointers"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1800,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 733C Epidemic in Monstropolis"
+  },
+  "733D": {
+   "api_name": "Kostya the Sculptor",
+   "api_rating": 1600,
+   "api_tags": [
+    "data structures",
+    "hashing"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 733D Kostya the Sculptor"
+  },
+  "733F": {
+   "api_name": "Drivers Dissatisfaction",
+   "api_rating": 2200,
+   "api_tags": [
+    "data structures",
+    "dsu",
+    "graphs",
+    "trees"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2200,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "data structures",
+    "dsu",
+    "graphs",
+    "trees"
+   ],
+   "title_in_ladder": "CF 733F Drivers Dissatisfaction"
+  },
+  "747D": {
+   "api_name": "Winter Is Coming",
+   "api_rating": 1800,
+   "api_tags": [
+    "dp",
+    "greedy",
+    "sortings"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1800,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 747D Winter Is Coming"
+  },
+  "750C": {
+   "api_name": "New Year and Rating",
+   "api_rating": 1600,
+   "api_tags": [
+    "binary search",
+    "greedy",
+    "math"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 750C New Year and Rating"
+  },
+  "750D": {
+   "api_name": "New Year and Fireworks",
+   "api_rating": 1900,
+   "api_tags": [
+    "brute force",
+    "data structures",
+    "dfs and similar",
+    "dp",
+    "implementation"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1900,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 750D New Year and Fireworks"
+  },
+  "750G": {
+   "api_name": "New Year and Binary Tree Paths",
+   "api_rating": 3200,
+   "api_tags": [
+    "bitmasks",
+    "brute force",
+    "combinatorics",
+    "dp"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 3200,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 750G New Year and Binary Tree Paths"
+  },
+  "755C": {
+   "api_name": "PolandBall and Forest",
+   "api_rating": 1300,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "interactive",
+    "trees"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1300,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "interactive",
+    "trees"
+   ],
+   "title_in_ladder": "CF 755C PolandBall and Forest"
+  },
+  "763A": {
+   "api_name": "Timofey and a tree",
+   "api_rating": 1600,
+   "api_tags": [
+    "dfs and similar",
+    "dp",
+    "dsu",
+    "graphs",
+    "implementation",
+    "trees"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dp",
+    "dsu",
+    "graphs",
+    "implementation",
+    "trees"
+   ],
+   "title_in_ladder": "CF 763A Timofey and a tree"
+  },
+  "908F": {
+   "api_name": "New Year and Rainbow Roads",
+   "api_rating": 2400,
+   "api_tags": [
+    "graphs",
+    "greedy",
+    "implementation"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2400,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 908F New Year and Rainbow Roads"
+  },
+  "938G": {
+   "api_name": "Shortest Path Queries",
+   "api_rating": 2900,
+   "api_tags": [
+    "bitmasks",
+    "data structures",
+    "dsu",
+    "graphs"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 2900,
+   "status": "ok",
+   "tags_not_in_pattern_text": [],
+   "title_in_ladder": "CF 938G Shortest Path Queries"
+  },
+  "939D": {
+   "api_name": "Love Rescue",
+   "api_rating": 1600,
+   "api_tags": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "strings"
+   ],
+   "has_hint": false,
+   "rating_in_ladder": 1600,
+   "status": "ok",
+   "tags_not_in_pattern_text": [
+    "dfs and similar",
+    "dsu",
+    "graphs",
+    "greedy",
+    "strings"
+   ],
+   "title_in_ladder": "CF 939D Love Rescue"
+  }
+ },
+ "rows_checked": 64,
+ "source": "https://codeforces.com/api/problemset.problems"
+}

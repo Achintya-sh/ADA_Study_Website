@@ -7,6 +7,15 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("ada-theme2"));if(!t)t=localStorage.getItem("color-scheme");if(t==="dark"||t==="light"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}var lc=localStorage.getItem("ada-left-collapsed");if(lc==="1")r.setAttribute("data-left-collapsed","1");var oc=localStorage.getItem("ada-ots-collapsed");if(oc==="1"||oc==="0")r.setAttribute("data-ots-collapsed",oc);var lw=parseInt(localStorage.getItem("ada-left-rail-w")||"",10);if(lw>=180&&lw<=420)r.style.setProperty("--user-left-rail-w",lw+"px");var ow=parseInt(localStorage.getItem("ada-ots-w")||"",10);if(ow>=200&&ow<=380)r.style.setProperty("--user-ots-w",ow+"px");var ww=localStorage.getItem("ada-wb-w");if(ww&&/^(\d{3,4}px|\d{2}vw)$/.test(ww))r.style.setProperty("--user-wb-w",ww);}catch(_){}</script>
 <script>try{var d=document.documentElement,f=JSON.parse(localStorage.getItem("ada-focus")||"null");if(!f||typeof f!=="object"||Array.isArray(f))f={};if(f.on===true)d.setAttribute("data-focus","1");d.setAttribute("data-focus-accent",f.accent==="calm"?"calm":"vivid");if(f.palette==="site")d.setAttribute("data-focus-palette","site");var fo=f.font;if(fo==="lexend"||fo==="plex"||fo==="system")d.setAttribute("data-read-font",fo);if(f.size==="18"||f.size==="20"||f.size==="22")d.setAttribute("data-read-size",f.size);if(f.spacing==="wide")d.setAttribute("data-read-spacing","wide");if(f.measure==="64")d.setAttribute("data-read-measure","64");if(f.motion==="reduce")d.setAttribute("data-fm-motion","reduce");if(fo==="lexend"||fo==="plex"){var l=document.createElement("link");l.id="fmFontLink";l.rel="stylesheet";l.href=fo==="lexend"?"https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap";document.head.appendChild(l);}}catch(_){try{document.documentElement.setAttribute("data-focus-accent","vivid");}catch(__){}}</script>
+<meta name="description" content="Stop 4.5, Complete trees and priority queues. A heap glues two separate ideas together: a promise (the priority queue: always hand out the most important…">
+<meta name="theme-color" content="#1b6c80">
+<meta property="og:site_name" content="GOD OF ADA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Complete trees and priority queues — GOD OF ADA">
+<meta property="og:description" content="Stop 4.5, Complete trees and priority queues. A heap glues two separate ideas together: a promise (the priority queue: always hand out the most important…">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="manifest" href="../manifest.json">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body class="atlas-shell" data-page-kind="stop" data-active-route="b4">
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="siteTopBar" role="banner">
   <div style="display:flex;align-items:center;gap:8px;min-width:0;">
     <button type="button" id="leftRailToggleBtn" class="stb-btn stb-icon-btn" aria-controls="rail" aria-expanded="true" title="Toggle Study Map sidebar ([)" aria-label="Toggle Study Map sidebar">◧</button>
@@ -23,18 +33,18 @@
     </a>
     <span class="stb-breadcrumb">/ [Stop 4.5] Complete trees and priority queues</span>
   </div>
-  <button type="button" id="cmdSearchBtn" class="stb-search-btn" aria-label="Search stops and problems">
+  <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
     <span>Search 29 stops, 380 problems &amp; templates…</span>
     <span class="stb-kbd">⌘K</span>
   </button>
   <div class="stb-actions">
-    <a class="stb-btn" href="../hub.html" title="Command Hub">🗺️ <span class="stb-lbl">Hub</span></a>
-    <a class="stb-btn" href="../ladder.html" title="380-Problem Ladder">🪜 <span class="stb-lbl">Ladder (380)</span></a>
-    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" title="Toggle Split Workbench (\)">⧉ <span class="stb-lbl-md">Workbench Split</span></button>
+    <a class="stb-btn" href="../hub.html" title="Command Hub" aria-label="Command Hub"><span aria-hidden="true">🗺️</span> <span class="stb-lbl">Hub</span></a>
+    <a class="stb-btn" href="../ladder.html" title="380-Problem Ladder" aria-label="Ladder (380)"><span aria-hidden="true">🪜</span> <span class="stb-lbl">Ladder (380)</span></a>
+    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" aria-label="Workbench Split" aria-keyshortcuts="\" title="Toggle Split Workbench (\)"><span aria-hidden="true">⧉</span> <span class="stb-lbl-md">Workbench Split</span></button>
     <button type="button" id="rightRailToggleBtn" class="stb-btn stb-icon-btn" aria-expanded="true" title="Toggle Right Sidebar (])" aria-label="Toggle Right Sidebar">◨</button>
-    <button type="button" id="exportImportBtn" class="stb-btn" title="Export or Import Progress JSON">⇅ <span class="stb-lbl-md">Backup / Sync</span></button>
+    <button type="button" id="exportImportBtn" class="stb-btn" aria-label="Backup / Sync" title="Export or Import Progress JSON (Backup / Sync)"><span aria-hidden="true">⇅</span> <span class="stb-lbl-md">Backup / Sync</span></button>
     <span id="fmStreak" class="fm-streak" hidden aria-live="polite"></span>
-    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" title="Focus mode and reading settings (F)">◎ <span class="stb-lbl-md">Focus</span></button>
+    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" aria-label="Focus mode" aria-keyshortcuts="F" title="Focus mode and reading settings (F)"><span aria-hidden="true">◎</span> <span class="stb-lbl-md">Focus</span></button>
     <button type="button" id="topThemeBtn" class="stb-btn stb-icon-btn" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button>
   </div>
 </div>
@@ -53,7 +63,7 @@
   <div id="navLines"></div>
 </nav>
 <div id="leftRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Study Map sidebar" aria-controls="rail" tabindex="0" title="Drag to resize Study Map · Double-click to reset"></div>
-<main class="main" id="main">
+<main class="main" id="main" tabindex="-1">
 <div class="col">
 <div class="box tip" id="quickBanner" data-group="exam" hidden><div class="lbl" data-ico="⚡">Quick review mode is on</div><p>Each stop shows only its big idea, exam traps, the additions to your notes and its Remember summaries, followed by the full cheat sheet. About 20 minutes end to end. Turn it off in the sidebar to get the full notes, labs and drills back.</p></div>
 <div id="activeStopStage">
@@ -246,14 +256,14 @@
   <div id="workbenchBody" class="wb-body"></div>
 </aside>
 </div>
-<script src="../assets/runtime-1.js"></script>
-<script src="../assets/runtime-2.js"></script>
-<script src="../assets/runtime-3.js"></script>
-<script src="../assets/runtime-4.js"></script>
-<script src="../assets/runtime-5.js"></script>
-<script src="../assets/runtime-6.js"></script>
-<script src="../assets/runtime-7.js"></script>
-<script src="../assets/runtime-8.js"></script>
+<script defer src="../assets/runtime-1.js"></script>
+<script defer src="../assets/runtime-2.js"></script>
+<script defer src="../assets/runtime-3.js"></script>
+<script defer src="../assets/runtime-4.js"></script>
+<script defer src="../assets/runtime-5.js"></script>
+<script defer src="../assets/runtime-6.js"></script>
+<script defer src="../assets/runtime-7.js"></script>
+<script defer src="../assets/runtime-8.js"></script>
 <dialog id="cmdPaletteDialog" closedby="any" class="ada-dialog" aria-labelledby="cmdDlgTitle">
   <div class="ada-dlg-head">
     <strong id="cmdDlgTitle">Jump to Stop, Algorithm, or Ladder Problem</strong>
@@ -290,28 +300,9 @@
 
 <button type="button" id="backToTopBtn" class="stb-btn back-to-top-btn" hidden aria-label="Scroll back to top" title="Scroll back to top">↑ Top</button>
 <script async src="../assets/search-text.js"></script>
-<script src="../assets/store.js"></script>
-<script src="../assets/site_shell.js"></script>
-<script src="../assets/focus_mode.js"></script>
-<script>
-(function(){
-  var ctx = "stop";
-  var activeId = "b4";
-  var navLinks = document.querySelectorAll('#navLines a[href^="#"]');
-  Array.prototype.forEach.call(navLinks, function(a){
-    var raw = a.getAttribute('href');
-    if (window.ADASiteShell && window.ADASiteShell.resolveInternalHref) {
-      a.setAttribute('href', window.ADASiteShell.resolveInternalHref(raw, ctx));
-    }
-    if (raw === '#' + activeId) {
-      a.classList.add('active');
-    } else {
-      a.classList.remove('active');
-    }
-  });
-  // Hub card + saved Study map scroll, before the first paint so the map does not jump.
-  if (window.ADASiteShell && window.ADASiteShell.prepareStudyMapRail) window.ADASiteShell.prepareStudyMapRail();
-})();
-</script>
+<script defer src="../assets/route_init.js"></script>
+<script defer src="../assets/store.js"></script>
+<script defer src="../assets/site_shell.js"></script>
+<script defer src="../assets/focus_mode.js"></script>
 </body>
 </html>

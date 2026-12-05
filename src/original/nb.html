@@ -6996,13 +6996,18 @@ function paintDeck(){
   }
   const by = {};
   ids.forEach(id => { const t = itemInfo(id).topic; by[t] = (by[t] || 0) + 1; });
-  box.innerHTML = `<p><b>${ids.length} item${ids.length === 1 ? "" : "s"} to review.</b> By topic: ${Object.entries(by).sort((x, y) => y[1] - x[1]).map(([t, n]) => `${esc(t)} (${n})`).join(", ")}.</p>`;
+  const part = ADA_SRS.partition(deck, Date.now(), itemInfo);
+  const dueN = part.due.length;
+  const nextTxt = !dueN && part.nextDue ? ` Next review: ${new Date(part.nextDue).toLocaleDateString(undefined, {weekday: "short", day: "numeric", month: "short"})}.` : "";
+  $("#deckGo").textContent = dueN ? `Practise due (${dueN})` : "Practise anyway (nothing due)";
+  box.innerHTML = `<p><b>${dueN} due today, ${ids.length - dueN} scheduled for later.</b>${nextTxt} Answer right and an item returns after 1, 2, 4 and 8 days, then leaves the deck; a miss brings it back today. By topic: ${Object.entries(by).sort((x, y) => y[1] - x[1]).map(([t, n]) => `${esc(t)} (${n})`).join(", ")}.</p>`;
   $("#deckGo").disabled = false;
 }
 function track(id, ok){
   if(!id) return;
-  if(ok) delete deck[id];
-  else deck[id] = {n: ((deck[id] && deck[id].n) || 0) + 1, at: Date.now()};
+  const now = Date.now();
+  if(ok){ const nx = ADA_SRS.correct(deck[id], now); if(nx) deck[id] = nx; else delete deck[id]; }
+  else deck[id] = ADA_SRS.miss(deck[id], now);
   store.set("ada-deck", deck); paintDeck();
 }
 
@@ -7220,12 +7225,13 @@ $("#mockStart").addEventListener("click", () => {
 
 /* ---------------- deck practice ---------------- */
 $("#deckGo").addEventListener("click", () => {
-  const ids = Object.keys(deck).filter(itemInfo).sort(() => Math.random() - .5);
+  const dueIds = ADA_SRS.partition(deck, Date.now(), itemInfo).due;
+  const ids = (dueIds.length ? dueIds : Object.keys(deck).filter(itemInfo)).sort(() => Math.random() - .5);
   const box = $("#deckBox"); box.innerHTML = "";
   if(!ids.length) return;
   let left = ids.length;
   const status = document.createElement("p"); status.className = "qscore"; status.setAttribute("aria-live", "polite");
-  const upd = () => status.textContent = left ? `${left} of ${ids.length} left to clear this round. Items you get right are removed from the deck.` : `Round complete: every item cleared.`;
+  const upd = () => status.textContent = left ? `${left} of ${ids.length} left to clear this round. Items you get right are rescheduled; a miss brings them back today.` : `Round complete: every item cleared.`;
   box.appendChild(status);
   ids.forEach(id => {
     const [kind, a, b] = id.split(":");

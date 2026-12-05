@@ -1326,9 +1326,9 @@
     "src": "LC",
     "topic": "arr",
     "pat": "binary search on the answer",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
+    "lc": 1766,
+    "est": null,
+    "eff": 1366,
     "tier": 1
   },
   {
@@ -1338,9 +1338,9 @@
     "src": "LC",
     "topic": "arr",
     "pat": "binary search on the answer",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
+    "lc": 1725,
+    "est": null,
+    "eff": 1325,
     "tier": 1
   },
   {
@@ -1387,9 +1387,9 @@
     "topic": "arr",
     "pat": "Kadane",
     "lc": null,
-    "est": 900,
-    "eff": 900,
-    "tier": 0
+    "est": 1300,
+    "eff": 1300,
+    "tier": 1
   },
   {
     "k": "cses:1640",
@@ -1628,9 +1628,9 @@
     "topic": "sort",
     "pat": "bucket or radix sort",
     "lc": null,
-    "est": 1750,
-    "eff": 1750,
-    "tier": 3
+    "est": 1500,
+    "eff": 1500,
+    "tier": 2
   },
   {
     "k": "969",
@@ -1639,10 +1639,10 @@
     "src": "LC",
     "topic": "sort",
     "pat": "place the maximum, flip",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
-    "tier": 1
+    "lc": 1591,
+    "est": null,
+    "eff": 1191,
+    "tier": 0
   },
   {
     "k": "cses:1621",
@@ -1782,10 +1782,10 @@
     "src": "LC",
     "topic": "bst",
     "pat": "running upper bound",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
-    "tier": 1
+    "lc": 1563,
+    "est": null,
+    "eff": 1163,
+    "tier": 0
   },
   {
     "k": "669",
@@ -1806,10 +1806,10 @@
     "src": "LC",
     "topic": "bst",
     "pat": "inorder, rebuild (your Contest 1 Q6)",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
-    "tier": 1
+    "lc": 1541,
+    "est": null,
+    "eff": 1141,
+    "tier": 0
   },
   {
     "k": "530",
@@ -1914,9 +1914,9 @@
     "src": "LC",
     "topic": "heap",
     "pat": "max-heap",
-    "lc": null,
-    "est": 900,
-    "eff": 900,
+    "lc": 1173,
+    "est": null,
+    "eff": 773,
     "tier": 0
   },
   {
@@ -1926,9 +1926,9 @@
     "src": "LC",
     "topic": "heap",
     "pat": "rooms: heap of end times",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
+    "lc": 1713,
+    "est": null,
+    "eff": 1313,
     "tier": 1
   },
   {
@@ -1950,9 +1950,9 @@
     "src": "LC",
     "topic": "heap",
     "pat": "always place the most frequent",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
+    "lc": 1681,
+    "est": null,
+    "eff": 1281,
     "tier": 1
   },
   {
@@ -2022,10 +2022,10 @@
     "src": "LC",
     "topic": "heap",
     "pat": "greedy by marginal gain",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
-    "tier": 1
+    "lc": 1818,
+    "est": null,
+    "eff": 1418,
+    "tier": 2
   },
   {
     "k": "cses:1091",
@@ -2141,9 +2141,9 @@
     "src": "LC",
     "topic": "mono",
     "pat": "previous greater",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
+    "lc": 1709,
+    "est": null,
+    "eff": 1309,
     "tier": 1
   },
   {
@@ -2153,9 +2153,9 @@
     "src": "LC",
     "topic": "mono",
     "pat": "contribution counting",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
+    "lc": 1976,
+    "est": null,
+    "eff": 1576,
     "tier": 2
   },
   {
@@ -2201,10 +2201,10 @@
     "src": "LC",
     "topic": "mono",
     "pat": "prefix sums + deque",
-    "lc": null,
-    "est": 1750,
-    "eff": 1750,
-    "tier": 3
+    "lc": 2307,
+    "est": null,
+    "eff": 1907,
+    "tier": 4
   },
   {
     "k": "2104",
@@ -2213,10 +2213,10 @@
     "src": "LC",
     "topic": "mono",
     "pat": "contribution counting",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
-    "tier": 2
+    "lc": 1504,
+    "est": null,
+    "eff": 1104,
+    "tier": 0
   },
   {
     "k": "456",
@@ -2237,9 +2237,9 @@
     "src": "LC",
     "topic": "mono",
     "pat": "boundaries + prefix sums",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
+    "lc": 2051,
+    "est": null,
+    "eff": 1651,
     "tier": 2
   },
   {
@@ -2502,10 +2502,10 @@
     "src": "LC",
     "topic": "bt",
     "pat": "set of used pieces",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
-    "tier": 2
+    "lc": 1740,
+    "est": null,
+    "eff": 1340,
+    "tier": 1
   },
   {
     "k": "1239",
@@ -2514,10 +2514,10 @@
     "src": "LC",
     "topic": "bt",
     "pat": "bitmasks",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
-    "tier": 2
+    "lc": 1720,
+    "est": null,
+    "eff": 1320,
+    "tier": 1
   },
   {
     "k": "140",
@@ -2625,7 +2625,7 @@
   },
   {
     "k": "cses:1625",
-    "t": "CSES Grid Paths",
+    "t": "CSES Grid Path Description",
     "u": "https://cses.fi/problemset/task/1625",
     "src": "CSES",
     "topic": "bt",
@@ -3066,10 +3066,10 @@
     "src": "LC",
     "topic": "g2",
     "pat": "Dijkstra on products",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
-    "tier": 1
+    "lc": 1846,
+    "est": null,
+    "eff": 1446,
+    "tier": 2
   },
   {
     "k": "787",
@@ -3078,10 +3078,10 @@
     "src": "LC",
     "topic": "g2",
     "pat": "Bellman–Ford rounds",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
-    "tier": 2
+    "lc": 1786,
+    "est": null,
+    "eff": 1386,
+    "tier": 1
   },
   {
     "k": "1334",
@@ -3090,9 +3090,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "Floyd–Warshall",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
+    "lc": 1855,
+    "est": null,
+    "eff": 1455,
     "tier": 2
   },
   {
@@ -3126,9 +3126,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "reverse graph + Kahn",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
+    "lc": 1962,
+    "est": null,
+    "eff": 1562,
     "tier": 2
   },
   {
@@ -3138,9 +3138,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "MST",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
+    "lc": 1858,
+    "est": null,
+    "eff": 1458,
     "tier": 2
   },
   {
@@ -3174,9 +3174,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "DSU + sort",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
+    "lc": 1855,
+    "est": null,
+    "eff": 1455,
     "tier": 2
   },
   {
@@ -3210,9 +3210,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "Dijkstra counting paths",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
+    "lc": 2095,
+    "est": null,
+    "eff": 1695,
     "tier": 2
   },
   {
@@ -3222,9 +3222,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "0-1 BFS",
-    "lc": null,
-    "est": 1750,
-    "eff": 1750,
+    "lc": 2138,
+    "est": null,
+    "eff": 1738,
     "tier": 3
   },
   {
@@ -3234,10 +3234,10 @@
     "src": "LC",
     "topic": "g2",
     "pat": "0-1 BFS",
-    "lc": null,
-    "est": 1750,
-    "eff": 1750,
-    "tier": 3
+    "lc": 2069,
+    "est": null,
+    "eff": 1669,
+    "tier": 2
   },
   {
     "k": "2092",
@@ -3246,10 +3246,10 @@
     "src": "LC",
     "topic": "g2",
     "pat": "DSU by time",
-    "lc": null,
-    "est": 1750,
-    "eff": 1750,
-    "tier": 3
+    "lc": 2004,
+    "est": null,
+    "eff": 1604,
+    "tier": 2
   },
   {
     "k": "cses:1671",
@@ -3668,7 +3668,7 @@
   },
   {
     "k": "cses:1638",
-    "t": "CSES Grid Paths",
+    "t": "CSES Grid Paths I",
     "u": "https://cses.fi/problemset/task/1638",
     "src": "CSES",
     "topic": "dp",
@@ -3926,9 +3926,9 @@
     "src": "LC",
     "topic": "greedy",
     "pat": "give back the biggest bill",
-    "lc": null,
-    "est": 900,
-    "eff": 900,
+    "lc": 1286,
+    "est": null,
+    "eff": 886,
     "tier": 0
   },
   {
@@ -4145,10 +4145,10 @@
     "src": "LC",
     "topic": "g2",
     "pat": "Kahn + colour counts",
-    "lc": null,
-    "est": 1750,
-    "eff": 1750,
-    "tier": 3
+    "lc": 2313,
+    "est": null,
+    "eff": 1913,
+    "tier": 4
   },
   {
     "k": "778",
@@ -4157,9 +4157,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "Dijkstra on the maximum, or binary search + BFS",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
+    "lc": 2097,
+    "est": null,
+    "eff": 1697,
     "tier": 2
   },
   {
@@ -4169,10 +4169,10 @@
     "src": "LC",
     "topic": "g2",
     "pat": "Kruskal",
-    "lc": null,
-    "est": 1500,
-    "eff": 1500,
-    "tier": 2
+    "lc": 1753,
+    "est": null,
+    "eff": 1353,
+    "tier": 1
   },
   {
     "k": "1489",
@@ -4181,10 +4181,10 @@
     "src": "LC",
     "topic": "g2",
     "pat": "MST: ban or force each edge",
-    "lc": null,
-    "est": 1750,
-    "eff": 1750,
-    "tier": 3
+    "lc": 2572,
+    "est": null,
+    "eff": 2172,
+    "tier": 4
   },
   {
     "k": "1791",
@@ -4193,9 +4193,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "degrees",
-    "lc": null,
-    "est": 900,
-    "eff": 900,
+    "lc": 1287,
+    "est": null,
+    "eff": 887,
     "tier": 0
   },
   {
@@ -4217,9 +4217,9 @@
     "src": "LC",
     "topic": "g2",
     "pat": "in-degree and out-degree",
-    "lc": null,
-    "est": 900,
-    "eff": 900,
+    "lc": 1202,
+    "est": null,
+    "eff": 802,
     "tier": 0
   },
   {
@@ -4229,10 +4229,10 @@
     "src": "LC",
     "topic": "greedy",
     "pat": "last occurrence",
-    "lc": null,
-    "est": 1300,
-    "eff": 1300,
-    "tier": 1
+    "lc": 1443,
+    "est": null,
+    "eff": 1043,
+    "tier": 0
   },
   {
     "k": "97",

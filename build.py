@@ -12,6 +12,13 @@ T = {}
 for f in ('templates_a.html', 'templates_b.html', 'templates_c.html', 'templates_d.html'):
     T.update(tpl(P('src', 'templates', f)))
 
+def replace_once(text, old, new, name):
+    """str.replace that must match exactly once: a patch whose target text changed fails the build, naming the patch."""
+    n = text.count(old)
+    if n != 1:
+        raise SystemExit('patch "%s": expected exactly 1 match, found %d for %r (the target text in the sources changed)' % (name, n, old[:80]))
+    return text.replace(old, new)
+
 def fill(html):
     def rep(m):
         name = m.group(1)
@@ -78,15 +85,23 @@ inject('s10', T['ch10_head'] + '\n' + c3 + '\n' + T['ch10_knap'] + '\n' + T['ch1
 H = fill(H)
 
 # ---------- internal links from the dissolved lines
+# The old rewrite of href="#c1".."#c5" / "#e0".."#e4" (to LINK below) matched nothing on every build (the
+# sections that carried those links are gone), so it was removed. A new link to a dissolved id would be a
+# dead link, so it is an error: point it at the stop that now holds the material.
 LINK = {'c1': 'ch14', 'c2': 'ch8', 'c3': 'ch10', 'c4': 'ch11', 'c5': 'ladder', 'e0': 'ch8', 'e1': 'ch14', 'e2': 'ch10', 'e3': 'ch12', 'e4': 'ladder'}
-H = re.sub(r'href="#(c[1-5]|e[0-4])"', lambda m: 'href="#%s"' % LINK[m.group(1)], H)
-H = H.replace('<a href="#ch9">stop 9</a></td></tr>\n<tr><td>Signal Propagation', '<a href="#ch10">stop 10</a></td></tr>\n<tr><td>Signal Propagation')
+_dead = sorted(set(re.findall(r'href="#(c[1-5]|e[0-4])"', H)))
+if _dead:
+    raise SystemExit('dead links to dissolved stops: %s; use %s instead' % (_dead, {k: LINK[k] for k in _dead}))
+H = replace_once(H, '<a href="#ch9">stop 9</a></td></tr>\n<tr><td>Signal Propagation', '<a href="#ch10">stop 10</a></td></tr>\n<tr><td>Signal Propagation', 'signal-propagation-link')
 
 # ---------- intro, title, plan
-H = H.replace('<h1>Algorithms from zero: 22 stops to exam day</h1>', '<h1>Algorithms from zero: 29 stops, then the Ladder</h1>')
-old_p = re.search(r'<p><b>Coding contest coming up\?</b>.*?</p>', H, re.S).group(0)
+H = replace_once(H, '<h1>Algorithms from zero: 22 stops to exam day</h1>', '<h1>Algorithms from zero: 29 stops, then the Ladder</h1>', 'intro-h1')
+H = replace_once(H, '<title>ADA exam notes: complexity, sorting, trees, graphs, DP</title>', '<title>GOD OF ADA (single-page classic): complexity, sorting, trees, graphs, DP</title>', 'classic-title')
+_m = re.search(r'<p><b>Coding contest coming up\?</b>.*?</p>', H, re.S)
+if not _m: raise SystemExit('patch "intro-contest-paragraph": the "Coding contest coming up?" paragraph is gone from nb.html')
+old_p = _m.group(0)
 H = H.replace(old_p, '<p><b>Coding contests and the end-sem?</b> Every topic ends with a <i>Patterns for contests</i> section: the words that give a problem away, tested Python templates, and the twists, with the problems from your own contests marked. Stops 11–17 add greedy, Graphs II, monotonic stacks, the contest toolkit, tools combined, contest readiness and an appendix beyond the outline. <b>The Ladder</b> (last stop before Exam prep) holds the practice problems for every topic, rated on both Codeforces and LeetCode scales.</p>')
-H = H.replace('<li><b>Session 5, 1½ h</b>', '<li><b>Session 5, 3 h</b> Stops 11 to 14: greedy, Graphs II, monotonic stacks and the toolkit, then your first Ladder problems at the Foundation tier</li>\n    <li><b>Session 6, 3 h</b> Stops 15 to 17: tools combined, contest readiness (type the template sheet from memory), then the three-hour mock contest</li>\n    <li><b>Session 7, 1½ h</b>', 1)
+H = replace_once(H, '<li><b>Session 5, 1½ h</b>', '<li><b>Session 5, 3 h</b> Stops 11 to 14: greedy, Graphs II, monotonic stacks and the toolkit, then your first Ladder problems at the Foundation tier</li>\n    <li><b>Session 6, 3 h</b> Stops 15 to 17: tools combined, contest readiness (type the template sheet from memory), then the three-hour mock contest</li>\n    <li><b>Session 7, 1½ h</b>', 'session-plan-5')
 box = '''</header>
 
 <section class="box tip" style="margin-top:28px">
@@ -136,7 +151,8 @@ css = '''
 i = H.index('</style>'); H = H[:i] + css + H[i + len('</style>'):]
 
 # ---------- JS
-H = re.sub(r'const GROUPS = \[.*?\];', 'const GROUPS = [["found","Foundations"],["trees","Sorting and trees"],["bt","Backtracking"],["graph","Graphs"],["dp","Dynamic programming and greedy"],["ladder","The Ladder"],["exam","Exam prep"]];', H, count=1, flags=re.S)
+H, _n = re.subn(r'const GROUPS = \[.*?\];', 'const GROUPS = [["found","Foundations"],["trees","Sorting and trees"],["bt","Backtracking"],["graph","Graphs"],["dp","Dynamic programming and greedy"],["ladder","The Ladder"],["exam","Exam prep"]];', H, count=1, flags=re.S)
+if _n != 1: raise SystemExit('patch "nav-groups": const GROUPS = [...] not found exactly once in nb.html (%d)' % _n)
 n_before = H.count('sec: k.startsWith("s") ? "ch" + k.slice(1) : k')
 H = H.replace('sec: k.startsWith("s") ? "ch" + k.slice(1) : k', 'sec: (window.SECMAP || {})[k] || (k.startsWith("s") ? "ch" + k.slice(1) : k)')
 assert n_before == 1, n_before
@@ -144,6 +160,7 @@ ew, lj = open(P('src', 'js', 'e_widgets.js'), encoding='utf-8').read(), open(P('
 sys.path.insert(0, P('src', 'data'))
 import exam_v4
 cx = open(P('src', 'js', 'c_extra.js'), encoding='utf-8').read().replace('__V4_DATA__', json.dumps(exam_v4.DATA, ensure_ascii=False))
+cx += '\n' + open(P('src', 'js', 'srs.js'), encoding='utf-8').read()
 assert '</script>' not in cx
 lm = open(P('src', 'js', 'lc_mocks.js'), encoding='utf-8').read()
 gw = open(P('src', 'js', 'g_widgets.js'), encoding='utf-8').read()

@@ -30,6 +30,14 @@ All must pass. Optional browser checks of the single-file page need Playwright (
 python3 tests/chk.py && python3 tests/chk4.py
 ```
 
+## Verify links and ratings (needs network)
+
+```bash
+python3 tools/check_links.py && python3 tools/verify_cf.py
+```
+
+Results of the last run: `docs/research/link-check-2026-12.md`.
+
 ## Preview locally
 
 ```bash

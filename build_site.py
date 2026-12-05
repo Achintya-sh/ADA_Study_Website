@@ -1,22 +1,53 @@
 #!/usr/bin/env python3
 """
-Builds the full-fledged multi-page ADA Exam Notebook v5 site into dist/:
+Builds the multi-page GOD OF ADA site (study atlas, Ladder, exam tools, CSES sandbox) into dist/:
 - Runs build.py first to assemble the canonical notebook HTML (saved at dist/v4-classic.html)
 - Extracts every stop into src/stops/<id>.html
 - Extracts structured JSON datasets into dist/data/{ladder,quizzes,drills}.json
 - Writes modular assets into dist/assets/{site.css,store.js,site_shell.js,focus_mode.js,runtime-N.js,search-text.js}
+  and copies everything in src/assets_static/ (route_init.js, icons; tools/make_icons.py regenerates the icons)
 - Generates multi-page routes:
     dist/hub.html & dist/index.html (Command Hub)
     dist/ladder.html
     dist/stops/<id>.html  (ch0..ch17, b0..b10)
     dist/exam/<id>.html   (mock, drills, bugs, order, mistakes, practice, cards, cheat)
+    dist/sandbox.html     (Monaco + Pyodide practice page for the CSES problems on the Ladder)
 - Generates PWA manifest (dist/manifest.json) and offline service worker (dist/sw.js)
+
+Every exact-string patch of the notebook HTML goes through replace_once()/sub_first(): a patch that no
+longer matches (because its target line in src/ changed) fails the build with the patch name instead of
+silently doing nothing.
 """
-import os, re, sys, json, shutil, subprocess
+import os, re, sys, json, shutil, subprocess, html as htmllib
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(ROOT, *a)
+
+SITE_NAME = 'GOD OF ADA'
+THEME_COLOR = '#1b6c80'   # the teal of the ADA badge
+GROUND_COLOR = '#0c0e12'  # the dark site ground
+
+
+class PatchError(RuntimeError):
+    """A build-time string patch matched nothing (or the wrong number of places)."""
+
+
+def replace_once(text, old, new, name, expected=1):
+    n = text.count(old)
+    if n != expected:
+        raise PatchError(f'patch "{name}": expected {expected} match(es), found {n} for {old[:90]!r}. '
+                         f'The target text in src/ changed; update the patch in build_site.py.')
+    return text.replace(old, new)
+
+
+def sub_first(pattern, repl, text, name, flags=0):
+    """Replace the first regex match; the pattern must match at least once or the build fails naming the patch."""
+    out, n = re.subn(pattern, repl, text, count=1, flags=flags)
+    if n != 1:
+        raise PatchError(f'patch "{name}": regex {pattern[:90]!r} matched nothing.')
+    return out
+
 
 STOP_ORDER = [
     ('ch0', '0', 'Prerequisites primer', 'found'),
@@ -152,14 +183,16 @@ def _record_runtime(bodies):
 def externalize_runtime_scripts(h, prefix):
     """Move the shared notebook runtime (plain inline <script> blocks after </main>) into
     assets/runtime-N.js so the browser downloads and caches it once instead of on every page.
-    Each block stays a separate classic script, so execution order and error isolation are unchanged."""
+    Each block stays a separate classic script, so execution order and error isolation are unchanged.
+    They are emitted with defer (document order is preserved, they run before DOMContentLoaded), so the
+    parser never waits for ~470 KB of JavaScript; render_route_page documents what that changes."""
     main_close = h.index('</main>')
     head, tail = h[:main_close], h[main_close:]
     bodies = []
 
     def repl(m):
         bodies.append(m.group(1))
-        return f'<script src="{prefix}assets/runtime-{len(bodies)}.js"></script>'
+        return f'<script defer src="{prefix}assets/runtime-{len(bodies)}.js"></script>'
 
     tail = RUNTIME_SCRIPT_RE.sub(repl, tail)
     return head + tail, bodies
@@ -198,7 +231,7 @@ fs.writeFileSync(path.join(outDir, 'drills.json'), JSON.stringify({
   parsons: PARSONS
 }, null, 2));
 """
-    patched_extractor = extractor.replace('const LAD = [], seen = new Set();', 'const LAD = [], seen = new Set(); window.LADDER2 = LAD;')
+    patched_extractor = replace_once(extractor, 'const LAD = [], seen = new Set();', 'const LAD = [], seen = new Set(); window.LADDER2 = LAD;', 'json-extractor-expose-ladder')
     res = subprocess.run(['node', '-e', patched_extractor, P('dist', 'data')], capture_output=True, text=True)
     if res.returncode != 0:
         raise RuntimeError('JSON extraction failed:\n' + res.stderr)
@@ -232,20 +265,20 @@ def build_top_bar_html(page_kind, active_num, active_title):
       <span class="stb-mark">ADA</span>
       <span class="stb-brand-text">GOD OF ADA</span>
     </a>
-    <span class="stb-breadcrumb">/ [{active_num}] {active_title}</span>
+    <span class="stb-breadcrumb">/ [{active_num}] {htmllib.escape(active_title, quote=False)}</span>
   </div>
-  <button type="button" id="cmdSearchBtn" class="stb-search-btn" aria-label="Search stops and problems">
+  <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
     <span>Search 29 stops, 380 problems &amp; templates…</span>
     <span class="stb-kbd">⌘K</span>
   </button>
   <div class="stb-actions">
-    <a class="stb-btn" href="{prefix}hub.html" title="Command Hub">🗺️ <span class="stb-lbl">Hub</span></a>
-    <a class="stb-btn" href="{prefix}ladder.html" title="380-Problem Ladder">🪜 <span class="stb-lbl">Ladder (380)</span></a>
-    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" title="Toggle Split Workbench (\\)">⧉ <span class="stb-lbl-md">Workbench Split</span></button>
+    <a class="stb-btn" href="{prefix}hub.html" title="Command Hub" aria-label="Command Hub"><span aria-hidden="true">🗺️</span> <span class="stb-lbl">Hub</span></a>
+    <a class="stb-btn" href="{prefix}ladder.html" title="380-Problem Ladder" aria-label="Ladder (380)"><span aria-hidden="true">🪜</span> <span class="stb-lbl">Ladder (380)</span></a>
+    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" aria-label="Workbench Split" aria-keyshortcuts="\\" title="Toggle Split Workbench (\\)"><span aria-hidden="true">⧉</span> <span class="stb-lbl-md">Workbench Split</span></button>
     <button type="button" id="rightRailToggleBtn" class="stb-btn stb-icon-btn" aria-expanded="true" title="Toggle Right Sidebar (])" aria-label="Toggle Right Sidebar">◨</button>
-    <button type="button" id="exportImportBtn" class="stb-btn" title="Export or Import Progress JSON">⇅ <span class="stb-lbl-md">Backup / Sync</span></button>
+    <button type="button" id="exportImportBtn" class="stb-btn" aria-label="Backup / Sync" title="Export or Import Progress JSON (Backup / Sync)"><span aria-hidden="true">⇅</span> <span class="stb-lbl-md">Backup / Sync</span></button>
     <span id="fmStreak" class="fm-streak" hidden aria-live="polite"></span>
-    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" title="Focus mode and reading settings (F)">◎ <span class="stb-lbl-md">Focus</span></button>
+    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" aria-label="Focus mode" aria-keyshortcuts="F" title="Focus mode and reading settings (F)"><span aria-hidden="true">◎</span> <span class="stb-lbl-md">Focus</span></button>
     <button type="button" id="topThemeBtn" class="stb-btn stb-icon-btn" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button>
   </div>
 </div>'''
@@ -377,8 +410,9 @@ def build_command_hub_html():
     return f'''<section id="commandHubView">
   <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
     <div>
-      <h1 style="font-size:24px;font-weight:600;margin:0;">ADA Study Command Center</h1>
-      <p style="margin:4px 0 0;font-size:14px;color:var(--fs-muted);">29 course stops, 147+ brute-force-verified Python templates, 380 rated Ladder problems, and 8 interactive exam tools.</p>
+      <div class="hub-eyebrow" style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fs-muted);">Study command center</div>
+      <h1 style="font-size:24px;font-weight:600;margin:2px 0 0;">GOD OF ADA</h1>
+      <p style="margin:4px 0 0;font-size:14px;color:var(--fs-muted);">Analysis and Design of Algorithms: 29 course stops, 147+ brute-force-verified Python templates, 380 rated Ladder problems, and 8 interactive exam tools.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       <a class="stb-btn" id="hubResumeBtn" href="stops/ch12.html">Resume Stop 12: Graphs II →</a>
@@ -410,6 +444,11 @@ def build_command_hub_html():
     </div>
   </div>
 
+  <section id="hubToday" class="hub-panel hub-today" aria-labelledby="hubTodayH">
+    <h3 id="hubTodayH">Today's 10 minutes</h3>
+    <div id="hubTodayBody" aria-live="polite"></div>
+  </section>
+
   <div class="hub-grid">
     <div class="hub-panel">
       <h3>Interactive Course Transit Lines (Click any stop to open its dedicated page)</h3>
@@ -439,45 +478,41 @@ def build_command_hub_html():
 </section>'''
 
 
-def patch_runtime_scripts(html):
-    """Patch base runtime scripts so multi-page routes preserve sidebar order, expose window.LADDER, and link EXTRA_QS."""
+# (name, old, new): applied to every route's notebook HTML by patch_runtime_scripts, exactly once each.
+RUNTIME_PATCHES = [
     # 1. Expose window.LADDER2 = LAD; window.LADDER = LAD; inside ladder.js IIFE
-    html = html.replace(
-        'const LAD = [], seen = new Set();',
-        'const LAD = [], seen = new Set(); window.LADDER2 = LAD; window.LADDER = LAD;',
-        1
-    )
+    ('expose-ladder',
+     'const LAD = [], seen = new Set();',
+     'const LAD = [], seen = new Set(); window.LADDER2 = LAD; window.LADDER = LAD;'),
     # 2. Refresh Ladder table & XP bars when ada-ladder-change fires (e.g. after JSON import)
-    html = html.replace(
-        "window.addEventListener('ada-ladder-change', () => { done = ls2Get(KEY, {}); });",
-        "window.addEventListener('ada-ladder-change', () => { done = ls2Get(KEY, {}); paintHead(); paintTable(); });",
-        1
-    )
+    ('ladder-change-repaint',
+     "window.addEventListener('ada-ladder-change', () => { done = ls2Get(KEY, {}); });",
+     "window.addEventListener('ada-ladder-change', () => { done = ls2Get(KEY, {}); paintHead(); paintTable(); });"),
     # 3. Sort sections by data-order so #navLines never scrambles when an active section is placed in #activeStopStage
-    html = html.replace(
-        'const sections = $$("section.topic");',
-        'const sections = $$("section.topic").sort((a, b) => (+a.dataset.order || 0) - (+b.dataset.order || 0));',
-        1
-    )
+    ('nav-sort-by-data-order',
+     'const sections = $$("section.topic");',
+     'const sections = $$("section.topic").sort((a, b) => (+a.dataset.order || 0) - (+b.dataset.order || 0));'),
     # 4. Only run #navLines IntersectionObserver on classic all-in-one view (not multi-page routes)
-    html = html.replace(
-        'sections.forEach(s => io.observe(s));',
-        'if (!document.getElementById("adaOffstagePool")) sections.forEach(s => io.observe(s));',
-        1
-    )
+    ('nav-observer-classic-only',
+     'sections.forEach(s => io.observe(s));',
+     'if (!document.getElementById("adaOffstagePool")) sections.forEach(s => io.observe(s));'),
     # 5. Map EXTRA_QS topics to stop section IDs in #mockResult so every missed Mock Exam topic is clickable
-    html = html.replace(
-        'const extras = shuffle(EXTRA_QS.map((q, qi) => Object.assign({topic: q.t, sec: null, mid: `q:extra:${qi}`}, q))).slice(0, 6);',
-        'const EXTRA_SEC = {"Quick Sort":"ch3","Heaps":"ch5","Binary trees and BSTs":"ch4","DFS and BFS":"ch8","Backtracking":"ch6","Complexity":"ch2","Dynamic programming I":"ch9","Dynamic programming II":"ch10","Graphs II":"ch12","Greedy":"ch11","Monotonic stacks":"ch13","Contest toolkit":"ch14","Bridges":"ch15"};\n  const extras = shuffle(EXTRA_QS.map((q, qi) => Object.assign({topic: q.t, sec: EXTRA_SEC[q.t] || null, mid: `q:extra:${qi}`}, q))).slice(0, 6);',
-        1
-    )
+    ('mock-extra-qs-sections',
+     'const extras = shuffle(EXTRA_QS.map((q, qi) => Object.assign({topic: q.t, sec: null, mid: `q:extra:${qi}`}, q))).slice(0, 6);',
+     'const EXTRA_SEC = {"Quick Sort":"ch3","Heaps":"ch5","Binary trees and BSTs":"ch4","DFS and BFS":"ch8","Backtracking":"ch6","Complexity":"ch2","Dynamic programming I":"ch9","Dynamic programming II":"ch10","Graphs II":"ch12","Greedy":"ch11","Monotonic stacks":"ch13","Contest toolkit":"ch14","Bridges":"ch15"};\n  const extras = shuffle(EXTRA_QS.map((q, qi) => Object.assign({topic: q.t, sec: EXTRA_SEC[q.t] || null, mid: `q:extra:${qi}`}, q))).slice(0, 6);'),
     # 6. Offstage sections are empty skeletons, so the sidebar search also consults the
     #    shared full-text index (assets/search-text.js, loaded async) for stops not on this page
-    html = html.replace(
-        'const hit = !term || txt.includes(term);',
-        'const hit = !term || txt.includes(term) || ((window.ADA_SECTION_TEXT || {})[s.id] || "").includes(term);',
-        1
-    )
+    ('sidebar-search-fulltext',
+     'const hit = !term || txt.includes(term);',
+     'const hit = !term || txt.includes(term) || ((window.ADA_SECTION_TEXT || {})[s.id] || "").includes(term);'),
+]
+
+
+def patch_runtime_scripts(html):
+    """Patch base runtime scripts so multi-page routes preserve sidebar order, expose window.LADDER, and link EXTRA_QS.
+    Each patch must match exactly once; otherwise the build fails naming the patch (see RUNTIME_PATCHES)."""
+    for name, old, new in RUNTIME_PATCHES:
+        html = replace_once(html, old, new, name)
     return html
 
 
@@ -500,26 +535,118 @@ def build_search_text(sections_map):
     return 'window.ADA_SECTION_TEXT = ' + json.dumps(out, ensure_ascii=False) + ';\n'
 
 
-def render_route_page(base_html, sections_map, active_ids, page_kind, page_title, badge_num, is_hub=False):
-    """Assemble a standalone multi-page HTML document for a specific route."""
+SITE_DESCRIPTION = ('Analysis and Design of Algorithms: 29 interactive stops, 147+ brute-force-tested Python templates, '
+                    'a 380-problem Ladder and 8 exam tools.')
+
+
+def head_meta_html(prefix, title, description):
+    """Description, theme colour, Open Graph, icons and manifest link for <head> (every generated page)."""
+    t = htmllib.escape(title, quote=True)
+    d = htmllib.escape(description, quote=True)
+    return (f'<meta name="description" content="{d}">\n'
+            f'<meta name="theme-color" content="{THEME_COLOR}">\n'
+            f'<meta property="og:site_name" content="{SITE_NAME}">\n'
+            f'<meta property="og:type" content="website">\n'
+            f'<meta property="og:title" content="{t}">\n'
+            f'<meta property="og:description" content="{d}">\n'
+            f'<link rel="icon" href="{prefix}assets/icon.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="{prefix}assets/icon-192.png" type="image/png" sizes="192x192">\n'
+            f'<link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">\n'
+            f'<link rel="manifest" href="{prefix}manifest.json">')
+
+
+# Registers the service worker from the sandbox page too (it loads none of the shell scripts), so a first
+# visit that lands straight on sandbox.html still starts caching Monaco and Pyodide. Same rules as site_shell.js.
+SANDBOX_SW_SCRIPT = (
+    "<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && "
+    "location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')"
+    "{navigator.serviceWorker.register('sw.js').catch(function(){});}</script>"
+)
+
+
+def build_sandbox():
+    """dist/sandbox.html: Monaco + Pyodide practice page for every CSES problem on the Ladder.
+    The problem list is read from the S(...) calls in src/js/ladder.js and injected as JSON.
+    Fails the build if nothing parses, or if the parsed problems are not exactly the CSES rows of the
+    Ladder data (dist/data/ladder.json, written by extract_json_datasets, which runs first)."""
+    lad = open(P('src', 'js', 'ladder.js'), encoding='utf-8').read()
+    rows = re.findall(r"\bS\((\d+), '((?:[^'\\]|\\.)*)', '(\w+)', '((?:[^'\\]|\\.)*)', (\d+)\)", lad)
+    if not rows:
+        raise RuntimeError('build_sandbox: parsed zero CSES rows from src/js/ladder.js (the S(id, title, topic, pattern, est) format changed?)')
+    names = {'arr': 'Arrays and search', 'sort': 'Sorting', 'bst': 'BST', 'heap': 'Heaps', 'mono': 'Monotonic stack', 'bt': 'Backtracking', 'graph': 'Graphs', 'g2': 'Graphs II', 'dp': 'DP', 'greedy': 'Greedy'}
+    data = [{'id': int(i), 't': t.replace("\\'", "'"), 'topic': names.get(tp, tp), 'pat': pat.replace("\\'", "'"), 'est': int(e)} for i, t, tp, pat, e in rows]
+    ids = [d['id'] for d in data]
+    if len(set(ids)) != len(ids):
+        raise RuntimeError('build_sandbox: duplicate CSES ids parsed from ladder.js: %s' % sorted({i for i in ids if ids.count(i) > 1}))
+    ladder = json.load(open(P('dist', 'data', 'ladder.json'), encoding='utf-8'))
+    ladder_ids = [int(p['k'][5:]) for p in ladder if str(p.get('k', '')).startswith('cses:')]
+    if len(ids) != len(ladder_ids) or set(ids) != set(ladder_ids):
+        raise RuntimeError('build_sandbox: sandbox parsed %d CSES problems but the Ladder data has %d (only in sandbox: %s; only in Ladder: %s)' % (
+            len(ids), len(ladder_ids), sorted(set(ids) - set(ladder_ids)), sorted(set(ladder_ids) - set(ids))))
+    html = open(P('src', 'sandbox', 'sandbox.html'), encoding='utf-8').read()
+    html = replace_once(html, '/*__CSES__*/[]', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'), 'sandbox-problem-list')
+    sandbox_desc = f'Write and run Python for the {len(data)} CSES problems on the {SITE_NAME} Ladder, in your browser. Monaco editor and Pyodide; nothing is uploaded.'
+    html = replace_once(html, '</title>', '</title>\n' + head_meta_html('', 'CSES Sandbox — ' + SITE_NAME, sandbox_desc), 'sandbox-head-meta')
+    html = replace_once(html, '</head>', SANDBOX_SW_SCRIPT + '\n</head>', 'sandbox-sw-register')
+    open(P('dist', 'sandbox.html'), 'w', encoding='utf-8').write(html)
+    return len(data)
+
+
+def describe_section(sec_html, title):
+    """Meta description for a stop/exam page: its title plus the first paragraph of the section."""
+    body = re.sub(r'<script\b.*?</script>', '', sec_html, flags=re.S)
+    m = re.search(r'<p\b[^>]*>(.*?)</p>', body, re.S)
+    text = ''
+    if m:
+        t = _TextExtractor()
+        t.feed(m.group(1))
+        text = re.sub(r'\s+', ' ', ''.join(t.parts)).strip()
+    desc = f'{title}. {text}' if text else f'{title}. A stop of the {SITE_NAME} study atlas.'
+    if len(desc) > 158:
+        desc = desc[:157].rsplit(' ', 1)[0].rstrip(' ,;:.') + '…'
+    return desc
+
+
+# Skip-to-content link: invisible until it takes keyboard focus; #main gets tabindex="-1" so the jump also
+# moves keyboard focus. Its CSS is appended to assets/site.css by main() (routes carry no inline <style>).
+SKIP_LINK_HTML = '<a class="skip-link" href="#main">Skip to content</a>'
+SKIP_LINK_CSS = ('\n/* skip-to-content link (build_site.py) */\n'
+                 '.skip-link{position:absolute;left:8px;top:-60px;z-index:10000;padding:8px 14px;border-radius:6px;'
+                 f'background:{THEME_COLOR};color:#fff;font:600 14px/1.2 system-ui,sans-serif;text-decoration:none}}\n'
+                 '.skip-link:focus{top:8px;outline:2px solid #fff;outline-offset:2px}\n#main:focus{outline:none}\n')
+
+
+def render_route_page(base_html, sections_map, active_ids, page_kind, page_title, badge_num, is_hub=False, description=None):
+    """Assemble a standalone multi-page HTML document for a specific route.
+
+    Script loading: the shared runtime (runtime-1..8.js), route_init.js, store.js, site_shell.js and
+    focus_mode.js are all `defer` scripts, so they download while the page is parsed and run in document
+    order just before DOMContentLoaded. The two pre-paint bootstraps in <head> (theme and sidebar state,
+    Focus mode) stay synchronous so there is no flash of the wrong theme. What changes with defer: the
+    page can paint before the scripts have built the Study map, labs and quizzes (they appear a moment
+    later), and the old inline route script is gone; route_init.js does its two jobs at the right times.
+    """
     prefix = '../' if page_kind in ('stop', 'exam') else ''
+    description = description or SITE_DESCRIPTION
+    page_full_title = f'{page_title} — {SITE_NAME}'
 
     # 1. Inject <meta name="color-scheme" content="light dark">, pre-paint ada-theme2 + sidebar state bootstrap,
     #    the Focus mode / reading settings pre-paint (FOCUS_PREPAINT_SCRIPT), and site.css
     head_inject = f'''<meta name="color-scheme" content="light dark">
 <script>try{{var r=document.documentElement,t=JSON.parse(localStorage.getItem("ada-theme2"));if(!t)t=localStorage.getItem("color-scheme");if(t==="dark"||t==="light"){{r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}}var lc=localStorage.getItem("ada-left-collapsed");if(lc==="1")r.setAttribute("data-left-collapsed","1");var oc=localStorage.getItem("ada-ots-collapsed");if(oc==="1"||oc==="0")r.setAttribute("data-ots-collapsed",oc);var lw=parseInt(localStorage.getItem("ada-left-rail-w")||"",10);if(lw>=180&&lw<=420)r.style.setProperty("--user-left-rail-w",lw+"px");var ow=parseInt(localStorage.getItem("ada-ots-w")||"",10);if(ow>=200&&ow<=380)r.style.setProperty("--user-ots-w",ow+"px");var ww=localStorage.getItem("ada-wb-w");if(ww&&/^(\\d{{3,4}}px|\\d{{2}}vw)$/.test(ww))r.style.setProperty("--user-wb-w",ww);}}catch(_){{}}</script>
 {FOCUS_PREPAINT_SCRIPT}
-<link rel="manifest" href="{prefix}manifest.json">
+{head_meta_html(prefix, page_full_title, description)}
 <link rel="stylesheet" href="{prefix}assets/site.css">'''
 
-    h = re.sub(r'<title>.*?</title>',
-               lambda _: f'<title>{page_title} — GOD OF ADA</title>\n' + head_inject, base_html, count=1)
+    h = sub_first(r'<title>.*?</title>',
+                 lambda _: f'<title>{htmllib.escape(page_full_title, quote=False)}</title>\n' + head_inject, base_html,
+                 'route-title-and-head', flags=re.S)
     # Remove the redundant inline <style>...</style> block because dist/assets/site.css already contains base_css + redesign_css in the right cascade order
-    h = re.sub(r'<style>[\s\S]*?</style>\s*', '', h, count=1)
+    h = sub_first(r'<style>[\s\S]*?</style>\s*', '', h, 'route-drop-inline-style')
 
     # 2. Add body class and data-page-kind
     route_id = active_ids[0] if active_ids else 'hub'
-    h = h.replace('<body>', f'<body class="atlas-shell" data-page-kind="{page_kind}" data-active-route="{route_id}">', 1)
+    h = replace_once(h, '<body>', f'<body class="atlas-shell" data-page-kind="{page_kind}" data-active-route="{route_id}">', 'route-body-tag')
 
     # 3. Extract the header + intro boxes and the sections block inside <main class="main" id="main">
     main_tag = '<main class="main" id="main">'
@@ -532,9 +659,10 @@ def render_route_page(base_html, sections_map, active_ids, page_kind, page_title
     # Strip the opening <div class="col"> and extract the entire #quickBanner (which has a nested <div class="lbl">)
     raw_header = re.sub(r'^\s*<div class="col">\s*', '', raw_header, count=1)
     qb_match = re.search(r'(<div class="box tip" id="quickBanner"[^>]*>.*?</div>.*?</p></div>)\s*', raw_header, re.S)
-    quick_banner_html = qb_match.group(1) if qb_match else ''
-    if qb_match:
-        raw_header = raw_header[:qb_match.start()] + raw_header[qb_match.end():]
+    if not qb_match:
+        raise PatchError('patch "route-quick-banner": #quickBanner not found in the notebook header; the Quick review banner markup changed.')
+    quick_banner_html = qb_match.group(1)
+    raw_header = raw_header[:qb_match.start()] + raw_header[qb_match.end():]
 
     active_html_parts = []
     offstage_html_parts = []
@@ -570,10 +698,10 @@ def render_route_page(base_html, sections_map, active_ids, page_kind, page_title
     # 4. Inject Top Bar right after <body ...>, Left Resizer before <main>, and Right Rails right after </main>
     body_tag_end = h.index('>', h.index('<body')) + 1
     top_bar = build_top_bar_html(page_kind, badge_num, page_title)
-    h = h[:body_tag_end] + '\n' + top_bar + '\n' + h[body_tag_end:]
+    h = h[:body_tag_end] + '\n' + SKIP_LINK_HTML + '\n' + top_bar + '\n' + h[body_tag_end:]
 
     left_resizer = '<div id="leftRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Study Map sidebar" aria-controls="rail" tabindex="0" title="Drag to resize Study Map · Double-click to reset"></div>'
-    h = h.replace('<main class="main" id="main">', left_resizer + '\n<main class="main" id="main">', 1)
+    h = replace_once(h, '<main class="main" id="main">', left_resizer + '\n<main class="main" id="main" tabindex="-1">', 'route-left-resizer-and-main')
 
     main_close = h.index('</main>') + len('</main>')
     right_rails = build_right_rails_html(page_kind)
@@ -584,113 +712,163 @@ def render_route_page(base_html, sections_map, active_ids, page_kind, page_title
     h, runtime_bodies = externalize_runtime_scripts(h, prefix)
     _record_runtime(runtime_bodies)
 
-    nav_rewrite_js = f'''<script async src="{prefix}assets/search-text.js"></script>
-<script src="{prefix}assets/store.js"></script>
-<script src="{prefix}assets/site_shell.js"></script>
-<script src="{prefix}assets/focus_mode.js"></script>
-<script>
-(function(){{
-  var ctx = "{page_kind}";
-  var activeId = "{route_id}";
-  var navLinks = document.querySelectorAll('#navLines a[href^="#"]');
-  Array.prototype.forEach.call(navLinks, function(a){{
-    var raw = a.getAttribute('href');
-    if (window.ADASiteShell && window.ADASiteShell.resolveInternalHref) {{
-      a.setAttribute('href', window.ADASiteShell.resolveInternalHref(raw, ctx));
-    }}
-    if (raw === '#' + activeId) {{
-      a.classList.add('active');
-    }} else {{
-      a.classList.remove('active');
-    }}
-  }});
-  // Hub card + saved Study map scroll, before the first paint so the map does not jump.
-  if (window.ADASiteShell && window.ADASiteShell.prepareStudyMapRail) window.ADASiteShell.prepareStudyMapRail();
-}})();
-</script>'''
+    # Order matters: runtime-N.js (already in the page, deferred), then route_init.js (marks the active
+    # Study map link before the shell initialises), then store -> site_shell -> focus_mode.
+    scripts_js = f'''<script async src="{prefix}assets/search-text.js"></script>
+<script defer src="{prefix}assets/route_init.js"></script>
+<script defer src="{prefix}assets/store.js"></script>
+<script defer src="{prefix}assets/site_shell.js"></script>
+<script defer src="{prefix}assets/focus_mode.js"></script>'''
 
     dialogs = build_dialogs_html()
-    h = h.replace('</body>', dialogs + '\n' + nav_rewrite_js + '\n</body>', 1)
+    h = replace_once(h, '</body>', dialogs + '\n' + scripts_js + '\n</body>', 'route-dialogs-and-scripts')
     return h
 
 
-def write_pwa_files():
-    manifest = {
-        "name": "GOD OF ADA — Interactive Algorithms & Exam Prep Atlas",
-        "short_name": "GOD OF ADA",
-        "start_url": "./hub.html",
-        "display": "standalone",
-        "background_color": "#0c0e12",
-        "theme_color": "#1b6c80",
-        "description": "29 interactive stops, 147+ brute-force-tested Python templates, 380 rated Ladder problems, and 8 exam tools."
-    }
-    open(P('dist', 'manifest.json'), 'w', encoding='utf-8').write(json.dumps(manifest, indent=2))
+STATIC_DIR = P('src', 'assets_static')
+# Files that must exist in src/assets_static/ (icons come from tools/make_icons.py, route_init.js is the route script).
+REQUIRED_STATIC = ['route_init.js', 'icon.svg', 'icon-192.png', 'icon-512.png',
+                   'icon-maskable-192.png', 'icon-maskable-512.png', 'apple-touch-icon.png']
 
-    stop_routes = [f"'./stops/{sid}.html'" for sid, _, _, _ in STOP_ORDER]
-    exam_routes = [f"'./exam/{eid}.html'" for eid, _, _, _ in EXAM_ORDER]
-    runtime_assets = [f"'./assets/runtime-{i}.js'" for i in range(1, len(_RUNTIME) + 1)]
-    extra_assets = ',\n  '.join(runtime_assets + stop_routes + exam_routes)
 
-    # Routes are small now (shared runtime lives in assets/runtime-N.js), so precaching
-    # every page keeps the whole atlas usable offline for roughly 1-2 MB in total.
-    # dist/data/*.json are export artefacts, not read by any page, so they are not precached.
-    sw_code = f"""const CACHE_NAME = 'ada-atlas-v7';
+def copy_static_assets():
+    """Copy src/assets_static/* into dist/assets/ and return the file names."""
+    names = sorted(f for f in os.listdir(STATIC_DIR) if not f.startswith('.')) if os.path.isdir(STATIC_DIR) else []
+    missing = [f for f in REQUIRED_STATIC if f not in names]
+    if missing:
+        raise RuntimeError(f'src/assets_static is missing {missing}; run python3 tools/make_icons.py (icons) or restore route_init.js')
+    for f in names:
+        shutil.copyfile(os.path.join(STATIC_DIR, f), P('dist', 'assets', f))
+    return names
+
+
+SW_TEMPLATE = r"""const CACHE_NAME = '__CACHE_NAME__';
+// Runtime cache for the CSES sandbox's CDN files (Monaco, Pyodide). It has its own name and its own
+// lifetime: the activate step below removes old atlas caches but keeps this one, so the sandbox keeps
+// working offline across site updates. The CDN URLs are version-pinned, so their content never changes.
+const CDN_CACHE = '__CDN_CACHE__';
+const CDN_HOSTS = ['cdn.jsdelivr.net'];
 const CORE_ASSETS = [
-  './',
-  './index.html',
-  './hub.html',
-  './ladder.html',
-  './manifest.json',
-  './assets/site.css',
-  './assets/store.js',
-  './assets/site_shell.js',
-  './assets/focus_mode.js',
-  './assets/search-text.js',
-  {extra_assets}
+  __CORE_ASSETS__
 ];
 
-self.addEventListener('install', (event) => {{
+self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
   );
-}});
+});
 
-self.addEventListener('activate', (event) => {{
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== CDN_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
-}});
+});
 
-// Network first, so a fresh deploy shows up at once. But a click must never hang on a slow or
+// CDN files: cache first, then network. The request is repeated in CORS mode (jsDelivr sends
+// Access-Control-Allow-Origin: *) so the response is readable: only complete 200 answers are stored,
+// never a 206 partial or an opaque response whose status cannot be checked (and which browsers charge
+// a large padded size against the storage quota). If the CORS request fails, fall back to the original
+// request untouched and do not cache it.
+function cdnFirst(event, req) {
+  return caches.open(CDN_CACHE).then((cache) => cache.match(req.url).then((hit) => {
+    if (hit) return hit;
+    return fetch(req.url, { mode: 'cors', credentials: 'omit' }).then((res) => {
+      if (res && res.status === 200 && res.type !== 'opaque') {
+        event.waitUntil(cache.put(req.url, res.clone()).catch(() => {}));
+      }
+      return res;
+    }, () => fetch(req));
+  }));
+}
+
+// Everything else: network first, so a fresh deploy shows up at once. But a click must never hang on a slow or
 // flaky connection: if the network has not answered within NAV_TIMEOUT_MS and a cached copy
 // exists, serve that copy and let the network response refresh the cache in the background.
 const NAV_TIMEOUT_MS = 3500;
 
-self.addEventListener('fetch', (event) => {{
+self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-  const network = fetch(req).then((res) => {{
-    if (res && (res.ok || res.type === 'opaque')) {{
+  if (req.headers && req.headers.has('range')) return; // partial-content requests go straight to the network
+  if (req.cache === 'only-if-cached' && req.mode !== 'same-origin') return;
+  let url;
+  try { url = new URL(req.url); } catch (_) { return; }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (CDN_HOSTS.indexOf(url.hostname) !== -1) {
+    event.respondWith(cdnFirst(event, req));
+    return;
+  }
+  const network = fetch(req).then((res) => {
+    // status 200 only: never store a 206 partial or an error page as if it were the page
+    if (res && (res.status === 200 || res.type === 'opaque')) {
       const clone = res.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {{}});
-    }}
+      caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+    }
     return res;
-  }});
-  event.waitUntil(network.then(() => {{}}, () => {{}}));
-  event.respondWith(new Promise((resolve, reject) => {{
+  });
+  event.waitUntil(network.then(() => {}, () => {}));
+  event.respondWith(new Promise((resolve, reject) => {
     let done = false;
-    const finish = (res) => {{ if (!done && res) {{ done = true; resolve(res); }} }};
-    const timer = setTimeout(() => {{ caches.match(req).then(finish); }}, NAV_TIMEOUT_MS);
-    network.then((res) => {{ clearTimeout(timer); finish(res); }}, () => {{
+    const finish = (res) => { if (!done && res) { done = true; resolve(res); } };
+    const timer = setTimeout(() => { caches.match(req).then(finish); }, NAV_TIMEOUT_MS);
+    network.then((res) => { clearTimeout(timer); finish(res); }, () => {
       clearTimeout(timer);
       if (done) return;
       caches.match(req)
         .then((hit) => hit || (req.mode === 'navigate' ? caches.match('./hub.html') : undefined))
-        .then((hit) => {{ if (hit) finish(hit); else if (!done) {{ done = true; reject(new TypeError('offline and not cached')); }} }});
-    }});
-  }}));
-}});
+        .then((hit) => { if (hit) finish(hit); else if (!done) { done = true; reject(new TypeError('offline and not cached')); } });
+    });
+  }));
+});
 """
+
+
+def write_pwa_files(static_names):
+    manifest = {
+        "name": "GOD OF ADA — Interactive Algorithms & Exam Prep Atlas",
+        "short_name": SITE_NAME,
+        "description": "29 interactive stops, 147+ brute-force-tested Python templates, 380 rated Ladder problems, and 8 exam tools.",
+        "lang": "en",
+        "start_url": "./hub.html",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": GROUND_COLOR,
+        "theme_color": THEME_COLOR,
+        "categories": ["education"],
+        "icons": [
+            {"src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+            {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "assets/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+            {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+        "shortcuts": [
+            {"name": "The Ladder", "url": "./ladder.html"},
+            {"name": "CSES Sandbox", "url": "./sandbox.html"},
+            {"name": "Mock quiz exam", "url": "./exam/mock.html"},
+        ],
+    }
+    open(P('dist', 'manifest.json'), 'w', encoding='utf-8').write(json.dumps(manifest, indent=2, ensure_ascii=False))
+
+    stop_routes = [f"./stops/{sid}.html" for sid, _, _, _ in STOP_ORDER]
+    exam_routes = [f"./exam/{eid}.html" for eid, _, _, _ in EXAM_ORDER]
+    runtime_assets = [f"./assets/runtime-{i}.js" for i in range(1, len(_RUNTIME) + 1)]
+    static_assets = [f"./assets/{f}" for f in static_names]
+    core = ['./', './index.html', './hub.html', './ladder.html', './sandbox.html', './manifest.json',
+            './assets/site.css', './assets/store.js', './assets/site_shell.js', './assets/focus_mode.js',
+            './assets/search-text.js'] + static_assets + runtime_assets + stop_routes + exam_routes
+
+    # cache.addAll() rejects the whole install if one file 404s, so a missing file must fail the build instead.
+    missing = [a for a in core if a != './' and not os.path.isfile(P('dist', a[2:]))]
+    if missing:
+        raise RuntimeError(f'service worker precache lists files that are not in dist/: {missing}')
+
+    # Routes are small now (shared runtime lives in assets/runtime-N.js), so precaching
+    # every page keeps the whole atlas usable offline for roughly 1-2 MB in total.
+    # dist/data/*.json are export artefacts, not read by any page, so they are not precached.
+    # The CDN files of the sandbox are not precached (large, third-party); sw.js caches them at runtime.
+    sw_code = (SW_TEMPLATE.replace('__CACHE_NAME__', 'ada-atlas-v8').replace('__CDN_CACHE__', 'ada-cdn-v1')
+               .replace('__CORE_ASSETS__', ',\n  '.join(repr(a) for a in core)))
     open(P('dist', 'sw.js'), 'w', encoding='utf-8').write(sw_code)
 
 
@@ -714,10 +892,12 @@ def main():
     style_m = re.search(r'<style>(.*?)</style>', base_html, re.S)
     base_css = style_m.group(1) if style_m else ''
     redesign_css = open(P('src', 'css', 'site_redesign.css'), encoding='utf-8').read()
-    open(P('dist', 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n\n' + redesign_css)
+    open(P('dist', 'assets', 'site.css'), 'w', encoding='utf-8').write(base_css + '\n\n' + redesign_css + SKIP_LINK_CSS)
     shutil.copyfile(P('src', 'js', 'store.js'), P('dist', 'assets', 'store.js'))
     shutil.copyfile(P('src', 'js', 'site_shell.js'), P('dist', 'assets', 'site_shell.js'))
     shutil.copyfile(P('src', 'js', 'focus_mode.js'), P('dist', 'assets', 'focus_mode.js'))
+    static_names = copy_static_assets()
+    n_cses = build_sandbox()
 
     # 5. Save byte-identical v4 single file at dist/v4-classic.html
     shutil.copyfile(P('dist', 'index.html'), P('dist', 'v4-classic.html'))
@@ -726,19 +906,22 @@ def main():
     os.makedirs(P('dist', 'exam'), exist_ok=True)
 
     # 6. Render Command Hub to both dist/hub.html and dist/index.html so http://localhost:8080/ opens the Hub directly
-    hub_html = render_route_page(base_html, sections_map, [], 'root', 'Command Hub', 'HUB', is_hub=True)
+    hub_html = render_route_page(base_html, sections_map, [], 'root', 'Command Hub', 'HUB', is_hub=True, description=SITE_DESCRIPTION)
     open(P('dist', 'hub.html'), 'w', encoding='utf-8').write(hub_html)
     open(P('dist', 'index.html'), 'w', encoding='utf-8').write(hub_html)
 
-    ladder_html = render_route_page(base_html, sections_map, ['ladder'], 'root', 'The Ladder (380 Problems & Vault)', 'L')
+    ladder_html = render_route_page(base_html, sections_map, ['ladder'], 'root', 'The Ladder (380 Problems & Vault)', 'L',
+                                    description='The Ladder: 380 rated practice problems from Codeforces, LeetCode and CSES, with XP, ranks, a streak, timed three-problem mocks and the Vault.')
     open(P('dist', 'ladder.html'), 'w', encoding='utf-8').write(ladder_html)
 
     for sid, snum, stitle, _ in STOP_ORDER:
-        stop_page = render_route_page(base_html, sections_map, [sid], 'stop', stitle, f'Stop {snum}')
+        stop_page = render_route_page(base_html, sections_map, [sid], 'stop', stitle, f'Stop {snum}',
+                                      description=describe_section(sections_map[sid], f'Stop {snum}, {stitle}'))
         open(P('dist', 'stops', f'{sid}.html'), 'w', encoding='utf-8').write(stop_page)
 
     for eid, enum, etitle, _ in EXAM_ORDER:
-        exam_page = render_route_page(base_html, sections_map, [eid], 'exam', etitle, enum)
+        exam_page = render_route_page(base_html, sections_map, [eid], 'exam', etitle, enum,
+                                      description=describe_section(sections_map[eid], f'{etitle} (exam tool {enum})'))
         open(P('dist', 'exam', f'{eid}.html'), 'w', encoding='utf-8').write(exam_page)
 
     # 7. Write the shared runtime scripts collected while rendering routes
@@ -750,9 +933,9 @@ def main():
     open(P('dist', 'assets', 'search-text.js'), 'w', encoding='utf-8').write(build_search_text(sections_map))
 
     # 8. Write PWA manifest.json and sw.js
-    write_pwa_files()
+    write_pwa_files(static_names)
 
-    print(f'built multi-page site: 38 extracted stops in src/stops/, 29 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/data/*.json, dist/assets/*')
+    print(f'built multi-page site: 38 extracted stops in src/stops/, 29 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/sandbox.html ({n_cses} CSES problems), dist/data/*.json, dist/assets/*')
 
 
 if __name__ == '__main__':

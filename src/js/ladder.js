@@ -18,9 +18,9 @@
   /* ---- arrays, search, prefix sums, windows ---- */
   L(1, 'two-sum', 'arr', 'hash map', 'e'); L(167, 'two-sum-ii-input-array-is-sorted', 'arr', 'two pointers', 'm'); L(15, '3sum', 'arr', 'sort + two pointers', 'm');
   L(11, 'container-with-most-water', 'arr', 'two pointers', 'm'); L(560, 'subarray-sum-equals-k', 'arr', 'prefix sums + dictionary', 'm'); L(209, 'minimum-size-subarray-sum', 'arr', 'sliding window', 'm');
-  L(3, 'longest-substring-without-repeating-characters', 'arr', 'sliding window', 'm'); L(76, 'minimum-window-substring', 'arr', 'sliding window', 'h'); L(875, 'koko-eating-bananas', 'arr', 'binary search on the answer', 'm');
-  L(1011, 'capacity-to-ship-packages-within-d-days', 'arr', 'binary search on the answer', 'm'); L(410, 'split-array-largest-sum', 'arr', 'binary search on the answer', 'h'); L(33, 'search-in-rotated-sorted-array', 'arr', 'binary search', 'm');
-  L(238, 'product-of-array-except-self', 'arr', 'prefix and suffix products', 'm'); L(53, 'maximum-subarray', 'arr', 'Kadane', 'e');
+  L(3, 'longest-substring-without-repeating-characters', 'arr', 'sliding window', 'm'); L(76, 'minimum-window-substring', 'arr', 'sliding window', 'h'); L(875, 'koko-eating-bananas', 'arr', 'binary search on the answer', 'm', 1766);
+  L(1011, 'capacity-to-ship-packages-within-d-days', 'arr', 'binary search on the answer', 'm', 1725); L(410, 'split-array-largest-sum', 'arr', 'binary search on the answer', 'h'); L(33, 'search-in-rotated-sorted-array', 'arr', 'binary search', 'm');
+  L(238, 'product-of-array-except-self', 'arr', 'prefix and suffix products', 'm'); L(53, 'maximum-subarray', 'arr', 'Kadane', 'm');
   S(1640, 'Sum of Two Values', 'arr', 'hash map or two pointers', 1000); S(1643, 'Maximum Subarray Sum', 'arr', 'Kadane', 1000); S(1141, 'Playlist', 'arr', 'sliding window', 1200);
   S(1660, 'Subarray Sums I', 'arr', 'two pointers', 1100); S(1661, 'Subarray Sums II', 'arr', 'prefix sums + dictionary', 1300);
   C('1913C', 'Game with Multiset', 'arr', 'greedy / bitmasks / binary search', 1300);
@@ -34,32 +34,32 @@
   L(75, 'sort-colors', 'sort', 'Dutch national flag', 'm'); L(215, 'kth-largest-element-in-an-array', 'sort', 'quickselect or heap', 'm'); L(179, 'largest-number', 'sort', 'custom comparator', 'm');
   L(56, 'merge-intervals', 'sort', 'sort, then merge', 'm'); L(912, 'sort-an-array', 'sort', 'implement a sort', 'm'); L(148, 'sort-list', 'sort', 'merge sort on a linked list', 'm');
   L(493, 'reverse-pairs', 'sort', 'merge sort counting', 'h'); L(315, 'count-of-smaller-numbers-after-self', 'sort', 'merge sort or Fenwick', 'h'); L(324, 'wiggle-sort-ii', 'sort', 'quickselect + interleave', 'M');
-  L(164, 'maximum-gap', 'sort', 'bucket or radix sort', 'h'); L(969, 'pancake-sorting', 'sort', 'place the maximum, flip', 'm');
+  L(164, 'maximum-gap', 'sort', 'bucket or radix sort', 'M'); L(969, 'pancake-sorting', 'sort', 'place the maximum, flip', 'm', 1591);
   S(1621, 'Distinct Numbers', 'sort', 'sort + scan', 900); S(1074, 'Stick Lengths', 'sort', 'the median minimises', 1000);
   C('733D', 'Kostya the Sculptor', 'sort', 'sorting / hashing', 1600);
 
   /* ---- BST ---- */
   L(98, 'validate-binary-search-tree', 'bst', 'bounds, not just the parent', 'm'); L(230, 'kth-smallest-element-in-a-bst', 'bst', 'inorder, stop early', 'm'); L(235, 'lowest-common-ancestor-of-a-binary-search-tree', 'bst', 'the split point', 'm');
   L(108, 'convert-sorted-array-to-binary-search-tree', 'bst', 'middle element', 'e'); L(450, 'delete-node-in-a-bst', 'bst', 'three delete cases', 'm'); L(538, 'convert-bst-to-greater-tree', 'bst', 'reverse inorder', 'm');
-  L(99, 'recover-binary-search-tree', 'bst', 'inorder descents', 'M'); L(173, 'binary-search-tree-iterator', 'bst', 'controlled inorder', 'm'); L(1008, 'construct-binary-search-tree-from-preorder-traversal', 'bst', 'running upper bound', 'm');
-  L(669, 'trim-a-binary-search-tree', 'bst', 'prune by range', 'm'); L(1382, 'balance-a-binary-search-tree', 'bst', 'inorder, rebuild (your Contest 1 Q6)', 'm'); L(530, 'minimum-absolute-difference-in-bst', 'bst', 'neighbours in inorder', 'e');
+  L(99, 'recover-binary-search-tree', 'bst', 'inorder descents', 'M'); L(173, 'binary-search-tree-iterator', 'bst', 'controlled inorder', 'm'); L(1008, 'construct-binary-search-tree-from-preorder-traversal', 'bst', 'running upper bound', 'm', 1563);
+  L(669, 'trim-a-binary-search-tree', 'bst', 'prune by range', 'm'); L(1382, 'balance-a-binary-search-tree', 'bst', 'inorder, rebuild (your Contest 1 Q6)', 'm', 1541); L(530, 'minimum-absolute-difference-in-bst', 'bst', 'neighbours in inorder', 'e');
   L(653, 'two-sum-iv-input-is-a-bst', 'bst', 'inorder + two pointers', 'e'); L(701, 'insert-into-a-binary-search-tree', 'bst', 'walk down', 'm'); L(501, 'find-mode-in-binary-search-tree', 'bst', 'runs in inorder', 'e');
 
   /* ---- heaps ---- */
   L(703, 'kth-largest-element-in-a-stream', 'heap', 'size-k min-heap', 'e'); L(347, 'top-k-frequent-elements', 'heap', 'Counter + heap', 'm'); L(23, 'merge-k-sorted-lists', 'heap', 'k-way merge', 'h');
-  L(295, 'find-median-from-data-stream', 'heap', 'two heaps', 'h'); L(1046, 'last-stone-weight', 'heap', 'max-heap', 'e'); L(2406, 'divide-intervals-into-minimum-number-of-groups', 'heap', 'rooms: heap of end times', 'm');
-  L(621, 'task-scheduler', 'heap', 'greedy + heap', 'm'); L(767, 'reorganize-string', 'heap', 'always place the most frequent', 'm'); L(373, 'find-k-pairs-with-smallest-sums', 'heap', 'k-way merge', 'm');
+  L(295, 'find-median-from-data-stream', 'heap', 'two heaps', 'h'); L(1046, 'last-stone-weight', 'heap', 'max-heap', 'e', 1173); L(2406, 'divide-intervals-into-minimum-number-of-groups', 'heap', 'rooms: heap of end times', 'm', 1713);
+  L(621, 'task-scheduler', 'heap', 'greedy + heap', 'm'); L(767, 'reorganize-string', 'heap', 'always place the most frequent', 'm', 1681); L(373, 'find-k-pairs-with-smallest-sums', 'heap', 'k-way merge', 'm');
   L(378, 'kth-smallest-element-in-a-sorted-matrix', 'heap', 'k-way merge', 'm'); L(502, 'ipo', 'heap', 'sort by cost + max-heap', 'h'); L(407, 'trapping-rain-water-ii', 'heap', 'Dijkstra-like flood', 'h');
-  L(480, 'sliding-window-median', 'heap', 'two heaps + lazy deletion', 'h'); L(1792, 'maximum-average-pass-ratio', 'heap', 'greedy by marginal gain', 'm');
+  L(480, 'sliding-window-median', 'heap', 'two heaps + lazy deletion', 'h'); L(1792, 'maximum-average-pass-ratio', 'heap', 'greedy by marginal gain', 'm', 1818);
   S(1091, 'Concert Tickets', 'heap', 'sorted list + bisect', 1500); S(1076, 'Sliding Window Median', 'heap', 'two heaps + lazy deletion', 2000);
   C('1418D', 'Trash Problem', 'heap', 'sorted structure + gaps', 2100, 'The answer is the span of all points minus the largest gap between neighbours. Keep the gaps in an ordered multiset, or a heap with lazy deletion.');
 
   /* ---- monotonic stack ---- */
   L(739, 'daily-temperatures', 'mono', 'next greater', 'm'); L(496, 'next-greater-element-i', 'mono', 'next greater', 'e'); L(503, 'next-greater-element-ii', 'mono', 'circular next greater', 'm');
   L(84, 'largest-rectangle-in-histogram', 'mono', 'histogram stack', 'h'); L(85, 'maximal-rectangle', 'mono', 'histogram per row', 'h'); L(42, 'trapping-rain-water', 'mono', 'two pointers or stack', 'h');
-  L(901, 'online-stock-span', 'mono', 'previous greater', 'm'); L(907, 'sum-of-subarray-minimums', 'mono', 'contribution counting', 'M'); L(402, 'remove-k-digits', 'mono', 'pop while bigger', 'm');
-  L(316, 'remove-duplicate-letters', 'mono', 'lexicographic stack', 'M'); L(239, 'sliding-window-maximum', 'mono', 'monotonic deque', 'h'); L(862, 'shortest-subarray-with-sum-at-least-k', 'mono', 'prefix sums + deque', 'h');
-  L(2104, 'sum-of-subarray-ranges', 'mono', 'contribution counting', 'M'); L(456, '132-pattern', 'mono', 'stack from the right', 'M'); L(1856, 'maximum-subarray-min-product', 'mono', 'boundaries + prefix sums', 'M');
+  L(901, 'online-stock-span', 'mono', 'previous greater', 'm', 1709); L(907, 'sum-of-subarray-minimums', 'mono', 'contribution counting', 'M', 1976); L(402, 'remove-k-digits', 'mono', 'pop while bigger', 'm');
+  L(316, 'remove-duplicate-letters', 'mono', 'lexicographic stack', 'M'); L(239, 'sliding-window-maximum', 'mono', 'monotonic deque', 'h'); L(862, 'shortest-subarray-with-sum-at-least-k', 'mono', 'prefix sums + deque', 'h', 2307);
+  L(2104, 'sum-of-subarray-ranges', 'mono', 'contribution counting', 'M', 1504); L(456, '132-pattern', 'mono', 'stack from the right', 'M'); L(1856, 'maximum-subarray-min-product', 'mono', 'boundaries + prefix sums', 'M', 2051);
   S(1645, 'Nearest Smaller Values', 'mono', 'previous smaller', 1400); S(1142, 'Advertisement', 'mono', 'histogram stack', 1700);
   C('670E', 'Correct Bracket Sequence Editor', 'mono', 'linked list + bracket matching', 1700);
   O('vis', 'Visible Pairs', 'mono', 'monotonic stack with equal groups', 1800, 'stack of (height, count)');
@@ -70,10 +70,10 @@
   L(39, 'combination-sum', 'bt', 'reuse allowed, prune by remainder', 'm'); L(40, 'combination-sum-ii', 'bt', 'no reuse, skip duplicates', 'M'); L(51, 'n-queens', 'bt', 'column and diagonal sets', 'h');
   L(52, 'n-queens-ii', 'bt', 'count only', 'h'); L(79, 'word-search', 'bt', 'grid DFS with undo', 'm'); L(37, 'sudoku-solver', 'bt', 'most constrained cell first', 'h'); L(93, 'restore-ip-addresses', 'bt', 'cut points', 'm');
   L(17, 'letter-combinations-of-a-phone-number', 'bt', 'product of choices', 'm'); L(698, 'partition-to-k-equal-sum-subsets', 'bt', 'big items first, skip equal fills', 'M'); L(473, 'matchsticks-to-square', 'bt', 'k = 4 buckets', 'M');
-  L(1593, 'split-a-string-into-the-max-number-of-unique-substrings', 'bt', 'set of used pieces', 'M'); L(1239, 'maximum-length-of-a-concatenated-string-with-unique-characters', 'bt', 'bitmasks', 'M'); L(140, 'word-break-ii', 'bt', 'memoised backtracking', 'h');
+  L(1593, 'split-a-string-into-the-max-number-of-unique-substrings', 'bt', 'set of used pieces', 'M', 1740); L(1239, 'maximum-length-of-a-concatenated-string-with-unique-characters', 'bt', 'bitmasks', 'M', 1720); L(140, 'word-break-ii', 'bt', 'memoised backtracking', 'h');
   L(282, 'expression-add-operators', 'bt', 'carry the last term', 'h'); L(494, 'target-sum', 'bt', 'signs; or subset-sum DP', 'm'); L(77, 'combinations', 'bt', 'choose k', 'm'); L(216, 'combination-sum-iii', 'bt', 'fixed size and sum', 'm');
   S(1622, 'Creating Strings', 'bt', 'permutations of a multiset', 1200); S(1623, 'Apple Division', 'bt', 'every subset', 1300); S(1624, 'Chessboard and Queens', 'bt', 'N-Queens with blocked cells', 1400);
-  S(1628, 'Meet in the Middle', 'bt', 'two halves of 2^(n/2)', 1900); S(1625, 'Grid Paths', 'bt', 'pruned search', 2000);
+  S(1628, 'Meet in the Middle', 'bt', 'two halves of 2^(n/2)', 1900); S(1625, 'Grid Path Description', 'bt', 'pruned search', 2000);
   O('tre', 'Split the Treasure', 'bt', 'meet in the middle', 2000, 'two halves of 2^(n/2)');
 
   /* ---- graphs I ---- */
@@ -105,13 +105,13 @@
   O('fro', 'Frozen Middle', 'graph', 'which positions can never move?', 1700, 'find what is frozen');
 
   /* ---- graphs II ---- */
-  L(743, 'network-delay-time', 'g2', 'Dijkstra', 'm'); L(1514, 'path-with-maximum-probability', 'g2', 'Dijkstra on products', 'm'); L(787, 'cheapest-flights-within-k-stops', 'g2', 'Bellman–Ford rounds', 'M');
-  L(1631, 'path-with-minimum-effort', 'g2', 'Dijkstra on the maximum edge', 'M', 1948); L(1334, 'find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance', 'g2', 'Floyd–Warshall', 'M');
-  L(207, 'course-schedule', 'g2', 'cycle detection with Kahn', 'm'); L(210, 'course-schedule-ii', 'g2', 'Kahn', 'm'); L(802, 'find-eventual-safe-states', 'g2', 'reverse graph + Kahn', 'M');
-  L(1584, 'min-cost-to-connect-all-points', 'g2', 'MST', 'M'); L(684, 'redundant-connection', 'g2', 'DSU', 'm'); L(685, 'redundant-connection-ii', 'g2', 'DSU on a directed graph', 'h');
-  L(1202, 'smallest-string-with-swaps', 'g2', 'DSU + sort', 'M'); L(721, 'accounts-merge', 'g2', 'DSU', 'M'); L(399, 'evaluate-division', 'g2', 'weighted graph', 'M');
-  L(1976, 'number-of-ways-to-arrive-at-destination', 'g2', 'Dijkstra counting paths', 'M'); L(2290, 'minimum-obstacle-removal-to-reach-corner', 'g2', '0-1 BFS', 'h');
-  L(1368, 'minimum-cost-to-make-at-least-one-valid-path-in-a-grid', 'g2', '0-1 BFS', 'h'); L(2092, 'find-all-people-with-secret', 'g2', 'DSU by time', 'h');
+  L(743, 'network-delay-time', 'g2', 'Dijkstra', 'm'); L(1514, 'path-with-maximum-probability', 'g2', 'Dijkstra on products', 'm', 1846); L(787, 'cheapest-flights-within-k-stops', 'g2', 'Bellman–Ford rounds', 'M', 1786);
+  L(1631, 'path-with-minimum-effort', 'g2', 'Dijkstra on the maximum edge', 'M', 1948); L(1334, 'find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance', 'g2', 'Floyd–Warshall', 'M', 1855);
+  L(207, 'course-schedule', 'g2', 'cycle detection with Kahn', 'm'); L(210, 'course-schedule-ii', 'g2', 'Kahn', 'm'); L(802, 'find-eventual-safe-states', 'g2', 'reverse graph + Kahn', 'M', 1962);
+  L(1584, 'min-cost-to-connect-all-points', 'g2', 'MST', 'M', 1858); L(684, 'redundant-connection', 'g2', 'DSU', 'm'); L(685, 'redundant-connection-ii', 'g2', 'DSU on a directed graph', 'h');
+  L(1202, 'smallest-string-with-swaps', 'g2', 'DSU + sort', 'M', 1855); L(721, 'accounts-merge', 'g2', 'DSU', 'M'); L(399, 'evaluate-division', 'g2', 'weighted graph', 'M');
+  L(1976, 'number-of-ways-to-arrive-at-destination', 'g2', 'Dijkstra counting paths', 'M', 2095); L(2290, 'minimum-obstacle-removal-to-reach-corner', 'g2', '0-1 BFS', 'h', 2138);
+  L(1368, 'minimum-cost-to-make-at-least-one-valid-path-in-a-grid', 'g2', '0-1 BFS', 'h', 2069); L(2092, 'find-all-people-with-secret', 'g2', 'DSU by time', 'h', 2004);
   S(1671, 'Shortest Routes I', 'g2', 'Dijkstra', 1400); S(1672, 'Shortest Routes II', 'g2', 'Floyd–Warshall', 1500); S(1679, 'Course Schedule', 'g2', 'Kahn', 1300);
   S(1680, 'Longest Flight Route', 'g2', 'DAG DP', 1500); S(1675, 'Road Reparation', 'g2', 'Kruskal', 1500); S(1195, 'Flight Discount', 'g2', 'Dijkstra on (node, pass used)', 1600);
   S(1673, 'High Score', 'g2', 'Bellman–Ford, positive cycle', 1700); S(1682, 'Flight Routes Check', 'g2', 'strongly connected components', 1700); S(1683, 'Planets and Kingdoms', 'g2', 'strongly connected components', 1800);
@@ -130,7 +130,7 @@
   L(309, 'best-time-to-buy-and-sell-stock-with-cooldown', 'dp', 'states', 'M'); L(188, 'best-time-to-buy-and-sell-stock-iv', 'dp', 'states × k', 'h'); L(139, 'word-break', 'dp', 'prefix DP', 'm'); L(91, 'decode-ways', 'dp', '1D counting', 'm');
   L(516, 'longest-palindromic-subsequence', 'dp', 'interval DP', 'M'); L(354, 'russian-doll-envelopes', 'dp', 'sort + LIS', 'h'); L(673, 'number-of-longest-increasing-subsequence', 'dp', 'LIS with counts', 'M'); L(312, 'burst-balloons', 'dp', 'interval DP', 'h');
   S(1633, 'Dice Combinations', 'dp', 'counting', 1000); S(1634, 'Minimizing Coins', 'dp', 'fewest items', 1200); S(1635, 'Coin Combinations I', 'dp', 'orderings', 1300); S(1636, 'Coin Combinations II', 'dp', 'combinations', 1400);
-  S(1637, 'Removing Digits', 'dp', 'greedy-looking DP', 1200); S(1638, 'Grid Paths', 'dp', 'grid DP', 1200); S(1158, 'Book Shop', 'dp', '0/1 knapsack', 1400); S(1639, 'Edit Distance', 'dp', 'two strings', 1500);
+  S(1637, 'Removing Digits', 'dp', 'greedy-looking DP', 1200); S(1638, 'Grid Paths I', 'dp', 'grid DP', 1200); S(1158, 'Book Shop', 'dp', '0/1 knapsack', 1400); S(1639, 'Edit Distance', 'dp', 'two strings', 1500);
   S(1145, 'Increasing Subsequence', 'dp', 'LIS with bisect', 1500); S(1745, 'Money Sums', 'dp', 'subset sum', 1400); S(1746, 'Array Description', 'dp', 'DP over values', 1600); S(1744, 'Rectangle Cutting', 'dp', 'interval DP', 1700);
   S(1093, 'Two Sets II', 'dp', 'counting subset sums', 1800); S(1097, 'Removal Game', 'dp', 'interval game DP', 2000);
   C('1418C', 'Mortal Kombat Tower', 'dp', 'dp over (index, whose turn)', 1500, 'State (boss index, whose turn). Each session kills one or two bosses; the friend pays 1 for every hard boss. Minimise the skips.');
@@ -145,7 +145,7 @@
   C('500E', 'New Year Domino', 'dp', 'offline queries + dsu / dp', 2300);
 
   /* ---- greedy ---- */
-  L(134, 'gas-station', 'greedy', 'restart when the tank goes negative', 'm'); L(135, 'candy', 'greedy', 'two passes', 'h'); L(455, 'assign-cookies', 'greedy', 'sort + two pointers', 'e'); L(860, 'lemonade-change', 'greedy', 'give back the biggest bill', 'e');
+  L(134, 'gas-station', 'greedy', 'restart when the tank goes negative', 'm'); L(135, 'candy', 'greedy', 'two passes', 'h'); L(455, 'assign-cookies', 'greedy', 'sort + two pointers', 'e'); L(860, 'lemonade-change', 'greedy', 'give back the biggest bill', 'e', 1286);
   L(605, 'can-place-flowers', 'greedy', 'scan', 'e'); L(121, 'best-time-to-buy-and-sell-stock', 'greedy', 'minimum so far', 'e'); L(122, 'best-time-to-buy-and-sell-stock-ii', 'greedy', 'sum of rises', 'm');
   S(1629, 'Movie Festival', 'greedy', 'sort by end', 1200); S(1630, 'Tasks and Deadlines', 'greedy', 'shortest first', 1100); S(1084, 'Apartments', 'greedy', 'two pointers after sorting', 1200);
   S(1090, 'Ferris Wheel', 'greedy', 'two pointers after sorting', 1200); S(1073, 'Towers', 'greedy', 'bisect on the tops', 1400);
@@ -160,11 +160,11 @@
 
   /* ---- v4 additions: LeetCode problems for the rebuilt Graphs II, greedy, DP-II, tree DP, hashing and the trie.
           Difficulty letters are estimates (shown with ≈); the slugs were typed from memory and not opened. ---- */
-  L(329, 'longest-increasing-path-in-a-matrix', 'g2', 'DAG on the grid: Kahn layers', 'h'); L(1857, 'largest-color-value-in-a-directed-graph', 'g2', 'Kahn + colour counts', 'h');
-  L(778, 'swim-in-rising-water', 'g2', 'Dijkstra on the maximum, or binary search + BFS', 'M'); L(1135, 'connecting-cities-with-minimum-cost', 'g2', 'Kruskal', 'M');
-  L(1489, 'find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree', 'g2', 'MST: ban or force each edge', 'h'); L(1971, 'find-if-path-exists-in-graph', 'g2', 'BFS or union-find', 'e');
-  L(1791, 'find-center-of-star-graph', 'g2', 'degrees', 'e'); L(733, 'flood-fill', 'g2', 'grid DFS', 'e'); L(997, 'find-the-town-judge', 'g2', 'in-degree and out-degree', 'e');
-  L(435, 'non-overlapping-intervals', 'greedy', 'sort by end', 'm'); L(452, 'minimum-number-of-arrows-to-burst-balloons', 'greedy', 'sort by right end', 'm'); L(763, 'partition-labels', 'greedy', 'last occurrence', 'm');
+  L(329, 'longest-increasing-path-in-a-matrix', 'g2', 'DAG on the grid: Kahn layers', 'h'); L(1857, 'largest-color-value-in-a-directed-graph', 'g2', 'Kahn + colour counts', 'h', 2313);
+  L(778, 'swim-in-rising-water', 'g2', 'Dijkstra on the maximum, or binary search + BFS', 'M', 2097); L(1135, 'connecting-cities-with-minimum-cost', 'g2', 'Kruskal', 'M', 1753);
+  L(1489, 'find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree', 'g2', 'MST: ban or force each edge', 'h', 2572); L(1971, 'find-if-path-exists-in-graph', 'g2', 'BFS or union-find', 'e');
+  L(1791, 'find-center-of-star-graph', 'g2', 'degrees', 'e', 1287); L(733, 'flood-fill', 'g2', 'grid DFS', 'e'); L(997, 'find-the-town-judge', 'g2', 'in-degree and out-degree', 'e', 1202);
+  L(435, 'non-overlapping-intervals', 'greedy', 'sort by end', 'm'); L(452, 'minimum-number-of-arrows-to-burst-balloons', 'greedy', 'sort by right end', 'm'); L(763, 'partition-labels', 'greedy', 'last occurrence', 'm', 1443);
   L(55, 'jump-game', 'greedy', 'farthest reach', 'm'); L(45, 'jump-game-ii', 'greedy', 'BFS layers without a queue', 'm');
   L(1143, 'longest-common-subsequence', 'dp', 'two strings: memo, table, one row', 'm'); L(97, 'interleaving-string', 'dp', 'two strings, weave', 'M'); L(115, 'distinct-subsequences', 'dp', 'two strings, counting', 'h');
   L(64, 'minimum-path-sum', 'dp', 'grid, one row', 'm'); L(63, 'unique-paths-ii', 'dp', 'grid with obstacles', 'm'); L(221, 'maximal-square', 'dp', 'grid, reads the diagonal', 'M'); L(174, 'dungeon-game', 'dp', 'grid, fill backwards', 'h');
@@ -271,7 +271,7 @@
         if (p.h) { hb = btn('Hint', () => { hint.hidden = !hint.hidden; hb.textContent = hint.hidden ? 'Hint' : 'Hide'; }); hb.style.cssText = 'font-size:13px;padding:2px 8px'; }
         const link = p.orig ? h('a', { href: p.u }, p.t) : h('a', { href: p.u, target: '_blank', rel: 'noopener' }, p.t);
         t.append(h('tr', { style: `border-left:4px solid ${TIERS[p.tier][3]}` },
-          h('td', {}, cb), h('td', {}, TIERS[p.tier][0]), h('td', { class: 'n' }, ratingText(p)), h('td', {}, link, p.src === 'CF' || p.src === 'LC' ? '' : h('span', { class: 'mini' }, '  ' + p.src)),
+          h('td', {}, cb), h('td', {}, TIERS[p.tier][0]), h('td', { class: 'n' }, ratingText(p)), h('td', {}, link, p.src === 'CF' || p.src === 'LC' ? '' : h('span', { class: 'mini' }, '  ' + p.src), p.src === 'CSES' ? h('a', { href: 'sandbox.html#' + p.k.slice(5), class: 'mini', title: 'Write and run Python for this problem in the in-site sandbox', style: 'margin-left:8px' }, '▶ Code here') : ''),
           h('td', {}, cur === 'vault' ? (p.v || p.pat) : p.pat), h('td', {}, hb, hint)));
       });
       host.innerHTML = '';
@@ -373,7 +373,7 @@
         s.addEventListener('change', () => { st.res[st.pick] = st.res[st.pick] || {}; st.res[st.pick][id] = +s.value; save(); score(); });
         const rating = p.cf != null ? 'CF ' + p.cf : '≈CF ' + eff(p);
         const topic = end ? ((TOPICS.find(x => x[0] === p.topic) || [])[1] || TOPIC_NAMES[p.topic] || p.topic) + ' · ' + p.pat : p.pat;
-        t.append(h('tr', {}, h('td', {}, 'Q' + (i + 1) + (end ? ' · ' + lvl : '')), h('td', { class: 'n' }, rating), h('td', {}, h('a', { href: p.u, target: '_blank', rel: 'noopener' }, p.t.replace(/^CF /, ''))), h('td', {}, topic), h('td', {}, s)));
+        t.append(h('tr', {}, h('td', {}, 'Q' + (i + 1) + (end ? ' · ' + lvl : '')), h('td', { class: 'n' }, rating), h('td', {}, h('a', { href: p.u, target: '_blank', rel: 'noopener' }, p.t.replace(/^CF /, '')), p.src === 'CSES' ? h('a', { href: 'sandbox.html#' + p.k.slice(5), class: 'mini', title: 'Write and run Python for this problem in the in-site sandbox', style: 'margin-left:8px' }, '▶ Code here') : ''), h('td', {}, topic), h('td', {}, s)));
       });
       list.innerHTML = ''; list.append(h('div', { class: 'tw' }, t)); score(); paintClock();
     }

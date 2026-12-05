@@ -2087,3 +2087,292 @@ html[data-fm-motion="reduce"]::view-transition-new(*) {
     display: none !important;
   }
 }
+
+/* ============ Touch targets, narrow top bar and focus rings (v8) ============ */
+/* WCAG 2.2 target size (2.5.8) wants 24x24 CSS px at least; coarse pointers get ~44px for the
+   controls that are tapped most. Two tiers so desktop density is untouched:
+     (max-width: 900px), (pointer: coarse)  floor of 24-36px
+     (pointer: coarse)                      44px on primary controls
+   Inline links in running text get vertical padding only (no layout shift). */
+
+/* ---------- Top bar: keep every control apart and inside the bar ---------- */
+.stb-brand {
+  min-height: 32px;
+}
+@media (max-width: 680px) {
+  /* Mid widths: the brand wording and the "Hub" / "Ladder (380)" labels give way to icons
+     before the search button gets squeezed under the brand. */
+  .stb-brand-text,
+  .stb-lbl {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  #siteTopBar {
+    padding: 0 6px;
+    gap: 4px;
+  }
+  /* Brand group never shrinks into the search button (it used to overlap it at 320-375px). */
+  #siteTopBar > div:first-child {
+    flex: none;
+    gap: 4px !important; /* beats the inline gap:8px in the markup */
+  }
+  .stb-actions {
+    gap: 3px;
+  }
+  /* The brand mark already links to the Hub, so the separate Hub button is redundant here. */
+  .stb-actions > a.stb-btn[href$="hub.html"] {
+    display: none;
+  }
+  #siteTopBar .stb-btn {
+    height: 40px;
+    min-width: 40px;
+    padding: 0 6px;
+    justify-content: center;
+  }
+  .stb-brand {
+    min-height: 40px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  .stb-search-btn {
+    flex: 1 1 40px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 479px) {
+  /* Search becomes an icon button (the button keeps its aria-label). Focus mode hides most of
+     the other buttons, so there the search keeps its wording. */
+  html:not([data-focus="1"]) .stb-search-btn {
+    justify-content: center;
+  }
+  html:not([data-focus="1"]) .stb-search-btn > span:first-child {
+    font-size: 0;
+  }
+  html:not([data-focus="1"]) .stb-search-btn > span:first-child::before {
+    content: "🔍" / "";
+    font-size: 15px;
+    line-height: 1;
+  }
+}
+@media (max-width: 359px) {
+  #siteTopBar {
+    padding: 0 4px;
+    gap: 2px;
+  }
+  .stb-actions {
+    gap: 2px;
+  }
+  #siteTopBar .stb-btn,
+  .stb-brand {
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 4px;
+  }
+  .stb-search-btn {
+    flex-basis: 32px;
+    min-width: 32px;
+    height: 36px;
+  }
+  .stb-brand-text {
+    display: none;
+  }
+}
+
+/* At every width: the few controls that were a pixel short of 24px (23-23.6px) reach it. */
+button.copy,
+.bugline,
+.drill input.blank,
+input[type="range"] {
+  min-height: 24px;
+}
+
+/* Export / Import dialog: its button row (inline flex, no wrap in the markup) ran off the
+   right edge of the dialog at 375px. */
+.ada-dlg-body > div:has(> .stb-btn) {
+  flex-wrap: wrap;
+}
+
+/* ---------- Floor for touch and narrow viewports ---------- */
+@media (max-width: 900px), (pointer: coarse) {
+  main .btn,
+  main .done-btn,
+  .ada-dialog .btn,
+  .ada-dialog .stb-btn,
+  .wb-tab,
+  .wb-close-btn,
+  .back-to-top-btn,
+  main .stb-btn {
+    min-height: 36px;
+  }
+  .hub-stop-pills {
+    gap: 8px 6px;
+  }
+  .hub-stop-pill {
+    min-height: 36px;
+    padding-block: 6px;
+  }
+  /* Study map drawer entries */
+  #navLines a,
+  .hub-nav-card,
+  body.atlas-shell .rail .theme-btn {
+    min-height: 40px;
+  }
+  .cmd-item {
+    min-height: 40px;
+  }
+  /* Copy buttons sit inside the dark code panel; pre already reserves 68px on the right. */
+  button.copy {
+    min-height: 28px;
+    min-width: 48px;
+    padding: 5px 10px;
+  }
+  /* Spot-the-bug / order lines are the whole point of those pages, so give them a taller row. */
+  .bugline {
+    min-height: 30px;
+    padding-block: 4px;
+  }
+  /* Syntax-recall blanks sit inside a line of code */
+  .drill input.blank {
+    min-height: 28px;
+    padding-block: 2px;
+  }
+  /* Step sliders and tick boxes */
+  input[type="range"] {
+    min-height: 28px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    margin: 0 4px 0 0;
+    vertical-align: middle;
+  }
+  .fm-check input {
+    margin: 0;
+  }
+  /* Ladder tick boxes are bare inputs in a table cell: centre them in the row. */
+  table td > input[type="checkbox"]:only-child {
+    display: block;
+    margin: 0 auto;
+  }
+  /* Focus panel controls */
+  .fm-seg > button {
+    min-height: 36px;
+  }
+  .fm-field select {
+    min-height: 36px;
+  }
+  .fm-switch {
+    width: 44px;
+    height: 24px;
+  }
+  .fm-switch > span {
+    width: 18px;
+    height: 18px;
+  }
+  .fm-switch[aria-checked="true"] > span {
+    transform: translateX(20px);
+  }
+  .fm-link {
+    min-height: 24px;
+    padding-block: 4px;
+  }
+  #fmReadBar button {
+    min-height: 32px;
+  }
+  /* Inline links in running text: padding grows the hit box, the line box does not move. */
+  main :is(p, li, td, dd, .cap, .why) > a:not([class]),
+  main :is(p, li, td, dd, .cap, .why) > :is(strong, em, b) > a:not([class]),
+  main :is(p, li, td, dd, .cap, .why) > a.mini {
+    padding-block: 4px;
+  }
+  /* The route map scrolls sideways inside .hero-map; widen it so each stop's hit rect
+     (22 user units for half-stops) is at least 24px wide. */
+  .hero-map svg {
+    min-width: 1040px;
+  }
+}
+
+/* ---------- Primary controls get ~44px on touch ---------- */
+@media (pointer: coarse) {
+  main .btn,
+  main .done-btn,
+  .ada-dialog .btn,
+  .ada-dialog .stb-btn,
+  main .stb-btn,
+  .hub-stop-pill,
+  .wb-tab,
+  .wb-close-btn,
+  .back-to-top-btn,
+  .cmd-item,
+  #navLines a,
+  .hub-nav-card,
+  body.atlas-shell .rail .theme-btn,
+  .fm-seg > button,
+  .fm-field select {
+    min-height: 44px;
+  }
+  /* Top bar: 40px inside the 48px bar (a full 44px would leave no room between buttons). */
+  #siteTopBar .stb-btn,
+  .stb-search-btn {
+    height: 40px;
+    min-width: 40px;
+  }
+  .stb-brand {
+    min-height: 40px;
+    min-width: 40px;
+    justify-content: center;
+  }
+  button.copy {
+    min-height: 36px;
+    min-width: 52px;
+  }
+  .bugline {
+    min-height: 36px;
+  }
+  input[type="range"] {
+    min-height: 32px;
+  }
+  main select,
+  main input[type="number"],
+  main input[type="date"],
+  main input[type="search"] {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Focus rings ---------- */
+/* The default ring (3px var(--l-found), set in the notebook CSS) is about 2.6:1 on the dark
+   code panels in the light theme. Controls drawn on a code panel use the panel's own ink colour. */
+.bugbox :focus-visible,
+pre.code :focus-visible,
+.code .copy:focus-visible,
+button.copy:focus-visible {
+  outline-color: var(--code-ink);
+}
+.bugline:focus-visible {
+  outline-offset: -3px;
+  border-radius: 0;
+}
+/* Route map stops are SVG links with outline:none; the focus mark is the hit rect's stroke. */
+#mapDots a:focus-visible .hit {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+/* ---- v8: Hub "Today's 10 minutes" card ---- */
+.hub-today { margin: 16px 0; }
+.hub-today-q { margin: 10px 0 14px; }
+.hub-today-q p { margin: 0 0 6px; }
+.hub-today-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-today-opts .stb-btn { height: auto; min-height: 36px; white-space: normal; text-align: left; }
+.hub-today-opts .stb-btn.ok { border-color: var(--good, #2e9e5b); box-shadow: inset 0 0 0 1px var(--good, #2e9e5b); }
+.hub-today-opts .stb-btn.no { border-color: var(--bad, #d6455d); box-shadow: inset 0 0 0 1px var(--bad, #d6455d); }
+.hub-today-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+html[data-focus="1"] .hub-today-opts .stb-btn.ok, html[data-focus="1"] .hub-today-opts .stb-btn.no { box-shadow: none; }

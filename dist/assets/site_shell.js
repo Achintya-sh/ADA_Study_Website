@@ -974,6 +974,61 @@
     }
   }
 
+  /* ---- v8: "Today's 10 minutes" card on the Hub (selection logic lives in srs.js, unit-tested) ---- */
+  function renderTodayCard() {
+    var body = document.getElementById('hubToday') && document.getElementById('hubTodayBody');
+    if (!body || !window.ADA_SRS || typeof QUIZ === 'undefined') return;
+    var S = window.ADA_SRS, now = Date.now();
+    function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' ? v : d; } catch (_) { return d; } }
+    var deck = load('ada-deck', {}), solved = load('ada-ladder-v2', {});
+    function qOf(id) { var p = String(id).split(':'); return p[0] === 'q' && p[1] !== 'extra' && QUIZ[p[1]] ? QUIZ[p[1]][+p[2]] : null; }
+    var part = S.partition(deck, now, function (id) { return !!qOf(id) || /^[bg]:\d+$/.test(id); });
+    var dueQ = part.due.filter(qOf);
+    var weak = {}; Object.keys(deck).forEach(function (id) { var p = id.split(':'); if (p[0] === 'q' && QUIZ[p[1]]) weak[p[1]] = 1; });
+    var keys = Object.keys(weak).length ? Object.keys(weak) : Object.keys(QUIZ).filter(function (k) { return /^s\d+$/.test(k); });
+    var pool = [];
+    keys.forEach(function (k) { (QUIZ[k] || []).forEach(function (q, i) { pool.push({ id: 'q:' + k + ':' + i, topic: k }); }); });
+    var ladder = getLadderArray().filter(function (p) { return p && /^https:\/\//.test(p.u || ''); });
+    var pick = S.pickToday({ now: now, dueIds: dueQ, quizPool: pool, ladder: ladder, solved: solved });
+
+    function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+    function saveDeck(id, ok) {
+      var d = load('ada-deck', {}), nx = ok ? S.correct(d[id], Date.now()) : S.miss(d[id], Date.now());
+      if (nx) d[id] = nx; else delete d[id];
+      try { localStorage.setItem('ada-deck', JSON.stringify(d)); } catch (_) {}
+    }
+    body.textContent = '';
+    var lede = el('p', 'hub-kpi-sub', part.due.length + ' mistake' + (part.due.length === 1 ? '' : 's') + ' due now. A short mixed set, chosen fresh each day' + (Object.keys(weak).length ? ' from the topics you missed.' : ' from the stop quizzes.'));
+    body.appendChild(lede);
+    pick.questions.concat(pick.mistakes.filter(qOf)).forEach(function (id, n) {
+      var q = qOf(id); if (!q) return;
+      var box = el('div', 'hub-today-q'); var fb = el('div', 'hub-kpi-sub'); fb.setAttribute('role', 'status');
+      box.appendChild(el('p', '', (n + 1) + '. ' + q.q));
+      var opts = el('div', 'hub-today-opts'); var answered = false;
+      q.o.forEach(function (t, oi) {
+        var b = el('button', 'stb-btn', t); b.type = 'button';
+        b.addEventListener('click', function () {
+          if (answered) return; answered = true;
+          var ok = oi === q.a; b.classList.add(ok ? 'ok' : 'no');
+          fb.textContent = (ok ? 'Correct. ' : 'Not quite. ') + (q.why || '');
+          if (!ok) saveDeck(id, false); else if (deck[id]) saveDeck(id, true);
+          Array.prototype.forEach.call(opts.children, function (x) { x.disabled = true; });
+          refreshHubKpiOnly();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(opts); box.appendChild(fb); body.appendChild(box);
+    });
+    var row = el('div', 'hub-today-row');
+    if (part.due.length) { var a = el('a', 'stb-btn primary', 'Practise due mistakes (' + part.due.length + ')'); a.href = 'exam/mistakes.html'; row.appendChild(a); }
+    if (pick.problem) { var l = el('a', 'stb-btn', 'Exam-rung problem: ' + String(pick.problem.t).replace(/^\d+\.\s+/, '')); l.href = pick.problem.u; l.target = '_blank'; l.rel = 'noopener'; row.appendChild(l); }
+    body.appendChild(row);
+  }
+  function refreshHubKpiOnly() {
+    var deckEl = document.getElementById('hubKpiDeck'); if (!deckEl) return;
+    try { var d = JSON.parse(localStorage.getItem('ada-deck') || '{}'); deckEl.textContent = String(d && typeof d === 'object' ? Object.keys(d).length : 0); } catch (_) {}
+  }
+
   function refreshHubMetrics() {
     if (typeof document === 'undefined') return;
     var doneEl = document.getElementById('hubKpiStops');
@@ -1267,7 +1322,7 @@
     if (typeof document === 'undefined') return;
     initNavFeedback();
     populateOnThisStop();
-    refreshHubMetrics();
+    refreshHubMetrics(); renderTodayCard();
     enhanceNavigationAndSearch();
     syncThemeControls();
     initResizableAndCollapsibleSidebars();
@@ -1383,7 +1438,7 @@
         var p = window.ADAStore.downloadExport();
         if (importArea) importArea.value = JSON.stringify(p, null, 2);
         if (importMsg) importMsg.textContent = 'Exported current progress JSON.';
-        refreshHubMetrics();
+        refreshHubMetrics(); renderTodayCard();
       });
     }
     if (applyBtn && window.ADAStore) {
@@ -1397,9 +1452,9 @@
         var sum = res.summary;
         window.ADAStore.mergeImport(res.payload);
         if (importMsg) {
-          importMsg.textContent = 'Merged successfully (+' + sum.newStops + ' stops, +' + sum.newProblems + ' Ladder solves, +' + sum.newMistakes + ' mistakes).';
+          importMsg.textContent = 'Merged successfully (+' + sum.newStops + ' stops, +' + sum.newProblems + ' Ladder solves, +' + sum.newMistakes + ' mistakes' + (sum.newSandbox ? ', +' + sum.newSandbox + ' sandbox entries' : '') + ').';
         }
-        refreshHubMetrics();
+        refreshHubMetrics(); renderTodayCard();
       });
     }
 

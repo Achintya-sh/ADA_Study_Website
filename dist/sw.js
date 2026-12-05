@@ -1,15 +1,28 @@
-const CACHE_NAME = 'ada-atlas-v7';
+const CACHE_NAME = 'ada-atlas-v8';
+// Runtime cache for the CSES sandbox's CDN files (Monaco, Pyodide). It has its own name and its own
+// lifetime: the activate step below removes old atlas caches but keeps this one, so the sandbox keeps
+// working offline across site updates. The CDN URLs are version-pinned, so their content never changes.
+const CDN_CACHE = 'ada-cdn-v1';
+const CDN_HOSTS = ['cdn.jsdelivr.net'];
 const CORE_ASSETS = [
   './',
   './index.html',
   './hub.html',
   './ladder.html',
+  './sandbox.html',
   './manifest.json',
   './assets/site.css',
   './assets/store.js',
   './assets/site_shell.js',
   './assets/focus_mode.js',
   './assets/search-text.js',
+  './assets/apple-touch-icon.png',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/icon-maskable-192.png',
+  './assets/icon-maskable-512.png',
+  './assets/icon.svg',
+  './assets/route_init.js',
   './assets/runtime-1.js',
   './assets/runtime-2.js',
   './assets/runtime-3.js',
@@ -65,11 +78,28 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim())
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k !== CDN_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
 
-// Network first, so a fresh deploy shows up at once. But a click must never hang on a slow or
+// CDN files: cache first, then network. The request is repeated in CORS mode (jsDelivr sends
+// Access-Control-Allow-Origin: *) so the response is readable: only complete 200 answers are stored,
+// never a 206 partial or an opaque response whose status cannot be checked (and which browsers charge
+// a large padded size against the storage quota). If the CORS request fails, fall back to the original
+// request untouched and do not cache it.
+function cdnFirst(event, req) {
+  return caches.open(CDN_CACHE).then((cache) => cache.match(req.url).then((hit) => {
+    if (hit) return hit;
+    return fetch(req.url, { mode: 'cors', credentials: 'omit' }).then((res) => {
+      if (res && res.status === 200 && res.type !== 'opaque') {
+        event.waitUntil(cache.put(req.url, res.clone()).catch(() => {}));
+      }
+      return res;
+    }, () => fetch(req));
+  }));
+}
+
+// Everything else: network first, so a fresh deploy shows up at once. But a click must never hang on a slow or
 // flaky connection: if the network has not answered within NAV_TIMEOUT_MS and a cached copy
 // exists, serve that copy and let the network response refresh the cache in the background.
 const NAV_TIMEOUT_MS = 3500;
@@ -77,8 +107,18 @@ const NAV_TIMEOUT_MS = 3500;
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (req.headers && req.headers.has('range')) return; // partial-content requests go straight to the network
+  if (req.cache === 'only-if-cached' && req.mode !== 'same-origin') return;
+  let url;
+  try { url = new URL(req.url); } catch (_) { return; }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (CDN_HOSTS.indexOf(url.hostname) !== -1) {
+    event.respondWith(cdnFirst(event, req));
+    return;
+  }
   const network = fetch(req).then((res) => {
-    if (res && (res.ok || res.type === 'opaque')) {
+    // status 200 only: never store a 206 partial or an error page as if it were the page
+    if (res && (res.status === 200 || res.type === 'opaque')) {
       const clone = res.clone();
       caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
     }

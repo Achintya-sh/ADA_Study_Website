@@ -1,0 +1,4596 @@
+{
+ "counts": {
+  "CSES/ok": 54,
+  "LC/ok": 256
+ },
+ "lc_ratings": {
+  "1": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1008": {
+   "ladder_lc": 1563,
+   "zerotrac": 1563
+  },
+  "1011": {
+   "ladder_lc": 1725,
+   "zerotrac": 1725
+  },
+  "1020": {
+   "ladder_lc": 1615,
+   "zerotrac": 1615
+  },
+  "1024": {
+   "ladder_lc": 1746,
+   "zerotrac": 1746
+  },
+  "1029": {
+   "ladder_lc": 1348,
+   "zerotrac": 1348
+  },
+  "1035": {
+   "ladder_lc": 1806,
+   "zerotrac": 1806
+  },
+  "1043": {
+   "ladder_lc": 1916,
+   "zerotrac": 1916
+  },
+  "1046": {
+   "ladder_lc": 1173,
+   "zerotrac": 1173
+  },
+  "1048": {
+   "ladder_lc": 1599,
+   "zerotrac": 1599
+  },
+  "1049": {
+   "ladder_lc": 2092,
+   "zerotrac": 2092
+  },
+  "108": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1091": {
+   "ladder_lc": 1658,
+   "zerotrac": 1658
+  },
+  "11": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1105": {
+   "ladder_lc": 2014,
+   "zerotrac": 2014
+  },
+  "1135": {
+   "ladder_lc": 1753,
+   "zerotrac": 1753
+  },
+  "1143": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "115": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1155": {
+   "ladder_lc": 1654,
+   "zerotrac": 1654
+  },
+  "1162": {
+   "ladder_lc": 1666,
+   "zerotrac": 1666
+  },
+  "1202": {
+   "ladder_lc": 1855,
+   "zerotrac": 1855
+  },
+  "121": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1218": {
+   "ladder_lc": 1597,
+   "zerotrac": 1597
+  },
+  "122": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1235": {
+   "ladder_lc": 2023,
+   "zerotrac": 2023
+  },
+  "1239": {
+   "ladder_lc": 1720,
+   "zerotrac": 1720
+  },
+  "124": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1254": {
+   "ladder_lc": 1659,
+   "zerotrac": 1659
+  },
+  "1269": {
+   "ladder_lc": 1854,
+   "zerotrac": 1854
+  },
+  "1293": {
+   "ladder_lc": 1967,
+   "zerotrac": 1967
+  },
+  "1306": {
+   "ladder_lc": 1397,
+   "zerotrac": 1397
+  },
+  "131": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1319": {
+   "ladder_lc": 1633,
+   "zerotrac": 1633
+  },
+  "132": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1326": {
+   "ladder_lc": 1885,
+   "zerotrac": 1885
+  },
+  "1334": {
+   "ladder_lc": 1855,
+   "zerotrac": 1855
+  },
+  "134": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "135": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1353": {
+   "ladder_lc": 2016,
+   "zerotrac": 2016
+  },
+  "1368": {
+   "ladder_lc": 2069,
+   "zerotrac": 2069
+  },
+  "1376": {
+   "ladder_lc": 1561,
+   "zerotrac": 1561
+  },
+  "1382": {
+   "ladder_lc": 1541,
+   "zerotrac": 1541
+  },
+  "139": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "140": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "146": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1463": {
+   "ladder_lc": 1957,
+   "zerotrac": 1957
+  },
+  "1466": {
+   "ladder_lc": 1634,
+   "zerotrac": 1634
+  },
+  "148": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1489": {
+   "ladder_lc": 2572,
+   "zerotrac": 2572
+  },
+  "15": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1514": {
+   "ladder_lc": 1846,
+   "zerotrac": 1846
+  },
+  "1557": {
+   "ladder_lc": 1512,
+   "zerotrac": 1512
+  },
+  "1561": {
+   "ladder_lc": 1406,
+   "zerotrac": 1406
+  },
+  "1584": {
+   "ladder_lc": 1858,
+   "zerotrac": 1858
+  },
+  "1589": {
+   "ladder_lc": 1871,
+   "zerotrac": 1871
+  },
+  "1593": {
+   "ladder_lc": 1740,
+   "zerotrac": 1740
+  },
+  "1626": {
+   "ladder_lc": 2027,
+   "zerotrac": 2027
+  },
+  "1631": {
+   "ladder_lc": 1948,
+   "zerotrac": 1948
+  },
+  "164": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1641": {
+   "ladder_lc": 1519,
+   "zerotrac": 1519
+  },
+  "1642": {
+   "ladder_lc": 1962,
+   "zerotrac": 1962
+  },
+  "1647": {
+   "ladder_lc": 1510,
+   "zerotrac": 1510
+  },
+  "1654": {
+   "ladder_lc": 2124,
+   "zerotrac": 2124
+  },
+  "1665": {
+   "ladder_lc": 1901,
+   "zerotrac": 1901
+  },
+  "167": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "17": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1710": {
+   "ladder_lc": 1310,
+   "zerotrac": 1310
+  },
+  "173": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "174": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1765": {
+   "ladder_lc": 1783,
+   "zerotrac": 1783
+  },
+  "1775": {
+   "ladder_lc": 1850,
+   "zerotrac": 1850
+  },
+  "179": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1791": {
+   "ladder_lc": 1287,
+   "zerotrac": 1287
+  },
+  "1792": {
+   "ladder_lc": 1818,
+   "zerotrac": 1818
+  },
+  "1833": {
+   "ladder_lc": 1253,
+   "zerotrac": 1253
+  },
+  "1856": {
+   "ladder_lc": 2051,
+   "zerotrac": 2051
+  },
+  "1857": {
+   "ladder_lc": 2313,
+   "zerotrac": 2313
+  },
+  "188": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1899": {
+   "ladder_lc": 1636,
+   "zerotrac": 1636
+  },
+  "1905": {
+   "ladder_lc": 1679,
+   "zerotrac": 1679
+  },
+  "1926": {
+   "ladder_lc": 1638,
+   "zerotrac": 1638
+  },
+  "1937": {
+   "ladder_lc": 2106,
+   "zerotrac": 2106
+  },
+  "1970": {
+   "ladder_lc": 2124,
+   "zerotrac": 2124
+  },
+  "1971": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1976": {
+   "ladder_lc": 2095,
+   "zerotrac": 2095
+  },
+  "198": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "1992": {
+   "ladder_lc": 1539,
+   "zerotrac": 1539
+  },
+  "200": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2039": {
+   "ladder_lc": 1865,
+   "zerotrac": 1865
+  },
+  "2059": {
+   "ladder_lc": 1850,
+   "zerotrac": 1850
+  },
+  "2064": {
+   "ladder_lc": 1886,
+   "zerotrac": 1886
+  },
+  "207": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "208": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "209": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2092": {
+   "ladder_lc": 2004,
+   "zerotrac": 2004
+  },
+  "210": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2104": {
+   "ladder_lc": 1504,
+   "zerotrac": 1504
+  },
+  "212": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2136": {
+   "ladder_lc": 2033,
+   "zerotrac": 2033
+  },
+  "2140": {
+   "ladder_lc": 1709,
+   "zerotrac": 1709
+  },
+  "215": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "216": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "22": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2208": {
+   "ladder_lc": 1550,
+   "zerotrac": 1550
+  },
+  "2209": {
+   "ladder_lc": 2106,
+   "zerotrac": 2106
+  },
+  "221": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2244": {
+   "ladder_lc": 1372,
+   "zerotrac": 1372
+  },
+  "2279": {
+   "ladder_lc": 1249,
+   "zerotrac": 1249
+  },
+  "2290": {
+   "ladder_lc": 2138,
+   "zerotrac": 2138
+  },
+  "23": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "230": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2304": {
+   "ladder_lc": 1658,
+   "zerotrac": 1658
+  },
+  "2316": {
+   "ladder_lc": 1604,
+   "zerotrac": 1604
+  },
+  "2320": {
+   "ladder_lc": 1608,
+   "zerotrac": 1608
+  },
+  "2327": {
+   "ladder_lc": 1894,
+   "zerotrac": 1894
+  },
+  "235": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2368": {
+   "ladder_lc": 1477,
+   "zerotrac": 1477
+  },
+  "2369": {
+   "ladder_lc": 1780,
+   "zerotrac": 1780
+  },
+  "238": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "239": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2406": {
+   "ladder_lc": 1713,
+   "zerotrac": 1713
+  },
+  "2410": {
+   "ladder_lc": 1381,
+   "zerotrac": 1381
+  },
+  "2435": {
+   "ladder_lc": 1952,
+   "zerotrac": 1952
+  },
+  "2439": {
+   "ladder_lc": 1965,
+   "zerotrac": 1965
+  },
+  "2466": {
+   "ladder_lc": 1694,
+   "zerotrac": 1694
+  },
+  "2492": {
+   "ladder_lc": 1680,
+   "zerotrac": 1680
+  },
+  "2522": {
+   "ladder_lc": 1605,
+   "zerotrac": 1605
+  },
+  "2542": {
+   "ladder_lc": 2056,
+   "zerotrac": 2056
+  },
+  "2551": {
+   "ladder_lc": 2042,
+   "zerotrac": 2042
+  },
+  "2608": {
+   "ladder_lc": 1904,
+   "zerotrac": 1904
+  },
+  "2611": {
+   "ladder_lc": 1663,
+   "zerotrac": 1663
+  },
+  "2658": {
+   "ladder_lc": 1490,
+   "zerotrac": 1490
+  },
+  "282": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "2915": {
+   "ladder_lc": 1659,
+   "zerotrac": 1659
+  },
+  "295": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "3": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "300": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "309": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "312": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "315": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "316": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "322": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "324": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "329": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "33": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "337": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "347": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "354": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "37": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "373": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "377": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "378": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "39": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "399": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "40": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "402": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "407": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "410": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "416": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "42": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "435": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "45": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "450": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "452": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "455": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "456": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "46": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "47": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "473": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "474": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "480": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "493": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "494": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "496": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "501": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "502": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "503": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "51": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "516": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "518": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "52": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "53": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "530": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "538": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "542": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "543": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "547": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "55": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "56": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "560": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "583": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "605": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "62": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "621": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "63": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "64": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "647": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "653": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "669": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "673": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "684": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "685": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "698": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "70": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "701": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "703": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "705": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "706": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "712": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "72": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "721": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "733": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "739": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "743": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "746": {
+   "ladder_lc": 1358,
+   "zerotrac": 1358
+  },
+  "75": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "752": {
+   "ladder_lc": 1878,
+   "zerotrac": 1878
+  },
+  "76": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "763": {
+   "ladder_lc": 1443,
+   "zerotrac": 1443
+  },
+  "767": {
+   "ladder_lc": 1681,
+   "zerotrac": 1681
+  },
+  "77": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "778": {
+   "ladder_lc": 2097,
+   "zerotrac": 2097
+  },
+  "78": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "787": {
+   "ladder_lc": 1786,
+   "zerotrac": 1786
+  },
+  "79": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "801": {
+   "ladder_lc": 2066,
+   "zerotrac": 2066
+  },
+  "802": {
+   "ladder_lc": 1962,
+   "zerotrac": 1962
+  },
+  "815": {
+   "ladder_lc": 1964,
+   "zerotrac": 1964
+  },
+  "826": {
+   "ladder_lc": 1709,
+   "zerotrac": 1709
+  },
+  "827": {
+   "ladder_lc": 1934,
+   "zerotrac": 1934
+  },
+  "84": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "841": {
+   "ladder_lc": 1412,
+   "zerotrac": 1412
+  },
+  "85": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "860": {
+   "ladder_lc": 1286,
+   "zerotrac": 1286
+  },
+  "862": {
+   "ladder_lc": 2307,
+   "zerotrac": 2307
+  },
+  "871": {
+   "ladder_lc": 2074,
+   "zerotrac": 2074
+  },
+  "875": {
+   "ladder_lc": 1766,
+   "zerotrac": 1766
+  },
+  "881": {
+   "ladder_lc": 1530,
+   "zerotrac": 1530
+  },
+  "90": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "901": {
+   "ladder_lc": 1709,
+   "zerotrac": 1709
+  },
+  "907": {
+   "ladder_lc": 1976,
+   "zerotrac": 1976
+  },
+  "909": {
+   "ladder_lc": 2020,
+   "zerotrac": 2020
+  },
+  "91": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "912": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "93": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "931": {
+   "ladder_lc": 1573,
+   "zerotrac": 1573
+  },
+  "934": {
+   "ladder_lc": 1826,
+   "zerotrac": 1826
+  },
+  "945": {
+   "ladder_lc": 1448,
+   "zerotrac": 1448
+  },
+  "947": {
+   "ladder_lc": 2035,
+   "zerotrac": 2035
+  },
+  "969": {
+   "ladder_lc": 1591,
+   "zerotrac": 1591
+  },
+  "97": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "98": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "983": {
+   "ladder_lc": 1786,
+   "zerotrac": 1786
+  },
+  "99": {
+   "ladder_lc": null,
+   "zerotrac": null
+  },
+  "994": {
+   "ladder_lc": null,
+   "zerotrac": 1433
+  },
+  "997": {
+   "ladder_lc": 1202,
+   "zerotrac": 1202
+  }
+ },
+ "results": {
+  "1": {
+   "api_slug": "two-sum",
+   "difficulty": "Easy",
+   "frontend_id": "1",
+   "http": 200,
+   "slug": "two-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Two Sum",
+   "title_in_ladder": "1. Two Sum",
+   "url": "https://leetcode.com/problems/two-sum/"
+  },
+  "1008": {
+   "api_slug": "construct-binary-search-tree-from-preorder-traversal",
+   "difficulty": "Medium",
+   "frontend_id": "1008",
+   "http": 200,
+   "slug": "construct-binary-search-tree-from-preorder-traversal",
+   "src": "LC",
+   "status": "ok",
+   "title": "Construct Binary Search Tree from Preorder Traversal",
+   "title_in_ladder": "1008. Construct Binary Search Tree From Preorder Traversal",
+   "url": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/"
+  },
+  "1011": {
+   "api_slug": "capacity-to-ship-packages-within-d-days",
+   "difficulty": "Medium",
+   "frontend_id": "1011",
+   "http": 200,
+   "slug": "capacity-to-ship-packages-within-d-days",
+   "src": "LC",
+   "status": "ok",
+   "title": "Capacity To Ship Packages Within D Days",
+   "title_in_ladder": "1011. Capacity To Ship Packages Within D Days",
+   "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/"
+  },
+  "1020": {
+   "api_slug": "number-of-enclaves",
+   "difficulty": "Medium",
+   "frontend_id": "1020",
+   "http": 200,
+   "slug": "number-of-enclaves",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Enclaves",
+   "title_in_ladder": "1020. Number of Enclaves",
+   "url": "https://leetcode.com/problems/number-of-enclaves/"
+  },
+  "1024": {
+   "api_slug": "video-stitching",
+   "difficulty": "Medium",
+   "frontend_id": "1024",
+   "http": 200,
+   "slug": "video-stitching",
+   "src": "LC",
+   "status": "ok",
+   "title": "Video Stitching",
+   "title_in_ladder": "1024. Video Stitching",
+   "url": "https://leetcode.com/problems/video-stitching/"
+  },
+  "1029": {
+   "api_slug": "two-city-scheduling",
+   "difficulty": "Medium",
+   "frontend_id": "1029",
+   "http": 200,
+   "slug": "two-city-scheduling",
+   "src": "LC",
+   "status": "ok",
+   "title": "Two City Scheduling",
+   "title_in_ladder": "1029. Two City Scheduling",
+   "url": "https://leetcode.com/problems/two-city-scheduling/"
+  },
+  "1035": {
+   "api_slug": "uncrossed-lines",
+   "difficulty": "Medium",
+   "frontend_id": "1035",
+   "http": 200,
+   "slug": "uncrossed-lines",
+   "src": "LC",
+   "status": "ok",
+   "title": "Uncrossed Lines",
+   "title_in_ladder": "1035. Uncrossed Lines",
+   "url": "https://leetcode.com/problems/uncrossed-lines/"
+  },
+  "1043": {
+   "api_slug": "partition-array-for-maximum-sum",
+   "difficulty": "Medium",
+   "frontend_id": "1043",
+   "http": 200,
+   "slug": "partition-array-for-maximum-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Partition Array for Maximum Sum",
+   "title_in_ladder": "1043. Partition Array for Maximum Sum",
+   "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/"
+  },
+  "1046": {
+   "api_slug": "last-stone-weight",
+   "difficulty": "Easy",
+   "frontend_id": "1046",
+   "http": 200,
+   "slug": "last-stone-weight",
+   "src": "LC",
+   "status": "ok",
+   "title": "Last Stone Weight",
+   "title_in_ladder": "1046. Last Stone Weight",
+   "url": "https://leetcode.com/problems/last-stone-weight/"
+  },
+  "1048": {
+   "api_slug": "longest-string-chain",
+   "difficulty": "Medium",
+   "frontend_id": "1048",
+   "http": 200,
+   "slug": "longest-string-chain",
+   "src": "LC",
+   "status": "ok",
+   "title": "Longest String Chain",
+   "title_in_ladder": "1048. Longest String Chain",
+   "url": "https://leetcode.com/problems/longest-string-chain/"
+  },
+  "1049": {
+   "api_slug": "last-stone-weight-ii",
+   "difficulty": "Medium",
+   "frontend_id": "1049",
+   "http": 200,
+   "slug": "last-stone-weight-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Last Stone Weight II",
+   "title_in_ladder": "1049. Last Stone Weight II",
+   "url": "https://leetcode.com/problems/last-stone-weight-ii/"
+  },
+  "108": {
+   "api_slug": "convert-sorted-array-to-binary-search-tree",
+   "difficulty": "Easy",
+   "frontend_id": "108",
+   "http": 200,
+   "slug": "convert-sorted-array-to-binary-search-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Convert Sorted Array to Binary Search Tree",
+   "title_in_ladder": "108. Convert Sorted Array To Binary Search Tree",
+   "url": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/"
+  },
+  "1091": {
+   "api_slug": "shortest-path-in-binary-matrix",
+   "difficulty": "Medium",
+   "frontend_id": "1091",
+   "http": 200,
+   "slug": "shortest-path-in-binary-matrix",
+   "src": "LC",
+   "status": "ok",
+   "title": "Shortest Path in Binary Matrix",
+   "title_in_ladder": "1091. Shortest Path in Binary Matrix",
+   "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/"
+  },
+  "11": {
+   "api_slug": "container-with-most-water",
+   "difficulty": "Medium",
+   "frontend_id": "11",
+   "http": 200,
+   "slug": "container-with-most-water",
+   "src": "LC",
+   "status": "ok",
+   "title": "Container With Most Water",
+   "title_in_ladder": "11. Container With Most Water",
+   "url": "https://leetcode.com/problems/container-with-most-water/"
+  },
+  "1105": {
+   "api_slug": "filling-bookcase-shelves",
+   "difficulty": "Medium",
+   "frontend_id": "1105",
+   "http": 200,
+   "slug": "filling-bookcase-shelves",
+   "src": "LC",
+   "status": "ok",
+   "title": "Filling Bookcase Shelves",
+   "title_in_ladder": "1105. Filling Bookcase Shelves",
+   "url": "https://leetcode.com/problems/filling-bookcase-shelves/"
+  },
+  "1135": {
+   "api_slug": "connecting-cities-with-minimum-cost",
+   "difficulty": "Medium",
+   "frontend_id": "1135",
+   "http": 200,
+   "slug": "connecting-cities-with-minimum-cost",
+   "src": "LC",
+   "status": "ok",
+   "title": "Connecting Cities With Minimum Cost",
+   "title_in_ladder": "1135. Connecting Cities With Minimum Cost",
+   "url": "https://leetcode.com/problems/connecting-cities-with-minimum-cost/"
+  },
+  "1143": {
+   "api_slug": "longest-common-subsequence",
+   "difficulty": "Medium",
+   "frontend_id": "1143",
+   "http": 200,
+   "slug": "longest-common-subsequence",
+   "src": "LC",
+   "status": "ok",
+   "title": "Longest Common Subsequence",
+   "title_in_ladder": "1143. Longest Common Subsequence",
+   "url": "https://leetcode.com/problems/longest-common-subsequence/"
+  },
+  "115": {
+   "api_slug": "distinct-subsequences",
+   "difficulty": "Hard",
+   "frontend_id": "115",
+   "http": 200,
+   "slug": "distinct-subsequences",
+   "src": "LC",
+   "status": "ok",
+   "title": "Distinct Subsequences",
+   "title_in_ladder": "115. Distinct Subsequences",
+   "url": "https://leetcode.com/problems/distinct-subsequences/"
+  },
+  "1155": {
+   "api_slug": "number-of-dice-rolls-with-target-sum",
+   "difficulty": "Medium",
+   "frontend_id": "1155",
+   "http": 200,
+   "slug": "number-of-dice-rolls-with-target-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Dice Rolls With Target Sum",
+   "title_in_ladder": "1155. Number of Dice Rolls With Target Sum",
+   "url": "https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/"
+  },
+  "1162": {
+   "api_slug": "as-far-from-land-as-possible",
+   "difficulty": "Medium",
+   "frontend_id": "1162",
+   "http": 200,
+   "slug": "as-far-from-land-as-possible",
+   "src": "LC",
+   "status": "ok",
+   "title": "As Far from Land as Possible",
+   "title_in_ladder": "1162. As Far from Land as Possible",
+   "url": "https://leetcode.com/problems/as-far-from-land-as-possible/"
+  },
+  "1202": {
+   "api_slug": "smallest-string-with-swaps",
+   "difficulty": "Medium",
+   "frontend_id": "1202",
+   "http": 200,
+   "slug": "smallest-string-with-swaps",
+   "src": "LC",
+   "status": "ok",
+   "title": "Smallest String With Swaps",
+   "title_in_ladder": "1202. Smallest String With Swaps",
+   "url": "https://leetcode.com/problems/smallest-string-with-swaps/"
+  },
+  "121": {
+   "api_slug": "best-time-to-buy-and-sell-stock",
+   "difficulty": "Easy",
+   "frontend_id": "121",
+   "http": 200,
+   "slug": "best-time-to-buy-and-sell-stock",
+   "src": "LC",
+   "status": "ok",
+   "title": "Best Time to Buy and Sell Stock",
+   "title_in_ladder": "121. Best Time To Buy And Sell Stock",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+  },
+  "1218": {
+   "api_slug": "longest-arithmetic-subsequence-of-given-difference",
+   "difficulty": "Medium",
+   "frontend_id": "1218",
+   "http": 200,
+   "slug": "longest-arithmetic-subsequence-of-given-difference",
+   "src": "LC",
+   "status": "ok",
+   "title": "Longest Arithmetic Subsequence of Given Difference",
+   "title_in_ladder": "1218. Longest Arithmetic Subsequence of Given Difference",
+   "url": "https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/"
+  },
+  "122": {
+   "api_slug": "best-time-to-buy-and-sell-stock-ii",
+   "difficulty": "Medium",
+   "frontend_id": "122",
+   "http": 200,
+   "slug": "best-time-to-buy-and-sell-stock-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Best Time to Buy and Sell Stock II",
+   "title_in_ladder": "122. Best Time To Buy And Sell Stock II",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/"
+  },
+  "1235": {
+   "api_slug": "maximum-profit-in-job-scheduling",
+   "difficulty": "Hard",
+   "frontend_id": "1235",
+   "http": 200,
+   "slug": "maximum-profit-in-job-scheduling",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Profit in Job Scheduling",
+   "title_in_ladder": "1235. Maximum Profit in Job Scheduling",
+   "url": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/"
+  },
+  "1239": {
+   "api_slug": "maximum-length-of-a-concatenated-string-with-unique-characters",
+   "difficulty": "Medium",
+   "frontend_id": "1239",
+   "http": 200,
+   "slug": "maximum-length-of-a-concatenated-string-with-unique-characters",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Length of a Concatenated String with Unique Characters",
+   "title_in_ladder": "1239. Maximum Length Of A Concatenated String With Unique Characters",
+   "url": "https://leetcode.com/problems/maximum-length-of-a-concatenated-string-with-unique-characters/"
+  },
+  "124": {
+   "api_slug": "binary-tree-maximum-path-sum",
+   "difficulty": "Hard",
+   "frontend_id": "124",
+   "http": 200,
+   "slug": "binary-tree-maximum-path-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Binary Tree Maximum Path Sum",
+   "title_in_ladder": "124. Binary Tree Maximum Path Sum",
+   "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
+  },
+  "1254": {
+   "api_slug": "number-of-closed-islands",
+   "difficulty": "Medium",
+   "frontend_id": "1254",
+   "http": 200,
+   "slug": "number-of-closed-islands",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Closed Islands",
+   "title_in_ladder": "1254. Number of Closed Islands",
+   "url": "https://leetcode.com/problems/number-of-closed-islands/"
+  },
+  "1269": {
+   "api_slug": "number-of-ways-to-stay-in-the-same-place-after-some-steps",
+   "difficulty": "Hard",
+   "frontend_id": "1269",
+   "http": 200,
+   "slug": "number-of-ways-to-stay-in-the-same-place-after-some-steps",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Ways to Stay in the Same Place After Some Steps",
+   "title_in_ladder": "1269. Number of Ways to Stay in the Same Place After Some Steps",
+   "url": "https://leetcode.com/problems/number-of-ways-to-stay-in-the-same-place-after-some-steps/"
+  },
+  "1293": {
+   "api_slug": "shortest-path-in-a-grid-with-obstacles-elimination",
+   "difficulty": "Hard",
+   "frontend_id": "1293",
+   "http": 200,
+   "slug": "shortest-path-in-a-grid-with-obstacles-elimination",
+   "src": "LC",
+   "status": "ok",
+   "title": "Shortest Path in a Grid with Obstacles Elimination",
+   "title_in_ladder": "1293. Shortest Path in a Grid with Obstacles Elimination",
+   "url": "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/"
+  },
+  "1306": {
+   "api_slug": "jump-game-iii",
+   "difficulty": "Medium",
+   "frontend_id": "1306",
+   "http": 200,
+   "slug": "jump-game-iii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Jump Game III",
+   "title_in_ladder": "1306. Jump Game III",
+   "url": "https://leetcode.com/problems/jump-game-iii/"
+  },
+  "131": {
+   "api_slug": "palindrome-partitioning",
+   "difficulty": "Medium",
+   "frontend_id": "131",
+   "http": 200,
+   "slug": "palindrome-partitioning",
+   "src": "LC",
+   "status": "ok",
+   "title": "Palindrome Partitioning",
+   "title_in_ladder": "131. Palindrome Partitioning",
+   "url": "https://leetcode.com/problems/palindrome-partitioning/"
+  },
+  "1319": {
+   "api_slug": "number-of-operations-to-make-network-connected",
+   "difficulty": "Medium",
+   "frontend_id": "1319",
+   "http": 200,
+   "slug": "number-of-operations-to-make-network-connected",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Operations to Make Network Connected",
+   "title_in_ladder": "1319. Number of Operations to Make Network Connected",
+   "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/"
+  },
+  "132": {
+   "api_slug": "palindrome-partitioning-ii",
+   "difficulty": "Hard",
+   "frontend_id": "132",
+   "http": 200,
+   "slug": "palindrome-partitioning-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Palindrome Partitioning II",
+   "title_in_ladder": "132. Palindrome Partitioning II",
+   "url": "https://leetcode.com/problems/palindrome-partitioning-ii/"
+  },
+  "1326": {
+   "api_slug": "minimum-number-of-taps-to-open-to-water-a-garden",
+   "difficulty": "Hard",
+   "frontend_id": "1326",
+   "http": 200,
+   "slug": "minimum-number-of-taps-to-open-to-water-a-garden",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Number of Taps to Open to Water a Garden",
+   "title_in_ladder": "1326. Minimum Number of Taps to Open to Water a Garden",
+   "url": "https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/"
+  },
+  "1334": {
+   "api_slug": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+   "difficulty": "Medium",
+   "frontend_id": "1334",
+   "http": 200,
+   "slug": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+   "title_in_ladder": "1334. Find The City With The Smallest Number Of Neighbors At A Threshold Distance",
+   "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/"
+  },
+  "134": {
+   "api_slug": "gas-station",
+   "difficulty": "Medium",
+   "frontend_id": "134",
+   "http": 200,
+   "slug": "gas-station",
+   "src": "LC",
+   "status": "ok",
+   "title": "Gas Station",
+   "title_in_ladder": "134. Gas Station",
+   "url": "https://leetcode.com/problems/gas-station/"
+  },
+  "135": {
+   "api_slug": "candy",
+   "difficulty": "Hard",
+   "frontend_id": "135",
+   "http": 200,
+   "slug": "candy",
+   "src": "LC",
+   "status": "ok",
+   "title": "Candy",
+   "title_in_ladder": "135. Candy",
+   "url": "https://leetcode.com/problems/candy/"
+  },
+  "1353": {
+   "api_slug": "maximum-number-of-events-that-can-be-attended",
+   "difficulty": "Medium",
+   "frontend_id": "1353",
+   "http": 200,
+   "slug": "maximum-number-of-events-that-can-be-attended",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Number of Events That Can Be Attended",
+   "title_in_ladder": "1353. Maximum Number of Events That Can Be Attended",
+   "url": "https://leetcode.com/problems/maximum-number-of-events-that-can-be-attended/"
+  },
+  "1368": {
+   "api_slug": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+   "difficulty": "Hard",
+   "frontend_id": "1368",
+   "http": 200,
+   "slug": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+   "title_in_ladder": "1368. Minimum Cost To Make At Least One Valid Path In A Grid",
+   "url": "https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/"
+  },
+  "1376": {
+   "api_slug": "time-needed-to-inform-all-employees",
+   "difficulty": "Medium",
+   "frontend_id": "1376",
+   "http": 200,
+   "slug": "time-needed-to-inform-all-employees",
+   "src": "LC",
+   "status": "ok",
+   "title": "Time Needed to Inform All Employees",
+   "title_in_ladder": "1376. Time Needed to Inform All Employees",
+   "url": "https://leetcode.com/problems/time-needed-to-inform-all-employees/"
+  },
+  "1382": {
+   "api_slug": "balance-a-binary-search-tree",
+   "difficulty": "Medium",
+   "frontend_id": "1382",
+   "http": 200,
+   "slug": "balance-a-binary-search-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Balance a Binary Search Tree",
+   "title_in_ladder": "1382. Balance A Binary Search Tree",
+   "url": "https://leetcode.com/problems/balance-a-binary-search-tree/"
+  },
+  "139": {
+   "api_slug": "word-break",
+   "difficulty": "Medium",
+   "frontend_id": "139",
+   "http": 200,
+   "slug": "word-break",
+   "src": "LC",
+   "status": "ok",
+   "title": "Word Break",
+   "title_in_ladder": "139. Word Break",
+   "url": "https://leetcode.com/problems/word-break/"
+  },
+  "140": {
+   "api_slug": "word-break-ii",
+   "difficulty": "Hard",
+   "frontend_id": "140",
+   "http": 200,
+   "slug": "word-break-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Word Break II",
+   "title_in_ladder": "140. Word Break II",
+   "url": "https://leetcode.com/problems/word-break-ii/"
+  },
+  "146": {
+   "api_slug": "lru-cache",
+   "difficulty": "Medium",
+   "frontend_id": "146",
+   "http": 200,
+   "slug": "lru-cache",
+   "src": "LC",
+   "status": "ok",
+   "title": "LRU Cache",
+   "title_in_ladder": "146. LRU Cache",
+   "url": "https://leetcode.com/problems/lru-cache/"
+  },
+  "1463": {
+   "api_slug": "cherry-pickup-ii",
+   "difficulty": "Hard",
+   "frontend_id": "1463",
+   "http": 200,
+   "slug": "cherry-pickup-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Cherry Pickup II",
+   "title_in_ladder": "1463. Cherry Pickup II",
+   "url": "https://leetcode.com/problems/cherry-pickup-ii/"
+  },
+  "1466": {
+   "api_slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+   "difficulty": "Medium",
+   "frontend_id": "1466",
+   "http": 200,
+   "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+   "src": "LC",
+   "status": "ok",
+   "title": "Reorder Routes to Make All Paths Lead to the City Zero",
+   "title_in_ladder": "1466. Reorder Routes to Make All Paths Lead to the City Zero",
+   "url": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/"
+  },
+  "148": {
+   "api_slug": "sort-list",
+   "difficulty": "Medium",
+   "frontend_id": "148",
+   "http": 200,
+   "slug": "sort-list",
+   "src": "LC",
+   "status": "ok",
+   "title": "Sort List",
+   "title_in_ladder": "148. Sort List",
+   "url": "https://leetcode.com/problems/sort-list/"
+  },
+  "1489": {
+   "api_slug": "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree",
+   "difficulty": "Hard",
+   "frontend_id": "1489",
+   "http": 200,
+   "slug": "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",
+   "title_in_ladder": "1489. Find Critical And Pseudo Critical Edges In Minimum Spanning Tree",
+   "url": "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/"
+  },
+  "15": {
+   "api_slug": "3sum",
+   "difficulty": "Medium",
+   "frontend_id": "15",
+   "http": 200,
+   "slug": "3sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "3Sum",
+   "title_in_ladder": "15. 3Sum",
+   "url": "https://leetcode.com/problems/3sum/"
+  },
+  "1514": {
+   "api_slug": "path-with-maximum-probability",
+   "difficulty": "Medium",
+   "frontend_id": "1514",
+   "http": 200,
+   "slug": "path-with-maximum-probability",
+   "src": "LC",
+   "status": "ok",
+   "title": "Path with Maximum Probability",
+   "title_in_ladder": "1514. Path With Maximum Probability",
+   "url": "https://leetcode.com/problems/path-with-maximum-probability/"
+  },
+  "1557": {
+   "api_slug": "minimum-number-of-vertices-to-reach-all-nodes",
+   "difficulty": "Medium",
+   "frontend_id": "1557",
+   "http": 200,
+   "slug": "minimum-number-of-vertices-to-reach-all-nodes",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Number of Vertices to Reach All Nodes",
+   "title_in_ladder": "1557. Minimum Number of Vertices to Reach All Nodes",
+   "url": "https://leetcode.com/problems/minimum-number-of-vertices-to-reach-all-nodes/"
+  },
+  "1561": {
+   "api_slug": "maximum-number-of-coins-you-can-get",
+   "difficulty": "Medium",
+   "frontend_id": "1561",
+   "http": 200,
+   "slug": "maximum-number-of-coins-you-can-get",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Number of Coins You Can Get",
+   "title_in_ladder": "1561. Maximum Number of Coins You Can Get",
+   "url": "https://leetcode.com/problems/maximum-number-of-coins-you-can-get/"
+  },
+  "1584": {
+   "api_slug": "min-cost-to-connect-all-points",
+   "difficulty": "Medium",
+   "frontend_id": "1584",
+   "http": 200,
+   "slug": "min-cost-to-connect-all-points",
+   "src": "LC",
+   "status": "ok",
+   "title": "Min Cost to Connect All Points",
+   "title_in_ladder": "1584. Min Cost To Connect All Points",
+   "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/"
+  },
+  "1589": {
+   "api_slug": "maximum-sum-obtained-of-any-permutation",
+   "difficulty": "Medium",
+   "frontend_id": "1589",
+   "http": 200,
+   "slug": "maximum-sum-obtained-of-any-permutation",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Sum Obtained of Any Permutation",
+   "title_in_ladder": "1589. Maximum Sum Obtained of Any Permutation",
+   "url": "https://leetcode.com/problems/maximum-sum-obtained-of-any-permutation/"
+  },
+  "1593": {
+   "api_slug": "split-a-string-into-the-max-number-of-unique-substrings",
+   "difficulty": "Medium",
+   "frontend_id": "1593",
+   "http": 200,
+   "slug": "split-a-string-into-the-max-number-of-unique-substrings",
+   "src": "LC",
+   "status": "ok",
+   "title": "Split a String Into the Max Number of Unique Substrings",
+   "title_in_ladder": "1593. Split A String Into The Max Number Of Unique Substrings",
+   "url": "https://leetcode.com/problems/split-a-string-into-the-max-number-of-unique-substrings/"
+  },
+  "1626": {
+   "api_slug": "best-team-with-no-conflicts",
+   "difficulty": "Medium",
+   "frontend_id": "1626",
+   "http": 200,
+   "slug": "best-team-with-no-conflicts",
+   "src": "LC",
+   "status": "ok",
+   "title": "Best Team With No Conflicts",
+   "title_in_ladder": "1626. Best Team With No Conflicts",
+   "url": "https://leetcode.com/problems/best-team-with-no-conflicts/"
+  },
+  "1631": {
+   "api_slug": "path-with-minimum-effort",
+   "difficulty": "Medium",
+   "frontend_id": "1631",
+   "http": 200,
+   "slug": "path-with-minimum-effort",
+   "src": "LC",
+   "status": "ok",
+   "title": "Path With Minimum Effort",
+   "title_in_ladder": "1631. Path With Minimum Effort",
+   "url": "https://leetcode.com/problems/path-with-minimum-effort/"
+  },
+  "164": {
+   "api_slug": "maximum-gap",
+   "difficulty": "Medium",
+   "frontend_id": "164",
+   "http": 200,
+   "slug": "maximum-gap",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Gap",
+   "title_in_ladder": "164. Maximum Gap",
+   "url": "https://leetcode.com/problems/maximum-gap/"
+  },
+  "1641": {
+   "api_slug": "count-sorted-vowel-strings",
+   "difficulty": "Medium",
+   "frontend_id": "1641",
+   "http": 200,
+   "slug": "count-sorted-vowel-strings",
+   "src": "LC",
+   "status": "ok",
+   "title": "Count Sorted Vowel Strings",
+   "title_in_ladder": "1641. Count Sorted Vowel Strings",
+   "url": "https://leetcode.com/problems/count-sorted-vowel-strings/"
+  },
+  "1642": {
+   "api_slug": "furthest-building-you-can-reach",
+   "difficulty": "Medium",
+   "frontend_id": "1642",
+   "http": 200,
+   "slug": "furthest-building-you-can-reach",
+   "src": "LC",
+   "status": "ok",
+   "title": "Furthest Building You Can Reach",
+   "title_in_ladder": "1642. Furthest Building You Can Reach",
+   "url": "https://leetcode.com/problems/furthest-building-you-can-reach/"
+  },
+  "1647": {
+   "api_slug": "minimum-deletions-to-make-character-frequencies-unique",
+   "difficulty": "Medium",
+   "frontend_id": "1647",
+   "http": 200,
+   "slug": "minimum-deletions-to-make-character-frequencies-unique",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Deletions to Make Character Frequencies Unique",
+   "title_in_ladder": "1647. Minimum Deletions to Make Character Frequencies Unique",
+   "url": "https://leetcode.com/problems/minimum-deletions-to-make-character-frequencies-unique/"
+  },
+  "1654": {
+   "api_slug": "minimum-jumps-to-reach-home",
+   "difficulty": "Medium",
+   "frontend_id": "1654",
+   "http": 200,
+   "slug": "minimum-jumps-to-reach-home",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Jumps to Reach Home",
+   "title_in_ladder": "1654. Minimum Jumps to Reach Home",
+   "url": "https://leetcode.com/problems/minimum-jumps-to-reach-home/"
+  },
+  "1665": {
+   "api_slug": "minimum-initial-energy-to-finish-tasks",
+   "difficulty": "Hard",
+   "frontend_id": "1665",
+   "http": 200,
+   "slug": "minimum-initial-energy-to-finish-tasks",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Initial Energy to Finish Tasks",
+   "title_in_ladder": "1665. Minimum Initial Energy to Finish Tasks",
+   "url": "https://leetcode.com/problems/minimum-initial-energy-to-finish-tasks/"
+  },
+  "167": {
+   "api_slug": "two-sum-ii-input-array-is-sorted",
+   "difficulty": "Medium",
+   "frontend_id": "167",
+   "http": 200,
+   "slug": "two-sum-ii-input-array-is-sorted",
+   "src": "LC",
+   "status": "ok",
+   "title": "Two Sum II - Input Array Is Sorted",
+   "title_in_ladder": "167. Two Sum II Input Array Is Sorted",
+   "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+  },
+  "17": {
+   "api_slug": "letter-combinations-of-a-phone-number",
+   "difficulty": "Medium",
+   "frontend_id": "17",
+   "http": 200,
+   "slug": "letter-combinations-of-a-phone-number",
+   "src": "LC",
+   "status": "ok",
+   "title": "Letter Combinations of a Phone Number",
+   "title_in_ladder": "17. Letter Combinations Of A Phone Number",
+   "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+  },
+  "1710": {
+   "api_slug": "maximum-units-on-a-truck",
+   "difficulty": "Easy",
+   "frontend_id": "1710",
+   "http": 200,
+   "slug": "maximum-units-on-a-truck",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Units on a Truck",
+   "title_in_ladder": "1710. Maximum Units on a Truck",
+   "url": "https://leetcode.com/problems/maximum-units-on-a-truck/"
+  },
+  "173": {
+   "api_slug": "binary-search-tree-iterator",
+   "difficulty": "Medium",
+   "frontend_id": "173",
+   "http": 200,
+   "slug": "binary-search-tree-iterator",
+   "src": "LC",
+   "status": "ok",
+   "title": "Binary Search Tree Iterator",
+   "title_in_ladder": "173. Binary Search Tree Iterator",
+   "url": "https://leetcode.com/problems/binary-search-tree-iterator/"
+  },
+  "174": {
+   "api_slug": "dungeon-game",
+   "difficulty": "Hard",
+   "frontend_id": "174",
+   "http": 200,
+   "slug": "dungeon-game",
+   "src": "LC",
+   "status": "ok",
+   "title": "Dungeon Game",
+   "title_in_ladder": "174. Dungeon Game",
+   "url": "https://leetcode.com/problems/dungeon-game/"
+  },
+  "1765": {
+   "api_slug": "map-of-highest-peak",
+   "difficulty": "Medium",
+   "frontend_id": "1765",
+   "http": 200,
+   "slug": "map-of-highest-peak",
+   "src": "LC",
+   "status": "ok",
+   "title": "Map of Highest Peak",
+   "title_in_ladder": "1765. Map of Highest Peak",
+   "url": "https://leetcode.com/problems/map-of-highest-peak/"
+  },
+  "1775": {
+   "api_slug": "equal-sum-arrays-with-minimum-number-of-operations",
+   "difficulty": "Medium",
+   "frontend_id": "1775",
+   "http": 200,
+   "slug": "equal-sum-arrays-with-minimum-number-of-operations",
+   "src": "LC",
+   "status": "ok",
+   "title": "Equal Sum Arrays With Minimum Number of Operations",
+   "title_in_ladder": "1775. Equal Sum Arrays With Minimum Number of Operations",
+   "url": "https://leetcode.com/problems/equal-sum-arrays-with-minimum-number-of-operations/"
+  },
+  "179": {
+   "api_slug": "largest-number",
+   "difficulty": "Medium",
+   "frontend_id": "179",
+   "http": 200,
+   "slug": "largest-number",
+   "src": "LC",
+   "status": "ok",
+   "title": "Largest Number",
+   "title_in_ladder": "179. Largest Number",
+   "url": "https://leetcode.com/problems/largest-number/"
+  },
+  "1791": {
+   "api_slug": "find-center-of-star-graph",
+   "difficulty": "Easy",
+   "frontend_id": "1791",
+   "http": 200,
+   "slug": "find-center-of-star-graph",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find Center of Star Graph",
+   "title_in_ladder": "1791. Find Center Of Star Graph",
+   "url": "https://leetcode.com/problems/find-center-of-star-graph/"
+  },
+  "1792": {
+   "api_slug": "maximum-average-pass-ratio",
+   "difficulty": "Medium",
+   "frontend_id": "1792",
+   "http": 200,
+   "slug": "maximum-average-pass-ratio",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Average Pass Ratio",
+   "title_in_ladder": "1792. Maximum Average Pass Ratio",
+   "url": "https://leetcode.com/problems/maximum-average-pass-ratio/"
+  },
+  "1833": {
+   "api_slug": "maximum-ice-cream-bars",
+   "difficulty": "Medium",
+   "frontend_id": "1833",
+   "http": 200,
+   "slug": "maximum-ice-cream-bars",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Ice Cream Bars",
+   "title_in_ladder": "1833. Maximum Ice Cream Bars",
+   "url": "https://leetcode.com/problems/maximum-ice-cream-bars/"
+  },
+  "1856": {
+   "api_slug": "maximum-subarray-min-product",
+   "difficulty": "Medium",
+   "frontend_id": "1856",
+   "http": 200,
+   "slug": "maximum-subarray-min-product",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Subarray Min-Product",
+   "title_in_ladder": "1856. Maximum Subarray Min Product",
+   "url": "https://leetcode.com/problems/maximum-subarray-min-product/"
+  },
+  "1857": {
+   "api_slug": "largest-color-value-in-a-directed-graph",
+   "difficulty": "Hard",
+   "frontend_id": "1857",
+   "http": 200,
+   "slug": "largest-color-value-in-a-directed-graph",
+   "src": "LC",
+   "status": "ok",
+   "title": "Largest Color Value in a Directed Graph",
+   "title_in_ladder": "1857. Largest Color Value In A Directed Graph",
+   "url": "https://leetcode.com/problems/largest-color-value-in-a-directed-graph/"
+  },
+  "188": {
+   "api_slug": "best-time-to-buy-and-sell-stock-iv",
+   "difficulty": "Hard",
+   "frontend_id": "188",
+   "http": 200,
+   "slug": "best-time-to-buy-and-sell-stock-iv",
+   "src": "LC",
+   "status": "ok",
+   "title": "Best Time to Buy and Sell Stock IV",
+   "title_in_ladder": "188. Best Time To Buy And Sell Stock IV",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/"
+  },
+  "1899": {
+   "api_slug": "merge-triplets-to-form-target-triplet",
+   "difficulty": "Medium",
+   "frontend_id": "1899",
+   "http": 200,
+   "slug": "merge-triplets-to-form-target-triplet",
+   "src": "LC",
+   "status": "ok",
+   "title": "Merge Triplets to Form Target Triplet",
+   "title_in_ladder": "1899. Merge Triplets to Form Target Triplet",
+   "url": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/"
+  },
+  "1905": {
+   "api_slug": "count-sub-islands",
+   "difficulty": "Medium",
+   "frontend_id": "1905",
+   "http": 200,
+   "slug": "count-sub-islands",
+   "src": "LC",
+   "status": "ok",
+   "title": "Count Sub Islands",
+   "title_in_ladder": "1905. Count Sub Islands",
+   "url": "https://leetcode.com/problems/count-sub-islands/"
+  },
+  "1926": {
+   "api_slug": "nearest-exit-from-entrance-in-maze",
+   "difficulty": "Medium",
+   "frontend_id": "1926",
+   "http": 200,
+   "slug": "nearest-exit-from-entrance-in-maze",
+   "src": "LC",
+   "status": "ok",
+   "title": "Nearest Exit from Entrance in Maze",
+   "title_in_ladder": "1926. Nearest Exit from Entrance in Maze",
+   "url": "https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/"
+  },
+  "1937": {
+   "api_slug": "maximum-number-of-points-with-cost",
+   "difficulty": "Medium",
+   "frontend_id": "1937",
+   "http": 200,
+   "slug": "maximum-number-of-points-with-cost",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Number of Points with Cost",
+   "title_in_ladder": "1937. Maximum Number of Points with Cost",
+   "url": "https://leetcode.com/problems/maximum-number-of-points-with-cost/"
+  },
+  "1970": {
+   "api_slug": "last-day-where-you-can-still-cross",
+   "difficulty": "Hard",
+   "frontend_id": "1970",
+   "http": 200,
+   "slug": "last-day-where-you-can-still-cross",
+   "src": "LC",
+   "status": "ok",
+   "title": "Last Day Where You Can Still Cross",
+   "title_in_ladder": "1970. Last Day Where You Can Still Cross",
+   "url": "https://leetcode.com/problems/last-day-where-you-can-still-cross/"
+  },
+  "1971": {
+   "api_slug": "find-if-path-exists-in-graph",
+   "difficulty": "Easy",
+   "frontend_id": "1971",
+   "http": 200,
+   "slug": "find-if-path-exists-in-graph",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find if Path Exists in Graph",
+   "title_in_ladder": "1971. Find if Path Exists in Graph",
+   "url": "https://leetcode.com/problems/find-if-path-exists-in-graph/"
+  },
+  "1976": {
+   "api_slug": "number-of-ways-to-arrive-at-destination",
+   "difficulty": "Medium",
+   "frontend_id": "1976",
+   "http": 200,
+   "slug": "number-of-ways-to-arrive-at-destination",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Ways to Arrive at Destination",
+   "title_in_ladder": "1976. Number Of Ways To Arrive At Destination",
+   "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/"
+  },
+  "198": {
+   "api_slug": "house-robber",
+   "difficulty": "Medium",
+   "frontend_id": "198",
+   "http": 200,
+   "slug": "house-robber",
+   "src": "LC",
+   "status": "ok",
+   "title": "House Robber",
+   "title_in_ladder": "198. House Robber",
+   "url": "https://leetcode.com/problems/house-robber/"
+  },
+  "1992": {
+   "api_slug": "find-all-groups-of-farmland",
+   "difficulty": "Medium",
+   "frontend_id": "1992",
+   "http": 200,
+   "slug": "find-all-groups-of-farmland",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find All Groups of Farmland",
+   "title_in_ladder": "1992. Find All Groups of Farmland",
+   "url": "https://leetcode.com/problems/find-all-groups-of-farmland/"
+  },
+  "200": {
+   "api_slug": "number-of-islands",
+   "difficulty": "Medium",
+   "frontend_id": "200",
+   "http": 200,
+   "slug": "number-of-islands",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Islands",
+   "title_in_ladder": "200. Number of Islands",
+   "url": "https://leetcode.com/problems/number-of-islands/"
+  },
+  "2039": {
+   "api_slug": "the-time-when-the-network-becomes-idle",
+   "difficulty": "Medium",
+   "frontend_id": "2039",
+   "http": 200,
+   "slug": "the-time-when-the-network-becomes-idle",
+   "src": "LC",
+   "status": "ok",
+   "title": "The Time When the Network Becomes Idle",
+   "title_in_ladder": "2039. The Time When the Network Becomes Idle",
+   "url": "https://leetcode.com/problems/the-time-when-the-network-becomes-idle/"
+  },
+  "2059": {
+   "api_slug": "minimum-operations-to-convert-number",
+   "difficulty": "Medium",
+   "frontend_id": "2059",
+   "http": 200,
+   "slug": "minimum-operations-to-convert-number",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Operations to Convert Number",
+   "title_in_ladder": "2059. Minimum Operations to Convert Number",
+   "url": "https://leetcode.com/problems/minimum-operations-to-convert-number/"
+  },
+  "2064": {
+   "api_slug": "minimized-maximum-of-products-distributed-to-any-store",
+   "difficulty": "Medium",
+   "frontend_id": "2064",
+   "http": 200,
+   "slug": "minimized-maximum-of-products-distributed-to-any-store",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimized Maximum of Products Distributed to Any Store",
+   "title_in_ladder": "2064. Minimized Maximum of Products Distributed to Any Store",
+   "url": "https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/"
+  },
+  "207": {
+   "api_slug": "course-schedule",
+   "difficulty": "Medium",
+   "frontend_id": "207",
+   "http": 200,
+   "slug": "course-schedule",
+   "src": "LC",
+   "status": "ok",
+   "title": "Course Schedule",
+   "title_in_ladder": "207. Course Schedule",
+   "url": "https://leetcode.com/problems/course-schedule/"
+  },
+  "208": {
+   "api_slug": "implement-trie-prefix-tree",
+   "difficulty": "Medium",
+   "frontend_id": "208",
+   "http": 200,
+   "slug": "implement-trie-prefix-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Implement Trie (Prefix Tree)",
+   "title_in_ladder": "208. Implement Trie Prefix Tree",
+   "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+  },
+  "209": {
+   "api_slug": "minimum-size-subarray-sum",
+   "difficulty": "Medium",
+   "frontend_id": "209",
+   "http": 200,
+   "slug": "minimum-size-subarray-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Size Subarray Sum",
+   "title_in_ladder": "209. Minimum Size Subarray Sum",
+   "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+  },
+  "2092": {
+   "api_slug": "find-all-people-with-secret",
+   "difficulty": "Hard",
+   "frontend_id": "2092",
+   "http": 200,
+   "slug": "find-all-people-with-secret",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find All People With Secret",
+   "title_in_ladder": "2092. Find All People With Secret",
+   "url": "https://leetcode.com/problems/find-all-people-with-secret/"
+  },
+  "210": {
+   "api_slug": "course-schedule-ii",
+   "difficulty": "Medium",
+   "frontend_id": "210",
+   "http": 200,
+   "slug": "course-schedule-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Course Schedule II",
+   "title_in_ladder": "210. Course Schedule II",
+   "url": "https://leetcode.com/problems/course-schedule-ii/"
+  },
+  "2104": {
+   "api_slug": "sum-of-subarray-ranges",
+   "difficulty": "Medium",
+   "frontend_id": "2104",
+   "http": 200,
+   "slug": "sum-of-subarray-ranges",
+   "src": "LC",
+   "status": "ok",
+   "title": "Sum of Subarray Ranges",
+   "title_in_ladder": "2104. Sum Of Subarray Ranges",
+   "url": "https://leetcode.com/problems/sum-of-subarray-ranges/"
+  },
+  "212": {
+   "api_slug": "word-search-ii",
+   "difficulty": "Hard",
+   "frontend_id": "212",
+   "http": 200,
+   "slug": "word-search-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Word Search II",
+   "title_in_ladder": "212. Word Search II",
+   "url": "https://leetcode.com/problems/word-search-ii/"
+  },
+  "2136": {
+   "api_slug": "earliest-possible-day-of-full-bloom",
+   "difficulty": "Hard",
+   "frontend_id": "2136",
+   "http": 200,
+   "slug": "earliest-possible-day-of-full-bloom",
+   "src": "LC",
+   "status": "ok",
+   "title": "Earliest Possible Day of Full Bloom",
+   "title_in_ladder": "2136. Earliest Possible Day of Full Bloom",
+   "url": "https://leetcode.com/problems/earliest-possible-day-of-full-bloom/"
+  },
+  "2140": {
+   "api_slug": "solving-questions-with-brainpower",
+   "difficulty": "Medium",
+   "frontend_id": "2140",
+   "http": 200,
+   "slug": "solving-questions-with-brainpower",
+   "src": "LC",
+   "status": "ok",
+   "title": "Solving Questions With Brainpower",
+   "title_in_ladder": "2140. Solving Questions With Brainpower",
+   "url": "https://leetcode.com/problems/solving-questions-with-brainpower/"
+  },
+  "215": {
+   "api_slug": "kth-largest-element-in-an-array",
+   "difficulty": "Medium",
+   "frontend_id": "215",
+   "http": 200,
+   "slug": "kth-largest-element-in-an-array",
+   "src": "LC",
+   "status": "ok",
+   "title": "Kth Largest Element in an Array",
+   "title_in_ladder": "215. Kth Largest Element In An Array",
+   "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+  },
+  "216": {
+   "api_slug": "combination-sum-iii",
+   "difficulty": "Medium",
+   "frontend_id": "216",
+   "http": 200,
+   "slug": "combination-sum-iii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Combination Sum III",
+   "title_in_ladder": "216. Combination Sum III",
+   "url": "https://leetcode.com/problems/combination-sum-iii/"
+  },
+  "22": {
+   "api_slug": "generate-parentheses",
+   "difficulty": "Medium",
+   "frontend_id": "22",
+   "http": 200,
+   "slug": "generate-parentheses",
+   "src": "LC",
+   "status": "ok",
+   "title": "Generate Parentheses",
+   "title_in_ladder": "22. Generate Parentheses",
+   "url": "https://leetcode.com/problems/generate-parentheses/"
+  },
+  "2208": {
+   "api_slug": "minimum-operations-to-halve-array-sum",
+   "difficulty": "Medium",
+   "frontend_id": "2208",
+   "http": 200,
+   "slug": "minimum-operations-to-halve-array-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Operations to Halve Array Sum",
+   "title_in_ladder": "2208. Minimum Operations to Halve Array Sum",
+   "url": "https://leetcode.com/problems/minimum-operations-to-halve-array-sum/"
+  },
+  "2209": {
+   "api_slug": "minimum-white-tiles-after-covering-with-carpets",
+   "difficulty": "Hard",
+   "frontend_id": "2209",
+   "http": 200,
+   "slug": "minimum-white-tiles-after-covering-with-carpets",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum White Tiles After Covering With Carpets",
+   "title_in_ladder": "2209. Minimum White Tiles After Covering With Carpets",
+   "url": "https://leetcode.com/problems/minimum-white-tiles-after-covering-with-carpets/"
+  },
+  "221": {
+   "api_slug": "maximal-square",
+   "difficulty": "Medium",
+   "frontend_id": "221",
+   "http": 200,
+   "slug": "maximal-square",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximal Square",
+   "title_in_ladder": "221. Maximal Square",
+   "url": "https://leetcode.com/problems/maximal-square/"
+  },
+  "2244": {
+   "api_slug": "minimum-rounds-to-complete-all-tasks",
+   "difficulty": "Medium",
+   "frontend_id": "2244",
+   "http": 200,
+   "slug": "minimum-rounds-to-complete-all-tasks",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Rounds to Complete All Tasks",
+   "title_in_ladder": "2244. Minimum Rounds to Complete All Tasks",
+   "url": "https://leetcode.com/problems/minimum-rounds-to-complete-all-tasks/"
+  },
+  "2279": {
+   "api_slug": "maximum-bags-with-full-capacity-of-rocks",
+   "difficulty": "Medium",
+   "frontend_id": "2279",
+   "http": 200,
+   "slug": "maximum-bags-with-full-capacity-of-rocks",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Bags With Full Capacity of Rocks",
+   "title_in_ladder": "2279. Maximum Bags With Full Capacity of Rocks",
+   "url": "https://leetcode.com/problems/maximum-bags-with-full-capacity-of-rocks/"
+  },
+  "2290": {
+   "api_slug": "minimum-obstacle-removal-to-reach-corner",
+   "difficulty": "Hard",
+   "frontend_id": "2290",
+   "http": 200,
+   "slug": "minimum-obstacle-removal-to-reach-corner",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Obstacle Removal to Reach Corner",
+   "title_in_ladder": "2290. Minimum Obstacle Removal To Reach Corner",
+   "url": "https://leetcode.com/problems/minimum-obstacle-removal-to-reach-corner/"
+  },
+  "23": {
+   "api_slug": "merge-k-sorted-lists",
+   "difficulty": "Hard",
+   "frontend_id": "23",
+   "http": 200,
+   "slug": "merge-k-sorted-lists",
+   "src": "LC",
+   "status": "ok",
+   "title": "Merge k Sorted Lists",
+   "title_in_ladder": "23. Merge K Sorted Lists",
+   "url": "https://leetcode.com/problems/merge-k-sorted-lists/"
+  },
+  "230": {
+   "api_slug": "kth-smallest-element-in-a-bst",
+   "difficulty": "Medium",
+   "frontend_id": "230",
+   "http": 200,
+   "slug": "kth-smallest-element-in-a-bst",
+   "src": "LC",
+   "status": "ok",
+   "title": "Kth Smallest Element in a BST",
+   "title_in_ladder": "230. Kth Smallest Element In A BST",
+   "url": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/"
+  },
+  "2304": {
+   "api_slug": "minimum-path-cost-in-a-grid",
+   "difficulty": "Medium",
+   "frontend_id": "2304",
+   "http": 200,
+   "slug": "minimum-path-cost-in-a-grid",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Path Cost in a Grid",
+   "title_in_ladder": "2304. Minimum Path Cost in a Grid",
+   "url": "https://leetcode.com/problems/minimum-path-cost-in-a-grid/"
+  },
+  "2316": {
+   "api_slug": "count-unreachable-pairs-of-nodes-in-an-undirected-graph",
+   "difficulty": "Medium",
+   "frontend_id": "2316",
+   "http": 200,
+   "slug": "count-unreachable-pairs-of-nodes-in-an-undirected-graph",
+   "src": "LC",
+   "status": "ok",
+   "title": "Count Unreachable Pairs of Nodes in an Undirected Graph",
+   "title_in_ladder": "2316. Count Unreachable Pairs of Nodes in an Undirected Graph",
+   "url": "https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/"
+  },
+  "2320": {
+   "api_slug": "count-number-of-ways-to-place-houses",
+   "difficulty": "Medium",
+   "frontend_id": "2320",
+   "http": 200,
+   "slug": "count-number-of-ways-to-place-houses",
+   "src": "LC",
+   "status": "ok",
+   "title": "Count Number of Ways to Place Houses",
+   "title_in_ladder": "2320. Count Number of Ways to Place Houses",
+   "url": "https://leetcode.com/problems/count-number-of-ways-to-place-houses/"
+  },
+  "2327": {
+   "api_slug": "number-of-people-aware-of-a-secret",
+   "difficulty": "Medium",
+   "frontend_id": "2327",
+   "http": 200,
+   "slug": "number-of-people-aware-of-a-secret",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of People Aware of a Secret",
+   "title_in_ladder": "2327. Number of People Aware of a Secret",
+   "url": "https://leetcode.com/problems/number-of-people-aware-of-a-secret/"
+  },
+  "235": {
+   "api_slug": "lowest-common-ancestor-of-a-binary-search-tree",
+   "difficulty": "Medium",
+   "frontend_id": "235",
+   "http": 200,
+   "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Lowest Common Ancestor of a Binary Search Tree",
+   "title_in_ladder": "235. Lowest Common Ancestor Of A Binary Search Tree",
+   "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+  },
+  "2368": {
+   "api_slug": "reachable-nodes-with-restrictions",
+   "difficulty": "Medium",
+   "frontend_id": "2368",
+   "http": 200,
+   "slug": "reachable-nodes-with-restrictions",
+   "src": "LC",
+   "status": "ok",
+   "title": "Reachable Nodes With Restrictions",
+   "title_in_ladder": "2368. Reachable Nodes With Restrictions",
+   "url": "https://leetcode.com/problems/reachable-nodes-with-restrictions/"
+  },
+  "2369": {
+   "api_slug": "check-if-there-is-a-valid-partition-for-the-array",
+   "difficulty": "Medium",
+   "frontend_id": "2369",
+   "http": 200,
+   "slug": "check-if-there-is-a-valid-partition-for-the-array",
+   "src": "LC",
+   "status": "ok",
+   "title": "Check if There is a Valid Partition For The Array",
+   "title_in_ladder": "2369. Check if There is a Valid Partition For The Array",
+   "url": "https://leetcode.com/problems/check-if-there-is-a-valid-partition-for-the-array/"
+  },
+  "238": {
+   "api_slug": "product-of-array-except-self",
+   "difficulty": "Medium",
+   "frontend_id": "238",
+   "http": 200,
+   "slug": "product-of-array-except-self",
+   "src": "LC",
+   "status": "ok",
+   "title": "Product of Array Except Self",
+   "title_in_ladder": "238. Product Of Array Except Self",
+   "url": "https://leetcode.com/problems/product-of-array-except-self/"
+  },
+  "239": {
+   "api_slug": "sliding-window-maximum",
+   "difficulty": "Hard",
+   "frontend_id": "239",
+   "http": 200,
+   "slug": "sliding-window-maximum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Sliding Window Maximum",
+   "title_in_ladder": "239. Sliding Window Maximum",
+   "url": "https://leetcode.com/problems/sliding-window-maximum/"
+  },
+  "2406": {
+   "api_slug": "divide-intervals-into-minimum-number-of-groups",
+   "difficulty": "Medium",
+   "frontend_id": "2406",
+   "http": 200,
+   "slug": "divide-intervals-into-minimum-number-of-groups",
+   "src": "LC",
+   "status": "ok",
+   "title": "Divide Intervals Into Minimum Number of Groups",
+   "title_in_ladder": "2406. Divide Intervals Into Minimum Number Of Groups",
+   "url": "https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/"
+  },
+  "2410": {
+   "api_slug": "maximum-matching-of-players-with-trainers",
+   "difficulty": "Medium",
+   "frontend_id": "2410",
+   "http": 200,
+   "slug": "maximum-matching-of-players-with-trainers",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Matching of Players With Trainers",
+   "title_in_ladder": "2410. Maximum Matching of Players With Trainers",
+   "url": "https://leetcode.com/problems/maximum-matching-of-players-with-trainers/"
+  },
+  "2435": {
+   "api_slug": "paths-in-matrix-whose-sum-is-divisible-by-k",
+   "difficulty": "Hard",
+   "frontend_id": "2435",
+   "http": 200,
+   "slug": "paths-in-matrix-whose-sum-is-divisible-by-k",
+   "src": "LC",
+   "status": "ok",
+   "title": "Paths in Matrix Whose Sum Is Divisible by K",
+   "title_in_ladder": "2435. Paths in Matrix Whose Sum Is Divisible by K",
+   "url": "https://leetcode.com/problems/paths-in-matrix-whose-sum-is-divisible-by-k/"
+  },
+  "2439": {
+   "api_slug": "minimize-maximum-of-array",
+   "difficulty": "Medium",
+   "frontend_id": "2439",
+   "http": 200,
+   "slug": "minimize-maximum-of-array",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimize Maximum of Array",
+   "title_in_ladder": "2439. Minimize Maximum of Array",
+   "url": "https://leetcode.com/problems/minimize-maximum-of-array/"
+  },
+  "2466": {
+   "api_slug": "count-ways-to-build-good-strings",
+   "difficulty": "Medium",
+   "frontend_id": "2466",
+   "http": 200,
+   "slug": "count-ways-to-build-good-strings",
+   "src": "LC",
+   "status": "ok",
+   "title": "Count Ways To Build Good Strings",
+   "title_in_ladder": "2466. Count Ways To Build Good Strings",
+   "url": "https://leetcode.com/problems/count-ways-to-build-good-strings/"
+  },
+  "2492": {
+   "api_slug": "minimum-score-of-a-path-between-two-cities",
+   "difficulty": "Medium",
+   "frontend_id": "2492",
+   "http": 200,
+   "slug": "minimum-score-of-a-path-between-two-cities",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Score of a Path Between Two Cities",
+   "title_in_ladder": "2492. Minimum Score of a Path Between Two Cities",
+   "url": "https://leetcode.com/problems/minimum-score-of-a-path-between-two-cities/"
+  },
+  "2522": {
+   "api_slug": "partition-string-into-substrings-with-values-at-most-k",
+   "difficulty": "Medium",
+   "frontend_id": "2522",
+   "http": 200,
+   "slug": "partition-string-into-substrings-with-values-at-most-k",
+   "src": "LC",
+   "status": "ok",
+   "title": "Partition String Into Substrings With Values at Most K",
+   "title_in_ladder": "2522. Partition String Into Substrings With Values at Most K",
+   "url": "https://leetcode.com/problems/partition-string-into-substrings-with-values-at-most-k/"
+  },
+  "2542": {
+   "api_slug": "maximum-subsequence-score",
+   "difficulty": "Medium",
+   "frontend_id": "2542",
+   "http": 200,
+   "slug": "maximum-subsequence-score",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Subsequence Score",
+   "title_in_ladder": "2542. Maximum Subsequence Score",
+   "url": "https://leetcode.com/problems/maximum-subsequence-score/"
+  },
+  "2551": {
+   "api_slug": "put-marbles-in-bags",
+   "difficulty": "Hard",
+   "frontend_id": "2551",
+   "http": 200,
+   "slug": "put-marbles-in-bags",
+   "src": "LC",
+   "status": "ok",
+   "title": "Put Marbles in Bags",
+   "title_in_ladder": "2551. Put Marbles in Bags",
+   "url": "https://leetcode.com/problems/put-marbles-in-bags/"
+  },
+  "2608": {
+   "api_slug": "shortest-cycle-in-a-graph",
+   "difficulty": "Hard",
+   "frontend_id": "2608",
+   "http": 200,
+   "slug": "shortest-cycle-in-a-graph",
+   "src": "LC",
+   "status": "ok",
+   "title": "Shortest Cycle in a Graph",
+   "title_in_ladder": "2608. Shortest Cycle in a Graph",
+   "url": "https://leetcode.com/problems/shortest-cycle-in-a-graph/"
+  },
+  "2611": {
+   "api_slug": "mice-and-cheese",
+   "difficulty": "Medium",
+   "frontend_id": "2611",
+   "http": 200,
+   "slug": "mice-and-cheese",
+   "src": "LC",
+   "status": "ok",
+   "title": "Mice and Cheese",
+   "title_in_ladder": "2611. Mice and Cheese",
+   "url": "https://leetcode.com/problems/mice-and-cheese/"
+  },
+  "2658": {
+   "api_slug": "maximum-number-of-fish-in-a-grid",
+   "difficulty": "Medium",
+   "frontend_id": "2658",
+   "http": 200,
+   "slug": "maximum-number-of-fish-in-a-grid",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Number of Fish in a Grid",
+   "title_in_ladder": "2658. Maximum Number of Fish in a Grid",
+   "url": "https://leetcode.com/problems/maximum-number-of-fish-in-a-grid/"
+  },
+  "282": {
+   "api_slug": "expression-add-operators",
+   "difficulty": "Hard",
+   "frontend_id": "282",
+   "http": 200,
+   "slug": "expression-add-operators",
+   "src": "LC",
+   "status": "ok",
+   "title": "Expression Add Operators",
+   "title_in_ladder": "282. Expression Add Operators",
+   "url": "https://leetcode.com/problems/expression-add-operators/"
+  },
+  "2915": {
+   "api_slug": "length-of-the-longest-subsequence-that-sums-to-target",
+   "difficulty": "Medium",
+   "frontend_id": "2915",
+   "http": 200,
+   "slug": "length-of-the-longest-subsequence-that-sums-to-target",
+   "src": "LC",
+   "status": "ok",
+   "title": "Length of the Longest Subsequence That Sums to Target",
+   "title_in_ladder": "2915. Length of the Longest Subsequence That Sums to Target",
+   "url": "https://leetcode.com/problems/length-of-the-longest-subsequence-that-sums-to-target/"
+  },
+  "295": {
+   "api_slug": "find-median-from-data-stream",
+   "difficulty": "Hard",
+   "frontend_id": "295",
+   "http": 200,
+   "slug": "find-median-from-data-stream",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find Median from Data Stream",
+   "title_in_ladder": "295. Find Median From Data Stream",
+   "url": "https://leetcode.com/problems/find-median-from-data-stream/"
+  },
+  "3": {
+   "api_slug": "longest-substring-without-repeating-characters",
+   "difficulty": "Medium",
+   "frontend_id": "3",
+   "http": 200,
+   "slug": "longest-substring-without-repeating-characters",
+   "src": "LC",
+   "status": "ok",
+   "title": "Longest Substring Without Repeating Characters",
+   "title_in_ladder": "3. Longest Substring Without Repeating Characters",
+   "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+  },
+  "300": {
+   "api_slug": "longest-increasing-subsequence",
+   "difficulty": "Medium",
+   "frontend_id": "300",
+   "http": 200,
+   "slug": "longest-increasing-subsequence",
+   "src": "LC",
+   "status": "ok",
+   "title": "Longest Increasing Subsequence",
+   "title_in_ladder": "300. Longest Increasing Subsequence",
+   "url": "https://leetcode.com/problems/longest-increasing-subsequence/"
+  },
+  "309": {
+   "api_slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+   "difficulty": "Medium",
+   "frontend_id": "309",
+   "http": 200,
+   "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+   "src": "LC",
+   "status": "ok",
+   "title": "Best Time to Buy and Sell Stock with Cooldown",
+   "title_in_ladder": "309. Best Time To Buy And Sell Stock With Cooldown",
+   "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/"
+  },
+  "312": {
+   "api_slug": "burst-balloons",
+   "difficulty": "Hard",
+   "frontend_id": "312",
+   "http": 200,
+   "slug": "burst-balloons",
+   "src": "LC",
+   "status": "ok",
+   "title": "Burst Balloons",
+   "title_in_ladder": "312. Burst Balloons",
+   "url": "https://leetcode.com/problems/burst-balloons/"
+  },
+  "315": {
+   "api_slug": "count-of-smaller-numbers-after-self",
+   "difficulty": "Hard",
+   "frontend_id": "315",
+   "http": 200,
+   "slug": "count-of-smaller-numbers-after-self",
+   "src": "LC",
+   "status": "ok",
+   "title": "Count of Smaller Numbers After Self",
+   "title_in_ladder": "315. Count Of Smaller Numbers After Self",
+   "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/"
+  },
+  "316": {
+   "api_slug": "remove-duplicate-letters",
+   "difficulty": "Medium",
+   "frontend_id": "316",
+   "http": 200,
+   "slug": "remove-duplicate-letters",
+   "src": "LC",
+   "status": "ok",
+   "title": "Remove Duplicate Letters",
+   "title_in_ladder": "316. Remove Duplicate Letters",
+   "url": "https://leetcode.com/problems/remove-duplicate-letters/"
+  },
+  "322": {
+   "api_slug": "coin-change",
+   "difficulty": "Medium",
+   "frontend_id": "322",
+   "http": 200,
+   "slug": "coin-change",
+   "src": "LC",
+   "status": "ok",
+   "title": "Coin Change",
+   "title_in_ladder": "322. Coin Change",
+   "url": "https://leetcode.com/problems/coin-change/"
+  },
+  "324": {
+   "api_slug": "wiggle-sort-ii",
+   "difficulty": "Medium",
+   "frontend_id": "324",
+   "http": 200,
+   "slug": "wiggle-sort-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Wiggle Sort II",
+   "title_in_ladder": "324. Wiggle Sort II",
+   "url": "https://leetcode.com/problems/wiggle-sort-ii/"
+  },
+  "329": {
+   "api_slug": "longest-increasing-path-in-a-matrix",
+   "difficulty": "Hard",
+   "frontend_id": "329",
+   "http": 200,
+   "slug": "longest-increasing-path-in-a-matrix",
+   "src": "LC",
+   "status": "ok",
+   "title": "Longest Increasing Path in a Matrix",
+   "title_in_ladder": "329. Longest Increasing Path In A Matrix",
+   "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/"
+  },
+  "33": {
+   "api_slug": "search-in-rotated-sorted-array",
+   "difficulty": "Medium",
+   "frontend_id": "33",
+   "http": 200,
+   "slug": "search-in-rotated-sorted-array",
+   "src": "LC",
+   "status": "ok",
+   "title": "Search in Rotated Sorted Array",
+   "title_in_ladder": "33. Search In Rotated Sorted Array",
+   "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+  },
+  "337": {
+   "api_slug": "house-robber-iii",
+   "difficulty": "Medium",
+   "frontend_id": "337",
+   "http": 200,
+   "slug": "house-robber-iii",
+   "src": "LC",
+   "status": "ok",
+   "title": "House Robber III",
+   "title_in_ladder": "337. House Robber III",
+   "url": "https://leetcode.com/problems/house-robber-iii/"
+  },
+  "347": {
+   "api_slug": "top-k-frequent-elements",
+   "difficulty": "Medium",
+   "frontend_id": "347",
+   "http": 200,
+   "slug": "top-k-frequent-elements",
+   "src": "LC",
+   "status": "ok",
+   "title": "Top K Frequent Elements",
+   "title_in_ladder": "347. Top K Frequent Elements",
+   "url": "https://leetcode.com/problems/top-k-frequent-elements/"
+  },
+  "354": {
+   "api_slug": "russian-doll-envelopes",
+   "difficulty": "Hard",
+   "frontend_id": "354",
+   "http": 200,
+   "slug": "russian-doll-envelopes",
+   "src": "LC",
+   "status": "ok",
+   "title": "Russian Doll Envelopes",
+   "title_in_ladder": "354. Russian Doll Envelopes",
+   "url": "https://leetcode.com/problems/russian-doll-envelopes/"
+  },
+  "37": {
+   "api_slug": "sudoku-solver",
+   "difficulty": "Hard",
+   "frontend_id": "37",
+   "http": 200,
+   "slug": "sudoku-solver",
+   "src": "LC",
+   "status": "ok",
+   "title": "Sudoku Solver",
+   "title_in_ladder": "37. Sudoku Solver",
+   "url": "https://leetcode.com/problems/sudoku-solver/"
+  },
+  "373": {
+   "api_slug": "find-k-pairs-with-smallest-sums",
+   "difficulty": "Medium",
+   "frontend_id": "373",
+   "http": 200,
+   "slug": "find-k-pairs-with-smallest-sums",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find K Pairs with Smallest Sums",
+   "title_in_ladder": "373. Find K Pairs With Smallest Sums",
+   "url": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/"
+  },
+  "377": {
+   "api_slug": "combination-sum-iv",
+   "difficulty": "Medium",
+   "frontend_id": "377",
+   "http": 200,
+   "slug": "combination-sum-iv",
+   "src": "LC",
+   "status": "ok",
+   "title": "Combination Sum IV",
+   "title_in_ladder": "377. Combination Sum IV",
+   "url": "https://leetcode.com/problems/combination-sum-iv/"
+  },
+  "378": {
+   "api_slug": "kth-smallest-element-in-a-sorted-matrix",
+   "difficulty": "Medium",
+   "frontend_id": "378",
+   "http": 200,
+   "slug": "kth-smallest-element-in-a-sorted-matrix",
+   "src": "LC",
+   "status": "ok",
+   "title": "Kth Smallest Element in a Sorted Matrix",
+   "title_in_ladder": "378. Kth Smallest Element In A Sorted Matrix",
+   "url": "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/"
+  },
+  "39": {
+   "api_slug": "combination-sum",
+   "difficulty": "Medium",
+   "frontend_id": "39",
+   "http": 200,
+   "slug": "combination-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Combination Sum",
+   "title_in_ladder": "39. Combination Sum",
+   "url": "https://leetcode.com/problems/combination-sum/"
+  },
+  "399": {
+   "api_slug": "evaluate-division",
+   "difficulty": "Medium",
+   "frontend_id": "399",
+   "http": 200,
+   "slug": "evaluate-division",
+   "src": "LC",
+   "status": "ok",
+   "title": "Evaluate Division",
+   "title_in_ladder": "399. Evaluate Division",
+   "url": "https://leetcode.com/problems/evaluate-division/"
+  },
+  "40": {
+   "api_slug": "combination-sum-ii",
+   "difficulty": "Medium",
+   "frontend_id": "40",
+   "http": 200,
+   "slug": "combination-sum-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Combination Sum II",
+   "title_in_ladder": "40. Combination Sum II",
+   "url": "https://leetcode.com/problems/combination-sum-ii/"
+  },
+  "402": {
+   "api_slug": "remove-k-digits",
+   "difficulty": "Medium",
+   "frontend_id": "402",
+   "http": 200,
+   "slug": "remove-k-digits",
+   "src": "LC",
+   "status": "ok",
+   "title": "Remove K Digits",
+   "title_in_ladder": "402. Remove K Digits",
+   "url": "https://leetcode.com/problems/remove-k-digits/"
+  },
+  "407": {
+   "api_slug": "trapping-rain-water-ii",
+   "difficulty": "Hard",
+   "frontend_id": "407",
+   "http": 200,
+   "slug": "trapping-rain-water-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Trapping Rain Water II",
+   "title_in_ladder": "407. Trapping Rain Water II",
+   "url": "https://leetcode.com/problems/trapping-rain-water-ii/"
+  },
+  "410": {
+   "api_slug": "split-array-largest-sum",
+   "difficulty": "Hard",
+   "frontend_id": "410",
+   "http": 200,
+   "slug": "split-array-largest-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Split Array Largest Sum",
+   "title_in_ladder": "410. Split Array Largest Sum",
+   "url": "https://leetcode.com/problems/split-array-largest-sum/"
+  },
+  "416": {
+   "api_slug": "partition-equal-subset-sum",
+   "difficulty": "Medium",
+   "frontend_id": "416",
+   "http": 200,
+   "slug": "partition-equal-subset-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Partition Equal Subset Sum",
+   "title_in_ladder": "416. Partition Equal Subset Sum",
+   "url": "https://leetcode.com/problems/partition-equal-subset-sum/"
+  },
+  "42": {
+   "api_slug": "trapping-rain-water",
+   "difficulty": "Hard",
+   "frontend_id": "42",
+   "http": 200,
+   "slug": "trapping-rain-water",
+   "src": "LC",
+   "status": "ok",
+   "title": "Trapping Rain Water",
+   "title_in_ladder": "42. Trapping Rain Water",
+   "url": "https://leetcode.com/problems/trapping-rain-water/"
+  },
+  "435": {
+   "api_slug": "non-overlapping-intervals",
+   "difficulty": "Medium",
+   "frontend_id": "435",
+   "http": 200,
+   "slug": "non-overlapping-intervals",
+   "src": "LC",
+   "status": "ok",
+   "title": "Non-overlapping Intervals",
+   "title_in_ladder": "435. Non-overlapping Intervals",
+   "url": "https://leetcode.com/problems/non-overlapping-intervals/"
+  },
+  "45": {
+   "api_slug": "jump-game-ii",
+   "difficulty": "Medium",
+   "frontend_id": "45",
+   "http": 200,
+   "slug": "jump-game-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Jump Game II",
+   "title_in_ladder": "45. Jump Game II",
+   "url": "https://leetcode.com/problems/jump-game-ii/"
+  },
+  "450": {
+   "api_slug": "delete-node-in-a-bst",
+   "difficulty": "Medium",
+   "frontend_id": "450",
+   "http": 200,
+   "slug": "delete-node-in-a-bst",
+   "src": "LC",
+   "status": "ok",
+   "title": "Delete Node in a BST",
+   "title_in_ladder": "450. Delete Node In A BST",
+   "url": "https://leetcode.com/problems/delete-node-in-a-bst/"
+  },
+  "452": {
+   "api_slug": "minimum-number-of-arrows-to-burst-balloons",
+   "difficulty": "Medium",
+   "frontend_id": "452",
+   "http": 200,
+   "slug": "minimum-number-of-arrows-to-burst-balloons",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Number of Arrows to Burst Balloons",
+   "title_in_ladder": "452. Minimum Number of Arrows to Burst Balloons",
+   "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/"
+  },
+  "455": {
+   "api_slug": "assign-cookies",
+   "difficulty": "Easy",
+   "frontend_id": "455",
+   "http": 200,
+   "slug": "assign-cookies",
+   "src": "LC",
+   "status": "ok",
+   "title": "Assign Cookies",
+   "title_in_ladder": "455. Assign Cookies",
+   "url": "https://leetcode.com/problems/assign-cookies/"
+  },
+  "456": {
+   "api_slug": "132-pattern",
+   "difficulty": "Medium",
+   "frontend_id": "456",
+   "http": 200,
+   "slug": "132-pattern",
+   "src": "LC",
+   "status": "ok",
+   "title": "132 Pattern",
+   "title_in_ladder": "456. 132 Pattern",
+   "url": "https://leetcode.com/problems/132-pattern/"
+  },
+  "46": {
+   "api_slug": "permutations",
+   "difficulty": "Medium",
+   "frontend_id": "46",
+   "http": 200,
+   "slug": "permutations",
+   "src": "LC",
+   "status": "ok",
+   "title": "Permutations",
+   "title_in_ladder": "46. Permutations",
+   "url": "https://leetcode.com/problems/permutations/"
+  },
+  "47": {
+   "api_slug": "permutations-ii",
+   "difficulty": "Medium",
+   "frontend_id": "47",
+   "http": 200,
+   "slug": "permutations-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Permutations II",
+   "title_in_ladder": "47. Permutations II",
+   "url": "https://leetcode.com/problems/permutations-ii/"
+  },
+  "473": {
+   "api_slug": "matchsticks-to-square",
+   "difficulty": "Medium",
+   "frontend_id": "473",
+   "http": 200,
+   "slug": "matchsticks-to-square",
+   "src": "LC",
+   "status": "ok",
+   "title": "Matchsticks to Square",
+   "title_in_ladder": "473. Matchsticks To Square",
+   "url": "https://leetcode.com/problems/matchsticks-to-square/"
+  },
+  "474": {
+   "api_slug": "ones-and-zeroes",
+   "difficulty": "Medium",
+   "frontend_id": "474",
+   "http": 200,
+   "slug": "ones-and-zeroes",
+   "src": "LC",
+   "status": "ok",
+   "title": "Ones and Zeroes",
+   "title_in_ladder": "474. Ones And Zeroes",
+   "url": "https://leetcode.com/problems/ones-and-zeroes/"
+  },
+  "480": {
+   "api_slug": "sliding-window-median",
+   "difficulty": "Hard",
+   "frontend_id": "480",
+   "http": 200,
+   "slug": "sliding-window-median",
+   "src": "LC",
+   "status": "ok",
+   "title": "Sliding Window Median",
+   "title_in_ladder": "480. Sliding Window Median",
+   "url": "https://leetcode.com/problems/sliding-window-median/"
+  },
+  "493": {
+   "api_slug": "reverse-pairs",
+   "difficulty": "Hard",
+   "frontend_id": "493",
+   "http": 200,
+   "slug": "reverse-pairs",
+   "src": "LC",
+   "status": "ok",
+   "title": "Reverse Pairs",
+   "title_in_ladder": "493. Reverse Pairs",
+   "url": "https://leetcode.com/problems/reverse-pairs/"
+  },
+  "494": {
+   "api_slug": "target-sum",
+   "difficulty": "Medium",
+   "frontend_id": "494",
+   "http": 200,
+   "slug": "target-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Target Sum",
+   "title_in_ladder": "494. Target Sum",
+   "url": "https://leetcode.com/problems/target-sum/"
+  },
+  "496": {
+   "api_slug": "next-greater-element-i",
+   "difficulty": "Easy",
+   "frontend_id": "496",
+   "http": 200,
+   "slug": "next-greater-element-i",
+   "src": "LC",
+   "status": "ok",
+   "title": "Next Greater Element I",
+   "title_in_ladder": "496. Next Greater Element I",
+   "url": "https://leetcode.com/problems/next-greater-element-i/"
+  },
+  "501": {
+   "api_slug": "find-mode-in-binary-search-tree",
+   "difficulty": "Easy",
+   "frontend_id": "501",
+   "http": 200,
+   "slug": "find-mode-in-binary-search-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find Mode in Binary Search Tree",
+   "title_in_ladder": "501. Find Mode In Binary Search Tree",
+   "url": "https://leetcode.com/problems/find-mode-in-binary-search-tree/"
+  },
+  "502": {
+   "api_slug": "ipo",
+   "difficulty": "Hard",
+   "frontend_id": "502",
+   "http": 200,
+   "slug": "ipo",
+   "src": "LC",
+   "status": "ok",
+   "title": "IPO",
+   "title_in_ladder": "502. Ipo",
+   "url": "https://leetcode.com/problems/ipo/"
+  },
+  "503": {
+   "api_slug": "next-greater-element-ii",
+   "difficulty": "Medium",
+   "frontend_id": "503",
+   "http": 200,
+   "slug": "next-greater-element-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Next Greater Element II",
+   "title_in_ladder": "503. Next Greater Element II",
+   "url": "https://leetcode.com/problems/next-greater-element-ii/"
+  },
+  "51": {
+   "api_slug": "n-queens",
+   "difficulty": "Hard",
+   "frontend_id": "51",
+   "http": 200,
+   "slug": "n-queens",
+   "src": "LC",
+   "status": "ok",
+   "title": "N-Queens",
+   "title_in_ladder": "51. N Queens",
+   "url": "https://leetcode.com/problems/n-queens/"
+  },
+  "516": {
+   "api_slug": "longest-palindromic-subsequence",
+   "difficulty": "Medium",
+   "frontend_id": "516",
+   "http": 200,
+   "slug": "longest-palindromic-subsequence",
+   "src": "LC",
+   "status": "ok",
+   "title": "Longest Palindromic Subsequence",
+   "title_in_ladder": "516. Longest Palindromic Subsequence",
+   "url": "https://leetcode.com/problems/longest-palindromic-subsequence/"
+  },
+  "518": {
+   "api_slug": "coin-change-ii",
+   "difficulty": "Medium",
+   "frontend_id": "518",
+   "http": 200,
+   "slug": "coin-change-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Coin Change II",
+   "title_in_ladder": "518. Coin Change II",
+   "url": "https://leetcode.com/problems/coin-change-ii/"
+  },
+  "52": {
+   "api_slug": "n-queens-ii",
+   "difficulty": "Hard",
+   "frontend_id": "52",
+   "http": 200,
+   "slug": "n-queens-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "N-Queens II",
+   "title_in_ladder": "52. N Queens II",
+   "url": "https://leetcode.com/problems/n-queens-ii/"
+  },
+  "53": {
+   "api_slug": "maximum-subarray",
+   "difficulty": "Medium",
+   "frontend_id": "53",
+   "http": 200,
+   "slug": "maximum-subarray",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximum Subarray",
+   "title_in_ladder": "53. Maximum Subarray",
+   "url": "https://leetcode.com/problems/maximum-subarray/"
+  },
+  "530": {
+   "api_slug": "minimum-absolute-difference-in-bst",
+   "difficulty": "Easy",
+   "frontend_id": "530",
+   "http": 200,
+   "slug": "minimum-absolute-difference-in-bst",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Absolute Difference in BST",
+   "title_in_ladder": "530. Minimum Absolute Difference In BST",
+   "url": "https://leetcode.com/problems/minimum-absolute-difference-in-bst/"
+  },
+  "538": {
+   "api_slug": "convert-bst-to-greater-tree",
+   "difficulty": "Medium",
+   "frontend_id": "538",
+   "http": 200,
+   "slug": "convert-bst-to-greater-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Convert BST to Greater Tree",
+   "title_in_ladder": "538. Convert BST To Greater Tree",
+   "url": "https://leetcode.com/problems/convert-bst-to-greater-tree/"
+  },
+  "542": {
+   "api_slug": "01-matrix",
+   "difficulty": "Medium",
+   "frontend_id": "542",
+   "http": 200,
+   "slug": "01-matrix",
+   "src": "LC",
+   "status": "ok",
+   "title": "01 Matrix",
+   "title_in_ladder": "542. 01 Matrix",
+   "url": "https://leetcode.com/problems/01-matrix/"
+  },
+  "543": {
+   "api_slug": "diameter-of-binary-tree",
+   "difficulty": "Easy",
+   "frontend_id": "543",
+   "http": 200,
+   "slug": "diameter-of-binary-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Diameter of Binary Tree",
+   "title_in_ladder": "543. Diameter Of Binary Tree",
+   "url": "https://leetcode.com/problems/diameter-of-binary-tree/"
+  },
+  "547": {
+   "api_slug": "number-of-provinces",
+   "difficulty": "Medium",
+   "frontend_id": "547",
+   "http": 200,
+   "slug": "number-of-provinces",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Provinces",
+   "title_in_ladder": "547. Number of Provinces",
+   "url": "https://leetcode.com/problems/number-of-provinces/"
+  },
+  "55": {
+   "api_slug": "jump-game",
+   "difficulty": "Medium",
+   "frontend_id": "55",
+   "http": 200,
+   "slug": "jump-game",
+   "src": "LC",
+   "status": "ok",
+   "title": "Jump Game",
+   "title_in_ladder": "55. Jump Game",
+   "url": "https://leetcode.com/problems/jump-game/"
+  },
+  "56": {
+   "api_slug": "merge-intervals",
+   "difficulty": "Medium",
+   "frontend_id": "56",
+   "http": 200,
+   "slug": "merge-intervals",
+   "src": "LC",
+   "status": "ok",
+   "title": "Merge Intervals",
+   "title_in_ladder": "56. Merge Intervals",
+   "url": "https://leetcode.com/problems/merge-intervals/"
+  },
+  "560": {
+   "api_slug": "subarray-sum-equals-k",
+   "difficulty": "Medium",
+   "frontend_id": "560",
+   "http": 200,
+   "slug": "subarray-sum-equals-k",
+   "src": "LC",
+   "status": "ok",
+   "title": "Subarray Sum Equals K",
+   "title_in_ladder": "560. Subarray Sum Equals K",
+   "url": "https://leetcode.com/problems/subarray-sum-equals-k/"
+  },
+  "583": {
+   "api_slug": "delete-operation-for-two-strings",
+   "difficulty": "Medium",
+   "frontend_id": "583",
+   "http": 200,
+   "slug": "delete-operation-for-two-strings",
+   "src": "LC",
+   "status": "ok",
+   "title": "Delete Operation for Two Strings",
+   "title_in_ladder": "583. Delete Operation For Two Strings",
+   "url": "https://leetcode.com/problems/delete-operation-for-two-strings/"
+  },
+  "605": {
+   "api_slug": "can-place-flowers",
+   "difficulty": "Easy",
+   "frontend_id": "605",
+   "http": 200,
+   "slug": "can-place-flowers",
+   "src": "LC",
+   "status": "ok",
+   "title": "Can Place Flowers",
+   "title_in_ladder": "605. Can Place Flowers",
+   "url": "https://leetcode.com/problems/can-place-flowers/"
+  },
+  "62": {
+   "api_slug": "unique-paths",
+   "difficulty": "Medium",
+   "frontend_id": "62",
+   "http": 200,
+   "slug": "unique-paths",
+   "src": "LC",
+   "status": "ok",
+   "title": "Unique Paths",
+   "title_in_ladder": "62. Unique Paths",
+   "url": "https://leetcode.com/problems/unique-paths/"
+  },
+  "621": {
+   "api_slug": "task-scheduler",
+   "difficulty": "Medium",
+   "frontend_id": "621",
+   "http": 200,
+   "slug": "task-scheduler",
+   "src": "LC",
+   "status": "ok",
+   "title": "Task Scheduler",
+   "title_in_ladder": "621. Task Scheduler",
+   "url": "https://leetcode.com/problems/task-scheduler/"
+  },
+  "63": {
+   "api_slug": "unique-paths-ii",
+   "difficulty": "Medium",
+   "frontend_id": "63",
+   "http": 200,
+   "slug": "unique-paths-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Unique Paths II",
+   "title_in_ladder": "63. Unique Paths II",
+   "url": "https://leetcode.com/problems/unique-paths-ii/"
+  },
+  "64": {
+   "api_slug": "minimum-path-sum",
+   "difficulty": "Medium",
+   "frontend_id": "64",
+   "http": 200,
+   "slug": "minimum-path-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Path Sum",
+   "title_in_ladder": "64. Minimum Path Sum",
+   "url": "https://leetcode.com/problems/minimum-path-sum/"
+  },
+  "647": {
+   "api_slug": "palindromic-substrings",
+   "difficulty": "Medium",
+   "frontend_id": "647",
+   "http": 200,
+   "slug": "palindromic-substrings",
+   "src": "LC",
+   "status": "ok",
+   "title": "Palindromic Substrings",
+   "title_in_ladder": "647. Palindromic Substrings",
+   "url": "https://leetcode.com/problems/palindromic-substrings/"
+  },
+  "653": {
+   "api_slug": "two-sum-iv-input-is-a-bst",
+   "difficulty": "Easy",
+   "frontend_id": "653",
+   "http": 200,
+   "slug": "two-sum-iv-input-is-a-bst",
+   "src": "LC",
+   "status": "ok",
+   "title": "Two Sum IV - Input is a BST",
+   "title_in_ladder": "653. Two Sum IV Input Is A BST",
+   "url": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/"
+  },
+  "669": {
+   "api_slug": "trim-a-binary-search-tree",
+   "difficulty": "Medium",
+   "frontend_id": "669",
+   "http": 200,
+   "slug": "trim-a-binary-search-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Trim a Binary Search Tree",
+   "title_in_ladder": "669. Trim A Binary Search Tree",
+   "url": "https://leetcode.com/problems/trim-a-binary-search-tree/"
+  },
+  "673": {
+   "api_slug": "number-of-longest-increasing-subsequence",
+   "difficulty": "Medium",
+   "frontend_id": "673",
+   "http": 200,
+   "slug": "number-of-longest-increasing-subsequence",
+   "src": "LC",
+   "status": "ok",
+   "title": "Number of Longest Increasing Subsequence",
+   "title_in_ladder": "673. Number Of Longest Increasing Subsequence",
+   "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/"
+  },
+  "684": {
+   "api_slug": "redundant-connection",
+   "difficulty": "Medium",
+   "frontend_id": "684",
+   "http": 200,
+   "slug": "redundant-connection",
+   "src": "LC",
+   "status": "ok",
+   "title": "Redundant Connection",
+   "title_in_ladder": "684. Redundant Connection",
+   "url": "https://leetcode.com/problems/redundant-connection/"
+  },
+  "685": {
+   "api_slug": "redundant-connection-ii",
+   "difficulty": "Hard",
+   "frontend_id": "685",
+   "http": 200,
+   "slug": "redundant-connection-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Redundant Connection II",
+   "title_in_ladder": "685. Redundant Connection II",
+   "url": "https://leetcode.com/problems/redundant-connection-ii/"
+  },
+  "698": {
+   "api_slug": "partition-to-k-equal-sum-subsets",
+   "difficulty": "Medium",
+   "frontend_id": "698",
+   "http": 200,
+   "slug": "partition-to-k-equal-sum-subsets",
+   "src": "LC",
+   "status": "ok",
+   "title": "Partition to K Equal Sum Subsets",
+   "title_in_ladder": "698. Partition To K Equal Sum Subsets",
+   "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/"
+  },
+  "70": {
+   "api_slug": "climbing-stairs",
+   "difficulty": "Easy",
+   "frontend_id": "70",
+   "http": 200,
+   "slug": "climbing-stairs",
+   "src": "LC",
+   "status": "ok",
+   "title": "Climbing Stairs",
+   "title_in_ladder": "70. Climbing Stairs",
+   "url": "https://leetcode.com/problems/climbing-stairs/"
+  },
+  "701": {
+   "api_slug": "insert-into-a-binary-search-tree",
+   "difficulty": "Medium",
+   "frontend_id": "701",
+   "http": 200,
+   "slug": "insert-into-a-binary-search-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Insert into a Binary Search Tree",
+   "title_in_ladder": "701. Insert Into A Binary Search Tree",
+   "url": "https://leetcode.com/problems/insert-into-a-binary-search-tree/"
+  },
+  "703": {
+   "api_slug": "kth-largest-element-in-a-stream",
+   "difficulty": "Easy",
+   "frontend_id": "703",
+   "http": 200,
+   "slug": "kth-largest-element-in-a-stream",
+   "src": "LC",
+   "status": "ok",
+   "title": "Kth Largest Element in a Stream",
+   "title_in_ladder": "703. Kth Largest Element In A Stream",
+   "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
+  },
+  "705": {
+   "api_slug": "design-hashset",
+   "difficulty": "Easy",
+   "frontend_id": "705",
+   "http": 200,
+   "slug": "design-hashset",
+   "src": "LC",
+   "status": "ok",
+   "title": "Design HashSet",
+   "title_in_ladder": "705. Design Hashset",
+   "url": "https://leetcode.com/problems/design-hashset/"
+  },
+  "706": {
+   "api_slug": "design-hashmap",
+   "difficulty": "Easy",
+   "frontend_id": "706",
+   "http": 200,
+   "slug": "design-hashmap",
+   "src": "LC",
+   "status": "ok",
+   "title": "Design HashMap",
+   "title_in_ladder": "706. Design Hashmap",
+   "url": "https://leetcode.com/problems/design-hashmap/"
+  },
+  "712": {
+   "api_slug": "minimum-ascii-delete-sum-for-two-strings",
+   "difficulty": "Medium",
+   "frontend_id": "712",
+   "http": 200,
+   "slug": "minimum-ascii-delete-sum-for-two-strings",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum ASCII Delete Sum for Two Strings",
+   "title_in_ladder": "712. Minimum Ascii Delete Sum For Two Strings",
+   "url": "https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/"
+  },
+  "72": {
+   "api_slug": "edit-distance",
+   "difficulty": "Medium",
+   "frontend_id": "72",
+   "http": 200,
+   "slug": "edit-distance",
+   "src": "LC",
+   "status": "ok",
+   "title": "Edit Distance",
+   "title_in_ladder": "72. Edit Distance",
+   "url": "https://leetcode.com/problems/edit-distance/"
+  },
+  "721": {
+   "api_slug": "accounts-merge",
+   "difficulty": "Medium",
+   "frontend_id": "721",
+   "http": 200,
+   "slug": "accounts-merge",
+   "src": "LC",
+   "status": "ok",
+   "title": "Accounts Merge",
+   "title_in_ladder": "721. Accounts Merge",
+   "url": "https://leetcode.com/problems/accounts-merge/"
+  },
+  "733": {
+   "api_slug": "flood-fill",
+   "difficulty": "Easy",
+   "frontend_id": "733",
+   "http": 200,
+   "slug": "flood-fill",
+   "src": "LC",
+   "status": "ok",
+   "title": "Flood Fill",
+   "title_in_ladder": "733. Flood Fill",
+   "url": "https://leetcode.com/problems/flood-fill/"
+  },
+  "739": {
+   "api_slug": "daily-temperatures",
+   "difficulty": "Medium",
+   "frontend_id": "739",
+   "http": 200,
+   "slug": "daily-temperatures",
+   "src": "LC",
+   "status": "ok",
+   "title": "Daily Temperatures",
+   "title_in_ladder": "739. Daily Temperatures",
+   "url": "https://leetcode.com/problems/daily-temperatures/"
+  },
+  "743": {
+   "api_slug": "network-delay-time",
+   "difficulty": "Medium",
+   "frontend_id": "743",
+   "http": 200,
+   "slug": "network-delay-time",
+   "src": "LC",
+   "status": "ok",
+   "title": "Network Delay Time",
+   "title_in_ladder": "743. Network Delay Time",
+   "url": "https://leetcode.com/problems/network-delay-time/"
+  },
+  "746": {
+   "api_slug": "min-cost-climbing-stairs",
+   "difficulty": "Easy",
+   "frontend_id": "746",
+   "http": 200,
+   "slug": "min-cost-climbing-stairs",
+   "src": "LC",
+   "status": "ok",
+   "title": "Min Cost Climbing Stairs",
+   "title_in_ladder": "746. Min Cost Climbing Stairs",
+   "url": "https://leetcode.com/problems/min-cost-climbing-stairs/"
+  },
+  "75": {
+   "api_slug": "sort-colors",
+   "difficulty": "Medium",
+   "frontend_id": "75",
+   "http": 200,
+   "slug": "sort-colors",
+   "src": "LC",
+   "status": "ok",
+   "title": "Sort Colors",
+   "title_in_ladder": "75. Sort Colors",
+   "url": "https://leetcode.com/problems/sort-colors/"
+  },
+  "752": {
+   "api_slug": "open-the-lock",
+   "difficulty": "Medium",
+   "frontend_id": "752",
+   "http": 200,
+   "slug": "open-the-lock",
+   "src": "LC",
+   "status": "ok",
+   "title": "Open the Lock",
+   "title_in_ladder": "752. Open the Lock",
+   "url": "https://leetcode.com/problems/open-the-lock/"
+  },
+  "76": {
+   "api_slug": "minimum-window-substring",
+   "difficulty": "Hard",
+   "frontend_id": "76",
+   "http": 200,
+   "slug": "minimum-window-substring",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Window Substring",
+   "title_in_ladder": "76. Minimum Window Substring",
+   "url": "https://leetcode.com/problems/minimum-window-substring/"
+  },
+  "763": {
+   "api_slug": "partition-labels",
+   "difficulty": "Medium",
+   "frontend_id": "763",
+   "http": 200,
+   "slug": "partition-labels",
+   "src": "LC",
+   "status": "ok",
+   "title": "Partition Labels",
+   "title_in_ladder": "763. Partition Labels",
+   "url": "https://leetcode.com/problems/partition-labels/"
+  },
+  "767": {
+   "api_slug": "reorganize-string",
+   "difficulty": "Medium",
+   "frontend_id": "767",
+   "http": 200,
+   "slug": "reorganize-string",
+   "src": "LC",
+   "status": "ok",
+   "title": "Reorganize String",
+   "title_in_ladder": "767. Reorganize String",
+   "url": "https://leetcode.com/problems/reorganize-string/"
+  },
+  "77": {
+   "api_slug": "combinations",
+   "difficulty": "Medium",
+   "frontend_id": "77",
+   "http": 200,
+   "slug": "combinations",
+   "src": "LC",
+   "status": "ok",
+   "title": "Combinations",
+   "title_in_ladder": "77. Combinations",
+   "url": "https://leetcode.com/problems/combinations/"
+  },
+  "778": {
+   "api_slug": "swim-in-rising-water",
+   "difficulty": "Hard",
+   "frontend_id": "778",
+   "http": 200,
+   "slug": "swim-in-rising-water",
+   "src": "LC",
+   "status": "ok",
+   "title": "Swim in Rising Water",
+   "title_in_ladder": "778. Swim In Rising Water",
+   "url": "https://leetcode.com/problems/swim-in-rising-water/"
+  },
+  "78": {
+   "api_slug": "subsets",
+   "difficulty": "Medium",
+   "frontend_id": "78",
+   "http": 200,
+   "slug": "subsets",
+   "src": "LC",
+   "status": "ok",
+   "title": "Subsets",
+   "title_in_ladder": "78. Subsets",
+   "url": "https://leetcode.com/problems/subsets/"
+  },
+  "787": {
+   "api_slug": "cheapest-flights-within-k-stops",
+   "difficulty": "Medium",
+   "frontend_id": "787",
+   "http": 200,
+   "slug": "cheapest-flights-within-k-stops",
+   "src": "LC",
+   "status": "ok",
+   "title": "Cheapest Flights Within K Stops",
+   "title_in_ladder": "787. Cheapest Flights Within K Stops",
+   "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/"
+  },
+  "79": {
+   "api_slug": "word-search",
+   "difficulty": "Medium",
+   "frontend_id": "79",
+   "http": 200,
+   "slug": "word-search",
+   "src": "LC",
+   "status": "ok",
+   "title": "Word Search",
+   "title_in_ladder": "79. Word Search",
+   "url": "https://leetcode.com/problems/word-search/"
+  },
+  "801": {
+   "api_slug": "minimum-swaps-to-make-sequences-increasing",
+   "difficulty": "Hard",
+   "frontend_id": "801",
+   "http": 200,
+   "slug": "minimum-swaps-to-make-sequences-increasing",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Swaps To Make Sequences Increasing",
+   "title_in_ladder": "801. Minimum Swaps To Make Sequences Increasing",
+   "url": "https://leetcode.com/problems/minimum-swaps-to-make-sequences-increasing/"
+  },
+  "802": {
+   "api_slug": "find-eventual-safe-states",
+   "difficulty": "Medium",
+   "frontend_id": "802",
+   "http": 200,
+   "slug": "find-eventual-safe-states",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find Eventual Safe States",
+   "title_in_ladder": "802. Find Eventual Safe States",
+   "url": "https://leetcode.com/problems/find-eventual-safe-states/"
+  },
+  "815": {
+   "api_slug": "bus-routes",
+   "difficulty": "Hard",
+   "frontend_id": "815",
+   "http": 200,
+   "slug": "bus-routes",
+   "src": "LC",
+   "status": "ok",
+   "title": "Bus Routes",
+   "title_in_ladder": "815. Bus Routes",
+   "url": "https://leetcode.com/problems/bus-routes/"
+  },
+  "826": {
+   "api_slug": "most-profit-assigning-work",
+   "difficulty": "Medium",
+   "frontend_id": "826",
+   "http": 200,
+   "slug": "most-profit-assigning-work",
+   "src": "LC",
+   "status": "ok",
+   "title": "Most Profit Assigning Work",
+   "title_in_ladder": "826. Most Profit Assigning Work",
+   "url": "https://leetcode.com/problems/most-profit-assigning-work/"
+  },
+  "827": {
+   "api_slug": "making-a-large-island",
+   "difficulty": "Hard",
+   "frontend_id": "827",
+   "http": 200,
+   "slug": "making-a-large-island",
+   "src": "LC",
+   "status": "ok",
+   "title": "Making A Large Island",
+   "title_in_ladder": "827. Making A Large Island",
+   "url": "https://leetcode.com/problems/making-a-large-island/"
+  },
+  "84": {
+   "api_slug": "largest-rectangle-in-histogram",
+   "difficulty": "Hard",
+   "frontend_id": "84",
+   "http": 200,
+   "slug": "largest-rectangle-in-histogram",
+   "src": "LC",
+   "status": "ok",
+   "title": "Largest Rectangle in Histogram",
+   "title_in_ladder": "84. Largest Rectangle In Histogram",
+   "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
+  },
+  "841": {
+   "api_slug": "keys-and-rooms",
+   "difficulty": "Medium",
+   "frontend_id": "841",
+   "http": 200,
+   "slug": "keys-and-rooms",
+   "src": "LC",
+   "status": "ok",
+   "title": "Keys and Rooms",
+   "title_in_ladder": "841. Keys and Rooms",
+   "url": "https://leetcode.com/problems/keys-and-rooms/"
+  },
+  "85": {
+   "api_slug": "maximal-rectangle",
+   "difficulty": "Hard",
+   "frontend_id": "85",
+   "http": 200,
+   "slug": "maximal-rectangle",
+   "src": "LC",
+   "status": "ok",
+   "title": "Maximal Rectangle",
+   "title_in_ladder": "85. Maximal Rectangle",
+   "url": "https://leetcode.com/problems/maximal-rectangle/"
+  },
+  "860": {
+   "api_slug": "lemonade-change",
+   "difficulty": "Easy",
+   "frontend_id": "860",
+   "http": 200,
+   "slug": "lemonade-change",
+   "src": "LC",
+   "status": "ok",
+   "title": "Lemonade Change",
+   "title_in_ladder": "860. Lemonade Change",
+   "url": "https://leetcode.com/problems/lemonade-change/"
+  },
+  "862": {
+   "api_slug": "shortest-subarray-with-sum-at-least-k",
+   "difficulty": "Hard",
+   "frontend_id": "862",
+   "http": 200,
+   "slug": "shortest-subarray-with-sum-at-least-k",
+   "src": "LC",
+   "status": "ok",
+   "title": "Shortest Subarray with Sum at Least K",
+   "title_in_ladder": "862. Shortest Subarray With Sum At Least K",
+   "url": "https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/"
+  },
+  "871": {
+   "api_slug": "minimum-number-of-refueling-stops",
+   "difficulty": "Hard",
+   "frontend_id": "871",
+   "http": 200,
+   "slug": "minimum-number-of-refueling-stops",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Number of Refueling Stops",
+   "title_in_ladder": "871. Minimum Number of Refueling Stops",
+   "url": "https://leetcode.com/problems/minimum-number-of-refueling-stops/"
+  },
+  "875": {
+   "api_slug": "koko-eating-bananas",
+   "difficulty": "Medium",
+   "frontend_id": "875",
+   "http": 200,
+   "slug": "koko-eating-bananas",
+   "src": "LC",
+   "status": "ok",
+   "title": "Koko Eating Bananas",
+   "title_in_ladder": "875. Koko Eating Bananas",
+   "url": "https://leetcode.com/problems/koko-eating-bananas/"
+  },
+  "881": {
+   "api_slug": "boats-to-save-people",
+   "difficulty": "Medium",
+   "frontend_id": "881",
+   "http": 200,
+   "slug": "boats-to-save-people",
+   "src": "LC",
+   "status": "ok",
+   "title": "Boats to Save People",
+   "title_in_ladder": "881. Boats to Save People",
+   "url": "https://leetcode.com/problems/boats-to-save-people/"
+  },
+  "90": {
+   "api_slug": "subsets-ii",
+   "difficulty": "Medium",
+   "frontend_id": "90",
+   "http": 200,
+   "slug": "subsets-ii",
+   "src": "LC",
+   "status": "ok",
+   "title": "Subsets II",
+   "title_in_ladder": "90. Subsets II",
+   "url": "https://leetcode.com/problems/subsets-ii/"
+  },
+  "901": {
+   "api_slug": "online-stock-span",
+   "difficulty": "Medium",
+   "frontend_id": "901",
+   "http": 200,
+   "slug": "online-stock-span",
+   "src": "LC",
+   "status": "ok",
+   "title": "Online Stock Span",
+   "title_in_ladder": "901. Online Stock Span",
+   "url": "https://leetcode.com/problems/online-stock-span/"
+  },
+  "907": {
+   "api_slug": "sum-of-subarray-minimums",
+   "difficulty": "Medium",
+   "frontend_id": "907",
+   "http": 200,
+   "slug": "sum-of-subarray-minimums",
+   "src": "LC",
+   "status": "ok",
+   "title": "Sum of Subarray Minimums",
+   "title_in_ladder": "907. Sum Of Subarray Minimums",
+   "url": "https://leetcode.com/problems/sum-of-subarray-minimums/"
+  },
+  "909": {
+   "api_slug": "snakes-and-ladders",
+   "difficulty": "Medium",
+   "frontend_id": "909",
+   "http": 200,
+   "slug": "snakes-and-ladders",
+   "src": "LC",
+   "status": "ok",
+   "title": "Snakes and Ladders",
+   "title_in_ladder": "909. Snakes and Ladders",
+   "url": "https://leetcode.com/problems/snakes-and-ladders/"
+  },
+  "91": {
+   "api_slug": "decode-ways",
+   "difficulty": "Medium",
+   "frontend_id": "91",
+   "http": 200,
+   "slug": "decode-ways",
+   "src": "LC",
+   "status": "ok",
+   "title": "Decode Ways",
+   "title_in_ladder": "91. Decode Ways",
+   "url": "https://leetcode.com/problems/decode-ways/"
+  },
+  "912": {
+   "api_slug": "sort-an-array",
+   "difficulty": "Medium",
+   "frontend_id": "912",
+   "http": 200,
+   "slug": "sort-an-array",
+   "src": "LC",
+   "status": "ok",
+   "title": "Sort an Array",
+   "title_in_ladder": "912. Sort An Array",
+   "url": "https://leetcode.com/problems/sort-an-array/"
+  },
+  "93": {
+   "api_slug": "restore-ip-addresses",
+   "difficulty": "Medium",
+   "frontend_id": "93",
+   "http": 200,
+   "slug": "restore-ip-addresses",
+   "src": "LC",
+   "status": "ok",
+   "title": "Restore IP Addresses",
+   "title_in_ladder": "93. Restore Ip Addresses",
+   "url": "https://leetcode.com/problems/restore-ip-addresses/"
+  },
+  "931": {
+   "api_slug": "minimum-falling-path-sum",
+   "difficulty": "Medium",
+   "frontend_id": "931",
+   "http": 200,
+   "slug": "minimum-falling-path-sum",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Falling Path Sum",
+   "title_in_ladder": "931. Minimum Falling Path Sum",
+   "url": "https://leetcode.com/problems/minimum-falling-path-sum/"
+  },
+  "934": {
+   "api_slug": "shortest-bridge",
+   "difficulty": "Medium",
+   "frontend_id": "934",
+   "http": 200,
+   "slug": "shortest-bridge",
+   "src": "LC",
+   "status": "ok",
+   "title": "Shortest Bridge",
+   "title_in_ladder": "934. Shortest Bridge",
+   "url": "https://leetcode.com/problems/shortest-bridge/"
+  },
+  "945": {
+   "api_slug": "minimum-increment-to-make-array-unique",
+   "difficulty": "Medium",
+   "frontend_id": "945",
+   "http": 200,
+   "slug": "minimum-increment-to-make-array-unique",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Increment to Make Array Unique",
+   "title_in_ladder": "945. Minimum Increment to Make Array Unique",
+   "url": "https://leetcode.com/problems/minimum-increment-to-make-array-unique/"
+  },
+  "947": {
+   "api_slug": "most-stones-removed-with-same-row-or-column",
+   "difficulty": "Medium",
+   "frontend_id": "947",
+   "http": 200,
+   "slug": "most-stones-removed-with-same-row-or-column",
+   "src": "LC",
+   "status": "ok",
+   "title": "Most Stones Removed with Same Row or Column",
+   "title_in_ladder": "947. Most Stones Removed with Same Row or Column",
+   "url": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/"
+  },
+  "969": {
+   "api_slug": "pancake-sorting",
+   "difficulty": "Medium",
+   "frontend_id": "969",
+   "http": 200,
+   "slug": "pancake-sorting",
+   "src": "LC",
+   "status": "ok",
+   "title": "Pancake Sorting",
+   "title_in_ladder": "969. Pancake Sorting",
+   "url": "https://leetcode.com/problems/pancake-sorting/"
+  },
+  "97": {
+   "api_slug": "interleaving-string",
+   "difficulty": "Medium",
+   "frontend_id": "97",
+   "http": 200,
+   "slug": "interleaving-string",
+   "src": "LC",
+   "status": "ok",
+   "title": "Interleaving String",
+   "title_in_ladder": "97. Interleaving String",
+   "url": "https://leetcode.com/problems/interleaving-string/"
+  },
+  "98": {
+   "api_slug": "validate-binary-search-tree",
+   "difficulty": "Medium",
+   "frontend_id": "98",
+   "http": 200,
+   "slug": "validate-binary-search-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Validate Binary Search Tree",
+   "title_in_ladder": "98. Validate Binary Search Tree",
+   "url": "https://leetcode.com/problems/validate-binary-search-tree/"
+  },
+  "983": {
+   "api_slug": "minimum-cost-for-tickets",
+   "difficulty": "Medium",
+   "frontend_id": "983",
+   "http": 200,
+   "slug": "minimum-cost-for-tickets",
+   "src": "LC",
+   "status": "ok",
+   "title": "Minimum Cost For Tickets",
+   "title_in_ladder": "983. Minimum Cost For Tickets",
+   "url": "https://leetcode.com/problems/minimum-cost-for-tickets/"
+  },
+  "99": {
+   "api_slug": "recover-binary-search-tree",
+   "difficulty": "Medium",
+   "frontend_id": "99",
+   "http": 200,
+   "slug": "recover-binary-search-tree",
+   "src": "LC",
+   "status": "ok",
+   "title": "Recover Binary Search Tree",
+   "title_in_ladder": "99. Recover Binary Search Tree",
+   "url": "https://leetcode.com/problems/recover-binary-search-tree/"
+  },
+  "994": {
+   "api_slug": "rotting-oranges",
+   "difficulty": "Medium",
+   "frontend_id": "994",
+   "http": 200,
+   "slug": "rotting-oranges",
+   "src": "LC",
+   "status": "ok",
+   "title": "Rotting Oranges",
+   "title_in_ladder": "994. Rotting Oranges",
+   "url": "https://leetcode.com/problems/rotting-oranges/"
+  },
+  "997": {
+   "api_slug": "find-the-town-judge",
+   "difficulty": "Easy",
+   "frontend_id": "997",
+   "http": 200,
+   "slug": "find-the-town-judge",
+   "src": "LC",
+   "status": "ok",
+   "title": "Find the Town Judge",
+   "title_in_ladder": "997. Find The Town Judge",
+   "url": "https://leetcode.com/problems/find-the-town-judge/"
+  },
+  "cses:1073": {
+   "expected": "Towers",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Towers",
+   "title_in_ladder": "CSES Towers",
+   "url": "https://cses.fi/problemset/task/1073"
+  },
+  "cses:1074": {
+   "expected": "Stick Lengths",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Stick Lengths",
+   "title_in_ladder": "CSES Stick Lengths",
+   "url": "https://cses.fi/problemset/task/1074"
+  },
+  "cses:1076": {
+   "expected": "Sliding Window Median",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Sliding Window Median",
+   "title_in_ladder": "CSES Sliding Window Median",
+   "url": "https://cses.fi/problemset/task/1076"
+  },
+  "cses:1084": {
+   "expected": "Apartments",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Apartments",
+   "title_in_ladder": "CSES Apartments",
+   "url": "https://cses.fi/problemset/task/1084"
+  },
+  "cses:1090": {
+   "expected": "Ferris Wheel",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Ferris Wheel",
+   "title_in_ladder": "CSES Ferris Wheel",
+   "url": "https://cses.fi/problemset/task/1090"
+  },
+  "cses:1091": {
+   "expected": "Concert Tickets",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Concert Tickets",
+   "title_in_ladder": "CSES Concert Tickets",
+   "url": "https://cses.fi/problemset/task/1091"
+  },
+  "cses:1093": {
+   "expected": "Two Sets II",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Two Sets II",
+   "title_in_ladder": "CSES Two Sets II",
+   "url": "https://cses.fi/problemset/task/1093"
+  },
+  "cses:1097": {
+   "expected": "Removal Game",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Removal Game",
+   "title_in_ladder": "CSES Removal Game",
+   "url": "https://cses.fi/problemset/task/1097"
+  },
+  "cses:1141": {
+   "expected": "Playlist",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Playlist",
+   "title_in_ladder": "CSES Playlist",
+   "url": "https://cses.fi/problemset/task/1141"
+  },
+  "cses:1142": {
+   "expected": "Advertisement",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Advertisement",
+   "title_in_ladder": "CSES Advertisement",
+   "url": "https://cses.fi/problemset/task/1142"
+  },
+  "cses:1145": {
+   "expected": "Increasing Subsequence",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Increasing Subsequence",
+   "title_in_ladder": "CSES Increasing Subsequence",
+   "url": "https://cses.fi/problemset/task/1145"
+  },
+  "cses:1158": {
+   "expected": "Book Shop",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Book Shop",
+   "title_in_ladder": "CSES Book Shop",
+   "url": "https://cses.fi/problemset/task/1158"
+  },
+  "cses:1160": {
+   "expected": "Planets Queries II",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Planets Queries II",
+   "title_in_ladder": "CSES Planets Queries II",
+   "url": "https://cses.fi/problemset/task/1160"
+  },
+  "cses:1192": {
+   "expected": "Counting Rooms",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Counting Rooms",
+   "title_in_ladder": "CSES Counting Rooms",
+   "url": "https://cses.fi/problemset/task/1192"
+  },
+  "cses:1193": {
+   "expected": "Labyrinth",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Labyrinth",
+   "title_in_ladder": "CSES Labyrinth",
+   "url": "https://cses.fi/problemset/task/1193"
+  },
+  "cses:1194": {
+   "expected": "Monsters",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Monsters",
+   "title_in_ladder": "CSES Monsters",
+   "url": "https://cses.fi/problemset/task/1194"
+  },
+  "cses:1195": {
+   "expected": "Flight Discount",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Flight Discount",
+   "title_in_ladder": "CSES Flight Discount",
+   "url": "https://cses.fi/problemset/task/1195"
+  },
+  "cses:1621": {
+   "expected": "Distinct Numbers",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Distinct Numbers",
+   "title_in_ladder": "CSES Distinct Numbers",
+   "url": "https://cses.fi/problemset/task/1621"
+  },
+  "cses:1622": {
+   "expected": "Creating Strings",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Creating Strings",
+   "title_in_ladder": "CSES Creating Strings",
+   "url": "https://cses.fi/problemset/task/1622"
+  },
+  "cses:1623": {
+   "expected": "Apple Division",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Apple Division",
+   "title_in_ladder": "CSES Apple Division",
+   "url": "https://cses.fi/problemset/task/1623"
+  },
+  "cses:1624": {
+   "expected": "Chessboard and Queens",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Chessboard and Queens",
+   "title_in_ladder": "CSES Chessboard and Queens",
+   "url": "https://cses.fi/problemset/task/1624"
+  },
+  "cses:1625": {
+   "expected": "Grid Path Description",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Grid Path Description",
+   "title_in_ladder": "CSES Grid Path Description",
+   "url": "https://cses.fi/problemset/task/1625"
+  },
+  "cses:1628": {
+   "expected": "Meet in the Middle",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Meet in the Middle",
+   "title_in_ladder": "CSES Meet in the Middle",
+   "url": "https://cses.fi/problemset/task/1628"
+  },
+  "cses:1629": {
+   "expected": "Movie Festival",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Movie Festival",
+   "title_in_ladder": "CSES Movie Festival",
+   "url": "https://cses.fi/problemset/task/1629"
+  },
+  "cses:1630": {
+   "expected": "Tasks and Deadlines",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Tasks and Deadlines",
+   "title_in_ladder": "CSES Tasks and Deadlines",
+   "url": "https://cses.fi/problemset/task/1630"
+  },
+  "cses:1633": {
+   "expected": "Dice Combinations",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Dice Combinations",
+   "title_in_ladder": "CSES Dice Combinations",
+   "url": "https://cses.fi/problemset/task/1633"
+  },
+  "cses:1634": {
+   "expected": "Minimizing Coins",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Minimizing Coins",
+   "title_in_ladder": "CSES Minimizing Coins",
+   "url": "https://cses.fi/problemset/task/1634"
+  },
+  "cses:1635": {
+   "expected": "Coin Combinations I",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Coin Combinations I",
+   "title_in_ladder": "CSES Coin Combinations I",
+   "url": "https://cses.fi/problemset/task/1635"
+  },
+  "cses:1636": {
+   "expected": "Coin Combinations II",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Coin Combinations II",
+   "title_in_ladder": "CSES Coin Combinations II",
+   "url": "https://cses.fi/problemset/task/1636"
+  },
+  "cses:1637": {
+   "expected": "Removing Digits",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Removing Digits",
+   "title_in_ladder": "CSES Removing Digits",
+   "url": "https://cses.fi/problemset/task/1637"
+  },
+  "cses:1638": {
+   "expected": "Grid Paths I",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Grid Paths I",
+   "title_in_ladder": "CSES Grid Paths I",
+   "url": "https://cses.fi/problemset/task/1638"
+  },
+  "cses:1639": {
+   "expected": "Edit Distance",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Edit Distance",
+   "title_in_ladder": "CSES Edit Distance",
+   "url": "https://cses.fi/problemset/task/1639"
+  },
+  "cses:1640": {
+   "expected": "Sum of Two Values",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Sum of Two Values",
+   "title_in_ladder": "CSES Sum of Two Values",
+   "url": "https://cses.fi/problemset/task/1640"
+  },
+  "cses:1643": {
+   "expected": "Maximum Subarray Sum",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Maximum Subarray Sum",
+   "title_in_ladder": "CSES Maximum Subarray Sum",
+   "url": "https://cses.fi/problemset/task/1643"
+  },
+  "cses:1645": {
+   "expected": "Nearest Smaller Values",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Nearest Smaller Values",
+   "title_in_ladder": "CSES Nearest Smaller Values",
+   "url": "https://cses.fi/problemset/task/1645"
+  },
+  "cses:1660": {
+   "expected": "Subarray Sums I",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Subarray Sums I",
+   "title_in_ladder": "CSES Subarray Sums I",
+   "url": "https://cses.fi/problemset/task/1660"
+  },
+  "cses:1661": {
+   "expected": "Subarray Sums II",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Subarray Sums II",
+   "title_in_ladder": "CSES Subarray Sums II",
+   "url": "https://cses.fi/problemset/task/1661"
+  },
+  "cses:1666": {
+   "expected": "Building Roads",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Building Roads",
+   "title_in_ladder": "CSES Building Roads",
+   "url": "https://cses.fi/problemset/task/1666"
+  },
+  "cses:1667": {
+   "expected": "Message Route",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Message Route",
+   "title_in_ladder": "CSES Message Route",
+   "url": "https://cses.fi/problemset/task/1667"
+  },
+  "cses:1668": {
+   "expected": "Building Teams",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Building Teams",
+   "title_in_ladder": "CSES Building Teams",
+   "url": "https://cses.fi/problemset/task/1668"
+  },
+  "cses:1669": {
+   "expected": "Round Trip",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Round Trip",
+   "title_in_ladder": "CSES Round Trip",
+   "url": "https://cses.fi/problemset/task/1669"
+  },
+  "cses:1671": {
+   "expected": "Shortest Routes I",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Shortest Routes I",
+   "title_in_ladder": "CSES Shortest Routes I",
+   "url": "https://cses.fi/problemset/task/1671"
+  },
+  "cses:1672": {
+   "expected": "Shortest Routes II",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Shortest Routes II",
+   "title_in_ladder": "CSES Shortest Routes II",
+   "url": "https://cses.fi/problemset/task/1672"
+  },
+  "cses:1673": {
+   "expected": "High Score",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "High Score",
+   "title_in_ladder": "CSES High Score",
+   "url": "https://cses.fi/problemset/task/1673"
+  },
+  "cses:1675": {
+   "expected": "Road Reparation",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Road Reparation",
+   "title_in_ladder": "CSES Road Reparation",
+   "url": "https://cses.fi/problemset/task/1675"
+  },
+  "cses:1679": {
+   "expected": "Course Schedule",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Course Schedule",
+   "title_in_ladder": "CSES Course Schedule",
+   "url": "https://cses.fi/problemset/task/1679"
+  },
+  "cses:1680": {
+   "expected": "Longest Flight Route",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Longest Flight Route",
+   "title_in_ladder": "CSES Longest Flight Route",
+   "url": "https://cses.fi/problemset/task/1680"
+  },
+  "cses:1682": {
+   "expected": "Flight Routes Check",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Flight Routes Check",
+   "title_in_ladder": "CSES Flight Routes Check",
+   "url": "https://cses.fi/problemset/task/1682"
+  },
+  "cses:1683": {
+   "expected": "Planets and Kingdoms",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Planets and Kingdoms",
+   "title_in_ladder": "CSES Planets and Kingdoms",
+   "url": "https://cses.fi/problemset/task/1683"
+  },
+  "cses:1744": {
+   "expected": "Rectangle Cutting",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Rectangle Cutting",
+   "title_in_ladder": "CSES Rectangle Cutting",
+   "url": "https://cses.fi/problemset/task/1744"
+  },
+  "cses:1745": {
+   "expected": "Money Sums",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Money Sums",
+   "title_in_ladder": "CSES Money Sums",
+   "url": "https://cses.fi/problemset/task/1745"
+  },
+  "cses:1746": {
+   "expected": "Array Description",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Array Description",
+   "title_in_ladder": "CSES Array Description",
+   "url": "https://cses.fi/problemset/task/1746"
+  },
+  "cses:1750": {
+   "expected": "Planets Queries I",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Planets Queries I",
+   "title_in_ladder": "CSES Planets Queries I",
+   "url": "https://cses.fi/problemset/task/1750"
+  },
+  "cses:1751": {
+   "expected": "Planets Cycles",
+   "http": 200,
+   "src": "CSES",
+   "status": "ok",
+   "title": "Planets Cycles",
+   "title_in_ladder": "CSES Planets Cycles",
+   "url": "https://cses.fi/problemset/task/1751"
+  }
+ },
+ "rows_total": {
+  "CSES": 54,
+  "LC": 256
+ }
+}

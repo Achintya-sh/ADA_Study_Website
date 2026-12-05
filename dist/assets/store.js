@@ -43,6 +43,106 @@
     return Number.isFinite(n) && n > 0 ? n : 0;
   }
 
+  /* ----- Sandbox (CSES practice page) data: localStorage 'ada-sbx:<problem id>' ----- */
+  // One entry per problem: { code: string, tests: [{ i, o }], notes: string, at?: ms timestamp of the last edit }.
+  // Exported as the OPTIONAL field data['ada-sbx'] = { '<id>': entry }. Old files simply do not have it, and
+  // importing such a file never touches local sandbox data. Per-device prefs (ada-sbx-settings, ada-sbx-layout,
+  // ada-sbx-timer) use a different prefix on purpose and are never exported.
+  var SBX_PREFIX = 'ada-sbx:';
+  var SBX_ID = /^\d{1,8}$/;
+  var SBX_LIMITS = { entries: 1000, code: 200000, notes: 100000, tests: 50, field: 1000000, entry: 2000000 };
+
+  function isPlainObject(v) {
+    return !!v && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  // Classifies one stored/incoming value: { entry } (clean { code, tests, notes[, at] }), { blank: true } (well formed
+  // but nothing to keep) or { bad: true } (malformed or over the size caps). Over-long strings reject the whole entry
+  // (a truncated solution is worse than none); test cases beyond the cap are dropped.
+  function parseSbxEntry(v) {
+    if (!isPlainObject(v)) return { bad: true };
+    var code = typeof v.code === 'string' ? v.code : '';
+    var notes = typeof v.notes === 'string' ? v.notes : '';
+    if (code.length > SBX_LIMITS.code || notes.length > SBX_LIMITS.notes) return { bad: true };
+    var tests = [];
+    var size = code.length + notes.length;
+    var srcTests = Array.isArray(v.tests) ? v.tests : [];
+    for (var k = 0; k < srcTests.length && tests.length < SBX_LIMITS.tests; k++) {
+      var t = srcTests[k];
+      if (!isPlainObject(t)) continue;
+      var ti = typeof t.i === 'string' ? t.i : '';
+      var to = typeof t.o === 'string' ? t.o : '';
+      if (ti.length > SBX_LIMITS.field || to.length > SBX_LIMITS.field) return { bad: true };
+      size += ti.length + to.length;
+      tests.push({ i: ti, o: to });
+    }
+    if (size > SBX_LIMITS.entry) return { bad: true };
+    var blank = !code.trim() && !notes.trim() && tests.every(function (t) { return !t.i.trim() && !t.o.trim(); });
+    if (blank) return { blank: true };
+    var entry = { code: code, tests: tests, notes: notes };
+    var at = Number(v.at);
+    if (Number.isFinite(at) && at > 0) entry.at = Math.min(Math.floor(at), Date.now());
+    return { entry: entry };
+  }
+
+  function sanitizeSbxEntry(v) {
+    return parseSbxEntry(v).entry || null;
+  }
+
+  function sbxSameContent(a, b) {
+    return a.code === b.code && a.notes === b.notes && JSON.stringify(a.tests) === JSON.stringify(b.tests);
+  }
+
+  function readLocalSandbox() {
+    var out = {};
+    var count = 0;
+    try {
+      var n = localStorage.length;
+      var keys = [];
+      for (var i = 0; i < n; i++) {
+        var key = localStorage.key(i);
+        if (typeof key === 'string' && key.indexOf(SBX_PREFIX) === 0) keys.push(key);
+      }
+      keys.sort();
+      for (var j = 0; j < keys.length && count < SBX_LIMITS.entries; j++) {
+        var id = keys[j].slice(SBX_PREFIX.length);
+        if (!SBX_ID.test(id)) continue;
+        var entry = sanitizeSbxEntry(safeParse(readRawKey(keys[j]), null));
+        if (entry) { out[id] = entry; count++; }
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  // Decides what an import would do with the sandbox field. Pure: reads local state, writes nothing.
+  // Rule: a problem missing locally (or unreadable) is filled from the file; a problem present on both sides is
+  // replaced only when BOTH carry an edit time and the file's is newer. An unstamped local entry is never replaced.
+  // Deck item: {n, at} plus the optional spaced-repetition fields {box 0-4, due ms}. Same rules as ADA_SRS.sanitizeItem.
+  function deckItemFrom(it, at) {
+    var out = { n: Math.min(Math.max(Math.floor(Number(it.n)) || 1, 1), 1000000), at: at || Number(it.at) || 0 };
+    var box = Number(it.box), due = Number(it.due);
+    if (isFinite(box) && box >= 0 && box <= 4 && isFinite(due) && due >= 0) { out.box = Math.floor(box); out.due = due; }
+    return out;
+  }
+
+  function planSandboxImport(incoming) {
+    var plan = { apply: [], total: 0, skipped: 0 };
+    if (!isPlainObject(incoming)) return plan;
+    var ids = Object.keys(incoming).filter(function (id) { return SBX_ID.test(id); }).sort();
+    ids.slice(0, SBX_LIMITS.entries).forEach(function (id) {
+      var parsed = parseSbxEntry(incoming[id]);
+      if (parsed.bad) { plan.skipped++; return; }
+      if (!parsed.entry) return;
+      var entry = parsed.entry;
+      plan.total++;
+      var loc = sanitizeSbxEntry(safeParse(readRawKey(SBX_PREFIX + id), null));
+      if (!loc) { plan.apply.push([id, entry]); return; }
+      if (sbxSameContent(loc, entry)) return;
+      if (loc.at && entry.at && entry.at > loc.at) plan.apply.push([id, entry]);
+    });
+    return plan;
+  }
+
   function exportPayload() {
     var data = {};
     var done = safeParse(readRawKey('ada-done'), []);
@@ -69,6 +169,9 @@
 
     var theme = readRawKey('ada-theme2');
     if (theme != null) data['ada-theme2'] = safeParse(theme, theme);
+
+    var sbx = readLocalSandbox();
+    if (Object.keys(sbx).length) data['ada-sbx'] = sbx;
 
     return {
       app: 'ada-notebook',
@@ -100,13 +203,18 @@
       if (inDeck[k] != null && !Object.prototype.hasOwnProperty.call(curDeck, k)) newMistakes++;
     });
 
+    var sbxPlan = planSandboxImport(incomingData['ada-sbx']);
+
     return {
       newStops: newStops,
       newProblems: newProblems,
       newMistakes: newMistakes,
       totalStopsIncoming: inDone.length,
       totalProblemsIncoming: Object.keys(inLad).length,
-      totalMistakesIncoming: Object.keys(inDeck).length
+      totalMistakesIncoming: Object.keys(inDeck).length,
+      newSandbox: sbxPlan.apply.length,
+      totalSandboxIncoming: sbxPlan.total,
+      skippedSandbox: sbxPlan.skipped
     };
   }
 
@@ -190,12 +298,12 @@
         if (!inItem || typeof inItem !== 'object') return;
         var curItem = curDeck[k];
         if (!curItem || typeof curItem !== 'object') {
-          curDeck[k] = { n: Number(inItem.n) || 1, at: Number(inItem.at) || 0 };
+          curDeck[k] = deckItemFrom(inItem, 0);
         } else {
           var atCur = Number(curItem.at) || 0;
           var atIn = Number(inItem.at) || 0;
           if (atIn > atCur) {
-            curDeck[k] = { n: Number(inItem.n) || 1, at: atIn };
+            curDeck[k] = deckItemFrom(inItem, atIn);
           }
         }
       });
@@ -253,6 +361,16 @@
       writeKey('ada-endsem-date', d['ada-endsem-date']);
     }
 
+    // 6. Sandbox code, test cases and notes (optional field; absent in older files, in which case nothing is touched)
+    var sandboxApplied = 0;
+    var sbxPlan = planSandboxImport(d['ada-sbx']);
+    sbxPlan.apply.forEach(function (pair) {
+      try {
+        localStorage.setItem(SBX_PREFIX + pair[0], JSON.stringify(pair[1]));
+        sandboxApplied++;
+      } catch (_) {}
+    });
+
     writeKey('ada-last-export', new Date().toISOString());
     if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function' && typeof Event === 'function') {
       try {
@@ -260,7 +378,9 @@
         window.dispatchEvent(new Event('ada-store-imported'));
       } catch (_) {}
     }
-    return computeSummary(d);
+    var result = computeSummary(d);
+    result.sandboxApplied = sandboxApplied;
+    return result;
   }
 
   function downloadExport() {
