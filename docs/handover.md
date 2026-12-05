@@ -1,8 +1,8 @@
 # Handover
 
-Last updated: 2026-11-04 (v4). Written for whoever picks this project up next: the user in a new session, a new AI chat, or another developer.
+Last updated: 2026-12-05 (v5, multi-page site). Written for whoever picks this project up next: the user in a new session, a new AI chat, or another developer.
 
-Read `context.md` first (what the project is and the rules it follows). `roadmap.md` says where it's going. This file says **where things stand and how to work on them**.
+Read `context.md` first (what the project is and the rules it follows). `roadmap.md` says where it's going. This file says **where things stand and how to work on them**. Sections 4, 5, 8 and 12 still describe the content pipeline accurately; section 13 describes the v5 site layer on top of it.
 
 ---
 
@@ -10,72 +10,91 @@ Read `context.md` first (what the project is and the rules it follows). `roadmap
 
 | Area | State |
 |---|---|
-| Notebook content (stops 0–17, Ladder, Vault, drills, mocks) | **v4 built** as `ADA_Exam_Notebook_v4.html`; v3 is kept unchanged |
-| Build pipeline | **Done**, tested, reproduces v3 byte for byte |
-| Code samples | **Tested** against brute force (64 blocks) |
-| Hosting, accounts, sync, offline | **Not started.** Roadmap phases 0–4 |
-| Known defects | Listed in section 7; none blocks studying |
-| Unverified facts | Listed in section 8 |
+| Notebook content (stops 0–17, bridges 0.5–10.5, Ladder, Vault, drills, mocks) | **Done** (v4 content, unchanged in v5) |
+| Build pipeline | **Done**: `build.py` assembles the notebook, `build_site.py` splits it into the multi-page site; deterministic |
+| Code samples | **Tested** against brute force (`tests/tests.py`, `t2`–`t5`) |
+| Source control | **Done**: git repository, `dist/` committed |
+| Hosting | **Done**: Vercel serves the committed `dist/` (`vercel.json`) |
+| Export / Import progress | **Done** (Backup / Sync dialog, `src/js/store.js`, tested by `tests/test_store.py`) |
+| Offline (PWA) | **Done**: `dist/sw.js` precaches every route (~2.3 MB); disabled on localhost |
+| Automatic cross-device sync | **Not started** (roadmap P3) |
+| Known defects | Section 7 |
+| Unverified facts | Section 8 |
 
-**One-line summary:** the study material is finished and working as a single file; turning it into a hosted site with synced progress is the next job, and the very first step (put the source in git and keep a second copy) has not been done yet.
+**One-line summary:** the study material is finished and served as a fast multi-page site with offline support and manual Export/Import; automatic sync and link/rating verification are the remaining work.
 
 ---
 
-## 2. What was delivered
+## 2. What is in the repository
 
-| File | What it is | Keep? |
-|---|---|---|
-| `ADA_Exam_Notebook_v3.html` | The current notebook. One self-contained file, about 840 KB | **Yes: this is the product** |
-| `ada-notebook-source.zip` | The full source pipeline plus these three docs (see section 3) | **Yes: this is the only place the sources live** |
-| `notebook_code_snippets.py` | A copy of all tested code samples. Optional; it contains the Vault solutions, so it's a spoiler | Optional |
-| `roadmap.md`, `context.md`, `handover.md` | The documents | Yes |
-| `ADA_Exam_Notebook_EndSem.html` | An **earlier** version. Superseded. It claims all Codeforces ratings were checked; several were not | **Delete it** |
+| Path | What it is |
+|---|---|
+| `build_site.py` | **The build.** Runs `build.py`, then writes the multi-page site into `dist/` |
+| `build.py` | Assembles the single-file notebook from `src/` (called by `build_site.py`) |
+| `src/` | Sources: original notebook, templates, snippets, JS, CSS, v4 exam data |
+| `src/stops/*.html` | **Generated** by `build_site.py` (sections extracted for reference). Do not edit |
+| `dist/` | **Generated** build output, committed because Vercel serves it directly |
+| `dist/v4-classic.html` | The whole notebook as one self-contained file (~1 MB), linked from the Hub |
+| `tests/` | Test suites (section 3) |
+| `docs/` | These documents plus design specs and plans under `docs/superpowers/` |
+| `vercel.json` | Hosting config: serve `dist/`, never cache `sw.js` |
 
-The original notebook the user supplied is `ADA_Exam_Notebook2222.html`; a copy is inside the zip as `src/original/nb.html`.
+The original notebook the user supplied is kept as `src/original/nb.html`. The superseded `ADA_Exam_Notebook_EndSem.html` and the old source zip are no longer part of the project.
 
 ### History in one paragraph
 
-The user's original notebook had 22 stops plus a "Contest line" (C1–C5) built for Contest 2. A second version (the EndSem file) added an "End-sem line" (E0–E4); it's superseded. Version 3 dissolved both lines into the topic stops, added four stops (11 Greedy, 12 Graphs II, 13 Monotonic stacks, 14 Contest toolkit), rebuilt the Ladder as a tiered, gamified list rated on both Codeforces and LeetCode scales, and added the Vault of original problems.
+The user's original notebook had 22 stops plus a "Contest line" (C1–C5) built for Contest 2. A second version (the EndSem file) added an "End-sem line" (E0–E4); it's superseded. Version 3 dissolved both lines into the topic stops, added stops 11–14, rebuilt the Ladder as a tiered, gamified list and added the Vault of original problems. Version 4 added stops 15–17, rebuilt Graphs II and appended exam-practice items (section 12). Version 5 turned the single file into a multi-page site (Hub, one page per stop, Ladder, exam pages) with a Workbench, search, Export/Import and offline support, deployed on Vercel (section 13).
 
 ---
 
 ## 3. Getting running (10 minutes)
 
-**Prerequisites:** Python 3.10 or newer. For the browser check only: `pip install playwright` then `playwright install chromium`.
+**Prerequisites:** Python 3.10 or newer and Node (the build uses it to export `dist/data/*.json`). For the optional browser checks: `pip install playwright` then `playwright install chromium`.
 
 ```bash
-unzip ada-notebook-source.zip && cd ada-notebook
-python build.py                          # writes dist/index.html
-python tests/tests.py                    # ends with: ALL TESTS PASSED
-python tests/t2.py                       # prints: vault ok
-python tests/chk.py                      # optional: loads the page in a headless browser
+python3 build_site.py          # the only build command; ends with "built multi-page site: ..."
+python3 tests/tests.py         # ALL TESTS PASSED
+python3 tests/t2.py            # vault ok
+python3 tests/t3.py            # GRAPHS II TESTS PASSED
+python3 tests/t4.py            # V4 CONTENT TESTS PASSED
+python3 tests/t5.py            # EXAM ITEMS PASSED
+python3 tests/t6.py            # V6 LAB TESTS PASSED (labs vs brute force, needs Node)
+python3 tests/test_store.py    # ALL STORE TESTS PASSED
+python3 tests/chk_site.py      # ALL MULTI-PAGE SITE CHECKS PASSED (Node, no browser needed)
+python3 tests/chk.py           # optional, Playwright: single-file page (dist/v4-classic.html)
+python3 tests/chk4.py          # optional, Playwright: every v4 interactive item
 ```
 
-Expected from `chk.py`: `errors: none`, 7 sidebar groups, 26 stops, 354 Ladder rows, no dead links, no unfilled `{{code:…}}` placeholders. The only "stale" hit it may print is the phrase "Contest line" in the "What changed" box, which is intentional. It also lists two `lab failures`: those are the heap checker and the coin-greedy labs, which **deliberately** show a red wrong-answer caption.
+**Never finish with `build.py` alone**: it writes the single-file notebook to `dist/index.html`, replacing the Hub until `build_site.py` runs again.
 
-To confirm your build matches the delivered file: `cmp dist/index.html ADA_Exam_Notebook_v3.html` (no output means identical).
+A clean rebuild of an unchanged checkout leaves `git status` clean; that is the reproducibility check.
+
+Preview: `python3 -m http.server 8765 --directory dist`, then open http://localhost:8765. The service worker is not registered on localhost, so test offline behaviour on the deployed site.
 
 ### Repository layout
 
 ```
-ada-notebook/
-├── build.py                       assembles dist/index.html
+ADA_Study_Website/
+├── build_site.py                  the build: runs build.py, then writes the multi-page site
+├── build.py                       assembles the single-file notebook (dist/index.html, then copied to v4-classic.html)
+├── vercel.json                    serve dist/; sw.js never cached
 ├── src/
 │   ├── original/nb.html           the user's original notebook (input, do not edit)
 │   ├── snippets/snips.py          every code sample, in blocks marked  #@@ name
-│   ├── templates/
-│   │   ├── templates_a.html       pattern sections for stops 3, 4, 5, 6
-│   │   ├── templates_b.html       graph, DP and greedy patterns; the Graphs II stop
-│   │   └── templates_c.html       monotonic stack stop, toolkit stop, the Ladder stop and Vault
-│   └── js/
-│       ├── e_widgets.js           labs (Chakravyuh, knapsack direction, Dijkstra, plan), quizzes, drills
-│       └── ladder.js              the Ladder data and widget, three-rung mocks, monotonic quiz, SECMAP
-├── tests/
-│   ├── tests.py                   every snippet vs a brute force (about 30 s)
-│   ├── t2.py                      Vault brute forces and the Frozen Middle rule
-│   └── chk.py                     headless-browser structural check
-├── dist/index.html                build output
-└── docs/                          roadmap.md, context.md, handover.md
+│   ├── templates/templates_a..d.html   page content, with {{code:name}} placeholders
+│   ├── data/exam_v4.py            v4 exam-practice items (turned into JS by build.py)
+│   ├── css/site_redesign.css      v5 site styles (appended to the notebook CSS in assets/site.css)
+│   ├── js/
+│   │   ├── e_widgets.js           labs, quizzes, drills
+│   │   ├── ladder.js              the Ladder data and widget, three-rung mocks, SECMAP
+│   │   ├── lc_mocks.js, c_extra.js   LeetCode mocks, extra items
+│   │   ├── g_widgets.js           v6 labs: topo sort, 0-1 BFS, Bellman–Ford, Floyd, MST, union-find, mono stack, deque
+│   │   ├── store.js               v5 storage wrapper and Export/Import (copied to dist/assets)
+│   │   └── site_shell.js          v5 shell: top bar, search, Workbench, rails, SW registration
+│   └── stops/                     GENERATED section extracts; do not edit
+├── tests/                         see the commands above
+├── dist/                          GENERATED, committed (section 13)
+└── docs/                          context.md, handover.md, roadmap.md, superpowers/ specs and plans
 ```
 
 ---
@@ -91,7 +110,7 @@ ada-notebook/
    - Original Vault problem: `O('key', 'Title', 'topic', 'pattern', estimate, 'trick')` plus a matching `<div class="prob" id="v-key">` in `templates_c.html`.
 3. Topic keys: `arr sort bst heap mono bt graph g2 dp greedy`. Give a hint or trick (the 7th and 8th arguments) to make the problem appear in the Vault tab.
 4. Duplicates are ignored by key, so adding the same problem twice is harmless.
-5. `python build.py && python tests/chk.py`.
+5. `python3 build_site.py && python3 tests/chk_site.py`.
 
 ### Add a tested code sample to a page
 1. Add a block to `src/snippets/snips.py`: a line `#@@ my_name`, then self-contained code (its own imports at the top).
@@ -135,27 +154,25 @@ Copy `head(...)` usage in `build.py` (see `ch11`–`ch14`), add the new template
 **Tooling**
 - Headless screenshots can hang if the page uses smooth scrolling. Inject `html{scroll-behavior:auto!important}` before capturing.
 - A sandbox with no outside network cannot reach Codeforces, so rating checks must be run on a machine that can (the roadmap's `verify_cf.py`).
-- The original working folder used while building was `/home/claude/site` and is **temporary**. Only the zip is durable.
+- `build_site.py` patches the notebook runtime by exact string replacement (`patch_runtime_scripts`). If a patched line in `src/` changes, the replacement silently stops applying; `tests/chk_site.py` covers the important ones.
+- On multi-page routes, sections that are not on screen are **empty skeletons** (`make_offstage_stub`): only the `<section>` tag and the element ids in `REQUIRED_OFFSTAGE_IDS` survive. If a runtime script starts reading something new from another stop's DOM, it will find nothing; add the id to `REQUIRED_OFFSTAGE_IDS` or read the data from JS instead.
+- The sidebar's full-text search over other stops uses `dist/assets/search-text.js`, generated from the section HTML, not the live DOM.
 
 ---
 
 ## 6. Prioritised open items
 
-**P0: do these first**
-1. **Put the source under version control and make a second copy** (`roadmap.md` Phase 0). Acceptance: a fresh clone builds a file identical to v3.
-2. **Delete `ADA_Exam_Notebook_EndSem.html`** and anything linking to it.
-3. **Fix the stop-number collision** (known issue 1). Where: Exam-prep sections in `nb.html` have `data-num` 11 to 18 and matching badge text. Add a post-processing step in `build.py` that renames them (for example `X1`…`X8`) in both the `data-num` attribute and the `<div class="badge">`. Acceptance: no two sidebar entries share a number.
-
 **P1**
-4. **Export / Import progress** (roadmap Phase 1; format in roadmap Appendix A). Acceptance: export on one browser, import on another, same stops understood and Ladder ticks.
-5. **Host it** (Cloudflare Pages serving `dist/`).
-6. **Verification scripts**: `verify_cf.py`, `check_links.py`, `verify_lc_ratings.py` (roadmap Phase 2). Run them once and fix whatever they find.
-7. **Hero map dots for stops 11–14** and a quick-review pass over the new stops.
+1. **Verification scripts**: `verify_cf.py`, `check_links.py`, `verify_lc_ratings.py` (roadmap Phase 2). About 180 LeetCode/CSES links were typed from memory (section 8). Run them on a machine with network access and fix whatever they find.
+2. **CI**: run the test commands from section 3 on every push (GitHub Actions), so a broken build never reaches Vercel.
+3. **Decide whether Newton School assignment links** (in the original notebook content) should be on a public URL.
 
 **P2**
-8. Move the Ladder data to JSON and split content into one file per stop (roadmap Phase 2).
-9. The sync layer (Phase 3), PWA (Phase 4), then the Phase 5 features.
-10. Next-layer topic pages (SCC, bridges, LCA, tree DP, digit DP, matrix exponentiation) if the user asks for them.
+4. Automatic sync between devices (roadmap Phase 3). Export/Import already covers manual transfer.
+5. Self-host fonts so offline mode keeps the real typefaces (defect 2).
+6. Next-layer topic pages (SCC, bridges, LCA, tree DP, digit DP, matrix exponentiation) if the user asks for them.
+
+Done since v4: git repository, hosting (Vercel), Export/Import, PWA/offline, Ladder data exported to JSON, one page per stop, EndSem file removed, stop-number collision and hero-map dots fixed.
 
 ---
 
@@ -163,11 +180,9 @@ Copy `head(...)` usage in `build.py` (see `ch11`–`ch14`), add the new template
 
 | # | Defect | Severity |
 |---|---|---|
-| 1 | Exam-prep stops numbered 11–18 collide with new stops 11–14 | cosmetic |
-| 2 | The hero route map has no dots for stops 11–14 or the Ladder | cosmetic |
-| 3 | Quick-review mode wasn't re-tuned for the new stops | minor |
-| 4 | Progress is per browser | the reason for the roadmap |
-| 5 | Fonts load from Google; offline falls back to system fonts | minor |
+| 1 | Progress syncs between devices only by manual Export/Import | the reason for roadmap P3 |
+| 2 | Fonts load from Google; offline falls back to system fonts | minor |
+| 3 | Offline mode cannot be tested locally (service worker is skipped on localhost by design) | minor |
 
 ---
 
@@ -176,7 +191,7 @@ Copy `head(...)` usage in `build.py` (see `ch11`–`ch14`), add the new template
 **Verified**
 - Every code sample: tested against brute force or known answers.
 - Vault solutions: tested against their brute forces (Chakravyuh Reversed over every possible graph for n ≤ 5; Frozen Middle over every permutation for n ≤ 6 and every k).
-- The page loads with no script errors; all labs step through; no dead internal links; it renders on a phone-width dark screen.
+- Every route (Hub, Ladder, 29 stops, 8 exam pages) loads with no script errors, builds the full sidebar, and mounts its code blocks, labs and quizzes (browser check, 2026-12-05).
 - Codeforces ratings: each was read from a Codeforces problem list.
 
 **Not verified**
@@ -184,6 +199,7 @@ Copy `head(...)` usage in `build.py` (see `ch11`–`ch14`), add the new template
 - Ratings for those problems are **estimates** (shown with ≈).
 - About 20 Codeforces hints came from memory of the standard solutions.
 - The "late" labels on contest problems rest on the reading of the orange 2x badge.
+- Offline behaviour on the deployed site after the v5-4 cache change.
 
 If you deliver changes, say plainly which of these categories each new fact falls into.
 
@@ -191,34 +207,31 @@ If you deliver changes, say plainly which of these categories each new fact fall
 
 ## 9. Decisions waiting for the user
 
-1. Hosting: Cloudflare Pages (recommended) or GitHub Pages.
-2. Sync: just the user (Worker and a token) or others too (Supabase and login).
-3. Repository public or private.
-4. Domain: free `*.pages.dev`, or paid.
-5. Which Phase 5 features are worth building.
-6. The end-sem date and format, once announced (it changes how much website work is sensible; see roadmap §6).
+1. Sync: just the user (Worker and a token) or others too (Supabase and login).
+2. Repository and site visibility (public URL vs private), including the Newton links (§6 item 3).
+3. Domain: the free Vercel subdomain, or paid.
+4. Which Phase 5 features are worth building.
 
 ---
 
 ## 10. Ready-to-paste starter prompt for a new AI chat
 
-> I'm continuing a project. I've attached `context.md`, `handover.md`, `roadmap.md` and `ada-notebook-source.zip`. Read the three documents first, then unzip the source and run `python build.py`, `python tests/tests.py` and `python tests/t2.py` to confirm the project builds and the tests pass; tell me what you see.
+> I'm continuing a project in this repository. Read `docs/context.md`, `docs/handover.md` and `docs/roadmap.md` first, then run `python3 build_site.py` and the test commands in handover §3 to confirm the project builds and the tests pass; tell me what you see.
 >
-> Follow the working preferences in `context.md` §3 (plan first and ask me questions before anything large; be honest about what you verified and what you didn't; never put an unverified Codeforces rating on the Ladder). Don't edit `dist/index.html` by hand.
+> Follow the working preferences in `context.md` §3 (plan first and ask me questions before anything large; be honest about what you verified and what you didn't; never put an unverified Codeforces rating on the Ladder). Don't edit anything in `dist/` or `src/stops/` by hand. Don't commit; I commit myself.
 >
-> My end-sem date is **[fill in, or "not announced"]**. Today I want to work on: **[choose from handover §6, for example "P0 items 1–3" or "roadmap Phase 1"]**.
+> Today I want to work on: **[choose from handover §6]**.
 
 ---
 
 ## 11. Before you hand work back
 
-- [ ] `python tests/tests.py`, `python tests/t2.py`, `python build.py`, `python tests/chk.py` all clean.
-- [ ] `dist/index.html` was rebuilt, not hand-edited.
+- [ ] `python3 build_site.py` and every test command in section 3 are clean.
+- [ ] `dist/` was rebuilt, not hand-edited; a rebuild of the result leaves `git status` unchanged.
 - [ ] New code samples have tests; new Codeforces ratings were read from Codeforces; estimates are marked ≈.
 - [ ] Storage keys unchanged, or a migration written.
-- [ ] The zip and the three docs are regenerated and the version noted.
+- [ ] Docs updated if the build, layout or status changed.
 - [ ] The final message states what changed, what was checked, and what wasn't.
-
 
 ---
 
@@ -234,10 +247,48 @@ If you deliver changes, say plainly which of these categories each new fact fall
 
 **New files:** `src/templates/templates_d.html`, `src/js/c_extra.js`, `src/js/lc_mocks.js`, `src/data/exam_v4.py`, `tests/t3.py` (Graphs II), `t4.py` (all other new code), `t5.py` (exam items run for real), `chk4.py` (browser test of every new interactive item).
 
-**Release routine now:** `python build.py`, then `tests/tests.py`, `t2.py`, `t3.py`, `t4.py`, `t5.py` (all must pass), then `python tests/chk.py` and `python tests/chk4.py` (browser).
+**Release routine (v4; superseded by section 3):** `python build.py`, then `tests/tests.py`, `t2.py`, `t3.py`, `t4.py`, `t5.py` (all must pass), then `python tests/chk.py` and `python tests/chk4.py` (browser).
 
 **Not verified in v4**
 - The new LeetCode slugs and Easy/Medium/Hard labels were typed from memory and never opened; Ladder ratings for them are estimates (shown with ≈).
 - No new interactive labs were built (stop 12 reuses the Dijkstra lab).
 - End-sem format: `context.md` §1 records a teacher note (unseen Codeforces 1400/1500/1600); the user later said the end-sem is LeetCode-style. v4 supports both: the Codeforces rungs (Exam M1–M6) and the LeetCode mocks.
 - `heapq`, `collections` and `bisect` are allowed in the end-sem (user, 2026-11-04); individual problems can still forbid them (Contest 1 Q3 did).
+
+
+---
+
+## 13. What v5 changed (2026-11 to 2026-12)
+
+**The site layer.** `build_site.py` takes the single-file notebook from `build.py` and writes:
+
+| Output | What it is |
+|---|---|
+| `dist/index.html`, `dist/hub.html` | Command Hub (overview, resume, progress) |
+| `dist/ladder.html` | The Ladder and Vault |
+| `dist/stops/<id>.html` | One page per stop (`ch0`–`ch17`, bridges `b0`–`b10`) |
+| `dist/exam/<id>.html` | Mock, drills, bugs, order, mistakes, practice, cards, cheat sheet |
+| `dist/v4-classic.html` | The whole notebook as one file |
+| `dist/assets/site.css` | Notebook CSS + `src/css/site_redesign.css` |
+| `dist/assets/runtime-1..7.js` | The notebook's runtime scripts, shared by every page (were inline per page until 2026-12-05) |
+| `dist/assets/search-text.js` | Lower-cased text of every section, for sidebar search across stops; loaded async |
+| `dist/assets/store.js`, `site_shell.js` | Copied from `src/js/` |
+| `dist/data/*.json` | Ladder, quizzes, drills exported as JSON (export artefacts; no page reads them) |
+| `dist/sw.js`, `dist/manifest.json` | PWA: precaches every route; cache name bumps when the asset list changes |
+
+**How a route page works.** Every page carries the notebook shell. The active section goes in `#activeStopStage`; every other section is an empty skeleton in the hidden `#adaOffstagePool`, so the original scripts (sidebar, progress, map dots, exam tools) find what they expect. Pages are 24–68 KB; the first visit also downloads the shared assets (~1 MB uncompressed, cached afterwards).
+
+**Features added:** Command Hub, per-stop pages with pager, Workbench split view (code/labs/quiz tabs), resizable and collapsible sidebars, command search over stops and Ladder, light/dark theme, Export/Import with merge, offline support, Vercel deployment.
+
+---
+
+## 14. What v6 changed (2026-12-05)
+
+Researched content for weighted graphs and monotonic structures. Research notes with citations (Princeton *Algorithms*, MIT 6.006/6.046, Erickson, cp-algorithms, CSES Handbook, USACO Guide, Stanford CS166) are in `docs/research/content.md`.
+
+- **Stop 7:** new section *Weights: when edges cost different amounts* (template block `ch7_weights` in `templates_b.html`, injected before the stop's quiz by `build.py`): path weight, δ, why BFS fails, negative cycles, relaxation, three SVG figures.
+- **Stop 12:** six new labs (`topo`, `zobfs`, `bford`, `floyd`, `mst`, `dsu`), three figures (Dijkstra negative-edge counterexample, cut property, MST vs shortest-path tree), and theory on 0-1 BFS, the Bellman–Ford check pass, Floyd's loop order, Prim vs Dijkstra and union-find bounds.
+- **Stop 13:** labs `mono` (next greater, largest rectangle) and `slidewin`; theory for the stack invariant table, the amortised O(n) argument, histogram boundaries, the contribution tie-break and the deque rule.
+- **Code:** labs live in `src/js/g_widgets.js`. Each lab's algorithm is a pure frame function on `window.ADA_LAB_ALGOS`, tested against brute force by `tests/t6.py`.
+- **Not verified:** LeetCode problem numbers cited in the research (LeetCode blocks fetching); the exact CLRS formula for path compression alone (the site says "amortised logarithmic").
+

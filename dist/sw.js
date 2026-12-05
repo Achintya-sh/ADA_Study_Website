@@ -16,6 +16,7 @@ const CORE_ASSETS = [
   './assets/runtime-5.js',
   './assets/runtime-6.js',
   './assets/runtime-7.js',
+  './assets/runtime-8.js',
   './stops/ch0.html',
   './stops/b0.html',
   './stops/ch1.html',

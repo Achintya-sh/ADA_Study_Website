@@ -67,6 +67,17 @@
 <tr><td>“trapped water”</td><td>two pointers, or a stack of walls</td></tr>
 <tr><td>“pairs that can see each other”</td><td>stack of (height, count)</td></tr>
 </table></div>
+<h3>The rule, and which stack to use</h3>
+<p>Before pushing index i, pop every index on top that would break the order; then push i. The values left on the stack, bottom to top, are always sorted. Answers come out in one of two ways: for a <b>previous</b> question the new top after popping is i’s answer; for a <b>next</b> question, an index’s answer is the element that pops it.</p>
+<div class="tbl-wrap"><table>
+<tr><th>For each i, find the…</th><th>Stack values, bottom → top</th><th>Pop while <code>a[top] ? a[i]</code></th><th>Answer read</th></tr>
+<tr><td>previous smaller</td><td>strictly increasing</td><td><code>&gt;=</code></td><td>top after popping</td></tr>
+<tr><td>previous smaller-or-equal</td><td>non-decreasing</td><td><code>&gt;</code></td><td>top after popping</td></tr>
+<tr><td>previous greater</td><td>strictly decreasing</td><td><code>&lt;=</code></td><td>top after popping</td></tr>
+<tr><td>next greater</td><td>non-increasing</td><td><code>&lt;</code></td><td>when it is popped</td></tr>
+<tr><td>next smaller</td><td>non-decreasing</td><td><code>&gt;</code></td><td>when it is popped</td></tr>
+</table></div>
+<p><b>Why O(n), not O(n²).</b> Each index is pushed exactly once, and a pop removes something pushed earlier, so there are at most n pops in total. One step can pop many items, but the whole scan does at most n pushes, n pops and n failed comparisons. This kind of “averaged over the run” bound is called <i>amortised</i>.</p>
 <h3>The template: next greater element</h3>
 <p>The stack holds indices whose answer is still unknown, with decreasing values. A new value that beats the top is the answer for everything it beats.</p>
 <script type="text/plain" class="code">
@@ -78,8 +89,11 @@ def next_greater(a):                      # index of the next strictly greater e
         st.append(i)
     return res
 </script>
+<div class="lab" data-w="mono" data-title="Lab: monotonic stack, next greater element and largest rectangle"></div>
 <p>Dry run on <code>[2, 1, 2, 4, 3]</code>: push 0; 1 doesn’t beat 2, push 1; the second 2 beats index 1 (answer 2), not index 0 (equal), push 2; 4 beats indices 2 and 0 (answer 3), push 3; 3 beats nothing, push 4. Result <code>[3, 2, 3, −1, −1]</code>. Strict versus non-strict comparison (<code>&lt;</code> versus <code>&lt;=</code>) is the one decision that changes with the wording “greater” or “greater or equal”.</p>
 <h3>Histogram: each bar, as the shortest bar of a rectangle</h3>
+<p>The best rectangle is as tall as the shortest bar it covers, so try every bar as “the shortest one”. Bar i can stretch left and right until it meets a strictly lower bar: if L is the previous smaller index (−1 if none) and R the next smaller index (n if none), its rectangle is h[i] × (R − L − 1). An increasing stack gives both at once: when bar j is popped by bar i, i is j’s right limit and the new top is its left limit. A height-0 sentinel at the end pops everything that is left.</p>
+<p>On <code>[2, 1, 5, 6, 2, 3]</code>: bar 2 (height 5) is popped at i = 4 with the new top at index 1, so it spans indices 2..3, area 5 × 2 = 10, the answer. Switch the lab above to “largest rectangle” to watch each pop measure its rectangle.</p>
 <script type="text/plain" class="code">
 def largest_rectangle(h):                 # LC 84
     st, best = [], 0                      # st: indices with increasing heights
@@ -93,6 +107,12 @@ def largest_rectangle(h):                 # LC 84
 </script>
 <h3>Contribution counting, and the tie-break that avoids double counting</h3>
 <p>Sum of the minimum over all subarrays: element i is the minimum of (distance to the previous smaller) × (distance to the next smaller) subarrays. With equal values both sides would count the same subarray, so make one side strict and the other non-strict.</p>
+<div class="tbl-wrap"><table>
+<tr><th>On <code>[2, 2]</code> (true sum 2 + 2 + 2 = 6)</th><th>Total</th></tr>
+<tr><td>strict on both sides</td><td>8: the subarray [2, 2] is counted for both 2s</td></tr>
+<tr><td>non-strict on both sides</td><td>4: [2, 2] is counted for neither</td></tr>
+<tr><td>previous <i>strictly</i> smaller, next smaller-<i>or-equal</i> (or the mirror)</td><td>6: each subarray goes to exactly one of its equal minimums</td></tr>
+</table></div>
 <script type="text/plain" class="code">
 def sum_subarray_mins(a):                 # LC 907: contribution of each element as the minimum
     n = len(a)
@@ -122,6 +142,8 @@ def remove_k_digits(num, k):              # LC 402: smallest number after deleti
         st = st[:-k]                      # still deleting: take them from the end
     return "".join(st).lstrip("0") or "0"
 </script>
+<h4>Sliding window maximum: a monotonic deque</h4>
+<p>Keep indices in a deque with values <i>decreasing</i> from front to back; the front is the window’s maximum. Each step: drop the front if it has slid out (<code>dq[0] &lt;= i − k</code>, a question of age); drop from the back while the new value is at least as big (a question of dominance: an older, smaller value can never be a maximum again while the newer one is in the window); push i; once i ≥ k − 1, report <code>a[dq[0]]</code>. Every index enters and leaves once, so O(n) instead of O(n·k). Flip the comparisons for the window minimum.</p>
 <script type="text/plain" class="code">
 from collections import deque
 
@@ -137,6 +159,8 @@ def sliding_max(a, k):                    # LC 239: maximum of every window of s
             out.append(a[dq[0]])
     return out
 </script>
+<div class="lab" data-w="slidewin" data-title="Lab: sliding window maximum with a deque"></div>
+<h4>Trapping rain water</h4>
 <script type="text/plain" class="code">
 def trap(h):                              # LC 42: rain water, two pointers
     lo, hi, lmax, rmax, water = 0, len(h) - 1, 0, 0, 0
@@ -174,6 +198,7 @@ def visible_pairs(a):                     # pairs i < j with every element betwe
 <p>Min or max over all subarrays: each element’s contribution = left span × right span, one side strict.</p>
 <p>Sliding window maximum: a deque whose front expires.</p>
 <p>Practice: the Ladder, tab Monotonic stack.</p></div>
+<div class="box tip"><div class="lbl" data-ico="📚">Sources and further reading</div><p>Checked against Laaksonen’s <a href="https://cses.fi/book/book.pdf" target="_blank" rel="noopener"><i>Competitive Programmer’s Handbook</i></a> ch. 8 (nearest smaller elements, sliding window minimum), the <a href="https://usaco.guide/gold/stacks" target="_blank" rel="noopener">USACO Guide</a>, cp-algorithms (<a href="https://cp-algorithms.com/data_structures/stack_queue_modification.html" target="_blank" rel="noopener">minimum stack and queue</a>, <a href="https://cp-algorithms.com/dynamic_programming/zero_matrix.html" target="_blank" rel="noopener">largest zero submatrix</a>) and Stanford CS166’s amortised argument. Labs are tested against brute force (<code>tests/t6.py</code>); notes in <code>docs/research/content.md</code>.</p></div>
 <div class="quiz" data-quiz="m13"></div>
 </section>
 <nav class="stop-pager" aria-label="Stop pagination"><a href="ch12.html"><span class="sp-dir">← Previous Stop [12]</span><span class="sp-name">Graphs II: order, cycles, weights</span></a><a href="ch14.html" style="text-align:right"><span class="sp-dir">Next Stop [14] →</span><span class="sp-name">Contest toolkit</span></a></nav>
@@ -207,6 +232,7 @@ def visible_pairs(a):                     # pairs i < j with every element betwe
   <div class="lbl" data-ico="🧭">What changed</div>
   <p>The separate Contest line is gone: its templates now sit inside the topic that owns them, under <i>Patterns for contests</i>. New stops: <a href="#ch11">11 Greedy</a>, <a href="#ch12">12 Graphs II</a>, <a href="#ch13">13 Monotonic stacks</a>, <a href="#ch14">14 Contest toolkit</a>. <a href="#ladder">The Ladder</a> holds every practice problem, from warm-ups to the Ego tier, with XP, ranks and a streak.</p>
   <p><b>Version 4:</b> a rebuilt <a href="#ch12">Graphs II</a> (topological sort, Dijkstra, Bellman–Ford, Floyd–Warshall and spanning trees in full), greedy exchange arguments, memo → table → one-row conversions in <a href="#ch10">stop 10</a>, new stops <a href="#ch15">15 Bridges</a>, <a href="#ch16">16 Contest readiness</a> and <a href="#ch17">17 Appendix</a>, three-problem LeetCode mocks on the Ladder, and new quiz, spot-the-bug, fill-in and ordering items. The exam-prep stops are now labelled X1 to X8.</p>
+  <p><b>Version 6:</b> weighted graphs and monotonic structures, researched from university and textbook sources: a new <a href="#ch7">weights section in stop 7</a>; labs in <a href="#ch12">stop 12</a> for topological sort, 0-1 BFS, Bellman–Ford, Floyd–Warshall, Kruskal and Prim, and union-find, plus diagrams; and stack and deque labs with fuller theory in <a href="#ch13">stop 13</a>.</p>
 </section>
 
 <section class="box idea" style="margin-top:28px">
@@ -330,6 +356,7 @@ def visible_pairs(a):                     # pairs i < j with every element betwe
 <script src="../assets/runtime-5.js"></script>
 <script src="../assets/runtime-6.js"></script>
 <script src="../assets/runtime-7.js"></script>
+<script src="../assets/runtime-8.js"></script>
 <dialog id="cmdPaletteDialog" closedby="any" class="ada-dialog" aria-labelledby="cmdDlgTitle">
   <div class="ada-dlg-head">
     <strong id="cmdDlgTitle">Jump to Stop, Algorithm, or Ladder Problem</strong>

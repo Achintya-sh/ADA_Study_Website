@@ -71,7 +71,7 @@ def inject(stop_quiz, html, after=''):
     assert H.count(marker) == 1, (marker, H.count(marker))
     H = H.replace(marker, html + '\n' + marker + after)
 
-inject('s3', T['ch3']); inject('s4', T['ch4']); inject('s5', T['ch5']); inject('s6', T['ch6'])
+inject('s7', T['ch7_weights']); inject('s3', T['ch3']); inject('s4', T['ch4']); inject('s5', T['ch5']); inject('s6', T['ch6'])
 inject('s8', T['ch8_head'] + '\n' + c2 + '\n' + T['ch8_func'], '\n<div class="quiz" data-quiz="c2"></div>\n<div class="quiz" data-quiz="e0"></div>')
 inject('s10', T['ch10_head'] + '\n' + c3 + '\n' + T['ch10_knap'] + '\n' + T['ch10_conv'], '\n<div class="quiz" data-quiz="c3"></div>\n<div class="quiz" data-quiz="e2"></div>')
 
@@ -93,6 +93,7 @@ box = '''</header>
   <div class="lbl" data-ico="🧭">What changed</div>
   <p>The separate Contest line is gone: its templates now sit inside the topic that owns them, under <i>Patterns for contests</i>. New stops: <a href="#ch11">11 Greedy</a>, <a href="#ch12">12 Graphs II</a>, <a href="#ch13">13 Monotonic stacks</a>, <a href="#ch14">14 Contest toolkit</a>. <a href="#ladder">The Ladder</a> holds every practice problem, from warm-ups to the Ego tier, with XP, ranks and a streak.</p>
   <p><b>Version 4:</b> a rebuilt <a href="#ch12">Graphs II</a> (topological sort, Dijkstra, Bellman–Ford, Floyd–Warshall and spanning trees in full), greedy exchange arguments, memo → table → one-row conversions in <a href="#ch10">stop 10</a>, new stops <a href="#ch15">15 Bridges</a>, <a href="#ch16">16 Contest readiness</a> and <a href="#ch17">17 Appendix</a>, three-problem LeetCode mocks on the Ladder, and new quiz, spot-the-bug, fill-in and ordering items. The exam-prep stops are now labelled X1 to X8.</p>
+  <p><b>Version 6:</b> weighted graphs and monotonic structures, researched from university and textbook sources: a new <a href="#ch7">weights section in stop 7</a>; labs in <a href="#ch12">stop 12</a> for topological sort, 0-1 BFS, Bellman–Ford, Floyd–Warshall, Kruskal and Prim, and union-find, plus diagrams; and stack and deque labs with fuller theory in <a href="#ch13">stop 13</a>.</p>
 </section>'''
 assert H.count('</header>') == 1
 H = H.replace('</header>', box)
@@ -126,6 +127,11 @@ css = '''
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .lab[data-w=ladder2] table td:nth-child(3){white-space:nowrap}
 .prob details > p{margin:8px 0}
+.ed.rej{stroke:var(--line);stroke-dasharray:5 4;opacity:.7}
+.fig{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.fig figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
+.fig .gn circle{cursor:default}
 </style>'''
 i = H.index('</style>'); H = H[:i] + css + H[i + len('</style>'):]
 
@@ -140,10 +146,12 @@ import exam_v4
 cx = open(P('src', 'js', 'c_extra.js'), encoding='utf-8').read().replace('__V4_DATA__', json.dumps(exam_v4.DATA, ensure_ascii=False))
 assert '</script>' not in cx
 lm = open(P('src', 'js', 'lc_mocks.js'), encoding='utf-8').read()
+gw = open(P('src', 'js', 'g_widgets.js'), encoding='utf-8').read()
+assert '</script>' not in gw
 core = H.index('/* ===== core helpers')
 ends = [m.start() + core for m in re.finditer('</script>', H[core:])]
 pos = ends[1] + len('</script>')
-H = H[:pos] + '\n<script>\n' + ew + '\n</script>\n<script>\n' + lj + '\n</script>\n<script>\n' + cx + '\n</script>\n<script>\n' + lm + '\n</script>' + H[pos:]
+H = H[:pos] + '\n<script>\n' + ew + '\n</script>\n<script>\n' + lj + '\n</script>\n<script>\n' + cx + '\n</script>\n<script>\n' + lm + '\n</script>\n<script>\n' + gw + '\n</script>' + H[pos:]
 
 open(P('dist', 'index.html'), 'w', encoding='utf-8').write(H)
 print('built', len(H), 'bytes')

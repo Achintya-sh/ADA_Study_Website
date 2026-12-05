@@ -117,6 +117,22 @@ def main():
     check(hub_html.count('<div') == hub_html.count('</div>'),
           '[SCR-6] hub.html has balanced <div> tags')
 
+    # 4b. Navigation feel: hit areas, feedback, transitions, no sidebar jump, no stuck navigations
+    check('class="hit"' in runtime_js and '#mapDots circle[data-id]' in runtime_js,
+          '[NAV-4] route-map nodes get an invisible hit area, and progress painting only touches the visible dot')
+    shell_src = open(os.path.join(DIST, 'assets', 'site_shell.js'), encoding='utf-8').read()
+    check('function beginNavFeedback' in shell_src and "addEventListener('pageshow'" in shell_src,
+          '[NAV-5] site_shell.js shows pending-navigation feedback and clears it when a page is restored from the back/forward cache')
+    check("rel = 'prefetch'" in shell_src,
+          '[NAV-6] site_shell.js prefetches internal pages on hover/touch/focus so clicks open fast')
+    check('ada-rail-scroll' in shell_src and "block: 'center', behavior: 'instant'" not in shell_src,
+          '[NAV-7] the Study map keeps its scroll position between pages instead of jumping to centre the active stop')
+    check('@view-transition' in site_css and '#navProgress' in site_css and ':target' in site_css,
+          '[NAV-8] site.css has cross-page view transitions, the navigation progress bar and an in-page landing highlight')
+    sw_src = open(os.path.join(DIST, 'sw.js'), encoding='utf-8').read()
+    check('NAV_TIMEOUT_MS' in sw_src,
+          '[NAV-9] sw.js falls back to the cached page when the network is slow instead of leaving a click hanging')
+
     # 4c. Verify Theme Readability, WCAG AA Contrast (>= 4.5:1), and Resizable/Collapsible Sidebars
     check('--lc: var(--l-found)' in site_css and '--f-sans:' in site_css,
           '[THM-3] :root defines --lc and --f-sans so docked labs/buttons never get transparent backgrounds')

@@ -8,7 +8,7 @@ async def main():
         errs=[]
         pg.on('pageerror', lambda e: errs.append('PAGEERR '+str(e)))
         pg.on('console', lambda m: errs.append('CONSOLE '+m.text) if m.type=='error' and 'ERR_NAME' not in m.text else None)
-        await pg.goto('file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dist', 'index.html'))); await pg.wait_for_timeout(1500)
+        await pg.goto('file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dist', 'v4-classic.html'))); await pg.wait_for_timeout(1500)
         print('errors:', errs or 'none')
         print('lab failures:', await pg.evaluate("[...document.querySelectorAll('.lab-b > .cap.bad')].map(e=>e.closest('.lab').dataset.w+': '+e.textContent.slice(0,60))"))
         print('groups:', await pg.evaluate("[...document.querySelectorAll('#navLines .line-group h4')].map(e=>e.textContent)"))

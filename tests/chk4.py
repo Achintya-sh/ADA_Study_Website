@@ -1,7 +1,7 @@
 # Browser functional test for the v4 additions (needs playwright + chromium).
 import os, asyncio, json
 from playwright.async_api import async_playwright
-PAGE = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dist', 'index.html'))
+PAGE = 'file://' + os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'dist', 'v4-classic.html'))
 OUT = os.environ.get('SHOTS', '/tmp/shots'); os.makedirs(OUT, exist_ok=True)
 async def main():
     fails = []

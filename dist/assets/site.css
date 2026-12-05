@@ -420,6 +420,11 @@ th{white-space:nowrap}
 .tabs{display:flex;flex-wrap:wrap;gap:6px}
 .lab[data-w=ladder2] table td:nth-child(3){white-space:nowrap}
 .prob details > p{margin:8px 0}
+.ed.rej{stroke:var(--line);stroke-dasharray:5 4;opacity:.7}
+.fig{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.fig figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
+.fig .gn circle{cursor:default}
 
 
 /* ===== ADA Exam Notebook v5 — Framed-Sheet Multi-Page Redesign CSS ===== */

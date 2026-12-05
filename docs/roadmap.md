@@ -1,6 +1,6 @@
 # Roadmap v2: one plan for the notebook (content and platform)
 
-> **Status (2026-11-04):** content phases C1–C6 are built in v4 (see `handover.md` §12). Not done: all platform phases after P1 (hosting, Export/Import, sync, offline). You chose to skip P0/P1 before the exam.
+> **Status (2026-12-05):** content phases C1–C6 are built (v4, `handover.md` §12). Platform: P0 (git), P1 (hosting on Vercel, Export/Import) and P4 (offline PWA) are done in v5 (`handover.md` §13); the one-page-per-stop split and Ladder JSON from P2 are done. Not done: P2b verification scripts and P3 automatic sync. Hosting went to Vercel rather than the Cloudflare Pages recommended below. The rest of this document is the plan as written on 2026-11-04.
 
 Last updated: 2026-11-04. This merges the old roadmap (`roadmap.md`, 2026-11-03: website, sync, offline) with the end-sem content plan (v3 → v4) and what the semester handbook says. Nothing has been built from this yet; v3 is untouched.
 

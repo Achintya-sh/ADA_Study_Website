@@ -1,10 +1,10 @@
 # Project context: the ADA study notebook
 
-Last updated: 2026-11-04. v4 note: the user says the end-sem is LeetCode-style; the teacher note below said unseen Codeforces problems. v4 serves both.
+Last updated: 2026-12-05 (v5 build and hosting notes; course facts as of 2026-11-04). v4 note: the user says the end-sem is LeetCode-style; the teacher note below said unseen Codeforces problems. v4 serves both.
 
 **What this file is.** A self-contained description of the project, written so that a new person, or a new AI chat with no memory of how it was built, can understand what exists, why, and what rules it follows. It is **project knowledge, not a chat transcript**: nothing here depends on any earlier conversation. Pair it with `handover.md` (how to work on it) and `roadmap.md` (where it's going).
 
-**How to use it with a new AI chat.** Attach this file, `handover.md`, `roadmap.md` and `ada-notebook-source.zip`, then paste the starter prompt at the end of `handover.md`.
+**How to use it with a new AI chat.** Open the repository and paste the starter prompt in `handover.md` §10. (Earlier versions were shared as a zip; the git repository is now the only source.)
 
 ---
 
@@ -102,7 +102,7 @@ Treat these as standing instructions.
 ## 4. The product
 
 **Name:** the ADA study notebook ("Algorithms from zero: 26 stops, then the Ladder").
-**Current delivered file:** `ADA_Exam_Notebook_v3.html` (about 840 KB, one self-contained file; fonts load from Google Fonts).
+**Current product (v5, 2026-12):** a multi-page static site in `dist/` (Hub, one page per stop, Ladder, exam pages), deployed on Vercel, with offline support and Export/Import of progress. The whole notebook is also available as one file, `dist/v4-classic.html`. Fonts load from Google Fonts. The structure below describes the notebook content, which is the same in both forms; `handover.md` §13 describes the site layer.
 
 ### 4.1 Structure
 
@@ -207,13 +207,16 @@ src/original/nb.html        the user's original notebook (input; never edited by
 src/snippets/snips.py       every code sample, in blocks marked  #@@ name
 src/templates/templates_*.html   new and added content, with  {{code:name}}  placeholders
 src/js/e_widgets.js, ladder.js   widgets, Ladder data, quizzes
-build.py                    assembles dist/index.html from the above
+build.py                    assembles the single-file notebook from the above
+build_site.py               runs build.py, then writes the multi-page site into dist/ (the command to run)
 tests/tests.py, t2.py       test every snippet against a brute force
-tests/chk.py                loads the built page in a headless browser
-dist/index.html             the output
+tests/t3.py, t4.py, t5.py   Graphs II, v4 content, exam items
+tests/test_store.py, chk_site.py   Export/Import store; multi-page site structure and runtime
+tests/chk.py, chk4.py       load dist/v4-classic.html in a headless browser (optional, Playwright)
+dist/                       the output (committed; Vercel serves it)
 ```
 
-`build.py` removes the old contest sections, writes the new stops and the Ladder, injects the pattern sections before each stop's own quiz, rewrites internal links, patches the sidebar groups and the mock-exam section mapping, adds CSS, and inserts the two script files. It is deterministic: rebuilding reproduces the delivered file exactly.
+`build.py` removes the old contest sections, writes the new stops and the Ladder, injects the pattern sections before each stop's own quiz, rewrites internal links, patches the sidebar groups and the mock-exam section mapping, adds CSS, and inserts the two script files. It is deterministic, and so is `build_site.py`: rebuilding an unchanged checkout leaves `git status` clean.
 
 ### 5.3 Conventions in the content
 
@@ -291,7 +294,7 @@ Everything is in the browser's `localStorage` as JSON, under these keys:
 
 ## 9. Rules for anyone editing this project
 
-1. **Edit the sources, then rebuild.** Don't hand-edit `dist/index.html`.
+1. **Edit the sources, then rebuild** with `python3 build_site.py`. Don't hand-edit anything in `dist/` or `src/stops/` (both are generated).
 2. **Every new code sample goes into `snips.py` with a test** against a brute force before it appears on a page.
 3. **Every Codeforces rating must be read from Codeforces** (or the API). Anything else is an estimate and must show ≈.
 4. **Keep storage keys and shapes stable.**
