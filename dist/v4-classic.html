@@ -6943,7 +6943,7 @@ def sortable(p, k):                       # positions n-k .. k-1 have no legal p
 
 <h3>Timed mocks</h3>
 <p>Three-rung mocks use real Codeforces problems at the exam’s 1400, 1500 and 1600, the Summit mocks one tier above, the Ego mocks two. Open all three problems, press Start, and score honestly: nothing, a brute force that passed some tests, or fully accepted.</p>
-<div class="lab" data-w="mock3" data-title="Three-rung mock with subtask scoring"></div>
+<div class="lab" data-w="mock3" data-title="Mock exams: three-rung mocks and the 3-hour Mock End Sem"></div>
 <p>Your end-sem is LeetCode-style, so here are <b>three-problem LeetCode mocks</b>, one easy, one medium and one hard, built from the topics of stops 9–17. Mark a brute force that passes some tests as half; the clock decides how much of each you can finish.</p>
 <div class="lab" data-w="mocklc" data-title="Three-problem LeetCode mock (easy, medium, hard)"></div>
 <p>The original LeetCode-style mocks A–H, four problems each, are still here:</p>
@@ -10555,14 +10555,61 @@ WIDGETS.todo = wTodo;
     'Summit S1 (1700 / 1900 / 2100)': ['698B', '472D', '1431G'], 'Summit S2': ['1594D', '730J', '1418D'], 'Summit S3': ['732D', '750D', '732E'],
     'Ego X1 (1900 / 2300 / 2500)': ['472D', '715B', '1368E'], 'Ego X2': ['730J', '723F', '1430G']
   };
+  /* ---- Mock End Sem: 3 hours, 15 questions across the whole syllabus ----
+     6 easy (≈CF ≤ 1100: bare basics), 5 medium (1200–1399), 4 hard-to-medium:
+     one 1400–1499, one 1500–1599, one 1600+, one more 1400+ (capped at 1800).
+     Each paper is generated from the Ladder with a fixed seed, so it stays the
+     same between visits; slots go to the least-used topic first. */
+  const END_N = 6, END_LEN = 180;
+  const END_NAMES = Array.from({ length: END_N }, (_, i) => `Mock End Sem ${i + 1} (3 h, 15 Q)`);
+  const END_BANDS = [
+    ['Hard', 1600, 1800, 1], ['Hard', 1500, 1599, 1], ['Hard', 1400, 1499, 1], ['Hard', 1400, 1800, 1],
+    ['Medium', 1200, 1399, 5], ['Easy', 0, 1100, 6]
+  ];
+  const endCache = {};
+  function endPaper(name) {
+    if (endCache[name]) return endCache[name];
+    let seed = (END_NAMES.indexOf(name) + 1) * 2654435761 >>> 0;
+    const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const pool = LAD.filter(p => p.topic !== 'vault' && !p.orig);
+    const used = new Set(), topicUse = {}, out = [];
+    END_BANDS.forEach(([lvl, lo, hi, n]) => {
+      for (let j = 0; j < n; j++) {
+        const cand = pool.filter(p => !used.has(p.k) && eff(p) >= lo && eff(p) <= hi);
+        if (!cand.length) continue;
+        const min = Math.min(...cand.map(p => topicUse[p.topic] || 0));
+        const best = cand.filter(p => (topicUse[p.topic] || 0) === min);
+        const p = best[Math.floor(rnd() * best.length)];
+        used.add(p.k); topicUse[p.topic] = min + 1; out.push({ rid: p.k, p, lvl });
+      }
+    });
+    // Repair pass: any syllabus topic still missing takes a slot from a topic used twice or more, within the same band.
+    const bandOf = x => END_BANDS.find(([l, lo, hi]) => l === x.lvl && eff(x.p) >= lo && eff(x.p) <= hi);
+    [...new Set(pool.map(p => p.topic))].filter(tp => !topicUse[tp]).forEach(tp => {
+      for (const x of out) {
+        if (topicUse[x.p.topic] < 2) continue;
+        const [, lo, hi] = bandOf(x);
+        const c = pool.filter(p => p.topic === tp && !used.has(p.k) && eff(p) >= lo && eff(p) <= hi);
+        if (!c.length) continue;
+        const p = c[Math.floor(rnd() * c.length)];
+        topicUse[x.p.topic]--; used.add(p.k); topicUse[tp] = 1; x.p = p; x.rid = p.k;
+        break;
+      }
+    });
+    out.sort((a, b) => eff(a.p) - eff(b.p));
+    return (endCache[name] = out);
+  }
+  const isEnd = k => END_NAMES.includes(k);
+
   function wMock3(b) {
     const KEY = 'ada-mock3';
     let st = ls2Get(KEY, null);
-    if (!st || typeof st !== 'object' || !MOCKS3[st.pick]) st = { pick: Object.keys(MOCKS3)[0], len: 90, left: null, running: false, at: 0, res: {} };
+    if (!st || typeof st !== 'object' || !(MOCKS3[st.pick] || isEnd(st.pick))) st = { pick: Object.keys(MOCKS3)[0], len: 90, left: null, running: false, at: 0, res: {} };
     st.res = st.res || {};
     const byKey = id => LAD.find(p => p.k === 'cf:' + id);
-    const sel = h('select', { 'aria-label': 'Mock' }, ...Object.keys(MOCKS3).map(k => h('option', { value: k, text: k, selected: k === st.pick })));
-    const lenSel = h('select', { 'aria-label': 'Length' }, ...[60, 75, 90, 120].map(m => h('option', { value: m, text: m + ' minutes', selected: m === st.len })));
+    const items = k => isEnd(k) ? endPaper(k) : MOCKS3[k].map((id, i) => ({ rid: id, p: byKey(id), lvl: 'Rung ' + (i + 1) }));
+    const sel = h('select', { 'aria-label': 'Mock' }, ...Object.keys(MOCKS3).concat(END_NAMES).map(k => h('option', { value: k, text: k, selected: k === st.pick })));
+    const lenSel = h('select', { 'aria-label': 'Length' }, ...[60, 75, 90, 120, END_LEN].map(m => h('option', { value: m, text: m === END_LEN ? '3 hours' : m + ' minutes', selected: m === st.len })));
     const clock = h('div', { style: 'font-family:var(--f-mono);font-size:34px;font-weight:700' }), list = h('div'), cap = h('p', { class: 'cap' });
     const startBtn = btn('Start', () => toggle(), 'pri');
     let tick = null;
@@ -10583,25 +10630,31 @@ WIDGETS.todo = wTodo;
     }
     const LV = [['0', 'Nothing yet'], ['1', 'Brute force passed some tests'], ['2', 'Fully accepted']];
     function paint() {
-      const ids = MOCKS3[st.pick], res = st.res[st.pick] || {};
-      const t = h('table', {}, h('tr', {}, h('th', {}, 'Rung'), h('th', {}, 'Rating'), h('th', {}, 'Problem'), h('th', {}, 'Topic'), h('th', {}, 'Result')));
-      ids.forEach((id, i) => {
-        const p = byKey(id);
-        const s = h('select', { 'aria-label': 'Result for ' + id }, ...LV.map(([v, l]) => h('option', { value: v, text: l, selected: String(res[id] || 0) === v })));
+      const res = st.res[st.pick] || {}, end = isEnd(st.pick);
+      const t = h('table', {}, h('tr', {}, h('th', {}, end ? 'Q' : 'Rung'), h('th', {}, 'Rating'), h('th', {}, 'Problem'), h('th', {}, end ? 'Topic · pattern' : 'Topic'), h('th', {}, 'Result')));
+      items(st.pick).forEach(({ rid: id, p, lvl }, i) => {
+        if (!p) return;
+        const s = h('select', { 'aria-label': 'Result for ' + p.t }, ...LV.map(([v, l]) => h('option', { value: v, text: l, selected: String(res[id] || 0) === v })));
         s.addEventListener('change', () => { st.res[st.pick] = st.res[st.pick] || {}; st.res[st.pick][id] = +s.value; save(); score(); });
-        t.append(h('tr', {}, h('td', {}, 'Q' + (i + 1)), h('td', { class: 'n' }, 'CF ' + p.cf), h('td', {}, h('a', { href: p.u, target: '_blank', rel: 'noopener' }, p.t.replace(/^CF /, ''))), h('td', {}, p.pat), h('td', {}, s)));
+        const rating = p.cf != null ? 'CF ' + p.cf : '≈CF ' + eff(p);
+        const topic = end ? ((TOPICS.find(x => x[0] === p.topic) || [])[1] || TOPIC_NAMES[p.topic] || p.topic) + ' · ' + p.pat : p.pat;
+        t.append(h('tr', {}, h('td', {}, 'Q' + (i + 1) + (end ? ' · ' + lvl : '')), h('td', { class: 'n' }, rating), h('td', {}, h('a', { href: p.u, target: '_blank', rel: 'noopener' }, p.t.replace(/^CF /, ''))), h('td', {}, topic), h('td', {}, s)));
       });
       list.innerHTML = ''; list.append(h('div', { class: 'tw' }, t)); score(); paintClock();
     }
     function score() {
-      const ids = MOCKS3[st.pick], res = st.res[st.pick] || {};
+      const ids = items(st.pick).map(x => x.rid), res = st.res[st.pick] || {}, n = ids.length;
       const full = ids.filter(id => res[id] === 2).length, zero = ids.filter(id => !res[id]).length;
-      if (!ids.some(id => res[id]) && st.left !== 0) { cap.textContent = 'Open all three problems, then press Start. The timer keeps running if you reload this page.'; cap.className = 'cap'; return; }
-      cap.textContent = `${full} of 3 fully accepted, ${3 - full - zero} with partial marks, ${zero} at zero.` + (zero === 0 ? ' Nothing left at zero: that is the habit the end-sem rewards.' : ' Every zero is a problem where a brute force was the missing step: write one for it now, untimed.');
+      if (!ids.some(id => res[id]) && st.left !== 0) { cap.textContent = isEnd(st.pick) ? `Mock End Sem: ${n} questions in 3 hours, easy first, spread over the whole syllabus. Skim them all, then press Start. The timer keeps running if you reload this page.` : 'Open all three problems, then press Start. The timer keeps running if you reload this page.'; cap.className = 'cap'; return; }
+      cap.textContent = `${full} of ${n} fully accepted, ${n - full - zero} with partial marks, ${zero} at zero.` + (zero === 0 ? ' Nothing left at zero: that is the habit the end-sem rewards.' : ' Every zero is a problem where a brute force was the missing step: write one for it now, untimed.');
       cap.className = 'cap' + (zero === 0 ? ' good' : '');
     }
     function reset() { clearInterval(tick); tick = null; st.left = null; st.running = false; st.res[st.pick] = {}; save(); paint(); }
-    sel.addEventListener('change', () => { if (st.running) toggle(); st.pick = sel.value; st.left = null; save(); paint(); });
+    sel.addEventListener('change', () => {
+      if (st.running) toggle(); st.pick = sel.value; st.left = null;
+      if (isEnd(st.pick)) st.len = END_LEN; else if (st.len === END_LEN) st.len = 90;
+      lenSel.value = String(st.len); save(); paint();
+    });
     lenSel.addEventListener('change', () => { st.len = +lenSel.value; if (!st.running) st.left = null; save(); paintClock(); });
     b.append(h('div', { class: 'row' }, h('label', {}, 'Mock: ', sel), h('label', {}, 'Length: ', lenSel)), h('div', { class: 'row' }, clock, startBtn, btn('Reset', reset)), list, cap);
     paint();
