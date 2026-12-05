@@ -1024,19 +1024,19 @@
     } catch (_) {}
   }
 
-  function enhanceNavigationAndSearch() {
-    if (typeof document === 'undefined' || !document.body) return;
+  // Prepend the "Command Hub" card to the Study map and put the map's scroll where the reader left it.
+  // Called by the inline route script right after the nav is built (so it happens before the first
+  // paint where possible) and again at DOMContentLoaded; only the first call does anything.
+  var railPrepared = false;
+  function prepareStudyMapRail() {
+    if (railPrepared || typeof document === 'undefined' || !document.body) return;
+    var navLines = document.getElementById('navLines');
+    if (!navLines || !navLines.querySelector || !navLines.querySelector('a')) return; // nav not built yet
+    railPrepared = true;
     var ctx = detectPageContext();
     var activeRoute = (document.body.dataset && document.body.dataset.activeRoute) || 'hub';
 
-    // Track last visited stop for Hub Resume button
-    if (ctx === 'stop' && /^(ch|b)\d+$/.test(activeRoute)) {
-      try { localStorage.setItem('ada-last-stop', activeRoute); } catch (_) {}
-    }
-
-    // 1. Prepend clean "🗺️ Command Hub" card at top of #navLines & auto-scroll #rail to active link
-    var navLines = document.getElementById('navLines');
-    if (navLines && navLines.querySelector && !navLines.querySelector('[data-id="hub"]')) {
+    if (!navLines.querySelector('[data-id="hub"]')) {
       var hubLink = document.createElement('a');
       var isHubActive = (activeRoute === 'hub' || activeRoute === 'index');
       hubLink.href = resolveInternalHref('#hub', ctx);
@@ -1047,8 +1047,8 @@
       else navLines.appendChild(hubLink);
     }
 
-    // Keep the Study map where the reader left it: restore its scroll position from the page they
-    // came from, and only move it when the active stop would otherwise be out of view.
+    // Restore the scroll position from the page the reader came from, and only move the map when
+    // the active stop would otherwise be out of view (no jump to re-centre on every page).
     var rail = document.getElementById('rail');
     if (rail && rail.querySelector) {
       var savedRail = null;
@@ -1066,8 +1066,22 @@
         try { sessionStorage.setItem('ada-rail-scroll', String(Math.round(rail.scrollTop))); } catch (_) {}
       };
       rail.addEventListener('click', saveRailScroll, true);
-      window.addEventListener('pagehide', saveRailScroll);
+      if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pagehide', saveRailScroll);
     }
+  }
+
+  function enhanceNavigationAndSearch() {
+    if (typeof document === 'undefined' || !document.body) return;
+    var ctx = detectPageContext();
+    var activeRoute = (document.body.dataset && document.body.dataset.activeRoute) || 'hub';
+
+    // Track last visited stop for Hub Resume button
+    if (ctx === 'stop' && /^(ch|b)\d+$/.test(activeRoute)) {
+      try { localStorage.setItem('ada-last-stop', activeRoute); } catch (_) {}
+    }
+
+    // 1. Command Hub card + Study map scroll position (usually already done by the inline route script)
+    prepareStudyMapRail();
 
     // 2. Rewrite runtime SVG #mapDots links on hub.html
     if (document.querySelectorAll) {
@@ -1193,7 +1207,8 @@
       bar = document.createElement('div');
       bar.id = 'navProgress';
       setAttrSafe(bar, 'aria-hidden', 'true');
-      document.body.appendChild(bar);
+      // Inside the top bar: it has a view-transition-name, which paints it above page-level fixed layers.
+      (document.getElementById('siteTopBar') || document.body).appendChild(bar);
     }
     void bar.offsetWidth; // restart the animation on repeated clicks
     bar.className = 'is-active';
@@ -1459,6 +1474,7 @@
     STOPS_CATALOG: STOPS_CATALOG,
     detectPageContext: detectPageContext,
     resolveInternalHref: resolveInternalHref,
+    prepareStudyMapRail: prepareStudyMapRail,
     searchCorpus: searchCorpus,
     buildStopTocData: buildStopTocData,
     renderWorkbenchTab: renderWorkbenchTab,

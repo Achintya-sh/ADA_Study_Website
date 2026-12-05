@@ -53,7 +53,7 @@ function paintProgress(){
   const n = studyIds.filter(id => done.has(id)).length;
   $("#progTxt").textContent = `${n} of ${studyIds.length} stops understood`;
   $("#progBar").style.width = (n / studyIds.length * 100) + "%";
-  $$("#mapDots circle").forEach(c => c.setAttribute("fill", done.has(c.dataset.id) ? c.dataset.col : "var(--surface)"));
+  $$("#mapDots circle[data-id]").forEach(c => c.setAttribute("fill", done.has(c.dataset.id) ? c.dataset.col : "var(--surface)"));
   $$(".done-btn").forEach(b => {
     const on = done.has(b.dataset.id);
     b.classList.toggle("on", on);
@@ -84,7 +84,7 @@ studyIds.forEach(id => {
   const [x, y] = POS[id], half = sec.dataset.num.includes(".");
   const a = document.createElementNS("http://www.w3.org/2000/svg","a");
   a.setAttribute("href", "#"+id);
-  a.innerHTML = `<title>${sec.dataset.num}. ${esc(sec.dataset.title)}</title><circle cx="${x}" cy="${y}" r="${half ? 5 : 9}" stroke="${col}" stroke-width="${half ? 3 : 4}" data-id="${id}" data-col="${col}" fill="var(--surface)"/>${half ? "" : `<text x="${x}" y="${y+28}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--muted)">${sec.dataset.num}</text>`}`;
+  a.innerHTML = `<title>${sec.dataset.num}. ${esc(sec.dataset.title)}</title><rect class="hit" x="${x - (half ? 11 : 14)}" y="${y - (half ? 14 : 18)}" width="${half ? 22 : 28}" height="${half ? 28 : 52}" rx="8" fill="transparent"/><circle cx="${x}" cy="${y}" r="${half ? 5 : 9}" stroke="${col}" stroke-width="${half ? 3 : 4}" data-id="${id}" data-col="${col}" fill="var(--surface)"/>${half ? "" : `<text x="${x}" y="${y+28}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--muted)">${sec.dataset.num}</text>`}`;
   dots.appendChild(a);
 });
 paintProgress();

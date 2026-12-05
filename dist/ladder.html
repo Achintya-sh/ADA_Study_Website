@@ -435,6 +435,8 @@ def sortable(p, k):                       # positions n-k .. k-1 have no legal p
       a.classList.remove('active');
     }
   });
+  // Hub card + saved Study map scroll, before the first paint so the map does not jump.
+  if (window.ADASiteShell && window.ADASiteShell.prepareStudyMapRail) window.ADASiteShell.prepareStudyMapRail();
 })();
 </script>
 </body>

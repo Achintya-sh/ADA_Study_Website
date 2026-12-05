@@ -292,3 +292,10 @@ Researched content for weighted graphs and monotonic structures. Research notes 
 - **Code:** labs live in `src/js/g_widgets.js`. Each lab's algorithm is a pure frame function on `window.ADA_LAB_ALGOS`, tested against brute force by `tests/t6.py`.
 - **Not verified:** LeetCode problem numbers cited in the research (LeetCode blocks fetching); the exact CLRS formula for path compression alone (the site says "amortised logarithmic").
 
+**Navigation feel (same release).** Reported: clicking a stop "sometimes doesn't open", pages "just jump", no feedback.
+- *Route map nodes missed clicks.* SVG links only hit-test painted shapes, and the dots rendered 7–12 px wide. Each node now has a transparent `rect.hit` (runtime in `nb.html`); `paintProgress` paints only `circle[data-id]` so the hit area stays invisible.
+- *Clicks looked stuck.* Every stop is a separate page, so a click waits on the network with nothing on screen. `site_shell.js` now shows a progress bar under the top bar and a pulsing pending link the moment a click registers (`beginNavFeedback`), prefetches internal pages on hover/touch/focus, and clears the state on `pageshow` (back/forward cache) or after 12 s.
+- *Slow networks.* `sw.js` is still network first, but serves the cached copy after `NAV_TIMEOUT_MS` (3.5 s) instead of waiting indefinitely, and falls back to the Hub only for page navigations (it used to return `hub.html` for failed scripts too). Cache is now `ada-atlas-v6-1`.
+- *Jumps.* Cross-page view transitions (`@view-transition` in `site_redesign.css`; Chrome/Edge 126+, Safari 18.2+, others unchanged); the top bar and Study map keep still while the page fades. The Study map keeps its scroll position between pages (`prepareStudyMapRail`, called from the inline route script before first paint) instead of re-centring every time. In-page jumps flash the heading you land on (`:target`).
+- Gotcha: anything with a `view-transition-name` (the top bar) paints above page-level fixed layers, so the progress bar lives inside `#siteTopBar`. Chrome DevTools viewport emulation suppresses cross-document view transitions; test at the window's real size.
+

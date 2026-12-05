@@ -1024,19 +1024,19 @@
     } catch (_) {}
   }
 
-  function enhanceNavigationAndSearch() {
-    if (typeof document === 'undefined' || !document.body) return;
+  // Prepend the "Command Hub" card to the Study map and put the map's scroll where the reader left it.
+  // Called by the inline route script right after the nav is built (so it happens before the first
+  // paint where possible) and again at DOMContentLoaded; only the first call does anything.
+  var railPrepared = false;
+  function prepareStudyMapRail() {
+    if (railPrepared || typeof document === 'undefined' || !document.body) return;
+    var navLines = document.getElementById('navLines');
+    if (!navLines || !navLines.querySelector || !navLines.querySelector('a')) return; // nav not built yet
+    railPrepared = true;
     var ctx = detectPageContext();
     var activeRoute = (document.body.dataset && document.body.dataset.activeRoute) || 'hub';
 
-    // Track last visited stop for Hub Resume button
-    if (ctx === 'stop' && /^(ch|b)\d+$/.test(activeRoute)) {
-      try { localStorage.setItem('ada-last-stop', activeRoute); } catch (_) {}
-    }
-
-    // 1. Prepend clean "🗺️ Command Hub" card at top of #navLines & auto-scroll #rail to active link
-    var navLines = document.getElementById('navLines');
-    if (navLines && navLines.querySelector && !navLines.querySelector('[data-id="hub"]')) {
+    if (!navLines.querySelector('[data-id="hub"]')) {
       var hubLink = document.createElement('a');
       var isHubActive = (activeRoute === 'hub' || activeRoute === 'index');
       hubLink.href = resolveInternalHref('#hub', ctx);
@@ -1047,15 +1047,41 @@
       else navLines.appendChild(hubLink);
     }
 
+    // Restore the scroll position from the page the reader came from, and only move the map when
+    // the active stop would otherwise be out of view (no jump to re-centre on every page).
     var rail = document.getElementById('rail');
     if (rail && rail.querySelector) {
+      var savedRail = null;
+      try { savedRail = sessionStorage.getItem('ada-rail-scroll'); } catch (_) {}
+      if (savedRail !== null && !isNaN(+savedRail)) rail.scrollTop = +savedRail;
       var activeNav = rail.querySelector('#navLines a.active');
-      if (activeNav && typeof activeNav.scrollIntoView === 'function' && activeRoute !== 'hub' && activeRoute !== 'index') {
-        setTimeout(function () {
-          try { activeNav.scrollIntoView({ block: 'center', behavior: 'instant' }); } catch (_) {}
-        }, 30);
+      if (activeNav && activeNav.getBoundingClientRect && activeRoute !== 'hub' && activeRoute !== 'index') {
+        var railBox = rail.getBoundingClientRect();
+        var navBox = activeNav.getBoundingClientRect();
+        if (railBox.height > 0 && (navBox.top < railBox.top + 48 || navBox.bottom > railBox.bottom - 16)) {
+          rail.scrollTop += (navBox.top - railBox.top) - railBox.height / 2 + navBox.height / 2;
+        }
       }
+      var saveRailScroll = function () {
+        try { sessionStorage.setItem('ada-rail-scroll', String(Math.round(rail.scrollTop))); } catch (_) {}
+      };
+      rail.addEventListener('click', saveRailScroll, true);
+      if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pagehide', saveRailScroll);
     }
+  }
+
+  function enhanceNavigationAndSearch() {
+    if (typeof document === 'undefined' || !document.body) return;
+    var ctx = detectPageContext();
+    var activeRoute = (document.body.dataset && document.body.dataset.activeRoute) || 'hub';
+
+    // Track last visited stop for Hub Resume button
+    if (ctx === 'stop' && /^(ch|b)\d+$/.test(activeRoute)) {
+      try { localStorage.setItem('ada-last-stop', activeRoute); } catch (_) {}
+    }
+
+    // 1. Command Hub card + Study map scroll position (usually already done by the inline route script)
+    prepareStudyMapRail();
 
     // 2. Rewrite runtime SVG #mapDots links on hub.html
     if (document.querySelectorAll) {
@@ -1082,6 +1108,7 @@
         var mapped = resolveInternalHref(raw, ctx);
         if (mapped && mapped.charAt(0) !== '#') {
           e.preventDefault();
+          beginNavFeedback(a);
           location.href = mapped;
         }
       });
@@ -1155,8 +1182,90 @@
     }
   }
 
+  // ---------- Navigation feedback ----------
+  // Every stop is its own page, so a click waits on the network. Show that it registered at once
+  // (progress bar + pending link), warm the next page on hover/touch, and clear the state when the
+  // browser restores a page from the back/forward cache so nothing is left looking stuck.
+  var navPendingLink = null;
+  var navPendingTimer = 0;
+
+  function clearNavFeedback() {
+    if (typeof document === 'undefined' || !document.documentElement) return;
+    clearTimeout(navPendingTimer);
+    document.documentElement.classList.remove('nav-pending');
+    if (navPendingLink && navPendingLink.classList) navPendingLink.classList.remove('is-pending');
+    navPendingLink = null;
+    var bar = document.getElementById('navProgress');
+    if (bar) bar.className = '';
+  }
+
+  function beginNavFeedback(link) {
+    if (typeof document === 'undefined' || !document.body) return;
+    clearNavFeedback();
+    var bar = document.getElementById('navProgress');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'navProgress';
+      setAttrSafe(bar, 'aria-hidden', 'true');
+      // Inside the top bar: it has a view-transition-name, which paints it above page-level fixed layers.
+      (document.getElementById('siteTopBar') || document.body).appendChild(bar);
+    }
+    void bar.offsetWidth; // restart the animation on repeated clicks
+    bar.className = 'is-active';
+    document.documentElement.classList.add('nav-pending');
+    if (link && link.classList) {
+      link.classList.add('is-pending');
+      navPendingLink = link;
+    }
+    // If the browser never leaves (user pressed Stop, download, offline error page), do not stay "loading".
+    navPendingTimer = setTimeout(clearNavFeedback, 12000);
+  }
+
+  function internalPageUrl(a) {
+    var raw = a && a.getAttribute ? a.getAttribute('href') : '';
+    if (!raw || raw.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(raw)) return null;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return null; }
+    if (url.origin !== location.origin) return null;
+    if (url.pathname === location.pathname && url.search === location.search) return null; // same page, maybe a #hash
+    return url;
+  }
+
+  function initNavFeedback() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var target = a.getAttribute('target');
+      if ((target && target !== '_self') || a.hasAttribute('download')) return;
+      if (internalPageUrl(a)) beginNavFeedback(a);
+    });
+
+    var prefetched = {};
+    var saveData = typeof navigator !== 'undefined' && !!(navigator.connection && navigator.connection.saveData);
+    function warm(e) {
+      if (saveData) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      var url = internalPageUrl(a);
+      if (!url || !/(\.html|\/)$/.test(url.pathname) || prefetched[url.pathname]) return;
+      prefetched[url.pathname] = true;
+      var l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = url.pathname;
+      document.head.appendChild(l);
+    }
+    document.addEventListener('pointerover', warm, { passive: true });
+    document.addEventListener('touchstart', warm, { passive: true });
+    document.addEventListener('focusin', warm);
+
+    if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pageshow', clearNavFeedback);
+  }
+
   function initDomBindings() {
     if (typeof document === 'undefined') return;
+    initNavFeedback();
     populateOnThisStop();
     refreshHubMetrics();
     enhanceNavigationAndSearch();
@@ -1315,6 +1424,7 @@
             var targetLink = e.key === 'ArrowLeft' ? pagerLinks[0] : pagerLinks[pagerLinks.length - 1];
             if (targetLink && targetLink.href) {
               e.preventDefault();
+              beginNavFeedback(targetLink);
               location.href = targetLink.href;
             }
           }
@@ -1364,6 +1474,7 @@
     STOPS_CATALOG: STOPS_CATALOG,
     detectPageContext: detectPageContext,
     resolveInternalHref: resolveInternalHref,
+    prepareStudyMapRail: prepareStudyMapRail,
     searchCorpus: searchCorpus,
     buildStopTocData: buildStopTocData,
     renderWorkbenchTab: renderWorkbenchTab,

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ada-atlas-v5-4';
+const CACHE_NAME = 'ada-atlas-v6-1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -68,13 +68,32 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Network first, so a fresh deploy shows up at once. But a click must never hang on a slow or
+// flaky connection: if the network has not answered within NAV_TIMEOUT_MS and a cached copy
+// exists, serve that copy and let the network response refresh the cache in the background.
+const NAV_TIMEOUT_MS = 3500;
+
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    fetch(event.request).then((res) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const network = fetch(req).then((res) => {
+    if (res && (res.ok || res.type === 'opaque')) {
       const clone = res.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
-      return res;
-    }).catch(() => caches.match(event.request).then((cached) => cached || caches.match('./hub.html')))
-  );
+      caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+    }
+    return res;
+  });
+  event.waitUntil(network.then(() => {}, () => {}));
+  event.respondWith(new Promise((resolve, reject) => {
+    let done = false;
+    const finish = (res) => { if (!done && res) { done = true; resolve(res); } };
+    const timer = setTimeout(() => { caches.match(req).then(finish); }, NAV_TIMEOUT_MS);
+    network.then((res) => { clearTimeout(timer); finish(res); }, () => {
+      clearTimeout(timer);
+      if (done) return;
+      caches.match(req)
+        .then((hit) => hit || (req.mode === 'navigate' ? caches.match('./hub.html') : undefined))
+        .then((hit) => { if (hit) finish(hit); else if (!done) { done = true; reject(new TypeError('offline and not cached')); } });
+    });
+  }));
 });

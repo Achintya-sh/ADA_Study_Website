@@ -888,6 +888,8 @@ def shortest_odd_walk(n, edges, s, t):    # fewest edges in a walk (repeats allo
       a.classList.remove('active');
     }
   });
+  // Hub card + saved Study map scroll, before the first paint so the map does not jump.
+  if (window.ADASiteShell && window.ADASiteShell.prepareStudyMapRail) window.ADASiteShell.prepareStudyMapRail();
 })();
 </script>
 </body>

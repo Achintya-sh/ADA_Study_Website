@@ -345,6 +345,8 @@ Gap (e.g. f = n^c · log n): theorem fails. Use a recursion tree.</pre>
       a.classList.remove('active');
     }
   });
+  // Hub card + saved Study map scroll, before the first paint so the map does not jump.
+  if (window.ADASiteShell && window.ADASiteShell.prepareStudyMapRail) window.ADASiteShell.prepareStudyMapRail();
 })();
 </script>
 </body>

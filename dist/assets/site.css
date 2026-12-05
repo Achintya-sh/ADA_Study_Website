@@ -1672,3 +1672,160 @@ body.workbench-mode .back-to-top-btn {
     padding: 0 7px;
   }
 }
+
+/* ---------- Navigation feel: page transitions, click feedback, landing highlight ---------- */
+/* Same-origin page changes cross-fade instead of flashing (Chrome/Edge 126+, Safari 18.2+;
+   other browsers simply navigate as before). The top bar and Study map stay put. */
+@view-transition {
+  navigation: auto;
+}
+#siteTopBar {
+  view-transition-name: ada-topbar;
+}
+@media (min-width: 901px) {
+  body.atlas-shell #rail {
+    view-transition-name: ada-rail;
+  }
+}
+::view-transition-old(ada-topbar),
+::view-transition-old(ada-rail) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(ada-topbar),
+::view-transition-new(ada-rail) {
+  animation: none;
+}
+::view-transition-old(root) {
+  animation: ada-vt-out 140ms ease-in both;
+}
+::view-transition-new(root) {
+  animation: ada-vt-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes ada-vt-out {
+  to { opacity: 0; }
+}
+@keyframes ada-vt-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* Thin progress bar shown the moment an internal link is clicked (site_shell.js beginNavFeedback). */
+#navProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1000;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  background: linear-gradient(90deg, var(--l-found), var(--l-graph), var(--l-dp));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--l-found) 60%, transparent);
+}
+#siteTopBar > #navProgress {
+  position: absolute;
+  top: auto;
+  bottom: -2px;
+}
+#navProgress.is-active {
+  opacity: 1;
+  animation: ada-nav-progress 8s cubic-bezier(0.08, 0.8, 0.2, 1) forwards;
+}
+@keyframes ada-nav-progress {
+  0% { transform: scaleX(0); }
+  6% { transform: scaleX(0.3); }
+  100% { transform: scaleX(0.94); }
+}
+html.nav-pending,
+html.nav-pending a {
+  cursor: progress;
+}
+
+/* Press and pending states for everything that opens another page. */
+#navLines a,
+.hub-stop-pill,
+.stop-pager a,
+.ots-list a.toc-link {
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+#navLines a:active,
+.hub-stop-pill:active,
+.stop-pager a:active,
+.ots-list a.toc-link:active {
+  transform: scale(0.98);
+}
+#navLines a.is-pending {
+  background: var(--surface-2);
+  font-weight: 700;
+}
+#navLines a.is-pending .dot {
+  animation: ada-dot-pulse 0.9s ease-in-out infinite;
+}
+@keyframes ada-dot-pulse {
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--lc, var(--l-found)) 35%, transparent); }
+}
+.hub-stop-pill.is-pending,
+.stop-pager a.is-pending {
+  opacity: 0.75;
+  animation: ada-pending-blink 0.9s ease-in-out infinite;
+}
+@keyframes ada-pending-blink {
+  50% { opacity: 0.5; }
+}
+
+/* Route map nodes: larger hit area (rect.hit from the runtime), hover and focus states. */
+#mapDots a {
+  cursor: pointer;
+  outline: none;
+}
+#mapDots a circle[data-id] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.15s ease, stroke-width 0.15s ease;
+}
+#mapDots a:hover circle[data-id],
+#mapDots a:focus-visible circle[data-id] {
+  transform: scale(1.35);
+}
+#mapDots a:focus-visible .hit {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+#mapDots a.is-pending circle[data-id] {
+  animation: ada-node-pulse 0.8s ease-in-out infinite;
+}
+@keyframes ada-node-pulse {
+  50% { transform: scale(1.5); }
+}
+
+/* In-page jumps (outline, "see section" links): briefly mark where you landed. */
+#activeStopStage :target:not(section) {
+  animation: ada-target-flash 1.8s ease-out 1;
+  border-radius: 6px;
+}
+@keyframes ada-target-flash {
+  0%, 35% {
+    background: color-mix(in srgb, var(--l-found) 20%, transparent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--l-found) 20%, transparent);
+  }
+  100% {
+    background: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  #navProgress.is-active {
+    animation: none;
+    transform: scaleX(0.6);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

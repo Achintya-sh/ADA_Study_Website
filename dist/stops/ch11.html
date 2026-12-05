@@ -566,6 +566,8 @@ def min_jumps(nums):                       # LC 45 (the end is always reachable)
       a.classList.remove('active');
     }
   });
+  // Hub card + saved Study map scroll, before the first paint so the map does not jump.
+  if (window.ADASiteShell && window.ADASiteShell.prepareStudyMapRail) window.ADASiteShell.prepareStudyMapRail();
 })();
 </script>
 </body>

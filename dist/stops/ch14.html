@@ -489,6 +489,8 @@ class Fenwick:                            # prefix sums with point updates, O(lo
       a.classList.remove('active');
     }
   });
+  // Hub card + saved Study map scroll, before the first paint so the map does not jump.
+  if (window.ADASiteShell && window.ADASiteShell.prepareStudyMapRail) window.ADASiteShell.prepareStudyMapRail();
 })();
 </script>
 </body>
