@@ -13,6 +13,7 @@ Builds the full-fledged multi-page ADA Exam Notebook v5 site into dist/:
 - Generates PWA manifest (dist/manifest.json) and offline service worker (dist/sw.js)
 """
 import os, re, sys, json, shutil, subprocess
+from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -96,17 +97,48 @@ def extract_sections(html):
 
 
 def make_offstage_stub(sec_html, sid):
-    """Keep required DOM hooks for base scripts while neutralizing offstage labs/code/duplicate IDs."""
-    # Neutralize offstage labs and code blocks so page load only mounts the active stop's widgets
-    s = sec_html.replace('class="lab"', 'class="lab-offstage"').replace('data-w="', 'data-offstage-w="')
-    s = s.replace('class="code"', 'class="code-offstage"').replace('class="quiz"', 'class="quiz-offstage"')
-    # Strip inner duplicate IDs except the section's own id and required script target IDs
-    def clean_id(m):
-        val = m.group(1)
-        if val == sid or val in REQUIRED_OFFSTAGE_IDS:
-            return m.group(0)
-        return ''
-    return re.sub(r'\s+id="([^"]+)"', clean_id, s)
+    """Reduce an offstage section to an empty skeleton.
+
+    The base runtime only needs, from sections that are not on screen:
+    the <section> tag itself (id, data-group, data-num, data-title, data-order drive the
+    sidebar, progress counts and map dots) and empty elements carrying the ids in
+    REQUIRED_OFFSTAGE_IDS (scripts attach listeners / write into them unconditionally).
+    Everything else (prose, code, labs, quizzes) is dropped, which is what keeps each route small.
+    """
+    open_m = re.match(r'<section\b[^>]*>', sec_html)
+    assert open_m, f'offstage section {sid} has no opening tag'
+    hooks = []
+    for m in re.finditer(r'<([a-zA-Z][\w-]*)\b[^>]*\sid="([^"]+)"[^>]*>', sec_html[open_m.end():]):
+        tag, hid = m.group(1), m.group(2)
+        if hid in REQUIRED_OFFSTAGE_IDS:
+            hooks.append(m.group(0) + ('' if tag.lower() in ('input', 'img', 'br', 'hr') else f'</{tag}>'))
+    return open_m.group(0) + ''.join(hooks) + '</section>'
+
+
+RUNTIME_SCRIPT_RE = re.compile(r'<script>(.*?)</script>', re.S)
+_RUNTIME = []  # shared runtime script bodies, identical on every route
+
+
+def _record_runtime(bodies):
+    if not _RUNTIME:
+        _RUNTIME.extend(bodies)
+    assert bodies == _RUNTIME, 'runtime scripts differ between routes; cannot share assets/runtime-N.js'
+
+
+def externalize_runtime_scripts(h, prefix):
+    """Move the shared notebook runtime (plain inline <script> blocks after </main>) into
+    assets/runtime-N.js so the browser downloads and caches it once instead of on every page.
+    Each block stays a separate classic script, so execution order and error isolation are unchanged."""
+    main_close = h.index('</main>')
+    head, tail = h[:main_close], h[main_close:]
+    bodies = []
+
+    def repl(m):
+        bodies.append(m.group(1))
+        return f'<script src="{prefix}assets/runtime-{len(bodies)}.js"></script>'
+
+    tail = RUNTIME_SCRIPT_RE.sub(repl, tail)
+    return head + tail, bodies
 
 
 def extract_json_datasets(html):
@@ -413,7 +445,33 @@ def patch_runtime_scripts(html):
         'const EXTRA_SEC = {"Quick Sort":"ch3","Heaps":"ch5","Binary trees and BSTs":"ch4","DFS and BFS":"ch8","Backtracking":"ch6","Complexity":"ch2","Dynamic programming I":"ch9","Dynamic programming II":"ch10","Graphs II":"ch12","Greedy":"ch11","Monotonic stacks":"ch13","Contest toolkit":"ch14","Bridges":"ch15"};\n  const extras = shuffle(EXTRA_QS.map((q, qi) => Object.assign({topic: q.t, sec: EXTRA_SEC[q.t] || null, mid: `q:extra:${qi}`}, q))).slice(0, 6);',
         1
     )
+    # 6. Offstage sections are empty skeletons, so the sidebar search also consults the
+    #    shared full-text index (assets/search-text.js, loaded async) for stops not on this page
+    html = html.replace(
+        'const hit = !term || txt.includes(term);',
+        'const hit = !term || txt.includes(term) || ((window.ADA_SECTION_TEXT || {})[s.id] || "").includes(term);',
+        1
+    )
     return html
+
+
+class _TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def build_search_text(sections_map):
+    """Lower-cased text of every section (what section.textContent gave the search before)."""
+    out = {}
+    for sid, sec_html in sections_map.items():
+        t = _TextExtractor()
+        t.feed(sec_html)
+        out[sid] = re.sub(r'\s+', ' ', ''.join(t.parts)).strip().lower()
+    return 'window.ADA_SECTION_TEXT = ' + json.dumps(out, ensure_ascii=False) + ';\n'
 
 
 def render_route_page(base_html, sections_map, active_ids, page_kind, page_title, badge_num, is_hub=False):
@@ -495,8 +553,11 @@ def render_route_page(base_html, sections_map, active_ids, page_kind, page_title
 
     # 5. Patch runtime scripts and inject dialogs + store.js + site_shell.js + sidebar multi-page link enhancer
     h = patch_runtime_scripts(h)
+    h, runtime_bodies = externalize_runtime_scripts(h, prefix)
+    _record_runtime(runtime_bodies)
 
-    nav_rewrite_js = f'''<script src="{prefix}assets/store.js"></script>
+    nav_rewrite_js = f'''<script async src="{prefix}assets/search-text.js"></script>
+<script src="{prefix}assets/store.js"></script>
 <script src="{prefix}assets/site_shell.js"></script>
 <script>
 (function(){{
@@ -536,9 +597,13 @@ def write_pwa_files():
 
     stop_routes = [f"'./stops/{sid}.html'" for sid, _, _, _ in STOP_ORDER]
     exam_routes = [f"'./exam/{eid}.html'" for eid, _, _, _ in EXAM_ORDER]
-    extra_assets = ',\n  '.join(stop_routes + exam_routes)
+    runtime_assets = [f"'./assets/runtime-{i}.js'" for i in range(1, len(_RUNTIME) + 1)]
+    extra_assets = ',\n  '.join(runtime_assets + stop_routes + exam_routes)
 
-    sw_code = f"""const CACHE_NAME = 'ada-atlas-v5-3';
+    # Routes are small now (shared runtime lives in assets/runtime-N.js), so precaching
+    # every page keeps the whole atlas usable offline for roughly 1-2 MB in total.
+    # dist/data/*.json are export artefacts, not read by any page, so they are not precached.
+    sw_code = f"""const CACHE_NAME = 'ada-atlas-v5-4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -548,9 +613,7 @@ const CORE_ASSETS = [
   './assets/site.css',
   './assets/store.js',
   './assets/site_shell.js',
-  './data/ladder.json',
-  './data/quizzes.json',
-  './data/drills.json',
+  './assets/search-text.js',
   {extra_assets}
 ];
 
@@ -626,7 +689,15 @@ def main():
         exam_page = render_route_page(base_html, sections_map, [eid], 'exam', etitle, enum)
         open(P('dist', 'exam', f'{eid}.html'), 'w', encoding='utf-8').write(exam_page)
 
-    # 7. Write PWA manifest.json and sw.js
+    # 7. Write the shared runtime scripts collected while rendering routes
+    for old in os.listdir(P('dist', 'assets')):
+        if re.fullmatch(r'runtime-\d+\.js', old):
+            os.remove(P('dist', 'assets', old))
+    for i, body in enumerate(_RUNTIME, 1):
+        open(P('dist', 'assets', f'runtime-{i}.js'), 'w', encoding='utf-8').write(body)
+    open(P('dist', 'assets', 'search-text.js'), 'w', encoding='utf-8').write(build_search_text(sections_map))
+
+    # 8. Write PWA manifest.json and sw.js
     write_pwa_files()
 
     print(f'built multi-page site: 38 extracted stops in src/stops/, 29 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/data/*.json, dist/assets/*')

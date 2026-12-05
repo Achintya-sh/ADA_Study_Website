@@ -99,7 +99,9 @@ def main():
     ch0_html = open(os.path.join(DIST, 'stops', 'ch0.html'), encoding='utf-8').read()
     check('href="b0.html"' in ch0_html,
           '[NAV-2] ch0.html Next pager links to Bridge 0.5 (b0.html) instead of skipping bridges')
-    check('data-order="0"' in ch0_html and '(+a.dataset.order || 0) - (+b.dataset.order || 0)' in ch0_html,
+    runtime_js = ''.join(open(os.path.join(DIST, 'assets', f), encoding='utf-8').read()
+                         for f in sorted(os.listdir(os.path.join(DIST, 'assets'))) if f.startswith('runtime-'))
+    check('data-order="0"' in ch0_html and '(+a.dataset.order || 0) - (+b.dataset.order || 0)' in runtime_js,
           '[NAV-1] sections have data-order and #navLines sorts by data-order')
     check(ch0_html.count('<div') == ch0_html.count('</div>'),
           '[SCR-6] ch0.html has balanced <div> tags (%d open, %d close)' % (ch0_html.count('<div'), ch0_html.count('</div>')))

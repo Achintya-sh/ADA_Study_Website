@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ada-atlas-v5-3';
+const CACHE_NAME = 'ada-atlas-v5-4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -8,9 +8,14 @@ const CORE_ASSETS = [
   './assets/site.css',
   './assets/store.js',
   './assets/site_shell.js',
-  './data/ladder.json',
-  './data/quizzes.json',
-  './data/drills.json',
+  './assets/search-text.js',
+  './assets/runtime-1.js',
+  './assets/runtime-2.js',
+  './assets/runtime-3.js',
+  './assets/runtime-4.js',
+  './assets/runtime-5.js',
+  './assets/runtime-6.js',
+  './assets/runtime-7.js',
   './stops/ch0.html',
   './stops/b0.html',
   './stops/ch1.html',
