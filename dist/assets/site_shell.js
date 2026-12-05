@@ -981,13 +981,14 @@
     var S = window.ADA_SRS, now = Date.now();
     function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v && typeof v === 'object' ? v : d; } catch (_) { return d; } }
     var deck = load('ada-deck', {}), solved = load('ada-ladder-v2', {});
-    function qOf(id) { var p = String(id).split(':'); return p[0] === 'q' && p[1] !== 'extra' && QUIZ[p[1]] ? QUIZ[p[1]][+p[2]] : null; }
+    function hasQ(k) { return Object.prototype.hasOwnProperty.call(QUIZ, k) && Array.isArray(QUIZ[k]); }
+    function qOf(id) { var p = String(id).split(':'); return p[0] === 'q' && p[1] !== 'extra' && hasQ(p[1]) ? QUIZ[p[1]][+p[2]] || null : null; }
     var part = S.partition(deck, now, function (id) { return !!qOf(id) || /^[bg]:\d+$/.test(id); });
     var dueQ = part.due.filter(qOf);
-    var weak = {}; Object.keys(deck).forEach(function (id) { var p = id.split(':'); if (p[0] === 'q' && QUIZ[p[1]]) weak[p[1]] = 1; });
-    var keys = Object.keys(weak).length ? Object.keys(weak) : Object.keys(QUIZ).filter(function (k) { return /^s\d+$/.test(k); });
+    var weak = {}; Object.keys(deck).forEach(function (id) { var p = id.split(':'); if (p[0] === 'q' && hasQ(p[1])) weak[p[1]] = 1; });
+    var keys = Object.keys(weak).length ? Object.keys(weak) : Object.keys(QUIZ).filter(function (k) { return /^s\d+$/.test(k) && hasQ(k); });
     var pool = [];
-    keys.forEach(function (k) { (QUIZ[k] || []).forEach(function (q, i) { pool.push({ id: 'q:' + k + ':' + i, topic: k }); }); });
+    keys.forEach(function (k) { QUIZ[k].forEach(function (q, i) { pool.push({ id: 'q:' + k + ':' + i, topic: k }); }); });
     var ladder = getLadderArray().filter(function (p) { return p && /^https:\/\//.test(p.u || ''); });
     var pick = S.pickToday({ now: now, dueIds: dueQ, quizPool: pool, ladder: ladder, solved: solved });
 
@@ -1008,11 +1009,12 @@
       q.o.forEach(function (t, oi) {
         var b = el('button', 'stb-btn', t); b.type = 'button';
         b.addEventListener('click', function () {
-          if (answered) return; answered = true;
+          if (answered) return; answered = true; fb.tabIndex = -1;
           var ok = oi === q.a; b.classList.add(ok ? 'ok' : 'no');
           fb.textContent = (ok ? 'Correct. ' : 'Not quite. ') + (q.why || '');
-          if (!ok) saveDeck(id, false); else if (deck[id]) saveDeck(id, true);
-          Array.prototype.forEach.call(opts.children, function (x) { x.disabled = true; });
+          if (!ok) saveDeck(id, false); else if (deck[id] && S.isDue(deck[id], Date.now())) saveDeck(id, true);
+          Array.prototype.forEach.call(opts.children, function (x) { x.setAttribute('aria-disabled', 'true'); });
+          try { fb.focus(); } catch (_) {}
           refreshHubKpiOnly();
         });
         opts.appendChild(b);
@@ -1322,7 +1324,7 @@
     if (typeof document === 'undefined') return;
     initNavFeedback();
     populateOnThisStop();
-    refreshHubMetrics(); renderTodayCard();
+    refreshHubMetrics(); try { renderTodayCard(); } catch (_) {}
     enhanceNavigationAndSearch();
     syncThemeControls();
     initResizableAndCollapsibleSidebars();
@@ -1438,7 +1440,7 @@
         var p = window.ADAStore.downloadExport();
         if (importArea) importArea.value = JSON.stringify(p, null, 2);
         if (importMsg) importMsg.textContent = 'Exported current progress JSON.';
-        refreshHubMetrics(); renderTodayCard();
+        refreshHubMetrics(); try { renderTodayCard(); } catch (_) {}
       });
     }
     if (applyBtn && window.ADAStore) {
@@ -1454,7 +1456,7 @@
         if (importMsg) {
           importMsg.textContent = 'Merged successfully (+' + sum.newStops + ' stops, +' + sum.newProblems + ' Ladder solves, +' + sum.newMistakes + ' mistakes' + (sum.newSandbox ? ', +' + sum.newSandbox + ' sandbox entries' : '') + ').';
         }
-        refreshHubMetrics(); renderTodayCard();
+        refreshHubMetrics(); try { renderTodayCard(); } catch (_) {}
       });
     }
 
@@ -1540,4 +1542,17 @@
     setThemeExplicit: setThemeExplicit,
     refreshHubMetrics: refreshHubMetrics
   };
+})();
+
+/* v8: in-page targets built by runtime widgets (for example ladder.html#v-tre, a Vault entry) do not exist yet when the
+   browser tries its own fragment scroll, so the page stayed at the top. Retry once everything has been built. */
+(function () {
+  function jump() {
+    var id = ''; try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (_) { return; }
+    var t = id && document.getElementById(id);
+    if (!t) return;
+    var r = t.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * 0.9) t.scrollIntoView({ block: 'start' });
+  }
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') window.addEventListener('load', function () { setTimeout(jump, 60); setTimeout(jump, 600); });
 })();

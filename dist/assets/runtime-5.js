@@ -19,6 +19,7 @@
   'use strict';
   var INTERVALS = [1, 2, 4, 8];            // days after the 1st, 2nd, 3rd, 4th correct answer in a row
   var MAX_N = 1000000;
+  var MAX_AHEAD = 400 * 86400000;           // dues further out than this are treated as corrupt (due now)
 
   function num(x) { x = Number(x); return isFinite(x) ? x : NaN; }
 
@@ -45,7 +46,7 @@
 
   function isDue(item, now) {
     var due = item && num(item.due);
-    return !isFinite(due) || due <= now;
+    return !isFinite(due) || due <= now || due > now + MAX_AHEAD;     // a corrupt far-future date must not strand an item
   }
 
   // deck: id -> item; valid(id): is this id still a real question. -> {due:[ids], later:[ids], nextDue: ms|null}
@@ -63,9 +64,9 @@
   function sanitizeItem(it) {                  // used by Export/Import (store.js keeps a copy of these rules)
     if (!it || typeof it !== 'object') return null;
     var n = num(it.n), at = num(it.at);
-    var out = { n: n >= 1 ? Math.min(Math.floor(n), MAX_N) : 1, at: at > 0 ? at : 0 };
+    var out = { n: n >= 1 ? Math.min(Math.floor(n), MAX_N) : 1, at: at > 0 && isFinite(at) ? at : 0 };
     var box = num(it.box), due = num(it.due);
-    if (isFinite(box) && box >= 0 && box <= INTERVALS.length && isFinite(due) && due >= 0) { out.box = Math.floor(box); out.due = due; }
+    if (isFinite(box) && box >= 0 && box <= INTERVALS.length && isFinite(due) && due >= 0 && due <= Date.now() + MAX_AHEAD) { out.box = Math.floor(box); out.due = due; }
     return out;
   }
 

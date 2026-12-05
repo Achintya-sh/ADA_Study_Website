@@ -234,7 +234,7 @@ Everything is in the browser's `localStorage` as JSON, under these keys:
 |---|---|---|
 | `ada-done` | array of stop ids marked "understood" | |
 | `ada-ladder-v2` | map problem-key → tick time in ms (older ticks are `1`) | keys: LeetCode id as a string; `cf:<id>`; `cses:<id>`; `orig:<name>` |
-| `ada-deck` | map item-id → `{n, at}` | the My mistakes deck |
+| `ada-deck` | map item-id → `{n, at}` plus optional `{box 0–4, due ms}` | the My mistakes deck. Spaced repetition (v8): a miss sets box 0 and due now; each correct answer moves the item up and schedules it 1, 2, 4, 8 days ahead (local midnight), the fifth correct answer removes it. Items without `box`/`due` count as due now |
 | `ada-sbx:<id>` | `{code, tests:[{i,o}], notes, at?}` per CSES problem | the sandbox (`dist/sandbox.html`); **exported** in the optional `data['ada-sbx']` field, merged newest-wins by `at`; an old file without the field leaves it untouched |
 | `ada-sbx-settings`, `ada-sbx-layout`, `ada-sbx-timer` | sandbox preferences | per device, not exported |
 | `ada-mock`, `ada-mock3` | mock state, including a running clock | |

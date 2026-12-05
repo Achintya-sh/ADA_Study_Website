@@ -58,4 +58,9 @@ const empty = S.pickToday({ now: T0 });
 assert.deepStrictEqual(empty, { mistakes: [], questions: [], problem: null });
 assert.strictEqual(S.pickToday({ now: T0, ladder, solved: { k0: 1, k1: 1, k2: 1, k5: 1 } }).problem, null);
 
+// corrupt far-future due must not strand an item; sanitize drops it
+assert.ok(S.isDue({ box: 1, due: 1e300 }, T0));
+assert.ok(S.isDue({ box: 1, due: T0 + 500 * 86400000 }, T0));
+assert.ok(!('due' in S.sanitizeItem({ n: 1, at: 1, box: 1, due: 1e300 })));
+assert.strictEqual(S.sanitizeItem({ n: 1, at: Infinity }).at, 0);
 console.log('SRS TESTS PASSED');

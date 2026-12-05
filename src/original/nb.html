@@ -6974,7 +6974,7 @@ setQuick(store.get("ada-quick", false));
 
 /* ---------------- mistakes deck ---------------- */
 let deck = store.get("ada-deck", {});
-if(typeof deck !== "object" || deck === null) deck = {};
+if(typeof deck !== "object" || deck === null || Array.isArray(deck)) deck = {};
 function itemInfo(id){
   const [kind, a, b] = String(id).split(":");
   if(kind === "q"){
@@ -7003,10 +7003,16 @@ function paintDeck(){
   box.innerHTML = `<p><b>${dueN} due today, ${ids.length - dueN} scheduled for later.</b>${nextTxt} Answer right and an item returns after 1, 2, 4 and 8 days, then leaves the deck; a miss brings it back today. By topic: ${Object.entries(by).sort((x, y) => y[1] - x[1]).map(([t, n]) => `${esc(t)} (${n})`).join(", ")}.</p>`;
   $("#deckGo").disabled = false;
 }
-function track(id, ok){
+function track(id, ok, review){
   if(!id) return;
   const now = Date.now();
-  if(ok){ const nx = ADA_SRS.correct(deck[id], now); if(nx) deck[id] = nx; else delete deck[id]; }
+  const fresh = store.get("ada-deck", {});                      // another tab may have changed it since this page loaded
+  deck = fresh && typeof fresh === "object" && !Array.isArray(fresh) ? fresh : {};
+  if(ok){
+    // Only a review round moves an item along, and only when it is due; a right answer elsewhere must not skip the schedule.
+    if(!review || !deck[id] || !ADA_SRS.isDue(deck[id], now)) return;
+    const nx = ADA_SRS.correct(deck[id], now); if(nx) deck[id] = nx; else delete deck[id];
+  }
   else deck[id] = ADA_SRS.miss(deck[id], now);
   store.set("ada-deck", deck); paintDeck();
 }
@@ -7235,7 +7241,7 @@ $("#deckGo").addEventListener("click", () => {
   box.appendChild(status);
   ids.forEach(id => {
     const [kind, a, b] = id.split(":");
-    const fin = ok => { track(id, ok); if(ok) left--; upd(); };
+    const fin = ok => { track(id, ok, true); if(ok) left--; upd(); };
     if(kind === "q"){
       const q = a === "extra" ? EXTRA_QS[+b] : QUIZ[a][+b];
       const wrap = document.createElement("div"); wrap.className = "quiz";

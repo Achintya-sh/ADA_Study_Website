@@ -172,6 +172,14 @@ def check_build_pwa(check, ROOT, DIST, all_rel_pages, ladder_data, runtime_js):
     """v8 checks: CSES sandbox, service worker, deferred scripts, meta and icons, naming, top bar a11y, patch robustness."""
     read = lambda *a: open(os.path.join(DIST, *a), encoding='utf-8').read()
 
+    # [SRS] v8: spaced repetition + Today card wiring
+    hub_html = read('hub.html')
+    check('id="hubTodayBody"' in hub_html, '[SRS-1] hub.html has the Today card container')
+    check('window.ADA_SRS' in runtime_js or 'ADA_SRS = api' in runtime_js, '[SRS-2] runtime defines ADA_SRS')
+    check('ADA_SRS.correct(deck[id], now)' in runtime_js and 'ADA_SRS.miss(deck[id], now)' in runtime_js,
+          '[SRS-3] mistakes deck track() schedules through ADA_SRS')
+    check('renderTodayCard' in read('assets', 'site_shell.js'), '[SRS-4] site_shell renders the Today card')
+
     # [SBX] the sandbox page and its link with the Ladder
     sandbox = read('sandbox.html')
     m = re.search(r'var CSES = (\[.*?\]);\n', sandbox, re.S)

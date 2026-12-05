@@ -21,4 +21,4 @@ jobs:
           git diff --exit-code -- dist || { echo "::error::dist/ is stale. Run 'python3 build_site.py' and commit dist/."; exit 1; }
       - name: Tests
         run: |
-          python3 tests/tests.py && python3 tests/t2.py && python3 tests/t3.py && python3 tests/t4.py && python3 tests/t5.py && python3 tests/t6.py && python3 tests/test_store.py && python3 tests/chk_site.py
+          python3 tests/tests.py && python3 tests/t2.py && python3 tests/t3.py && python3 tests/t4.py && python3 tests/t5.py && python3 tests/t6.py && python3 tests/t7.py && python3 tests/test_store.py && python3 tests/chk_site.py

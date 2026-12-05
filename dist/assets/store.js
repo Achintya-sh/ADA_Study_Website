@@ -119,9 +119,9 @@
   // replaced only when BOTH carry an edit time and the file's is newer. An unstamped local entry is never replaced.
   // Deck item: {n, at} plus the optional spaced-repetition fields {box 0-4, due ms}. Same rules as ADA_SRS.sanitizeItem.
   function deckItemFrom(it, at) {
-    var out = { n: Math.min(Math.max(Math.floor(Number(it.n)) || 1, 1), 1000000), at: at || Number(it.at) || 0 };
+    var out = { n: Math.min(Math.max(Math.floor(Number(it.n)) || 1, 1), 1000000), at: at || (isFinite(Number(it.at)) ? Number(it.at) : 0) || 0 };
     var box = Number(it.box), due = Number(it.due);
-    if (isFinite(box) && box >= 0 && box <= 4 && isFinite(due) && due >= 0) { out.box = Math.floor(box); out.due = due; }
+    if (isFinite(box) && box >= 0 && box <= 4 && isFinite(due) && due >= 0 && due <= Date.now() + 400 * 86400000) { out.box = Math.floor(box); out.due = due; }
     return out;
   }
 
@@ -290,7 +290,7 @@
 
     // 3. Merge ada-deck (counter map key -> {n, at}; newest 'at' wins)
     var curDeck = safeParse(readRawKey('ada-deck'), {});
-    if (!curDeck || typeof curDeck !== 'object') curDeck = {};
+    if (!curDeck || typeof curDeck !== 'object' || Array.isArray(curDeck)) curDeck = {};
     var inDeck = d['ada-deck'];
     if (inDeck && typeof inDeck === 'object') {
       Object.keys(inDeck).forEach(function (k) {

@@ -21,7 +21,7 @@ Requires Python 3.10+ and Node (used to export `dist/data/*.json`).
 ## Test
 
 ```bash
-python3 tests/tests.py && python3 tests/t2.py && python3 tests/t3.py && python3 tests/t4.py && python3 tests/t5.py && python3 tests/t6.py && python3 tests/test_store.py && python3 tests/chk_site.py
+python3 tests/tests.py && python3 tests/t2.py && python3 tests/t3.py && python3 tests/t4.py && python3 tests/t5.py && python3 tests/t6.py && python3 tests/t7.py && python3 tests/test_store.py && python3 tests/chk_site.py
 ```
 
 All must pass. Optional browser checks of the single-file page need Playwright (`pip install playwright && playwright install chromium`):
