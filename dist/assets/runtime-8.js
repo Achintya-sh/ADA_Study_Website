@@ -1,444 +1,319 @@
 
-(function(){
-"use strict";
-const $ = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-};
-const hl = (src, lang) => lang === "out" ? esc(src) : highlight(src);
+/* ===== v8: stop 18, the Python toolkit labs =====
+   heapq, deque vs list, bisect, functools.cache, Counter/defaultdict, itertools.
+   Uses core helpers h, sv, btn, Stepper, parseNums, WIDGETS. Pure frame builders are exposed on
+   window.ADA_PY_ALGOS so tests can check them without a browser. */
+(function () {
+  'use strict';
+  const capEl = () => h('p', { class: 'cap', 'aria-live': 'polite' });
+  const setCap = (c, msg, cls) => { c.textContent = msg; c.className = 'cap' + (cls ? ' ' + cls : ''); };
+  const fmtN = x => x.toLocaleString('en-US');
 
-/* ---------------- code blocks and labs ---------------- */
-mountCode();
-$$(".lab[data-w]").forEach(el => {
-  const body = document.createElement("div"); body.className = "lab-b";
-  const head = document.createElement("div"); head.className = "lab-h"; head.textContent = el.dataset.title || "Lab";
-  el.append(head, body);
-  try { WIDGETS[el.dataset.w](body, el.dataset); }
-  catch(e){ const p = document.createElement("p"); p.className = "cap bad"; p.textContent = "This lab failed to load: " + e.message; body.append(p); console.error(e); }
-});
+  /* ---------- shared: a row of list cells with indices ---------- */
+  function cells(arr, opts) {
+    opts = opts || {};
+    const row = h('div', { class: 'pyrow' });
+    arr.forEach((v, i) => {
+      const cls = 'pycell' + ((opts.hot || []).includes(i) ? ' hot' : '') + ((opts.dim || []).includes(i) ? ' dim' : '') + ((opts.ok || []).includes(i) ? ' ok' : '');
+      row.append(h('div', { class: cls }, h('b', {}, String(v)), h('span', {}, String(i))));
+    });
+    if (!arr.length) row.append(h('span', { class: 'mini' }, '[ ]  (empty list)'));
+    return row;
+  }
 
-/* ---------------- theme ---------------- */
-const root = document.documentElement;
-const savedTheme = store.get("ada-theme2", null);
-if(savedTheme) root.setAttribute("data-theme", savedTheme);
-$("#themeBtn").addEventListener("click", () => {
-  const cur = root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  const next = cur === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next); store.set("ada-theme2", next);
-});
-
-/* ---------------- navigation + progress ---------------- */
-const GROUPS = [["found","Foundations"],["trees","Sorting and trees"],["bt","Backtracking"],["graph","Graphs"],["dp","Dynamic programming and greedy"],["ladder","The Ladder"],["exam","Exam prep"]];
-const sections = $$("section.topic").sort((a, b) => (+a.dataset.order || 0) - (+b.dataset.order || 0));
-let done = new Set(store.get("ada-done", []));
-const nav = $("#navLines");
-GROUPS.forEach(([g, name]) => {
-  const secs = sections.filter(s => s.dataset.group === g);
-  if(!secs.length) return;
-  const wrap = document.createElement("div");
-  wrap.className = "line-group"; wrap.dataset.group = g;
-  wrap.innerHTML = `<h4>${name}</h4><ul class="stations">${secs.map(s => `<li><a href="#${s.id}" data-id="${s.id}"${s.dataset.num.includes(".") ? ' class="half"' : ""}><span class="dot" aria-hidden="true"></span><span class="num">${s.dataset.num}</span><span>${esc(s.dataset.title)}</span></a></li>`).join("")}</ul>`;
-  nav.appendChild(wrap);
-});
-const studyIds = sections.filter(s => /^(ch|b|c)\d+$/.test(s.id)).map(s => s.id);
-function paintProgress(){
-  $$("#navLines a").forEach(a => {
-    const on = done.has(a.dataset.id);
-    a.classList.toggle("done", on);
-    a.setAttribute("aria-label", `${a.textContent.trim()}${on ? " (understood)" : ""}`);
-  });
-  const n = studyIds.filter(id => done.has(id)).length;
-  $("#progTxt").textContent = `${n} of ${studyIds.length} stops understood`;
-  $("#progBar").style.width = (n / studyIds.length * 100) + "%";
-  $$("#mapDots circle[data-id]").forEach(c => c.setAttribute("fill", done.has(c.dataset.id) ? c.dataset.col : "var(--surface)"));
-  $$(".done-btn").forEach(b => {
-    const on = done.has(b.dataset.id);
-    b.classList.toggle("on", on);
-    b.setAttribute("aria-pressed", on);
-    b.textContent = on ? "✓ Understood" : "Mark as understood";
-  });
-}
-studyIds.forEach(id => {
-  const sec = document.getElementById(id);
-  const row = document.createElement("div"); row.className = "done-row";
-  row.innerHTML = `<button class="done-btn" data-id="${id}" aria-pressed="false">Mark as understood</button>`;
-  sec.appendChild(row);
-});
-document.addEventListener("click", e => {
-  const b = e.target.closest(".done-btn"); if(!b) return;
-  const id = b.dataset.id;
-  done.has(id) ? done.delete(id) : done.add(id);
-  store.set("ada-done", [...done]); paintProgress();
-});
-
-/* hero map dots */
-const COL = {found:"var(--l-found)",trees:"var(--l-trees)",bt:"var(--l-bt)",graph:"var(--l-graph)",dp:"var(--l-dp)"};
-const POS = {ch0:[52,60],b0:[80,60],ch1:[107,60],b1:[135,60],ch2:[162,60],b2:[197,60],ch3:[232,60],b3:[262,60],ch4:[292,60],b4:[322,60],ch5:[352,60],b5:[420,85],ch6:[480,110],b6:[527,110],ch7:[575,110],b7:[612,110],ch8:[650,110],b8:[720,85],ch9:[800,60],b9:[835,60],ch10:[870,60],ch11:[60,148],ch12:[110,148],ch13:[160,148],ch14:[210,148],ch15:[260,148],ch16:[310,148],ch17:[360,148]};
-const dots = $("#mapDots");
-studyIds.forEach(id => {
-  const sec = document.getElementById(id); const col = COL[sec.dataset.group];
-  if(!POS[id] || !col) return;
-  const [x, y] = POS[id], half = sec.dataset.num.includes(".");
-  const a = document.createElementNS("http://www.w3.org/2000/svg","a");
-  a.setAttribute("href", "#"+id);
-  a.innerHTML = `<title>${sec.dataset.num}. ${esc(sec.dataset.title)}</title><rect class="hit" x="${x - (half ? 11 : 14)}" y="${y - (half ? 14 : 18)}" width="${half ? 22 : 28}" height="${half ? 28 : 52}" rx="8" fill="transparent"/><circle cx="${x}" cy="${y}" r="${half ? 5 : 9}" stroke="${col}" stroke-width="${half ? 3 : 4}" data-id="${id}" data-col="${col}" fill="var(--surface)"/>${half ? "" : `<text x="${x}" y="${y+28}" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--muted)">${sec.dataset.num}</text>`}`;
-  dots.appendChild(a);
-});
-paintProgress();
-
-/* active link */
-const links = new Map($$("#navLines a").map(a => [a.dataset.id, a]));
-if("IntersectionObserver" in window){
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if(en.isIntersecting){
-        links.forEach(l => l.classList.remove("active"));
-        const l = links.get(en.target.id); if(l) l.classList.add("active");
+  /* =====================================================================
+     1. heapq: push, pop and heapify, one sift step at a time
+     ===================================================================== */
+  function heapFrames(op, a0, x) {
+    const a = a0.slice(), F = [];
+    const snap = (hot, msg, ok) => F.push({ a: a.slice(), hot: hot || [], ok: ok || [], msg });
+    const swap = (i, j) => { const t = a[i]; a[i] = a[j]; a[j] = t; };
+    function down(i, label) {
+      for (;;) {
+        const l = 2 * i + 1, r = l + 1; let m = i;
+        if (l < a.length && a[l] < a[m]) m = l;
+        if (r < a.length && a[r] < a[m]) m = r;
+        if (m === i) { snap([i], `${label}: ${a[i]} at index ${i} is no bigger than its children, so it stays.`); return; }
+        snap([i, m], `${label}: child ${a[m]} (index ${m}) is smaller than ${a[i]} (index ${i}), so swap them.`);
+        swap(i, m); i = m;
       }
-    });
-  }, {rootMargin:"-30% 0px -60% 0px"});
-  if (!document.getElementById("adaOffstagePool")) sections.forEach(s => io.observe(s));
-}
-/* mobile menu */
-const rail = $("#rail"), menuBtn = $("#menuBtn");
-const setMenu = open => { rail.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
-menuBtn.addEventListener("click", () => setMenu(!rail.classList.contains("open")));
-rail.addEventListener("click", e => { if(e.target.closest("a")) setMenu(false); });
-document.addEventListener("keydown", e => { if(e.key === "Escape") setMenu(false); });
-document.addEventListener("click", e => { if(rail.classList.contains("open") && !rail.contains(e.target) && e.target !== menuBtn && !menuBtn.contains(e.target)) setMenu(false); });
-
-/* ---------------- search + reading bar ---------------- */
-const sIn = $("#searchIn"), sMsg = $("#searchMsg");
-const idx = sections.map(s => [s, s.textContent.toLowerCase()]);
-const introBits = [$("#top"), ...$$(".col > section.box")];
-sIn.addEventListener("input", () => {
-  const raw = sIn.value.trim(), term = raw.toLowerCase();
-  let n = 0;
-  idx.forEach(([s, txt]) => {
-    const hit = !term || txt.includes(term) || ((window.ADA_SECTION_TEXT || {})[s.id] || "").includes(term);
-    s.hidden = !hit; if(hit && term) n++;
-    const l = links.get(s.id); if(l) l.parentElement.hidden = !hit;
-  });
-  introBits.forEach(el => { if(el) el.hidden = !!term; });
-  $$(".line-group").forEach(g => g.hidden = !g.querySelector("li:not([hidden])"));
-  sMsg.textContent = !term ? "" : n ? `${n} stop${n === 1 ? "" : "s"} mention "${raw}"` : `Nothing mentions "${raw}". Try a shorter word.`;
-  if(term) window.scrollTo(0, 0);
-});
-sIn.addEventListener("keydown", e => { if(e.key === "Escape"){ sIn.value = ""; sIn.dispatchEvent(new Event("input")); } });
-const readBar = $("#readBar");
-const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; readBar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
-addEventListener("scroll", onScroll, {passive:true}); addEventListener("resize", onScroll); onScroll();
-
-/* ---------------- quick review mode ---------------- */
-const quickBtn = $("#quickBtn");
-function setQuick(on){
-  document.body.classList.toggle("quick", on);
-  quickBtn.setAttribute("aria-pressed", on);
-  quickBtn.textContent = on ? "⚡ Quick review on: tap to exit" : "⚡ Quick review (20 min)";
-  $("#quickBanner").hidden = !on;
-  store.set("ada-quick", on);
-}
-quickBtn.addEventListener("click", () => { setQuick(!document.body.classList.contains("quick")); window.scrollTo(0, 0); setMenu(false); });
-setQuick(store.get("ada-quick", false));
-
-/* ---------------- mistakes deck ---------------- */
-let deck = store.get("ada-deck", {});
-if(typeof deck !== "object" || deck === null || Array.isArray(deck)) deck = {};
-function itemInfo(id){
-  const [kind, a, b] = String(id).split(":");
-  if(kind === "q"){
-    const q = a === "extra" ? EXTRA_QS[+b] : (QUIZ[a] || [])[+b];
-    return q ? {topic: a === "extra" ? q.t : TOPIC_NAMES[a]} : null;
-  }
-  if(kind === "b"){ const d = BLANKS[+a]; return d ? {topic: d.t} : null; }
-  if(kind === "g"){ const d = BUGS[+a]; return d ? {topic: d.t} : null; }
-  return null;
-}
-function paintDeck(){
-  const ids = Object.keys(deck).filter(itemInfo);
-  const link = links.get("mistakes");
-  if(link && link.lastElementChild) link.lastElementChild.textContent = ids.length ? `My mistakes (${ids.length})` : "My mistakes";
-  const box = $("#deckSummary");
-  if(!ids.length){
-    box.innerHTML = `<p class="why">No mistakes saved yet. Wrong answers from the stop quizzes, the mock exam, the syntax drills and spot the bug land here automatically.</p>`;
-    $("#deckGo").disabled = true; return;
-  }
-  const by = {};
-  ids.forEach(id => { const t = itemInfo(id).topic; by[t] = (by[t] || 0) + 1; });
-  const part = ADA_SRS.partition(deck, Date.now(), itemInfo);
-  const dueN = part.due.length;
-  const nextTxt = !dueN && part.nextDue ? ` Next review: ${new Date(part.nextDue).toLocaleDateString(undefined, {weekday: "short", day: "numeric", month: "short"})}.` : "";
-  $("#deckGo").textContent = dueN ? `Practise due (${dueN})` : "Practise anyway (nothing due)";
-  box.innerHTML = `<p><b>${dueN} due today, ${ids.length - dueN} scheduled for later.</b>${nextTxt} Answer right and an item returns after 1, 2, 4 and 8 days, then leaves the deck; a miss brings it back today. By topic: ${Object.entries(by).sort((x, y) => y[1] - x[1]).map(([t, n]) => `${esc(t)} (${n})`).join(", ")}.</p>`;
-  $("#deckGo").disabled = false;
-}
-function track(id, ok, review){
-  if(!id) return;
-  const now = Date.now();
-  const fresh = store.get("ada-deck", {});                      // another tab may have changed it since this page loaded
-  deck = fresh && typeof fresh === "object" && !Array.isArray(fresh) ? fresh : {};
-  if(ok){
-    // Only a review round moves an item along, and only when it is due; a right answer elsewhere must not skip the schedule.
-    if(!review || !deck[id] || !ADA_SRS.isDue(deck[id], now)) return;
-    const nx = ADA_SRS.correct(deck[id], now); if(nx) deck[id] = nx; else delete deck[id];
-  }
-  else deck[id] = ADA_SRS.miss(deck[id], now);
-  store.set("ada-deck", deck); paintDeck();
-}
-
-/* ---------------- drill builders ---------------- */
-const norm = s => String(s).replace(/[`'’‘]/g, '"').replace(/\s+/g, "").replace(/[−–]/g, "-");
-function makeBlank(d, i, onResult){
-  const el = document.createElement("div"); el.className = "drill";
-  const answers = []; let code = "";
-  d.c.split(/\{\{(.*?)\}\}/).forEach((part, k) => {
-    if(k % 2 === 0){ code += hl(part, d.lang); return; }
-    const alts = part.split("|"); answers.push(alts);
-    code += `<input class="blank" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Blank ${answers.length}" style="width:${Math.max(alts[0].length, 3) + 2}ch">`;
-  });
-  el.innerHTML = `<div class="dh"><span>Drill ${i + 1}: ${esc(d.t)}</span></div><div class="dp">${esc(d.p)}</div><pre><code>${code}</code></pre><div class="row"><button class="btn primary" type="button" data-a="check">Check</button><button class="btn" type="button" data-a="show">Show answers</button><button class="btn" type="button" data-a="again">Try again</button></div><div class="dfb" aria-live="polite"></div>`;
-  const inputs = $$("input.blank", el), fb = $(".dfb", el);
-  let scored = false;
-  const score = ok => { if(!scored){ scored = true; onResult(ok); } };
-  const check = () => {
-    if(!scored && inputs.some(x => !x.value.trim())){ fb.innerHTML = `Fill every blank first, or press <b>Show answers</b>.`; return; }
-    let wrong = 0;
-    inputs.forEach((inp, k) => {
-      const ok = answers[k].some(a => norm(a) === norm(inp.value));
-      inp.classList.toggle("ok", ok); inp.classList.toggle("no", !ok);
-      if(!ok) wrong++;
-    });
-    fb.innerHTML = wrong ? `<span class="bad">✗ ${wrong} blank${wrong === 1 ? "" : "s"} wrong.</span> Fix the red ones, or press Show answers.` : `<span class="good">✓ All correct.</span>`;
-    score(wrong === 0);
-  };
-  el.addEventListener("keydown", e => { if(e.key === "Enter" && e.target.matches("input.blank")){ e.preventDefault(); check(); } });
-  $('[data-a="check"]', el).addEventListener("click", check);
-  $('[data-a="show"]', el).addEventListener("click", () => {
-    score(false);
-    inputs.forEach((inp, k) => { if(!answers[k].some(a => norm(a) === norm(inp.value))){ inp.value = answers[k][0]; inp.classList.remove("ok"); inp.classList.add("no"); } else { inp.classList.add("ok"); } });
-    fb.innerHTML = `Red blanks now show the answer. Press <b>Try again</b> to type it from memory.`;
-  });
-  $('[data-a="again"]', el).addEventListener("click", () => {
-    inputs.forEach(inp => { inp.value = ""; inp.classList.remove("ok", "no"); });
-    fb.innerHTML = scored ? `<span style="color:var(--muted)">Practice round: this won't change your score.</span>` : "";
-    inputs[0].focus();
-  });
-  return el;
-}
-function makeBug(b, i, onResult){
-  const el = document.createElement("div"); el.className = "drill";
-  el.innerHTML = `<div class="dh"><span>Bug ${i + 1}: ${esc(b.t)}</span></div><div class="dp">Symptom: ${esc(b.p)}</div><div class="bugbox">${b.c.map((l, k) => `<button type="button" class="bugline" data-k="${k}" aria-label="Line ${k + 1}: ${esc(l)}"><span class="ln">${k + 1}</span>${hl(l)}</button>`).join("")}</div><div class="dfb" aria-live="polite"></div><div class="row"><button class="btn" type="button" data-a="show">Show the bug</button></div>`;
-  const fb = $(".dfb", el), lines = $$(".bugline", el);
-  let scored = false, solved = false;
-  const reveal = () => {
-    solved = true;
-    b.a.forEach(k => lines[k].classList.add("hit"));
-    lines.forEach(x => x.disabled = true);
-    fb.innerHTML = `<b>Why:</b> ${esc(b.e)}<pre><code>${hl(b.f)}</code></pre>`;
-    $('[data-a="show"]', el).disabled = true;
-  };
-  lines.forEach(btn => btn.addEventListener("click", () => {
-    if(solved) return;
-    const k = +btn.dataset.k;
-    if(b.a.includes(k)){
-      if(!scored){ scored = true; onResult(true); }
-      reveal(); fb.insertAdjacentHTML("afterbegin", `<span class="good">✓ Found it.</span> `);
-    } else {
-      if(!scored){ scored = true; onResult(false); }
-      btn.classList.add("miss");
-      fb.innerHTML = `<span class="bad">✗ Line ${k + 1} is fine.</span> Look again, or press Show the bug.`;
     }
-  }));
-  $('[data-a="show"]', el).addEventListener("click", () => { if(!scored){ scored = true; onResult(false); } reveal(); });
-  return el;
-}
-
-/* ---------------- render drill sections ---------------- */
-function renderBlanks(){
-  let done = 0, right = 0;
-  const list = $("#blankList"); list.innerHTML = "";
-  const paint = () => $("#blankScore").textContent = done ? `${right} of ${done} drills correct first time, ${BLANKS.length - done} left` : `${BLANKS.length} drills`;
-  BLANKS.forEach((d, i) => list.appendChild(makeBlank(d, i, ok => { done++; if(ok) right++; track("b:" + i, ok); paint(); })));
-  paint();
-}
-function renderBugs(){
-  let done = 0, right = 0;
-  const list = $("#bugList"); list.innerHTML = "";
-  const paint = () => $("#bugScore").textContent = done ? `${right} of ${done} found on the first click, ${BUGS.length - done} left` : `${BUGS.length} bugs`;
-  BUGS.forEach((b, i) => list.appendChild(makeBug(b, i, ok => { done++; if(ok) right++; track("g:" + i, ok); paint(); })));
-  paint();
-}
-renderBlanks(); renderBugs();
-$("#blankReset").addEventListener("click", renderBlanks);
-$("#bugReset").addEventListener("click", renderBugs);
-
-/* ---------------- put the lines in order ---------------- */
-function makeParsons(pz, i, onResult){
-  const el = document.createElement("div"); el.className = "drill";
-  const n = pz.c.length;
-  const valid = [pz.c.map((_, k) => k), ...(pz.ok || [])].map(o => o.map(k => pz.c[k]));
-  el.innerHTML = `<div class="dh"><span>Puzzle ${i + 1}: ${esc(pz.t)}</span></div><div class="dp">${esc(pz.p)}</div><div class="qscore">Lines to place</div><div class="bugbox" data-r="pool"></div><div class="qscore">Your answer</div><div class="bugbox" data-r="ans"></div><div class="dfb" aria-live="polite"></div><div class="row"><button class="btn primary" type="button" data-a="check">Check</button><button class="btn" type="button" data-a="show">Show answer</button><button class="btn" type="button" data-a="reset">Reset</button></div>`;
-  const poolEl = $('[data-r="pool"]', el), ansEl = $('[data-r="ans"]', el), fb = $(".dfb", el);
-  let pool, ans, scored = false, locked = false;
-  const shuffle = () => {
-    let a, tries = 0;
-    do {
-      a = pz.c.map((_, k) => k);
-      for(let k = a.length - 1; k > 0; k--){ const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
-      tries++;
-    } while(tries < 20 && valid.some(v => a.every((k, pos) => pz.c[k] === v[pos])));
-    return a;
-  };
-  const btn = (k, pos, cls) => `<button type="button" class="bugline${cls ? " " + cls : ""}" data-k="${k}" aria-label="${pos != null ? "Placed line " + (pos + 1) + ": " : "Add line: "}${esc(pz.c[k].trim())}"${locked ? " disabled" : ""}>${pos != null ? `<span class="ln">${pos + 1}</span>` : ""}${hl(pz.c[k])}</button>`;
-  const paint = marks => {
-    poolEl.innerHTML = pool.length ? pool.map(k => btn(k, null)).join("") : `<span class="qscore" style="padding:0 12px">All lines placed.</span>`;
-    ansEl.innerHTML = ans.length ? ans.map((k, pos) => btn(k, pos, marks ? marks[pos] : "")).join("") : `<span class="qscore" style="padding:0 12px">Tap lines above to build your answer.</span>`;
-  };
-  const reset = () => { pool = shuffle(); ans = []; locked = false; fb.innerHTML = ""; paint(); };
-  poolEl.addEventListener("click", e => {
-    const b = e.target.closest(".bugline"); if(!b || locked) return;
-    const k = +b.dataset.k; pool.splice(pool.indexOf(k), 1); ans.push(k); fb.innerHTML = ""; paint();
-  });
-  ansEl.addEventListener("click", e => {
-    const b = e.target.closest(".bugline"); if(!b || locked) return;
-    const pos = $$(".bugline", ansEl).indexOf(b); if(pos < 0) return;
-    pool.push(ans.splice(pos, 1)[0]); fb.innerHTML = ""; paint();
-  });
-  $('[data-a="check"]', el).addEventListener("click", () => {
-    if(locked) return;
-    if(ans.length < n){ fb.innerHTML = `<span class="bad">Place all ${n} lines first</span> (${ans.length} placed).`; return; }
-    let best = null;
-    valid.forEach(v => { const m = ans.map((k, pos) => pz.c[k] === v[pos] ? "hit" : "miss"); if(!best || m.filter(x => x === "hit").length > best.filter(x => x === "hit").length) best = m; });
-    const ok = best.every(m => m === "hit");
-    if(!scored){ scored = true; onResult(ok); }
-    paint(best);
-    fb.innerHTML = `${ok ? '<span class="good">✓ Correct order.</span>' : '<span class="bad">✗ Not quite: red lines are in the wrong place.</span>'} <b>Why:</b> ${esc(pz.why)}`;
-  });
-  $('[data-a="show"]', el).addEventListener("click", () => {
-    if(!scored){ scored = true; onResult(false); }
-    pool = []; ans = pz.c.map((_, k) => k); locked = true;
-    paint(ans.map(() => "hit"));
-    fb.innerHTML = `Correct order shown. <b>Why:</b> ${esc(pz.why)}`;
-  });
-  $('[data-a="reset"]', el).addEventListener("click", reset);
-  reset();
-  return el;
-}
-function renderParsons(){
-  let done = 0, right = 0;
-  const list = $("#parList"); list.innerHTML = "";
-  const paint = () => $("#parScore").textContent = done ? `${right} of ${PARSONS.length} right first time, ${PARSONS.length - done} left` : `${PARSONS.length} puzzles`;
-  PARSONS.forEach((pz, i) => list.appendChild(makeParsons(pz, i, ok => { done++; if(ok) right++; paint(); })));
-  paint();
-}
-renderParsons();
-$("#parReset").addEventListener("click", renderParsons);
-
-/* ---------------- quizzes ---------------- */
-function questionEl(q, onAnswer){
-  const d = document.createElement("div"); d.className = "q";
-  const order = q.o.map((_, i) => i);
-  for(let i = order.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
-  d.innerHTML = `<div class="qt">${esc(q.q)}</div>${q.c ? `<pre><code>${hl(q.c)}</code></pre>` : ""}<div class="opts">${order.map((i, pos)=>`<button class="opt" type="button" data-i="${i}"><span class="k">${"ABCDEF"[pos]}</span><span>${esc(q.o[i])}</span></button>`).join("")}</div><div class="explain"><b>Why:</b> ${esc(q.e || q.why || "")}</div>`;
-  d.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
-    if(d.classList.contains("answered")) return;
-    const i = +b.dataset.i; d.classList.add("answered");
-    d.querySelectorAll(".opt").forEach(x => { x.disabled = true; if(+x.dataset.i === q.a) x.classList.add("right"); });
-    if(i !== q.a) b.classList.add("wrong");
-    onAnswer(i === q.a);
-  }));
-  return d;
-}
-$$(".quiz[data-quiz]").forEach(box => {
-  const key = box.dataset.quiz, list = QUIZ[key] || [];
-  if(!list.length){ box.remove(); return; }
-  let right = 0, answered = 0;
-  box.innerHTML = `<div class="qhead"><strong>Check yourself</strong><span class="qscore" aria-live="polite">0 / ${list.length} answered</span></div>`;
-  const score = box.querySelector(".qscore");
-  list.forEach((q, qi) => box.appendChild(questionEl(Object.assign({}, q, {q: `${qi + 1}. ${q.q}`}), ok => {
-    track(`q:${key}:${qi}`, ok);
-    answered++; if(ok) right++;
-    score.textContent = answered < list.length ? `${right} correct of ${answered} answered` : `Final: ${right} / ${list.length}${right === list.length ? ", perfect" : ". Reread the explanations above"}`;
-  })));
-  const rb = document.createElement("button"); rb.className = "btn"; rb.type = "button"; rb.textContent = "Reset quiz"; rb.style.marginTop = "8px";
-  rb.addEventListener("click", () => {
-    right = 0; answered = 0; score.textContent = `0 / ${list.length} answered`;
-    box.querySelectorAll(".q").forEach(q => { q.classList.remove("answered"); q.querySelectorAll(".opt").forEach(o => { o.disabled = false; o.classList.remove("right","wrong"); }); });
-  });
-  box.appendChild(rb);
-});
-
-/* ---------------- mock exam ---------------- */
-$("#mockStart").addEventListener("click", () => {
-  const shuffle = a => { for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const pool = [];
-  Object.keys(QUIZ).forEach(k => QUIZ[k].forEach((q, qi) => pool.push(Object.assign({topic: TOPIC_NAMES[k] || k, sec: (window.SECMAP || {})[k] || (k.startsWith("s") ? "ch" + k.slice(1) : k), mid: `q:${k}:${qi}`}, q))));
-  const EXTRA_SEC = {"Quick Sort":"ch3","Heaps":"ch5","Binary trees and BSTs":"ch4","DFS and BFS":"ch8","Backtracking":"ch6","Complexity":"ch2","Dynamic programming I":"ch9","Dynamic programming II":"ch10","Graphs II":"ch12","Greedy":"ch11","Monotonic stacks":"ch13","Contest toolkit":"ch14","Bridges":"ch15"};
-  const extras = shuffle(EXTRA_QS.map((q, qi) => Object.assign({topic: q.t, sec: EXTRA_SEC[q.t] || null, mid: `q:extra:${qi}`}, q))).slice(0, 6);
-  const set = shuffle([...extras, ...shuffle(pool).slice(0, 20 - extras.length)]);
-  const box = $("#mockBox"); box.innerHTML = ""; $("#mockResult").innerHTML = "";
-  const wrap = document.createElement("div"); wrap.className = "quiz"; wrap.dataset.group = "exam";
-  wrap.innerHTML = `<div class="qhead"><strong>Mock exam: 20 questions</strong><span class="qscore" id="mockScore">0 / 20 answered</span></div>`;
-  let answered = 0, right = 0; const missed = {};
-  set.forEach((q, n) => {
-    const el = questionEl(Object.assign({}, q, {q: `${n+1}. [${q.topic}] ${q.q}`}), ok => {
-      track(q.mid, ok);
-      answered++; if(ok) right++; else { missed[q.topic] = missed[q.topic] || {n:0, sec:q.sec}; missed[q.topic].n++; }
-      $("#mockScore").textContent = `${answered} / 20 answered`;
-      if(answered === 20){
-        const pct = Math.round(right / 20 * 100);
-        const weak = Object.entries(missed).sort((a,b) => b[1].n - a[1].n);
-        const verdict = pct >= 85 ? "Exam-ready. Spend your remaining time on the practice problems, written out by hand." : pct >= 65 ? "Solid. Revisit the topics below, then retake." : "Go back through the topics below, then retake. A new set is drawn each time.";
-        $("#mockResult").innerHTML = `<div class="box ${pct >= 65 ? "tip" : "trap"}"><div class="lbl" data-ico="📊">You scored ${right} / 20 (${pct}%)</div><p>${verdict}</p>${weak.length ? `<p><b>Topics to revisit:</b></p><ul>${weak.map(([t, v]) => `<li>${v.sec ? `<a href="#${v.sec}">${esc(t)}</a>` : esc(t)}: ${v.n} missed</li>`).join("")}</ul>` : "<p>No misses. Excellent.</p>"}</div>`;
-        $("#mockResult").scrollIntoView({block:"nearest"});
+    if (op === 'push') {
+      a.push(x); let i = a.length - 1;
+      snap([i], `heappush(${x}): append it at the end, index ${i}. Now sift it up.`);
+      while (i > 0) {
+        const p = (i - 1) >> 1;
+        if (a[i] < a[p]) { snap([i, p], `${a[i]} < its parent ${a[p]} (index ${p}): swap.`); swap(i, p); i = p; }
+        else { snap([i, p], `${a[i]} ≥ its parent ${a[p]}: stop. The heap rule holds again.`); break; }
       }
-    });
-    wrap.appendChild(el);
-  });
-  box.appendChild(wrap);
-  $("#mockLive").textContent = "New set drawn. Good luck.";
-});
-
-/* ---------------- deck practice ---------------- */
-$("#deckGo").addEventListener("click", () => {
-  const dueIds = ADA_SRS.partition(deck, Date.now(), itemInfo).due;
-  const ids = (dueIds.length ? dueIds : Object.keys(deck).filter(itemInfo)).sort(() => Math.random() - .5);
-  const box = $("#deckBox"); box.innerHTML = "";
-  if(!ids.length) return;
-  let left = ids.length;
-  const status = document.createElement("p"); status.className = "qscore"; status.setAttribute("aria-live", "polite");
-  const upd = () => status.textContent = left ? `${left} of ${ids.length} left to clear this round. Items you get right are rescheduled; a miss brings them back today.` : `Round complete: every item cleared.`;
-  box.appendChild(status);
-  ids.forEach(id => {
-    const [kind, a, b] = id.split(":");
-    const fin = ok => { track(id, ok, true); if(ok) left--; upd(); };
-    if(kind === "q"){
-      const q = a === "extra" ? EXTRA_QS[+b] : QUIZ[a][+b];
-      const wrap = document.createElement("div"); wrap.className = "quiz";
-      wrap.innerHTML = `<div class="qhead"><strong>${esc(a === "extra" ? q.t : TOPIC_NAMES[a])}</strong><span class="qscore">quiz question</span></div>`;
-      wrap.appendChild(questionEl(q, fin)); box.appendChild(wrap);
-    } else if(kind === "b") box.appendChild(makeBlank(BLANKS[+a], +a, fin));
-    else box.appendChild(makeBug(BUGS[+a], +a, fin));
-  });
-  upd();
-  box.scrollIntoView({block: "start"});
-});
-const clearBtn = $("#deckClear"); let clearArmed = null;
-clearBtn.addEventListener("click", () => {
-  if(!clearArmed){
-    clearBtn.textContent = "Click again to clear everything";
-    clearArmed = setTimeout(() => { clearArmed = null; clearBtn.textContent = "Clear the deck"; }, 3000);
-    return;
+      if (i === 0) snap([0], `${x} reached the root: it is the new minimum.`);
+      snap([], `Done. ${F.length - 1} steps, at most the height of the tree: O(log n).`, [0]);
+    } else if (op === 'pop') {
+      if (!a.length) { snap([], 'heappop on an empty heap raises IndexError. Check “if heap:” first.'); return F; }
+      const top = a[0];
+      snap([0], `heappop(): the answer is heap[0] = ${top}, the smallest item.`);
+      const last = a.pop();
+      if (a.length) {
+        a[0] = last;
+        snap([0], `Move the last item (${last}) to the root, then sift it down.`);
+        down(0, 'Sift down');
+      }
+      snap([], `Returned ${top}. Work done: one path from root to leaf, O(log n).`, a.length ? [0] : []);
+    } else {
+      snap([], `heapify(list): fix every parent, from the last one (index ${Math.max(0, (a.length >> 1) - 1)}) back to the root.`);
+      for (let i = (a.length >> 1) - 1; i >= 0; i--) down(i, `Fix index ${i}`);
+      snap([], 'Done. Bottom-up heapify is O(n), cheaper than n pushes (O(n log n)).', [0]);
+    }
+    return F;
   }
-  clearTimeout(clearArmed); clearArmed = null; clearBtn.textContent = "Clear the deck";
-  deck = {}; store.set("ada-deck", deck); $("#deckBox").innerHTML = ""; paintDeck();
-});
-paintDeck();
+  function heapTree(a, hot, neg) {
+    const W = 560, lv = Math.max(1, Math.floor(Math.log2(Math.max(1, a.length))) + 1), H = 46 + 58 * (lv - 1) + 26;
+    const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'The heap drawn as a tree' });
+    const pos = a.map((_, i) => { const d = Math.floor(Math.log2(i + 1)), k = i + 1 - (1 << d), n = 1 << d; return [W * (k + 0.5) / n, 30 + 58 * d]; });
+    a.forEach((_, i) => { if (i) { const p = pos[(i - 1) >> 1]; s.append(sv('line', { x1: p[0], y1: p[1], x2: pos[i][0], y2: pos[i][1], stroke: 'var(--line)', 'stroke-width': 2 })); } });
+    a.forEach((v, i) => {
+      const on = hot.includes(i);
+      s.append(sv('circle', { cx: pos[i][0], cy: pos[i][1], r: 18, fill: on ? 'var(--hl)' : 'var(--surface)', stroke: on ? 'var(--cur)' : 'var(--lc)', 'stroke-width': on ? 3 : 2 }));
+      s.append(sv('text', { x: pos[i][0], y: pos[i][1] + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, style: 'fill:var(--ink)' }, String(v)));
+      if (neg) s.append(sv('text', { x: pos[i][0], y: pos[i][1] + 32, 'text-anchor': 'middle', 'font-size': 11, style: 'fill:var(--muted)' }, 'means ' + (-v)));
+    });
+    return s;
+  }
+  function wPyHeap(b) {
+    let heap = [3, 8, 5, 12, 9], neg = false;
+    const val = h('input', { type: 'number', value: 1, style: 'width:80px', 'aria-label': 'Value to push' });
+    const list = h('input', { type: 'text', value: '9 4 7 1 8 2 6', style: 'width:180px', 'aria-label': 'List to heapify' });
+    const mode = h('select', { 'aria-label': 'Heap kind' }, h('option', { value: 'min', text: 'Min-heap (heapq default)' }), h('option', { value: 'max', text: 'Max-heap: push −x, pop gives −max' }));
+    const arrBox = h('div'), viz = h('div', { class: 'viz' }), cap = capEl();
+    const st = Stepper(b, f => {
+      arrBox.innerHTML = ''; arrBox.append(h('div', { class: 'mini' }, 'The list itself (what Python stores):'), cells(f.a, { hot: f.hot, ok: f.ok }));
+      viz.innerHTML = ''; viz.append(heapTree(f.a, f.hot, neg)); setCap(cap, f.msg, f.ok.length ? 'good' : '');
+    });
+    const run = (op, x) => { const F = heapFrames(op, heap, x); heap = F[F.length - 1].a; st.set(F); st.go(op === 'heapify' ? 0 : 0); };
+    b.prepend(
+      h('p', { class: 'how' }, 'A heap is a plain list where every parent is ≤ its children (index i has children 2i+1 and 2i+2). Push, pop or heapify and step through each swap. heap[0] is always the minimum, but the rest of the list is not sorted.'),
+      h('div', { class: 'row' }, h('label', {}, 'Kind ', mode)),
+      h('div', { class: 'row' }, val, btn('heappush(x)', () => { const x = Number(val.value); if (!Number.isFinite(x)) return; if (heap.length >= 15) { setCap(cap, 'This lab keeps at most 15 items. Pop a few first.'); return; } run('push', neg ? -x : x); }, 'pri'),
+        btn('heappop()', () => run('pop')), list, btn('heapify(list)', () => { const xs = parseNums(list.value, 15); heap = neg ? xs.map(x => -x) : xs; run('heapify'); })));
+    b.append(arrBox, viz, cap);
+    mode.addEventListener('change', () => { neg = mode.value === 'max'; heap = neg ? [-12, -9, -5, -3, -8] : [3, 8, 5, 12, 9]; st.set([{ a: heap.slice(), hot: [], ok: [], msg: neg ? 'Max-heap trick: every value is stored negated, so the smallest stored value (−12) is the largest real one (12). Push −x, and negate what heappop returns.' : 'Back to a normal min-heap.' }]); });
+    st.set([{ a: heap.slice(), hot: [], ok: [], msg: 'Start: [3, 8, 5, 12, 9] is a valid min-heap. Try heappush(1) and watch 1 climb to the root.' }]);
+  }
 
-/* re-index search now that every lab and drill has been built */
-idx.splice(0, idx.length, ...sections.map(s => [s, s.textContent.toLowerCase()]));
+  /* =====================================================================
+     2. deque vs list: why list.pop(0) makes BFS slow
+     ===================================================================== */
+  function queueFrames(kind, items) {
+    const F = [], a = items.slice();
+    let moves = 0, head = 0;
+    const snap = (hot, msg, dim) => F.push({ a: a.slice(), hot, dim: dim || [], moves, msg });
+    snap([], kind === 'list' ? 'A list stores its items in one block that starts at index 0.' : 'A deque keeps a pointer to its first item, so the front can move.');
+    for (let round = 0; round < 3; round++) {
+      if (kind === 'list') {
+        const x = a.shift(); snap([], `list.pop(0) removes ${x}…`);
+        for (let i = 0; i < a.length; i++) { moves++; snap([i], `…then every remaining item shifts one place left (item ${a[i]} moves to index ${i}). Moves so far: ${moves}.`); }
+      } else {
+        const x = a[head]; head++; moves++;
+        snap([], `deque.popleft() returns ${x}: the front pointer moves one place. Nothing else moves. Moves so far: ${moves}.`, Array.from({ length: head }, (_, i) => i));
+      }
+    }
+    snap([], kind === 'list' ? `3 pops cost ${moves} moves. Over a whole BFS of n vertices that is about n²/2 moves: O(n²).` : `3 pops cost ${moves} moves. Over a whole BFS that is n moves: O(n). Use deque for every queue.`, kind === 'list' ? [] : Array.from({ length: head }, (_, i) => i));
+    return F;
+  }
+  function wPyDeque(b) {
+    const kind = h('select', { 'aria-label': 'Queue type' }, h('option', { value: 'list', text: 'list.pop(0)' }), h('option', { value: 'deque', text: 'deque.popleft()' }));
+    const box = h('div'), cap = capEl();
+    const st = Stepper(b, f => { box.innerHTML = ''; box.append(cells(f.a, { hot: f.hot, dim: f.dim }), h('div', { class: 'mini' }, 'Item moves so far: ' + f.moves)); setCap(cap, f.msg); });
+    const nSel = h('select', { 'aria-label': 'Queue size' }, ...[1e3, 1e4, 1e5, 2e5, 1e6].map(n => h('option', { value: n, text: 'n = ' + fmtN(n), selected: n === 1e5 })));
+    const cmp = h('div', { class: 'pycmp' });
+    function paintCmp() {
+      const n = +nSel.value, L = n * (n - 1) / 2, D = n, OPS = 3e7; // ~3·10⁷ simple element moves per second, a rough CPython figure
+      const sec = x => x / OPS < 0.01 ? 'well under 0.01 s' : '≈ ' + (x / OPS).toFixed(x / OPS < 10 ? 2 : 0) + ' s';
+      const mx = Math.log10(L + 1);
+      cmp.innerHTML = '';
+      [['list.pop(0)', L, 'bad'], ['deque.popleft()', D, 'good']].forEach(([name, v, c]) => cmp.append(h('div', { class: 'pybar-row' },
+        h('code', {}, name), h('div', { class: 'pybar' }, h('i', { class: c, style: `width:${Math.max(2, 100 * Math.log10(v + 1) / mx)}%` })),
+        h('span', {}, fmtN(Math.round(v)) + ' moves, ' + sec(v)))));
+      cmp.append(h('p', { class: 'mini' }, 'Bar length is on a log scale. Times assume about 3·10⁷ element moves per second; real numbers vary, the gap does not.'));
+    }
+    nSel.addEventListener('change', paintCmp);
+    const load = () => st.set(queueFrames(kind.value, [4, 7, 1, 9, 3, 6, 2, 8]));
+    kind.addEventListener('change', load);
+    b.prepend(h('p', { class: 'how' }, 'Pop from the front of a queue three times and count how many items have to move.'), h('div', { class: 'row' }, h('label', {}, 'Queue ', kind)));
+    b.append(box, cap, h('div', { class: 'row' }, h('strong', {}, 'Whole BFS, n pops from the front: '), nSel), cmp);
+    load(); paintCmp();
+  }
+
+  /* =====================================================================
+     3. bisect: where would x go?
+     ===================================================================== */
+  const bisectL = (a, x) => { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] < x) lo = m + 1; else hi = m; } return lo; };
+  const bisectR = (a, x) => { let lo = 0, hi = a.length; while (lo < hi) { const m = (lo + hi) >> 1; if (a[m] <= x) lo = m + 1; else hi = m; } return lo; };
+  function wPyBisect(b) {
+    let a = [1, 3, 3, 3, 5, 8, 13];
+    const arrIn = h('input', { type: 'text', value: a.join(' '), style: 'width:200px', 'aria-label': 'Sorted list' });
+    const xIn = h('input', { type: 'number', value: 3, style: 'width:80px', 'aria-label': 'x' });
+    const box = h('div', { class: 'pybis' }), cap = capEl();
+    function paint() {
+      const x = Number(xIn.value), L = bisectL(a, x), R = bisectR(a, x);
+      box.innerHTML = '';
+      const row = h('div', { class: 'pyrow' });
+      for (let k = 0; k <= a.length; k++) {
+        const tags = [];
+        if (k === L) tags.push(h('em', { class: 'l' }, 'left ' + L));
+        if (k === R) tags.push(h('em', { class: 'r' }, 'right ' + R));
+        row.append(h('div', { class: 'pygap' + (tags.length ? ' on' : '') }, ...tags));
+        if (k < a.length) row.append(h('div', { class: 'pycell' + (k >= L && k < R ? ' hot' : '') }, h('b', {}, String(a[k])), h('span', {}, String(k))));
+      }
+      box.append(row);
+      setCap(cap, `bisect_left(a, ${x}) = ${L}: the first index whose value is ≥ ${x}. bisect_right(a, ${x}) = ${R}: the first index whose value is > ${x}. ` +
+        (R > L ? `So ${x} appears ${R - L} time${R - L > 1 ? 's' : ''} (right − left), at indices ${L}..${R - 1}.` : `${x} is not in the list; both say it would go at index ${L}.`) +
+        ` Values < ${x}: ${L}. Values ≤ ${x}: ${R}.`);
+    }
+    const load = () => { a = parseNums(arrIn.value, 14).sort((p, q) => p - q); arrIn.value = a.join(' '); paint(); };
+    arrIn.addEventListener('change', load); xIn.addEventListener('input', paint);
+    b.append(h('p', { class: 'how' }, 'The list must already be sorted (this lab sorts it for you). Both functions return an insertion point, not a found/not-found answer. Equal values are the whole difference.'),
+      h('div', { class: 'row' }, h('label', {}, 'a = ', arrIn), h('label', {}, 'x = ', xIn),
+        btn('insort(a, x)', () => { if (a.length >= 14) return; a.splice(bisectR(a, Number(xIn.value)), 0, Number(xIn.value)); arrIn.value = a.join(' '); paint(); }, 'pri')),
+      box, cap);
+    paint();
+  }
+
+  /* =====================================================================
+     4. functools.cache: the fib call tree with and without memory
+     ===================================================================== */
+  function fibTree(n, cached) {
+    const memo = new Set(), nodes = [];
+    let leaf = 0;
+    function rec(k, depth) {
+      const node = { k, depth, kids: [], hit: false, id: nodes.length };
+      nodes.push(node);
+      if (cached && memo.has(k)) { node.hit = true; node.x = leaf++; return node; }
+      if (k >= 2) node.kids = [rec(k - 1, depth + 1), rec(k - 2, depth + 1)];
+      if (cached) memo.add(k);
+      node.x = node.kids.length ? (node.kids[0].x + node.kids[node.kids.length - 1].x) / 2 : leaf++;
+      return node;
+    }
+    rec(n, 0);
+    const seen = new Set();
+    nodes.forEach(nd => { if (!nd.hit) { nd.dup = seen.has(nd.k); seen.add(nd.k); } });
+    return { nodes, leaves: leaf, calls: nodes.length, hits: nodes.filter(x => x.hit).length };
+  }
+  function wPyCache(b) {
+    const nSel = h('select', { 'aria-label': 'n' }, ...[3, 4, 5, 6, 7].map(n => h('option', { value: n, text: 'fib(' + n + ')', selected: n === 5 })));
+    const cSel = h('select', { 'aria-label': 'Cache' }, h('option', { value: 0, text: 'plain recursion' }), h('option', { value: 1, text: 'with @cache' }));
+    const viz = h('div', { class: 'viz' }), cap = capEl(), tbl = h('div');
+    function paint() {
+      const n = +nSel.value, cached = cSel.value === '1', T = fibTree(n, cached);
+      const gap = 34, W = Math.max(200, T.leaves * gap + 20), depth = Math.max(...T.nodes.map(x => x.depth)), H = 40 + depth * 56 + 20;
+      const s = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, style: `min-width:${Math.min(W, 560)}px`, role: 'img', 'aria-label': 'Call tree of fib' });
+      const X = nd => 20 + nd.x * gap + gap / 2, Y = nd => 26 + nd.depth * 56;
+      T.nodes.forEach(nd => nd.kids.forEach(c => s.append(sv('line', { x1: X(nd), y1: Y(nd), x2: X(c), y2: Y(c), stroke: 'var(--line)', 'stroke-width': 2 }))));
+      T.nodes.forEach(nd => {
+        const fill = nd.hit ? 'var(--good-bg)' : nd.dup ? 'var(--bad-bg)' : 'var(--surface)', stroke = nd.hit ? 'var(--good)' : nd.dup ? 'var(--bad)' : 'var(--lc)';
+        s.append(sv('circle', { cx: X(nd), cy: Y(nd), r: 14, fill, stroke, 'stroke-width': 2, 'stroke-dasharray': nd.hit ? '4 3' : null }));
+        s.append(sv('text', { x: X(nd), y: Y(nd) + 5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, style: 'fill:var(--ink)' }, String(nd.k)));
+      });
+      viz.innerHTML = ''; viz.append(s);
+      const dups = T.nodes.filter(x => x.dup).length;
+      setCap(cap, cached
+        ? `With @cache: ${T.calls} calls. Each fib(k) is computed once (${n + 1} values); the ${T.hits} dashed green calls are cache hits that return at once. Work grows like n, not 1.6ⁿ.`
+        : `Plain recursion: ${T.calls} calls, and ${dups} of them (red) recompute a value that was already computed elsewhere in the tree. The count roughly multiplies by 1.6 for each +1 to n.`, cached ? 'good' : '');
+      tbl.innerHTML = '';
+      const t = h('table', {}, h('tr', {}, h('th', {}, 'n'), h('th', {}, 'calls, plain'), h('th', {}, 'calls, @cache')));
+      [10, 20, 30, 40].forEach(k => { const plain = 2 * fibN(k + 1) - 1; t.append(h('tr', {}, h('td', {}, String(k)), h('td', { class: 'n' }, fmtN(plain)), h('td', { class: 'n' }, fmtN(k === 0 ? 1 : 2 * k - 1)))); });
+      tbl.append(h('div', { class: 'tbl-wrap' }, t));
+    }
+    const fibN = k => { let p = 0, q = 1; for (let i = 0; i < k; i++) [p, q] = [q, p + q]; return p; };
+    nSel.addEventListener('change', paint); cSel.addEventListener('change', paint);
+    b.append(h('p', { class: 'how' }, 'Each circle is one call fib(k). Switch the cache on and the repeated subtrees disappear.'),
+      h('div', { class: 'row' }, h('label', {}, 'Call ', nSel), h('label', {}, 'Mode ', cSel)), viz, cap, tbl);
+    paint();
+  }
+
+  /* =====================================================================
+     5. Counter and defaultdict
+     ===================================================================== */
+  function wPyCount(b) {
+    const txt = h('input', { type: 'text', value: 'eat tea tan ate nat bat tea', style: 'width:100%;max-width:420px', 'aria-label': 'Words' });
+    const key = h('select', { 'aria-label': 'Group key' },
+      h('option', { value: 'sorted', text: "''.join(sorted(w))  (anagrams)" }), h('option', { value: 'first', text: 'w[0]  (first letter)' }), h('option', { value: 'len', text: 'len(w)  (length)' }));
+    const out = h('div', { class: 'pycount' });
+    function paint() {
+      const words = txt.value.trim().split(/\s+/).filter(Boolean).slice(0, 30);
+      const cnt = new Map(); words.forEach(w => cnt.set(w, (cnt.get(w) || 0) + 1));
+      const common = [...cnt.entries()].sort((p, q) => q[1] - p[1]);
+      const max = Math.max(1, ...common.map(x => x[1]));
+      out.innerHTML = '';
+      const left = h('div', {}, h('div', { class: 'lbl2' }, 'Counter(words).most_common()'));
+      common.forEach(([w, c]) => left.append(h('div', { class: 'pybar-row' }, h('code', {}, w), h('div', { class: 'pybar' }, h('i', { class: 'good', style: `width:${100 * c / max}%` })), h('span', {}, String(c)))));
+      const kf = { sorted: w => [...w].sort().join(''), first: w => w[0], len: w => String(w.length) }[key.value];
+      const groups = new Map(); words.forEach(w => { const k = kf(w); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(w); });
+      const right = h('div', {}, h('div', { class: 'lbl2' }, 'groups = defaultdict(list); groups[key].append(w)'));
+      groups.forEach((ws, k) => right.append(h('div', { class: 'pygrp' }, h('code', {}, JSON.stringify(k)), ' → ', h('span', {}, '[' + ws.map(w => "'" + w + "'").join(', ') + ']'))));
+      out.append(left, right);
+    }
+    txt.addEventListener('input', paint); key.addEventListener('change', paint);
+    const miss = h('div', { class: 'tbl-wrap' }, h('table', {},
+      h('tr', {}, h('th', {}, 'd = …'), h('th', {}, "print(d['zebra'])"), h('th', {}, 'Is "zebra" now a key?')),
+      h('tr', {}, h('td', {}, h('code', {}, 'dict()')), h('td', {}, 'KeyError'), h('td', {}, 'no')),
+      h('tr', {}, h('td', {}, h('code', {}, 'Counter()')), h('td', {}, '0'), h('td', {}, 'no: reading a missing key does not add it')),
+      h('tr', {}, h('td', {}, h('code', {}, 'defaultdict(int)')), h('td', {}, '0'), h('td', {}, h('b', {}, 'yes: reading creates d["zebra"] = 0')))));
+    b.append(h('p', { class: 'how' }, 'Type words. Left: Counter counts them. Right: defaultdict(list) groups them by a key you choose. Below: what each kind of dict does with a key it has never seen.'),
+      txt, h('div', { class: 'row' }, h('label', {}, 'Group by ', key)), out, miss);
+    paint();
+  }
+
+  /* =====================================================================
+     6. itertools explorer
+     ===================================================================== */
+  const fact = n => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
+  const nCr = (n, r) => r < 0 || r > n ? 0 : Math.round(fact(n) / (fact(r) * fact(n - r)));
+  function iterGen(fn, xs, r) {
+    const out = [], n = xs.length;
+    if (fn === 'permutations') { const used = Array(n).fill(false), cur = []; (function go() { if (cur.length === r) { out.push(cur.slice()); return; } for (let i = 0; i < n; i++) if (!used[i]) { used[i] = true; cur.push(xs[i]); go(); cur.pop(); used[i] = false; } })(); }
+    else if (fn === 'combinations') { const cur = []; (function go(s) { if (cur.length === r) { out.push(cur.slice()); return; } for (let i = s; i < n; i++) { cur.push(xs[i]); go(i + 1); cur.pop(); } })(0); }
+    else if (fn === 'cwr') { const cur = []; (function go(s) { if (cur.length === r) { out.push(cur.slice()); return; } for (let i = s; i < n; i++) { cur.push(xs[i]); go(i); cur.pop(); } })(0); }
+    else if (fn === 'product') { const cur = []; (function go() { if (cur.length === r) { out.push(cur.slice()); return; } for (let i = 0; i < n; i++) { cur.push(xs[i]); go(); cur.pop(); } })(); }
+    else if (fn === 'pairwise') { for (let i = 0; i + 1 < n; i++) out.push([xs[i], xs[i + 1]]); }
+    else if (fn === 'accumulate') { let s = 0; xs.forEach(x => { s += Number(x); out.push([s]); }); }
+    else if (fn === 'groupby') { xs.forEach(x => { if (out.length && out[out.length - 1][0] === x) out[out.length - 1][1].push(x); else out.push([x, [x]]); }); }
+    return out;
+  }
+  function wPyIter(b) {
+    const items = h('input', { type: 'text', value: 'A B C D', style: 'width:160px', 'aria-label': 'Items' });
+    const fn = h('select', { 'aria-label': 'Function' },
+      ...[['permutations', 'permutations(items, r)'], ['combinations', 'combinations(items, r)'], ['cwr', 'combinations_with_replacement(items, r)'], ['product', 'product(items, repeat=r)'],
+        ['accumulate', 'accumulate(numbers)'], ['pairwise', 'pairwise(items)'], ['groupby', 'groupby(items)']].map(([v, t]) => h('option', { value: v, text: t })));
+    const rSel = h('select', { 'aria-label': 'r' }, ...[1, 2, 3, 4].map(r => h('option', { value: r, text: 'r = ' + r, selected: r === 2 })));
+    const out = h('div', { class: 'pyiter' }), cap = capEl();
+    function paint() {
+      let xs = items.value.trim().split(/[\s,]+/).filter(Boolean).slice(0, 8);
+      const f = fn.value, r = +rSel.value, n = xs.length;
+      rSel.disabled = !['permutations', 'combinations', 'cwr', 'product'].includes(f);
+      if (f === 'accumulate' && xs.some(x => !Number.isFinite(Number(x)))) { xs = ['3', '1', '4', '1', '5']; items.value = xs.join(' '); }
+      const res = iterGen(f, xs, r);
+      out.innerHTML = '';
+      res.slice(0, 120).forEach(t => out.append(h('span', { class: 'chip' }, f === 'groupby' ? `${t[0]}: [${t[1].join(', ')}]` : f === 'accumulate' ? String(t[0]) : '(' + t.join(', ') + ')')));
+      if (res.length > 120) out.append(h('span', { class: 'mini' }, ` … and ${res.length - 120} more`));
+      const formula = {
+        permutations: `n!/(n−r)! = ${n}!/${n - r}! = ${r > n ? 0 : fact(n) / fact(n - r)}. Order matters, no repeats.`,
+        combinations: `C(n, r) = C(${n}, ${r}) = ${nCr(n, r)}. Order does not matter, no repeats. Output is in sorted-by-position order.`,
+        cwr: `C(n + r − 1, r) = C(${n + r - 1}, ${r}) = ${nCr(n + r - 1, r)}. Order does not matter, repeats allowed (coins, multisets).`,
+        product: `nʳ = ${n}^${r} = ${Math.pow(n, r)}. Every position picks any item: a nested loop r deep. Bitmask brute force is product([0, 1], repeat=n).`,
+        accumulate: 'Running totals: prefix sums in one line. Add initial=0 to get the leading 0 that prefix-sum formulas want.',
+        pairwise: `${Math.max(0, n - 1)} neighbouring pairs (Python 3.10+). Handy for “difference between consecutive items”.`,
+        groupby: 'groupby only groups items that are next to each other. Sort first if you want one group per distinct value.'
+      }[f];
+      setCap(cap, `${res.length} result${res.length === 1 ? '' : 's'}. ${formula}`);
+    }
+    [items, fn, rSel].forEach(e => e.addEventListener(e === items ? 'input' : 'change', paint));
+    b.append(h('p', { class: 'how' }, 'Pick a function and see every tuple it yields, with the count formula. These are lazy iterators in Python: wrap them in list(...) to see them all.'),
+      h('div', { class: 'row' }, h('label', {}, 'items ', items), fn, rSel), cap, out);
+    paint();
+  }
+
+  window.ADA_PY_ALGOS = { heapFrames, queueFrames, bisectL, bisectR, fibTree, iterGen };
+  Object.assign(WIDGETS, { pyheap: wPyHeap, pydeque: wPyDeque, pybisect: wPyBisect, pycache: wPyCache, pycount: wPyCount, pyiter: wPyIter });
 })();
 

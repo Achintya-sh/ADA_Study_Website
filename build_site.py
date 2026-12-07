@@ -79,6 +79,7 @@ STOP_ORDER = [
     ('ch15', '15', 'Bridges: tools you know, combined', 'dp'),
     ('ch16', '16', 'Contest readiness', 'found'),
     ('ch17', '17', 'Appendix: beyond the outline', 'found'),
+    ('ch18', '18', 'Python toolkit: the standard library', 'found'),
 ]
 
 EXAM_ORDER = [
@@ -268,7 +269,7 @@ def build_top_bar_html(page_kind, active_num, active_title):
     <span class="stb-breadcrumb">/ [{active_num}] {htmllib.escape(active_title, quote=False)}</span>
   </div>
   <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
-    <span>Search 29 stops, 380 problems &amp; templates…</span>
+    <span>Search 30 stops, 380 problems &amp; templates…</span>
     <span class="stb-kbd">⌘K</span>
   </button>
   <div class="stb-actions">
@@ -391,7 +392,7 @@ def build_stop_pager_html(active_id, page_kind):
 
 def build_command_hub_html():
     groups = [
-        ('Foundations & Contest Readiness', [('ch0', '0'), ('b0', '0.5'), ('ch1', '1'), ('b1', '1.5'), ('ch2', '2'), ('ch14', '14'), ('ch16', '16'), ('ch17', '17')]),
+        ('Foundations & Contest Readiness', [('ch0', '0'), ('b0', '0.5'), ('ch1', '1'), ('b1', '1.5'), ('ch2', '2'), ('ch14', '14'), ('ch18', '18'), ('ch16', '16'), ('ch17', '17')]),
         ('Sorting, Trees, Heaps & Monotonic', [('b2', '2.5'), ('ch3', '3'), ('b3', '3.5'), ('ch4', '4'), ('b4', '4.5'), ('ch5', '5'), ('ch13', '13')]),
         ('Backtracking & Combinatorics', [('b5', '5.5'), ('ch6', '6')]),
         ('Graphs I & Graphs II (Topo, Shortest Paths, MST)', [('b6', '6.5'), ('ch7', '7'), ('b7', '7.5'), ('ch8', '8'), ('ch12', '12')]),
@@ -412,7 +413,7 @@ def build_command_hub_html():
     <div>
       <div class="hub-eyebrow" style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--fs-muted);">Study command center</div>
       <h1 style="font-size:24px;font-weight:600;margin:2px 0 0;">GOD OF ADA</h1>
-      <p style="margin:4px 0 0;font-size:14px;color:var(--fs-muted);">Analysis and Design of Algorithms: 29 course stops, 147+ brute-force-verified Python templates, 380 rated Ladder problems, and 8 interactive exam tools.</p>
+      <p style="margin:4px 0 0;font-size:14px;color:var(--fs-muted);">Analysis and Design of Algorithms: 30 course stops, 147+ brute-force-verified Python templates, 380 rated Ladder problems, and 8 interactive exam tools.</p>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
       <a class="stb-btn" id="hubResumeBtn" href="stops/ch12.html">Resume Stop 12: Graphs II →</a>
@@ -424,7 +425,7 @@ def build_command_hub_html():
   <div id="hubKpiStrip" class="hub-kpi-strip">
     <div class="hub-kpi">
       <div class="hub-kpi-lbl">Stops understood</div>
-      <div class="hub-kpi-val" id="hubKpiStops">0 / 29</div>
+      <div class="hub-kpi-val" id="hubKpiStops">0 / 30</div>
       <div class="hub-kpi-sub">Across 5 transit lines</div>
     </div>
     <div class="hub-kpi">
@@ -535,7 +536,7 @@ def build_search_text(sections_map):
     return 'window.ADA_SECTION_TEXT = ' + json.dumps(out, ensure_ascii=False) + ';\n'
 
 
-SITE_DESCRIPTION = ('Analysis and Design of Algorithms: 29 interactive stops, 147+ brute-force-tested Python templates, '
+SITE_DESCRIPTION = ('Analysis and Design of Algorithms: 30 interactive stops, 147+ brute-force-tested Python templates, '
                     'a 380-problem Ladder and 8 exam tools.')
 
 
@@ -827,7 +828,7 @@ def write_pwa_files(static_names):
     manifest = {
         "name": "GOD OF ADA — Interactive Algorithms & Exam Prep Atlas",
         "short_name": SITE_NAME,
-        "description": "29 interactive stops, 147+ brute-force-tested Python templates, 380 rated Ladder problems, and 8 exam tools.",
+        "description": "30 interactive stops, 147+ brute-force-tested Python templates, 380 rated Ladder problems, and 8 exam tools.",
         "lang": "en",
         "start_url": "./hub.html",
         "scope": "./",
@@ -877,10 +878,10 @@ def main():
     subprocess.run([sys.executable, P('build.py')], check=True)
     base_html = open(P('dist', 'index.html'), encoding='utf-8').read()
 
-    # 2. Extract all 38 sections into src/stops/<id>.html
+    # 2. Extract all 39 sections into src/stops/<id>.html
     os.makedirs(P('src', 'stops'), exist_ok=True)
     sections_map = extract_sections(base_html)
-    assert len(sections_map) == 38, f'Expected 38 sections, got {len(sections_map)}'
+    assert len(sections_map) == 39, f'Expected 39 sections, got {len(sections_map)}'
     for sid, sec_html in sections_map.items():
         open(P('src', 'stops', f'{sid}.html'), 'w', encoding='utf-8').write(sec_html + '\n')
 
@@ -935,7 +936,7 @@ def main():
     # 8. Write PWA manifest.json and sw.js
     write_pwa_files(static_names)
 
-    print(f'built multi-page site: 38 extracted stops in src/stops/, 29 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/sandbox.html ({n_cses} CSES problems), dist/data/*.json, dist/assets/*')
+    print(f'built multi-page site: 39 extracted stops in src/stops/, 30 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/sandbox.html ({n_cses} CSES problems), dist/data/*.json, dist/assets/*')
 
 
 if __name__ == '__main__':

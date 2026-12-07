@@ -33,7 +33,8 @@
     "m13": "Monotonic stacks",
     "x15": "Bridges between the tools",
     "x16": "Contest readiness",
-    "x17": "Appendix: merge sort, amortised, hashing"
+    "x17": "Appendix: merge sort, amortised, hashing",
+    "x18": "Python toolkit"
   },
   "extra_qs": [
     {

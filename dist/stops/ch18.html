@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python toolkit: the standard library — GOD OF ADA</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("ada-theme2"));if(!t)t=localStorage.getItem("color-scheme");if(t==="dark"||t==="light"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}var lc=localStorage.getItem("ada-left-collapsed");if(lc==="1")r.setAttribute("data-left-collapsed","1");var oc=localStorage.getItem("ada-ots-collapsed");if(oc==="1"||oc==="0")r.setAttribute("data-ots-collapsed",oc);var lw=parseInt(localStorage.getItem("ada-left-rail-w")||"",10);if(lw>=180&&lw<=420)r.style.setProperty("--user-left-rail-w",lw+"px");var ow=parseInt(localStorage.getItem("ada-ots-w")||"",10);if(ow>=200&&ow<=380)r.style.setProperty("--user-ots-w",ow+"px");var ww=localStorage.getItem("ada-wb-w");if(ww&&/^(\d{3,4}px|\d{2}vw)$/.test(ww))r.style.setProperty("--user-wb-w",ww);}catch(_){}</script>
+<script>try{var d=document.documentElement,f=JSON.parse(localStorage.getItem("ada-focus")||"null");if(!f||typeof f!=="object"||Array.isArray(f))f={};if(f.on===true)d.setAttribute("data-focus","1");d.setAttribute("data-focus-accent",f.accent==="calm"?"calm":"vivid");if(f.palette==="site")d.setAttribute("data-focus-palette","site");var fo=f.font;if(fo==="lexend"||fo==="plex"||fo==="system")d.setAttribute("data-read-font",fo);if(f.size==="18"||f.size==="20"||f.size==="22")d.setAttribute("data-read-size",f.size);if(f.spacing==="wide")d.setAttribute("data-read-spacing","wide");if(f.measure==="64")d.setAttribute("data-read-measure","64");if(f.motion==="reduce")d.setAttribute("data-fm-motion","reduce");if(fo==="lexend"||fo==="plex"){var l=document.createElement("link");l.id="fmFontLink";l.rel="stylesheet";l.href=fo==="lexend"?"https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap";document.head.appendChild(l);}}catch(_){try{document.documentElement.setAttribute("data-focus-accent","vivid");}catch(__){}}</script>
+<meta name="description" content="Stop 18, Python toolkit: the standard library. Python ships with a standard library: modules that are installed everywhere Python is, including every online…">
+<meta name="theme-color" content="#1b6c80">
+<meta property="og:site_name" content="GOD OF ADA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Python toolkit: the standard library — GOD OF ADA">
+<meta property="og:description" content="Stop 18, Python toolkit: the standard library. Python ships with a standard library: modules that are installed everywhere Python is, including every online…">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="atlas-shell" data-page-kind="stop" data-active-route="ch18">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="siteTopBar" role="banner">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+    <button type="button" id="leftRailToggleBtn" class="stb-btn stb-icon-btn" aria-controls="rail" aria-expanded="true" title="Toggle Study Map sidebar ([)" aria-label="Toggle Study Map sidebar">◧</button>
+    <a class="stb-brand" href="../hub.html">
+      <span class="stb-mark">ADA</span>
+      <span class="stb-brand-text">GOD OF ADA</span>
+    </a>
+    <span class="stb-breadcrumb">/ [Stop 18] Python toolkit: the standard library</span>
+  </div>
+  <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
+    <span>Search 30 stops, 380 problems &amp; templates…</span>
+    <span class="stb-kbd">⌘K</span>
+  </button>
+  <div class="stb-actions">
+    <a class="stb-btn" href="../hub.html" title="Command Hub" aria-label="Command Hub"><span aria-hidden="true">🗺️</span> <span class="stb-lbl">Hub</span></a>
+    <a class="stb-btn" href="../ladder.html" title="380-Problem Ladder" aria-label="Ladder (380)"><span aria-hidden="true">🪜</span> <span class="stb-lbl">Ladder (380)</span></a>
+    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" aria-label="Workbench Split" aria-keyshortcuts="\" title="Toggle Split Workbench (\)"><span aria-hidden="true">⧉</span> <span class="stb-lbl-md">Workbench Split</span></button>
+    <button type="button" id="rightRailToggleBtn" class="stb-btn stb-icon-btn" aria-expanded="true" title="Toggle Right Sidebar (])" aria-label="Toggle Right Sidebar">◨</button>
+    <button type="button" id="exportImportBtn" class="stb-btn" aria-label="Backup / Sync" title="Export or Import Progress JSON (Backup / Sync)"><span aria-hidden="true">⇅</span> <span class="stb-lbl-md">Backup / Sync</span></button>
+    <span id="fmStreak" class="fm-streak" hidden aria-live="polite"></span>
+    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" aria-label="Focus mode" aria-keyshortcuts="F" title="Focus mode and reading settings (F)"><span aria-hidden="true">◎</span> <span class="stb-lbl-md">Focus</span></button>
+    <button type="button" id="topThemeBtn" class="stb-btn stb-icon-btn" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button>
+  </div>
+</div>
+
+<div id="readBar" aria-hidden="true"></div>
+<button class="menu-btn" id="menuBtn" aria-controls="rail" aria-expanded="false">☰ Topics</button>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Topics">
+  <div class="rail-head"><strong>Study map</strong><button class="theme-btn" id="themeBtn" aria-label="Switch light or dark theme">◐ Theme</button></div>
+  <div class="progress" id="progTxt">0 of 0 stops understood</div>
+  <div class="pbar" aria-hidden="true"><i id="progBar"></i></div>
+  <label for="searchIn" class="sr">Search the notes</label>
+  <input type="search" id="searchIn" placeholder="Search: heap, O(n log n), BFS…" autocomplete="off">
+  <p class="search-msg" id="searchMsg" aria-live="polite"></p>
+  <button class="theme-btn" id="quickBtn" type="button" aria-pressed="false">⚡ Quick review (20 min)</button>
+  <div id="navLines"></div>
+</nav>
+<div id="leftRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Study Map sidebar" aria-controls="rail" tabindex="0" title="Drag to resize Study Map · Double-click to reset"></div>
+<main class="main" id="main" tabindex="-1">
+<div class="col">
+<div class="box tip" id="quickBanner" data-group="exam" hidden><div class="lbl" data-ico="⚡">Quick review mode is on</div><p>Each stop shows only its big idea, exam traps, the additions to your notes and its Remember summaries, followed by the full cheat sheet. About 20 minutes end to end. Turn it off in the sidebar to get the full notes, labs and drills back.</p></div>
+<div id="activeStopStage">
+<section class="topic" id="ch18" data-order="29" data-group="found" data-num="18" data-title="Python toolkit: the standard library">
+<div class="topic-head"><div class="badge">18</div><div><div class="meta">Foundations line · sys, math, deque, Counter, heapq, bisect, itertools, functools</div><h2>Python toolkit: the standard library</h2></div></div>
+<div class="box idea"><div class="lbl" data-ico="💡">Big idea</div><p>Python ships with a <b>standard library</b>: modules that are installed everywhere Python is, including every online judge and exam machine. A handful of them are the data structures this course teaches, already written and tested: <code>heapq</code> is a binary heap, <code>collections.deque</code> is a queue, <code>bisect</code> is binary search. Knowing them turns ten lines into one, but each has one or two quirks that cost marks. This stop teaches each tool the same way: what it is, the few calls you need, what they cost, one worked example, and the trap.</p></div>
+<div class="tbl-wrap"><table>
+<tr><th>Words in the problem</th><th>Reach for</th><th>Section</th></tr>
+<tr><td>“n up to 2·10⁵”, many lines of input</td><td><code>sys.stdin</code>, one big print</td><td><a href="#py-sys">1</a></td></tr>
+<tr><td>“sort by … then by …”, “the largest by some rule”</td><td><code>sorted(key=…)</code>, <code>max(key=…)</code></td><td><a href="#py-builtins">2</a></td></tr>
+<tr><td>“gcd”, “square root”, “number of ways to choose”</td><td><code>math</code></td><td><a href="#py-math">3</a></td></tr>
+<tr><td>“shortest path in an unweighted grid”, “level by level”, “sliding window maximum”</td><td><code>deque</code></td><td><a href="#py-deque">4</a></td></tr>
+<tr><td>“how many times”, “group the anagrams”, “adjacency list”, “least recently used”</td><td><code>Counter</code>, <code>defaultdict</code>, <code>OrderedDict</code></td><td><a href="#py-dicts">5</a></td></tr>
+<tr><td>“k-th largest”, “always take the cheapest next”, Dijkstra, “merge k sorted lists”</td><td><code>heapq</code></td><td><a href="#py-heapq">6</a></td></tr>
+<tr><td>“how many values ≤ x”, “first position where…”, longest increasing subsequence</td><td><code>bisect</code></td><td><a href="#py-bisect">7</a></td></tr>
+<tr><td>“try every subset / order / pair” on small n, prefix sums</td><td><code>itertools</code></td><td><a href="#py-iter">8</a></td></tr>
+<tr><td>“the answer for n depends on smaller n” (memoised DP), custom comparisons</td><td><code>functools</code></td><td><a href="#py-func">9</a></td></tr>
+<tr><td>stress tests, timing, copying grids, exact fractions</td><td><code>random</code>, <code>time</code>, <code>copy</code>, <code>fractions</code>…</td><td><a href="#py-more">10</a></td></tr>
+</table></div>
+<div class="box remember"><div class="lbl" data-ico="📌">Two words used all the way through</div><p>A <b>module</b> is a file of ready-made code you load with <code>import</code>: <code>import heapq</code> then call <code>heapq.heappush(...)</code>, or <code>from heapq import heappush</code> then call <code>heappush(...)</code>. An <b>iterator</b> is something that hands out items one at a time instead of building a whole list in memory; <code>range</code>, <code>zip</code>, <code>enumerate</code> and everything in <code>itertools</code> are iterators. Wrap one in <code>list(...)</code> when you want to see all of it.</p></div>
+
+<h3 id="py-sys">1. <code>sys</code>: fast input, fast output, deep recursion</h3>
+<p><b>Definition.</b> <code>sys</code> gives you the program’s own plumbing: the input stream <code>sys.stdin</code>, the output stream <code>sys.stdout</code>, and settings such as the recursion limit.</p>
+<p><b>Why it matters.</b> <code>input()</code> does a lot of work per call. Reading 2·10⁵ lines with it can take longer than the whole algorithm. Reading everything at once and splitting on whitespace is often 5–10× faster, and it does not care how the numbers are spread across lines.</p>
+<script type="text/plain" class="code">
+import sys
+
+def main():
+    data = sys.stdin.buffer.read().split()   # every token in the input, as bytes
+    n = int(data[0])
+    a = list(map(int, data[1:1 + n]))
+    # ... solve ...
+    out = [str(x * 2) for x in a]
+    sys.stdout.write("\n".join(out) + "\n")   # one write instead of n prints
+
+main()
+</script>
+<div class="tbl-wrap"><table>
+<tr><th>Call</th><th>What it does</th><th>Use it when</th></tr>
+<tr><td><code>sys.stdin.buffer.read().split()</code></td><td>all tokens at once</td><td>the default for judge problems</td></tr>
+<tr><td><code>input = sys.stdin.readline</code></td><td>a faster <code>input</code>; keeps the <code>"\n"</code>, so use <code>.split()</code> or <code>.strip()</code></td><td>you need to read line by line (strings with spaces, interactive)</td></tr>
+<tr><td><code>sys.stdout.write("\n".join(lines))</code></td><td>prints a big answer in one go</td><td>output has thousands of lines</td></tr>
+<tr><td><code>sys.setrecursionlimit(10**6)</code></td><td>lets recursion go deeper than about 1,000 calls</td><td>recursive DFS or memoised DP on n &gt; 1,000</td></tr>
+</table></div>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Raising the recursion limit only removes Python’s safety check; the real stack can still overflow and crash with no message. For very deep recursion use an explicit stack, write the DP bottom-up, or run the recursion in a thread with a bigger stack (the template is in <a href="ch14.html">stop 14</a>). Also: <code>sys.stdin.buffer</code> gives <i>bytes</i>, so a word comes back as <code>b'abc'</code>. Use <code>.decode()</code> on it, or read with <code>sys.stdin.read().split()</code> when you need text.</p></div>
+
+<h3 id="py-builtins">2. Built-ins you already have but forget</h3>
+<p><b>Definition.</b> Built-ins are functions that need no import at all. Several of them take a <b><code>key</code></b>: a small function applied to each item to decide how it is compared. The items themselves are not changed.</p>
+<script type="text/plain" class="code">
+people = [("ana", 21), ("bo", 19), ("cy", 21)]
+print(sorted(people, key=lambda p: (-p[1], p[0])))   # age high→low, then name
+# [('ana', 21), ('cy', 21), ('bo', 19)]
+print(max(people, key=lambda p: p[1]))               # first of the oldest
+# ('ana', 21)
+
+for i, (name, age) in enumerate(people, start=1):     # index and item together
+    pass
+names, ages = zip(*people)                            # unzip into two tuples
+print(names, ages)            # ('ana', 'bo', 'cy') (21, 19, 21)
+
+q, r = divmod(17, 5)          # 3 2
+print(pow(3, 200, 10**9 + 7)) # 3^200 mod 1e9+7, fast: 136318165
+print(any(x > 20 for _, x in people), all(x > 20 for _, x in people))   # True False
+print(ord("c") - ord("a"), chr(ord("a") + 2))   # 2 c
+best = float("inf")           # starts bigger than any number
+</script>
+<div class="tbl-wrap"><table>
+<tr><th>Built-in</th><th>Cost</th><th>Remember</th></tr>
+<tr><td><code>sorted(xs, key=…, reverse=…)</code> / <code>xs.sort(…)</code></td><td>O(n log n)</td><td><b>Stable</b>: equal keys keep their input order, so you can sort twice (secondary key first, then primary). <code>sorted</code> returns a new list; <code>.sort()</code> changes the list and returns <code>None</code>.</td></tr>
+<tr><td><code>min</code>, <code>max</code>, <code>sum</code>, <code>any</code>, <code>all</code></td><td>O(n)</td><td><code>min([])</code> raises an error; use <code>min(xs, default=0)</code>. <code>any</code>/<code>all</code> stop early.</td></tr>
+<tr><td><code>pow(a, b, m)</code></td><td>O(log b)</td><td>Modular power by repeated squaring. <code>pow(a, -1, m)</code> is the modular inverse (m prime or coprime).</td></tr>
+<tr><td><code>divmod(a, b)</code>, <code>//</code>, <code>%</code></td><td>O(1)</td><td><code>//</code> rounds toward −∞: <code>-7 // 2 == -4</code>. Ceiling division: <code>-(-a // b)</code>.</td></tr>
+<tr><td><code>enumerate</code>, <code>zip</code>, <code>reversed</code>, <code>range</code></td><td>O(1) each step</td><td>Iterators: no copy of the list is made.</td></tr>
+</table></div>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p><code>xs = xs.sort()</code> sets <code>xs</code> to <code>None</code>. And <code>sorted(d)</code> on a dict sorts its <i>keys</i>; use <code>sorted(d.items(), key=lambda kv: kv[1])</code> to sort by value.</p></div>
+
+<h3 id="py-math">3. <code>math</code>: exact number tools</h3>
+<p><b>Definition.</b> <code>math</code> holds number functions. The ones that matter here work on whole numbers exactly, with no rounding, because Python integers have no size limit.</p>
+<script type="text/plain" class="code">
+import math
+print(math.gcd(84, 36), math.lcm(4, 6))      # 12 12
+print(math.comb(5, 2), math.perm(5, 2))     # 10 20   (choose 2 of 5; ordered pairs)
+print(math.isqrt(10**16 + 1))               # 100000000   exact floor of the square root
+print(math.inf > 10**100)                   # True
+print(math.ceil(7 / 2), -(-7 // 2))         # 4 4   (the second never touches floats)
+print(math.log2(1024), (1024).bit_length()) # 10.0 11
+</script>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Trap: floats are not exact</div><p><code>math.sqrt</code> works in floating point, which carries about 16 significant digits. Around 10¹⁶ and above, <code>int(math.sqrt(n))</code> can be off by one. To test “is n a perfect square?” write <code>r = math.isqrt(n); r * r == n</code>. The same goes for division: <code>a // b</code> is exact, <code>int(a / b)</code> is not for big numbers.</p></div>
+
+<h3 id="py-deque">4. <code>collections.deque</code>: the queue</h3>
+<p><b>Definition.</b> A <b>deque</b> (“deck”, double-ended queue) is a sequence you can add to and remove from at <i>both</i> ends in O(1). It is the queue for BFS (<a href="ch8.html">stop 8</a>), the deque for 0-1 BFS (<a href="ch12.html">stop 12</a>) and the monotonic deque for sliding windows (<a href="ch13.html">stop 13</a>).</p>
+<p><b>Why not a list?</b> A list keeps its items in one block starting at index 0. Removing the first item means every other item shifts one place left: O(n) per pop, O(n²) for a whole BFS. The lab shows the shifting.</p>
+<div class="lab" data-w="pydeque" data-title="Lab: list.pop(0) versus deque.popleft()"></div>
+<div class="tbl-wrap"><table>
+<tr><th>Operation</th><th>deque</th><th>list</th></tr>
+<tr><td>add / remove at the right: <code>append(x)</code>, <code>pop()</code></td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>add / remove at the left: <code>appendleft(x)</code>, <code>popleft()</code></td><td>O(1)</td><td>O(n): <code>insert(0, x)</code>, <code>pop(0)</code></td></tr>
+<tr><td>read <code>q[0]</code>, <code>q[-1]</code></td><td>O(1)</td><td>O(1)</td></tr>
+<tr><td>read <code>q[i]</code> in the middle</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td><code>deque(maxlen=k)</code></td><td>keeps only the last k items; old ones fall off the other end</td><td>no equivalent</td></tr>
+</table></div>
+<script type="text/plain" class="code">
+from collections import deque
+
+def bfs_dist(adj, s):
+    dist = [-1] * len(adj)
+    dist[s] = 0
+    q = deque([s])
+    while q:
+        u = q.popleft()               # O(1), never q.pop(0) on a list
+        for v in adj[u]:
+            if dist[v] == -1:
+                dist[v] = dist[u] + 1
+                q.append(v)
+    return dist
+
+print(bfs_dist([[1, 2], [3], [3], []], 0))   # [0, 1, 1, 2]
+
+last3 = deque(maxlen=3)
+for x in [5, 1, 4, 2]:
+    last3.append(x)
+print(list(last3))                    # [1, 4, 2]
+</script>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p><code>deque([s])</code> makes a queue holding <code>s</code>; <code>deque(s)</code> on a string or tuple makes one item per character or element. Also, a deque is not fast in the middle: <code>q[i]</code> walks from the nearer end, so use a list when you need random access.</p></div>
+
+<h3 id="py-dicts">5. <code>Counter</code>, <code>defaultdict</code>, <code>OrderedDict</code>: dictionaries with a job</h3>
+<p><b>Definitions.</b> All three are dictionaries (key → value, O(1) average lookup) with one extra behaviour:</p>
+<ul>
+<li><b><code>Counter</code></b> counts things. Missing keys read as 0, and it can list the most common keys.</li>
+<li><b><code>defaultdict(factory)</code></b> creates a value the first time you touch a missing key, by calling <code>factory()</code>: <code>list</code> gives <code>[]</code>, <code>int</code> gives <code>0</code>, <code>set</code> gives <code>set()</code>.</li>
+<li><b><code>OrderedDict</code></b> remembers insertion order (plain dicts do too since Python 3.7) <i>and</i> can move a key to the end or pop from the front in O(1). That is exactly an LRU cache.</li>
+</ul>
+<div class="lab" data-w="pycount" data-title="Lab: Counter and defaultdict on your own words"></div>
+<script type="text/plain" class="code">
+from collections import Counter, defaultdict, OrderedDict
+
+c = Counter("mississippi")
+print(c.most_common(2))                   # [('i', 4), ('s', 4)]
+print(c["z"])                             # 0, and "z" is not added
+print(Counter("listen") == Counter("silent"))   # True: same letters, same counts
+
+adj = defaultdict(list)                   # adjacency list without "if u not in adj"
+for u, v in [(1, 2), (1, 3), (2, 3)]:
+    adj[u].append(v)
+    adj[v].append(u)
+print(dict(adj))                          # {1: [2, 3], 2: [1, 3], 3: [1, 2]}
+
+class LRU:                                # LeetCode 146, both operations O(1)
+    def __init__(self, cap):
+        self.cap, self.d = cap, OrderedDict()
+    def get(self, k):
+        if k not in self.d:
+            return -1
+        self.d.move_to_end(k)             # now the most recently used
+        return self.d[k]
+    def put(self, k, v):
+        self.d[k] = v
+        self.d.move_to_end(k)
+        if len(self.d) > self.cap:
+            self.d.popitem(last=False)    # drop the least recently used
+
+lru = LRU(2); lru.put(1, 1); lru.put(2, 2); lru.get(1); lru.put(3, 3)
+print(list(lru.d))                        # [1, 3]: key 2 was evicted
+</script>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Trap: reading a defaultdict writes to it</div><p><code>if adj[x]:</code> on a <code>defaultdict(list)</code> quietly adds <code>x</code> with an empty list. Looping over <code>adj</code> while doing that raises “dictionary changed size during iteration”. Test membership with <code>x in adj</code>, or use <code>adj.get(x, [])</code>. When keys are just 0 to n − 1, a plain list of lists is faster than any dict.</p></div>
+<div class="box tip"><div class="lbl" data-ico="➕">Also in <code>collections</code></div><p><code>namedtuple("Edge", "u v w")</code> makes small records you can read as <code>e.w</code> while still sorting and comparing like tuples.</p></div>
+
+<h3 id="py-heapq">6. <code>heapq</code>: the priority queue</h3>
+<p><b>Definition.</b> <code>heapq</code> is not a new type: it is a set of functions that treat an ordinary Python list as a <b>binary min-heap</b> (<a href="ch5.html">stop 5</a>). The rule it keeps is <code>heap[i] &lt;= heap[2*i + 1]</code> and <code>heap[i] &lt;= heap[2*i + 2]</code>, so <code>heap[0]</code> is always the smallest item. Nothing else about the order is promised.</p>
+<div class="lab" data-w="pyheap" data-title="Lab: heappush, heappop and heapify, one swap at a time"></div>
+<div class="tbl-wrap"><table>
+<tr><th>Call</th><th>Cost</th><th>What it does</th></tr>
+<tr><td><code>heappush(h, x)</code></td><td>O(log n)</td><td>append, then sift up</td></tr>
+<tr><td><code>heappop(h)</code></td><td>O(log n)</td><td>remove and return the smallest</td></tr>
+<tr><td><code>h[0]</code></td><td>O(1)</td><td>peek at the smallest without removing it</td></tr>
+<tr><td><code>heapify(xs)</code></td><td>O(n)</td><td>turn a list into a heap in place</td></tr>
+<tr><td><code>heappushpop(h, x)</code> / <code>heapreplace(h, x)</code></td><td>O(log n)</td><td>push then pop / pop then push, in one sift</td></tr>
+<tr><td><code>nlargest(k, xs)</code>, <code>nsmallest(k, xs)</code></td><td>O(n log k)</td><td>top k without sorting everything</td></tr>
+<tr><td><code>merge(*sorted_lists)</code></td><td>O(N log k)</td><td>k-way merge, as an iterator</td></tr>
+</table></div>
+<p><b>Three patterns cover almost every use.</b></p>
+<script type="text/plain" class="code">
+import heapq
+
+# 1. Max-heap: there is none, so store negatives.
+h = []
+for x in [5, 1, 9, 3]:
+    heapq.heappush(h, -x)
+print(-heapq.heappop(h))                  # 9
+
+# 2. Priorities: push tuples. Tuples compare by the first field, then the next.
+tasks = []
+heapq.heappush(tasks, (2, "write"))
+heapq.heappush(tasks, (1, "read"))
+print(heapq.heappop(tasks))               # (1, 'read')
+
+# 3. k largest with a size-k MIN-heap: the root is the k-th largest so far.
+def kth_largest(xs, k):
+    h = []
+    for x in xs:
+        heapq.heappush(h, x)
+        if len(h) > k:
+            heapq.heappop(h)              # throw away the smallest
+    return h[0]
+
+print(kth_largest([3, 2, 1, 5, 6, 4], 2))  # 5
+</script>
+<p><b>No decrease-key: lazy deletion.</b> Dijkstra wants to lower a vertex’s priority, and <code>heapq</code> cannot find an item inside the heap. Instead, push a new <code>(dist, v)</code> pair every time the distance improves, and when you pop a pair that is out of date, skip it. Each edge pushes at most once, so the heap holds at most E items and the total is O(E log E) = O(E log V).</p>
+<script type="text/plain" class="code">
+import heapq
+
+def dijkstra(adj, s):                     # adj[u] = [(v, w), ...]
+    dist = [float("inf")] * len(adj)
+    dist[s] = 0
+    pq = [(0, s)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]:                   # stale entry: u was already settled cheaper
+            continue
+        for v, w in adj[u]:
+            if d + w < dist[v]:
+                dist[v] = d + w
+                heapq.heappush(pq, (dist[v], v))
+    return dist
+
+print(dijkstra([[(1, 4), (2, 1)], [(3, 1)], [(1, 2), (3, 5)], []], 0))   # [0, 3, 1, 4]
+</script>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Traps</div><p><b>The list is not sorted.</b> After pushes, <code>h</code> might be <code>[1, 3, 2, 7, 4]</code>; only <code>h[0]</code> is guaranteed. To read in order, keep popping. <b>Ties need a comparable second field.</b> If two tuples tie on priority, Python compares the next field; if that is a dict, list of mixed types or a custom object, you get <code>TypeError</code>. Push <code>(priority, counter, item)</code> with an increasing counter. <b>Negating only works for numbers</b>; for strings, wrap in a class with a reversed <code>__lt__</code> or rethink the key.</p></div>
+
+<h3 id="py-bisect">7. <code>bisect</code>: binary search on a sorted list</h3>
+<p><b>Definition.</b> <code>bisect_left(a, x)</code> and <code>bisect_right(a, x)</code> return the index where <code>x</code> would be inserted to keep the sorted list <code>a</code> sorted, in O(log n). They differ only when <code>x</code> is already in the list: <b>left</b> goes before the equal values, <b>right</b> goes after them.</p>
+<div class="lab" data-w="pybisect" data-title="Lab: bisect_left, bisect_right and insort"></div>
+<script type="text/plain" class="code">
+from bisect import bisect_left, bisect_right, insort
+
+a = [1, 3, 3, 3, 5, 8]
+print(bisect_left(a, 3), bisect_right(a, 3))        # 1 4
+print(bisect_right(a, 3) - bisect_left(a, 3))       # 3   copies of 3
+print(bisect_left(a, 4))                            # 4   values < 4
+print(bisect_right(a, 7) - bisect_left(a, 2))       # 4   values in [2, 7]
+
+def contains(a, x):
+    i = bisect_left(a, x)
+    return i < len(a) and a[i] == x
+print(contains(a, 5), contains(a, 4))               # True False
+
+def lis_length(xs):                       # longest strictly increasing subsequence, O(n log n)
+    tails = []                            # tails[k] = smallest tail of an increasing run of length k+1
+    for x in xs:
+        i = bisect_left(tails, x)
+        if i == len(tails):
+            tails.append(x)
+        else:
+            tails[i] = x
+    return len(tails)
+print(lis_length([10, 9, 2, 5, 3, 7, 101, 18]))      # 4
+
+insort(a, 4)
+print(a)                                            # [1, 3, 3, 3, 4, 5, 8]
+</script>
+<div class="tbl-wrap"><table>
+<tr><th>Question about a sorted list</th><th>Answer</th></tr>
+<tr><td>how many values are &lt; x</td><td><code>bisect_left(a, x)</code></td></tr>
+<tr><td>how many values are ≤ x</td><td><code>bisect_right(a, x)</code></td></tr>
+<tr><td>smallest value ≥ x (ceiling)</td><td><code>a[bisect_left(a, x)]</code> if that index &lt; len(a)</td></tr>
+<tr><td>largest value ≤ x (floor)</td><td><code>a[bisect_right(a, x) - 1]</code> if that index ≥ 0</td></tr>
+<tr><td>count in [lo, hi]</td><td><code>bisect_right(a, hi) - bisect_left(a, lo)</code></td></tr>
+</table></div>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Traps</div><p><b>The list must be sorted</b>, by the same order you search with; bisect never checks. <b><code>insort</code> is O(n)</b>: the search is O(log n) but the insert shifts items, so n insorts are O(n²). For “insert and query” at n ≈ 2·10⁵, collect and sort once, or use a heap or a Fenwick tree. Since Python 3.10 you can pass <code>key=</code>; older judges reject it, so search a separate list of keys instead. For “binary search on the answer” (<a href="ch15.html">stop 15</a>) there is no list at all: write the <code>lo</code>/<code>hi</code> loop yourself.</p></div>
+
+<h3 id="py-iter">8. <code>itertools</code>: every subset, order and pair, without writing the loops</h3>
+<p><b>Definition.</b> <code>itertools</code> builds iterators for counting problems (<a href="b5.html">stop 5.5</a>). The four combinatoric ones answer one question each: does order matter, and may an item repeat?</p>
+<div class="tbl-wrap"><table>
+<tr><th></th><th>no repeats</th><th>repeats allowed</th></tr>
+<tr><td><b>order matters</b></td><td><code>permutations(xs, r)</code>: n!/(n−r)!</td><td><code>product(xs, repeat=r)</code>: nʳ</td></tr>
+<tr><td><b>order does not matter</b></td><td><code>combinations(xs, r)</code>: C(n, r)</td><td><code>combinations_with_replacement(xs, r)</code>: C(n+r−1, r)</td></tr>
+</table></div>
+<div class="lab" data-w="pyiter" data-title="Lab: itertools explorer, with the count formulas"></div>
+<script type="text/plain" class="code">
+from itertools import permutations, combinations, product, accumulate, groupby, pairwise, chain
+
+print(list(combinations([1, 2, 3], 2)))         # [(1, 2), (1, 3), (2, 3)]
+print(len(list(permutations("abcd"))))           # 24
+print(list(accumulate([3, 1, 4], initial=0)))   # [0, 3, 4, 8]   prefix sums
+print([(k, len(list(g))) for k, g in groupby("aaabcc")])   # [('a', 3), ('b', 1), ('c', 2)]
+print([b - a for a, b in pairwise([1, 4, 9, 16])])         # [3, 5, 7]
+print(list(chain.from_iterable([[1, 2], [3]])))  # [1, 2, 3]
+
+# Brute force for a stress test: best subset sum not above a limit.
+def best_subset(w, limit):
+    best = 0
+    for mask in product([0, 1], repeat=len(w)):
+        s = sum(x for x, take in zip(w, mask) if take)
+        if s <= limit:
+            best = max(best, s)
+    return best
+print(best_subset([3, 5, 9], 13))               # 12
+</script>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Traps</div><p><b>Sizes explode.</b> <code>permutations</code> of 10 items is 3.6 million tuples and of 12 is 479 million; <code>product([0, 1], repeat=n)</code> is fine to about n = 20. Use these for brute force and checking, not as the real solution. <b>groupby only joins neighbours</b>: <code>groupby("abab")</code> gives four groups; sort first. <b>An iterator runs out</b>: after <code>list(it)</code>, <code>it</code> is empty. <code>pairwise</code> needs Python 3.10+.</p></div>
+
+<h3 id="py-func">9. <code>functools</code>: memoisation and custom orders</h3>
+<p><b>Definition.</b> <code>@cache</code> (Python 3.9+; <code>@lru_cache(maxsize=None)</code> on older versions) is a <b>decorator</b>: a line above a function that wraps it. The wrapper remembers every argument it has seen and its answer, so a repeated call returns at once. That is top-down DP (<a href="ch9.html">stop 9</a>) with no memo dictionary to write.</p>
+<div class="lab" data-w="pycache" data-title="Lab: the fib call tree, with and without @cache"></div>
+<script type="text/plain" class="code">
+from functools import cache, cmp_to_key, reduce
+import sys
+sys.setrecursionlimit(10_000)
+
+@cache
+def ways(n):                              # climbing stairs, 1 or 2 steps at a time
+    if n <= 1:
+        return 1
+    return ways(n - 1) + ways(n - 2)
+
+print(ways(50))                           # 20365011074
+ways.cache_clear()                        # forget everything (between test cases)
+
+# cmp_to_key: sort by a rule that compares two items (LeetCode 179, largest number)
+def order(a, b):
+    return -1 if a + b > b + a else (1 if a + b < b + a else 0)
+nums = ["3", "30", "34", "5", "9"]
+print("".join(sorted(nums, key=cmp_to_key(order))))   # 9534330
+
+print(reduce(lambda x, y: x * y, [1, 2, 3, 4]))       # 24
+</script>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Traps</div><p><b>Arguments must be hashable</b>: a list argument raises <code>TypeError: unhashable type</code>. Pass a tuple, or an index into a list stored outside. <b>Recursion depth</b> still applies: <code>ways(5000)</code> without a raised limit crashes, and at 10⁵ even a raised limit may crash; switch to a bottom-up table. <b>The cache lives across test cases</b>: if the function reads a global that changes per test, call <code>cache_clear()</code> or you get the previous test’s answers.</p></div>
+
+<h3 id="py-more">10. The supporting cast</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Module</th><th>In one line</th><th>The call you need</th></tr>
+<tr><td><code>random</code></td><td>random numbers for stress tests and randomised quicksort</td><td><code>random.seed(1)</code> (same tests each run), <code>randint(a, b)</code> (both ends included), <code>shuffle(xs)</code>, <code>choice(xs)</code>, <code>sample(xs, k)</code></td></tr>
+<tr><td><code>time</code></td><td>measure how long your code takes</td><td><code>t = time.perf_counter(); …; print(time.perf_counter() - t)</code></td></tr>
+<tr><td><code>copy</code></td><td>real copies of nested lists</td><td><code>copy.deepcopy(grid)</code>, or <code>[row[:] for row in grid]</code> for a 2D grid</td></tr>
+<tr><td><code>string</code></td><td>ready-made alphabets</td><td><code>string.ascii_lowercase</code>, <code>string.digits</code></td></tr>
+<tr><td><code>operator</code></td><td>sort keys without a lambda</td><td><code>sorted(edges, key=itemgetter(2))</code></td></tr>
+<tr><td><code>fractions</code></td><td>exact rational numbers</td><td><code>Fraction(1, 3) + Fraction(1, 6) == Fraction(1, 2)</code></td></tr>
+<tr><td><code>decimal</code></td><td>exact decimal arithmetic (money)</td><td><code>Decimal("0.1") + Decimal("0.2") == Decimal("0.3")</code></td></tr>
+<tr><td><code>dataclasses</code></td><td>tidy record classes</td><td><code>@dataclass class Node: val: int; next: "Node" = None</code></td></tr>
+<tr><td><code>array</code></td><td>compact arrays of one number type</td><td><code>array("i", [0]) * n</code> uses about a quarter of a list’s memory</td></tr>
+<tr><td><code>typing</code></td><td>type hints for readers; judges ignore them</td><td><code>def f(xs: list[int]) -&gt; int:</code></td></tr>
+</table></div>
+<script type="text/plain" class="code">
+import copy, random, time
+from fractions import Fraction
+
+grid_bad = [[0] * 3] * 2                  # two names for ONE row
+grid_bad[0][0] = 1
+print(grid_bad)                           # [[1, 0, 0], [1, 0, 0]]
+grid = [[0] * 3 for _ in range(2)]        # two separate rows
+copy_of = copy.deepcopy(grid)
+copy_of[0][0] = 1
+print(grid)                               # [[0, 0, 0], [0, 0, 0]]
+
+print(Fraction(1, 3) + Fraction(1, 6))    # 1/2
+print(0.1 + 0.2 == 0.3)                   # False: floats round
+
+# Stress test: compare a fast solution with a brute force on many small random inputs.
+random.seed(7)
+def fast_max(xs):
+    return max(xs)
+def brute_max(xs):
+    best = xs[0]
+    for x in xs:
+        best = best if best > x else x
+    return best
+t = time.perf_counter()
+for _ in range(1000):
+    xs = [random.randint(-5, 5) for _ in range(random.randint(1, 6))]
+    assert fast_max(xs) == brute_max(xs), xs
+print("all 1000 random tests agree")      # all 1000 random tests agree
+</script>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Trap: copies</div><p><code>b = a</code> copies nothing: both names point at the same list (<a href="b3.html">stop 3.5</a>). <code>a[:]</code> and <code>list(a)</code> copy one level, so the rows of a grid are still shared. Only <code>deepcopy</code>, or copying each row, gives independent rows. In backtracking, undoing your change in place is faster than copying the board at every step.</p></div>
+
+<h3>Not on the judge: know them, don’t rely on them</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Library</th><th>What it would give you</th><th>What to use instead</th></tr>
+<tr><td><code>sortedcontainers.SortedList</code></td><td>a sorted list with O(log n) insert and delete, like C++ <code>multiset</code></td><td><code>heapq</code> with lazy deletion, two heaps (median), <code>bisect</code> on a list you sort once, or a Fenwick tree over compressed values</td></tr>
+<tr><td><code>numpy</code></td><td>fast whole-array maths</td><td>list comprehensions; most judges and exams do not install it</td></tr>
+<tr><td><code>networkx</code></td><td>ready-made graph algorithms</td><td>your own BFS/Dijkstra; use networkx only at home to check your answers</td></tr>
+</table></div>
+
+<h3>One table to remember</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Need</th><th>Tool</th><th>Cost per operation</th></tr>
+<tr><td>queue, BFS</td><td><code>deque.append</code> / <code>popleft</code></td><td>O(1)</td></tr>
+<tr><td>stack, DFS</td><td><code>list.append</code> / <code>pop</code></td><td>O(1)</td></tr>
+<tr><td>smallest item, repeatedly</td><td><code>heappush</code> / <code>heappop</code></td><td>O(log n)</td></tr>
+<tr><td>membership, counting</td><td><code>set</code>, <code>dict</code>, <code>Counter</code></td><td>O(1) average</td></tr>
+<tr><td>position in a sorted list</td><td><code>bisect_left</code> / <code>bisect_right</code></td><td>O(log n)</td></tr>
+<tr><td>insert into a sorted list</td><td><code>insort</code></td><td>O(n)</td></tr>
+<tr><td>sort</td><td><code>sorted</code>, <code>.sort</code></td><td>O(n log n), stable</td></tr>
+<tr><td>memoised recursion</td><td><code>@cache</code></td><td>O(1) per repeated call, plus recursion depth</td></tr>
+<tr><td>all subsets / orders (small n)</td><td><code>product</code>, <code>combinations</code>, <code>permutations</code></td><td>2ⁿ, C(n, r), n! results</td></tr>
+</table></div>
+<div class="quiz" data-quiz="x18"></div>
+</section>
+<nav class="stop-pager" aria-label="Stop pagination"><a href="ch17.html"><span class="sp-dir">← Previous Stop [17]</span><span class="sp-name">Appendix: beyond the outline</span></a><a href="../ladder.html" style="text-align:right"><span class="sp-dir">Up Next →</span><span class="sp-name">The Ladder (380 Problems)</span></a></nav>
+</div>
+<div id="adaOffstagePool" hidden style="display:none!important" aria-hidden="true">
+<header class="hero" id="top">
+  <h1>Algorithms from zero: 30 stops, then the Ladder</h1>
+  <p class="lede">Everything in your algorithms course, from reading the code and counting operations to filling a two-dimensional DP table. Each stop teaches one idea, lets you run it step by step, then checks you understood. Follow the line in order; later stops lean on earlier ones. The half stops (0.5, 1.5, …) are short bridges: the background the next stop quietly assumes, taught before you need it. Built from your lecture notes and the CLRS supplement, with the gaps filled in.</p>
+  <figure class="hero-map" aria-label="Route map of all topics">
+    <svg viewBox="0 0 940 200" width="940" height="200" role="img" aria-labelledby="mapT"><title id="mapT">The five lines: Foundations, Sorting and trees, Backtracking, Graphs, Dynamic programming</title>
+      <g stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M30 60 H190" stroke="var(--l-found)"/>
+        <path d="M190 60 H400" stroke="var(--l-trees)"/>
+        <path d="M400 60 C420 60 420 110 440 110 H520" stroke="var(--l-bt)"/>
+        <path d="M520 110 H700" stroke="var(--l-graph)"/>
+        <path d="M700 110 C720 110 720 60 740 60 H910" stroke="var(--l-dp)"/>
+      </g>
+      <path d="M45 148 H425" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>
+      <g font-size="13" font-weight="700">
+        <text x="30" y="30" style="fill:var(--l-found)">Foundations</text>
+        <text x="200" y="30" style="fill:var(--l-trees)">Sorting and trees</text>
+        <text x="425" y="152" style="fill:var(--l-bt)">Backtracking</text>
+        <text x="560" y="152" style="fill:var(--l-graph)">Graphs</text>
+        <text x="760" y="30" style="fill:var(--l-dp)">Dynamic programming</text>
+      </g>
+    </svg>
+  </figure>
+</header>
+
+<section class="box tip" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">What changed</div>
+  <p>The separate Contest line is gone: its templates now sit inside the topic that owns them, under <i>Patterns for contests</i>. New stops: <a href="#ch11">11 Greedy</a>, <a href="#ch12">12 Graphs II</a>, <a href="#ch13">13 Monotonic stacks</a>, <a href="#ch14">14 Contest toolkit</a>. <a href="#ladder">The Ladder</a> holds every practice problem, from warm-ups to the Ego tier, with XP, ranks and a streak.</p>
+  <p><b>Version 4:</b> a rebuilt <a href="#ch12">Graphs II</a> (topological sort, Dijkstra, Bellman–Ford, Floyd–Warshall and spanning trees in full), greedy exchange arguments, memo → table → one-row conversions in <a href="#ch10">stop 10</a>, new stops <a href="#ch15">15 Bridges</a>, <a href="#ch16">16 Contest readiness</a> and <a href="#ch17">17 Appendix</a>, three-problem LeetCode mocks on the Ladder, and new quiz, spot-the-bug, fill-in and ordering items. The exam-prep stops are now labelled X1 to X8.</p>
+  <p><b>Version 6:</b> weighted graphs and monotonic structures, researched from university and textbook sources: a new <a href="#ch7">weights section in stop 7</a>; labs in <a href="#ch12">stop 12</a> for topological sort, 0-1 BFS, Bellman–Ford, Floyd–Warshall, Kruskal and Prim, and union-find, plus diagrams; and stack and deque labs with fuller theory in <a href="#ch13">stop 13</a>.</p>
+</section>
+
+<section class="box idea" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">How every stop is built</div>
+  <p>Each topic follows the same order so you always know where you are:</p>
+  <ul>
+    <li><b>Big idea</b>: the topic in one or two sentences. If you remember nothing else, remember this.</li>
+    <li><b>Teacher's notes</b>: the intuition behind the rules, built up slowly from zero.</li>
+    <li><b>Rules, then code</b>: every structure starts from its definition, then its operations, in Python that reads like pseudocode.</li>
+    <li><b>Worked examples</b>: traced by hand, one row per step, the way the exam wants them.</li>
+    <li><b>Lab</b>: an interactive playground. Predict what the next step will do before you press Next, then try your own arrays, trees and graphs.</li>
+    <li><b>Exam traps</b> and <b>Added: missing from your notes</b>: the mistakes that lose marks, and the gaps and corrections in the lecture notes.</li>
+    <li><b>Check yourself</b>: a short quiz with explanations. Answer before reading on; guessing then correcting is how memory forms.</li>
+  </ul>
+  <p>Between the main stops sit <b>half stops</b> (dashed badges, smaller dots on the map). Each one is a bridge: the theory the next stop takes for granted, with its own lab and quiz.</p>
+  <p>When a stop feels solid, press <b>Mark as understood</b>. Your progress is saved in this browser.</p>
+</section>
+
+<section class="box warnbox" data-group="exam">
+  <div class="lbl" data-ico="⏰">A plan in five sessions</div>
+  <ul class="plan">
+    <li><b>Session 1, 3 h</b> Stops 0 to 2.5: reading and tracing code, growth and induction, complexity and the Master theorem</li>
+    <li><b>Session 2, 3½ h</b> Stops 3 to 5.5: Quick Sort, references and linked lists, BSTs, complete trees, heaps</li>
+    <li><b>Session 3, 3 h</b> Stops 6 to 8.5: counting choices, backtracking, graph notation, graphs, DFS and BFS</li>
+    <li><b>Session 4, 3 h</b> Stops 9 to 10.5: caches and greedy, dynamic programming in one and two dimensions, choosing a technique</li>
+    <li><b>Session 5, 3 h</b> Stops 11 to 14: greedy, Graphs II, monotonic stacks and the toolkit, then your first Ladder problems at the Foundation tier</li>
+    <li><b>Session 6, 3 h</b> Stops 15 to 17: tools combined, contest readiness (type the template sheet from memory), then the three-hour mock contest</li>
+    <li><b>Session 7, 1½ h</b> Take the mock quiz, then the syntax drills, spot the bug and put the lines in order. Every miss is saved to My mistakes automatically.</li>
+    <li><b>Night before</b> Sleep. Sleep is when the day's learning gets stored; an all-nighter costs more marks than it earns.</li>
+    <li><b>Exam morning</b> Clear your My mistakes deck, write out two practice problems by hand, then a last skim in quick review mode.</li>
+  </ul>
+  <p><b>Coding contests and the end-sem?</b> Every topic ends with a <i>Patterns for contests</i> section: the words that give a problem away, tested Python templates, and the twists, with the problems from your own contests marked. Stops 11–17 add greedy, Graphs II, monotonic stacks, the contest toolkit, tools combined, contest readiness and an appendix beyond the outline. <b>The Ladder</b> (last stop before Exam prep) holds the practice problems for every topic, rated on both Codeforces and LeetCode scales.</p>
+  <p>Short on time? The highest-value stops for a written algorithms exam are 2, 3, 4, 5, 8 and 9. For each half stop, take its quiz first: if you get at most one wrong, skim the Remember box and move on.</p>
+</section>
+
+<!-- ===================================================== 0 -->
+
+<section class="topic" id="ch0" data-order="0" data-group="found" data-num="0" data-title="Prerequisites primer"></section>
+<section class="topic half" id="b0" data-order="1" data-group="found" data-num="0.5" data-title="Tracing code by hand"></section>
+<section class="topic" id="ch1" data-order="2" data-group="found" data-num="1" data-title="Problem-solving foundations"></section>
+<section class="topic half" id="b1" data-order="3" data-group="found" data-num="1.5" data-title="Growth, limits and induction"></section>
+<section class="topic" id="ch2" data-order="4" data-group="found" data-num="2" data-title="Complexity analysis"></section>
+<section class="topic half" id="b2" data-order="5" data-group="trees" data-num="2.5" data-title="Swaps, pointers and partitions"></section>
+<section class="topic" id="ch3" data-order="6" data-group="trees" data-num="3" data-title="Quick Sort"></section>
+<section class="topic half" id="b3" data-order="7" data-group="trees" data-num="3.5" data-title="Names, references, linked lists"></section>
+<section class="topic" id="ch4" data-order="8" data-group="trees" data-num="4" data-title="Binary Search Trees"></section>
+<section class="topic half" id="b4" data-order="9" data-group="trees" data-num="4.5" data-title="Complete trees and priority queues"></section>
+<section class="topic" id="ch5" data-order="10" data-group="trees" data-num="5" data-title="Heaps"></section>
+<section class="topic half" id="b5" data-order="11" data-group="bt" data-num="5.5" data-title="Counting choices"></section>
+<section class="topic" id="ch6" data-order="12" data-group="bt" data-num="6" data-title="Backtracking"></section>
+<section class="topic half" id="b6" data-order="13" data-group="graph" data-num="6.5" data-title="Pairs, sets and grids"></section>
+<section class="topic" id="ch7" data-order="14" data-group="graph" data-num="7" data-title="Graphs: concepts and representation"></section>
+<section class="topic half" id="b7" data-order="15" data-group="graph" data-num="7.5" data-title="One loop, two bags"></section>
+<section class="topic" id="ch8" data-order="16" data-group="graph" data-num="8" data-title="DFS and BFS"></section>
+<section class="topic half" id="b8" data-order="17" data-group="dp" data-num="8.5" data-title="Caches and greedy choices"></section>
+<section class="topic" id="ch9" data-order="18" data-group="dp" data-num="9" data-title="Dynamic Programming I"></section>
+<section class="topic half" id="b9" data-order="19" data-group="dp" data-num="9.5" data-title="Prefixes and 2D tables"></section>
+<section class="topic" id="ch10" data-order="20" data-group="dp" data-num="10" data-title="Dynamic Programming II (2D)"></section>
+<section class="topic half" id="b10" data-order="21" data-group="exam" data-num="10.5" data-title="Choosing the technique"></section>
+<section class="topic" id="ch11" data-order="22" data-group="dp" data-num="11" data-title="Greedy algorithms"></section>
+<section class="topic" id="ch12" data-order="23" data-group="graph" data-num="12" data-title="Graphs II: order, cycles, weights"></section>
+<section class="topic" id="ch13" data-order="24" data-group="trees" data-num="13" data-title="Monotonic stacks and queues"></section>
+<section class="topic" id="ch14" data-order="25" data-group="found" data-num="14" data-title="Contest toolkit"></section>
+<section class="topic" id="ch15" data-order="26" data-group="dp" data-num="15" data-title="Bridges: tools you know, combined"></section>
+<section class="topic" id="ch16" data-order="27" data-group="found" data-num="16" data-title="Contest readiness"></section>
+<section class="topic" id="ch17" data-order="28" data-group="found" data-num="17" data-title="Appendix: beyond the outline"></section>
+<section class="topic" id="ladder" data-order="30" data-group="ladder" data-num="L" data-title="The Ladder"></section>
+<section class="topic" id="mock" data-order="31" data-group="exam" data-num="X1" data-title="Mock quiz exam"><button class="btn primary" id="mockStart" type="button"></button><span class="qscore" id="mockLive" aria-live="polite"></span><div id="mockBox"></div><div id="mockResult" aria-live="polite"></div></section>
+<section class="topic" id="drills" data-order="32" data-group="exam" data-num="X2" data-title="Syntax recall drills"><span class="qscore" id="blankScore" aria-live="polite"></span><button class="btn" id="blankReset" type="button"></button><div id="blankList"></div></section>
+<section class="topic" id="bugs" data-order="33" data-group="exam" data-num="X3" data-title="Spot the bug"><span class="qscore" id="bugScore" aria-live="polite"></span><button class="btn" id="bugReset" type="button"></button><div id="bugList"></div></section>
+<section class="topic" id="order" data-order="34" data-group="exam" data-num="X4" data-title="Put the lines in order"><span class="qscore" id="parScore" aria-live="polite"></span><button class="btn" id="parReset" type="button"></button><div id="parList"></div></section>
+<section class="topic" id="mistakes" data-order="35" data-group="exam" data-num="X5" data-title="My mistakes"><div id="deckSummary" aria-live="polite"></div><button class="btn primary" id="deckGo" type="button"></button><button class="btn" id="deckClear" type="button"></button><div id="deckBox"></div></section>
+<section class="topic" id="practice" data-order="36" data-group="exam" data-num="X6" data-title="Practice problems"></section>
+<section class="topic" id="cards" data-order="37" data-group="exam" data-num="X7" data-title="Flashcards and glossary"></section>
+<section class="topic" id="cheat" data-order="38" data-group="exam" data-num="X8" data-title="Cheat sheet"></section>
+</div>
+</div>
+</main>
+<div id="rightRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize right sidebar" tabindex="0" title="Drag to resize right pane · Double-click to reset"></div>
+<aside id="onThisStop" aria-label="On this stop">
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>On This Stop</span>
+      <button type="button" id="otsCollapseBtn" class="ots-collapse-btn" title="Collapse Outline (])" aria-label="Collapse Outline sidebar">»</button>
+    </div>
+    <button type="button" id="otsDoneBtn" class="stb-btn" style="width:100%;justify-content:center;margin-bottom:10px;font-weight:600;">○ Mark Stop Understood</button>
+    <ul id="onThisStopList" class="ots-list"></ul>
+  </div>
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>Practice on Ladder</span>
+      <span>Top Picks</span>
+    </div>
+    <div id="otsLadderList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
+    <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--fs-border);padding-top:8px;">
+      <a class="stb-btn" href="../ladder.html">🪜 Open Full Ladder (380)</a>
+      <a class="stb-btn" href="../exam/mock.html">⚡ Take 20-Q Mock Exam</a>
+      <a class="stb-btn" href="../exam/mistakes.html">🎯 Review Mistakes Deck</a>
+      <a class="stb-btn" href="../exam/cheat.html">📋 Final Template Sheet</a>
+    </div>
+  </div>
+</aside>
+
+<aside id="workbenchDock" data-group="found" aria-label="Interactive Workbench Split Pane">
+  <div class="wb-header">
+    <strong style="font-size:13px;white-space:nowrap;">Interactive Workbench</strong>
+    <div class="wb-tabs">
+      <button type="button" class="wb-tab active" data-wb-tab="code">Code</button>
+      <button type="button" class="wb-tab" data-wb-tab="labs">Labs</button>
+      <button type="button" class="wb-tab" data-wb-tab="quiz">Quiz</button>
+      <button type="button" id="wbWidthCycleBtn" class="wb-close-btn" title="Cycle Workbench width (Compact / 50-50 / Wide)" aria-label="Cycle Workbench width">⇔</button>
+      <button type="button" id="workbenchCloseBtn" class="wb-close-btn" title="Close Split Workbench (\)" aria-label="Close Split Workbench">✕</button>
+    </div>
+  </div>
+  <div id="workbenchBody" class="wb-body"></div>
+</aside>
+</div>
+<script defer src="../assets/runtime-1.js"></script>
+<script defer src="../assets/runtime-2.js"></script>
+<script defer src="../assets/runtime-3.js"></script>
+<script defer src="../assets/runtime-4.js"></script>
+<script defer src="../assets/runtime-5.js"></script>
+<script defer src="../assets/runtime-6.js"></script>
+<script defer src="../assets/runtime-7.js"></script>
+<script defer src="../assets/runtime-8.js"></script>
+<script defer src="../assets/runtime-9.js"></script>
+<dialog id="cmdPaletteDialog" closedby="any" class="ada-dialog" aria-labelledby="cmdDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="cmdDlgTitle">Jump to Stop, Algorithm, or Ladder Problem</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Esc</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <input type="search" id="cmdSearchInput" placeholder="Type e.g. Dijkstra, Kahn, Tree DP, Chakravyuh, LC 743…" style="width:100%;padding:9px 12px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);font-size:14px;" />
+    <div id="cmdSearchResults" class="cmd-results"></div>
+  </div>
+  <div class="ada-dlg-foot">
+    <span><kbd>⌘K</kbd> Search</span>
+    <span><kbd>[</kbd> Study Map</span>
+    <span><kbd>]</kbd> Right Pane</span>
+    <span><kbd>\</kbd> Workbench</span>
+    <span><kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Prev/Next Stop</span>
+  </div>
+</dialog>
+
+<dialog id="exportImportDialog" closedby="any" class="ada-dialog" aria-labelledby="expDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="expDlgTitle">Portable Progress — Export / Import JSON (Roadmap P1)</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Close</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <p style="margin:0 0 12px;font-size:13px;color:var(--fs-muted);">Export your understood stops, 380-problem Ladder ticks, and Mistakes Deck to a JSON file, or paste/import an export from another device. Merging never overwrites newer progress.</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button type="button" id="downloadExportBtn" class="stb-btn">⬇ Download Progress (.json)</button>
+      <button type="button" id="applyImportBtn" class="stb-btn">⬆ Merge Imported JSON</button>
+    </div>
+    <textarea id="importJsonTextarea" rows="7" placeholder='{"app":"ada-notebook","schema":1,"data":{...}}' style="width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);"></textarea>
+    <div id="importFeedbackMsg" style="margin-top:8px;font-size:13px;font-weight:500;"></div>
+  </div>
+</dialog>
+
+<button type="button" id="backToTopBtn" class="stb-btn back-to-top-btn" hidden aria-label="Scroll back to top" title="Scroll back to top">↑ Top</button>
+<script async src="../assets/search-text.js"></script>
+<script defer src="../assets/route_init.js"></script>
+<script defer src="../assets/store.js"></script>
+<script defer src="../assets/site_shell.js"></script>
+<script defer src="../assets/focus_mode.js"></script>
+</body>
+</html>

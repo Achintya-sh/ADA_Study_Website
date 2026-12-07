@@ -138,9 +138,38 @@ QUIZ = {
   Q('The load factor of a hash table is…',
     ['entries divided by slots', 'slots divided by entries', 'the number of collisions', 'the hash of the key'], 0, 'Tables resize when it passes a limit such as 0.75 (chaining) or 0.5 (linear probing).'),
  ],
+ 'x18': [
+  Q('Your BFS uses a list and q.pop(0). What does that cost over the whole search?',
+    ['O(n²): each pop shifts every remaining item', 'O(n): pops are O(1)', 'O(n log n)', 'Nothing extra: lists and deques are the same'], 0, 'A list stores items from index 0, so removing the first one moves all the others. deque.popleft() is O(1).'),
+  Q('heapq gives a min-heap. How do you get the largest item first?',
+    ['Push -x and negate what heappop returns', 'Call heapq.heapmax()', 'Pass reverse=True to heappush', 'Sort the heap list'], 0, 'There is no max-heap in heapq. Negating numbers reverses their order, so the smallest stored value is the largest real one.'),
+  Q('After several heappush calls, h is [1, 3, 2, 7, 4]. What do you know for sure?',
+    ['h[0] is the smallest; the rest is only partly ordered', 'h is sorted', 'h[-1] is the largest', 'Nothing until you call heapify'], 0, 'The heap rule only says each parent is no bigger than its children. Pop repeatedly to read in sorted order.'),
+  Q('a = [1, 3, 3, 3, 5]. What are bisect_left(a, 3) and bisect_right(a, 3)?',
+    ['1 and 4', '1 and 3', '0 and 4', '2 and 2'], 0, 'Left goes before the equal values (index 1), right goes after them (index 4). Their difference, 3, is how many 3s there are.'),
+  Q('Why is insort slow for inserting 2·10⁵ values one by one?',
+    ['Each insert shifts items: O(n) each, O(n²) in total', 'The binary search is O(n)', 'It sorts the whole list every time', 'It is not slow'], 0, 'Finding the place is O(log n), but making room in a list is O(n).'),
+  Q('d = defaultdict(list). What happens on the line  if d["x"]:  when "x" is not a key?',
+    ['"x" is added with an empty list, and the test is False', 'KeyError', 'The test is False and nothing changes', 'It returns None'], 0, 'Reading a missing key of a defaultdict creates it. Use  "x" in d  to test without adding.'),
+  Q('@cache on f(grid) where grid is a list raises TypeError. Why?',
+    ['Cached arguments must be hashable; a list is not', 'Lists are too big to cache', 'cache only works on integers', 'The recursion limit was hit'], 0, 'The cache is a dictionary keyed by the arguments. Pass a tuple, or an index into data stored outside the function.'),
+  Q('Which itertools call lists every way to pick 3 of 5 items when order does not matter?',
+    ['combinations(items, 3): C(5, 3) = 10 results', 'permutations(items, 3): 60 results', 'product(items, repeat=3): 125 results', 'combinations_with_replacement(items, 3)'], 0, 'No repeats and no order: combinations. permutations counts each group 3! = 6 times.'),
+  Q('grid = [[0] * 3] * 2; grid[0][0] = 1. What is grid?',
+    ['[[1, 0, 0], [1, 0, 0]]', '[[1, 0, 0], [0, 0, 0]]', '[[1, 1, 1], [0, 0, 0]]', 'An error'], 0, 'Multiplying the outer list copies the reference, so both rows are the same list. Build rows with [[0] * 3 for _ in range(2)].'),
+  Q('Why prefer math.isqrt(n) over int(math.sqrt(n)) for n near 10¹⁸?',
+    ['sqrt uses floats and can be off by one; isqrt is exact', 'isqrt is the only one that accepts integers', 'sqrt is slower', 'There is no difference'], 0, 'Floats keep about 16 significant digits, so large square roots can round to the wrong integer.'),
+ ],
 }
 
 # ------------------------------------------------------------------ extra mock-exam questions (appended)
+# x18 questions are written with the right answer first; spread the right answers over A–D, deterministically.
+for _k, _q in enumerate(QUIZ['x18']):
+    _p, _c = (_k * 3 + 1) % 4, _q['o'][_q['a']]
+    _q['o'] = [x for x in _q['o'] if x != _c]
+    _q['o'].insert(_p, _c)
+    _q['a'] = _p
+
 EXTRA = [
  X('Graphs II', 'What does Kahn’s algorithm return for this graph? (Vertices with in-degree 0 are queued in index order.)',
    'edges = [(0, 2), (1, 2), (2, 3)]\nprint(topo_order(4, edges))', 'topo_order(4, [(0, 2), (1, 2), (2, 3)])',
@@ -411,5 +440,5 @@ DATA = {'quiz': QUIZ, 'extra': EXTRA,
         'blanks': [{'t': b['t'], 'p': b['p'], 'c': b['c']} for b in BLANKS],
         'bugs': [_pub_bug(b) for b in BUGS],
         'parsons': [{'t': b['t'], 'p': b['p'], 'c': b['c'], 'why': b['why'], 'ok': b['ok']} for b in PARSONS],
-        'names': {'x15': 'Bridges between the tools', 'x16': 'Contest readiness', 'x17': 'Appendix: merge sort, amortised, hashing'},
-        'secmap': {'x15': 'ch15', 'x16': 'ch16', 'x17': 'ch17'}}
+        'names': {'x15': 'Bridges between the tools', 'x16': 'Contest readiness', 'x17': 'Appendix: merge sort, amortised, hashing', 'x18': 'Python toolkit'},
+        'secmap': {'x15': 'ch15', 'x16': 'ch16', 'x17': 'ch17', 'x18': 'ch18'}}

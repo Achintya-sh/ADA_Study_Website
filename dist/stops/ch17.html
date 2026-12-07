@@ -34,7 +34,7 @@
     <span class="stb-breadcrumb">/ [Stop 17] Appendix: beyond the outline</span>
   </div>
   <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
-    <span>Search 29 stops, 380 problems &amp; templates…</span>
+    <span>Search 30 stops, 380 problems &amp; templates…</span>
     <span class="stb-kbd">⌘K</span>
   </button>
   <div class="stb-actions">
@@ -327,11 +327,11 @@ class MyHashMap:                           # LC 706 (and LC 705 with the value d
 <p>Merge sort: O(n log n) always, O(n) space, stable if the left wins ties; counting inversions is free inside the merge. Doubling a dynamic array gives O(1) amortised append. Hash tables: collisions, load factor, resizing; tombstones for open addressing; O(1) average, O(n) worst.</p></div>
 <div class="quiz" data-quiz="x17"></div>
 </section>
-<nav class="stop-pager" aria-label="Stop pagination"><a href="ch16.html"><span class="sp-dir">← Previous Stop [16]</span><span class="sp-name">Contest readiness</span></a><a href="../ladder.html" style="text-align:right"><span class="sp-dir">Up Next →</span><span class="sp-name">The Ladder (380 Problems)</span></a></nav>
+<nav class="stop-pager" aria-label="Stop pagination"><a href="ch16.html"><span class="sp-dir">← Previous Stop [16]</span><span class="sp-name">Contest readiness</span></a><a href="ch18.html" style="text-align:right"><span class="sp-dir">Next Stop [18] →</span><span class="sp-name">Python toolkit: the standard library</span></a></nav>
 </div>
 <div id="adaOffstagePool" hidden style="display:none!important" aria-hidden="true">
 <header class="hero" id="top">
-  <h1>Algorithms from zero: 29 stops, then the Ladder</h1>
+  <h1>Algorithms from zero: 30 stops, then the Ladder</h1>
   <p class="lede">Everything in your algorithms course, from reading the code and counting operations to filling a two-dimensional DP table. Each stop teaches one idea, lets you run it step by step, then checks you understood. Follow the line in order; later stops lean on earlier ones. The half stops (0.5, 1.5, …) are short bridges: the background the next stop quietly assumes, taught before you need it. Built from your lecture notes and the CLRS supplement, with the gaps filled in.</p>
   <figure class="hero-map" aria-label="Route map of all topics">
     <svg viewBox="0 0 940 200" width="940" height="200" role="img" aria-labelledby="mapT"><title id="mapT">The five lines: Foundations, Sorting and trees, Backtracking, Graphs, Dynamic programming</title>
@@ -342,7 +342,7 @@ class MyHashMap:                           # LC 706 (and LC 705 with the value d
         <path d="M520 110 H700" stroke="var(--l-graph)"/>
         <path d="M700 110 C720 110 720 60 740 60 H910" stroke="var(--l-dp)"/>
       </g>
-      <path d="M45 148 H375" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>
+      <path d="M45 148 H425" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>
       <g font-size="13" font-weight="700">
         <text x="30" y="30" style="fill:var(--l-found)">Foundations</text>
         <text x="200" y="30" style="fill:var(--l-trees)">Sorting and trees</text>
@@ -424,15 +424,16 @@ class MyHashMap:                           # LC 706 (and LC 705 with the value d
 <section class="topic" id="ch14" data-order="25" data-group="found" data-num="14" data-title="Contest toolkit"></section>
 <section class="topic" id="ch15" data-order="26" data-group="dp" data-num="15" data-title="Bridges: tools you know, combined"></section>
 <section class="topic" id="ch16" data-order="27" data-group="found" data-num="16" data-title="Contest readiness"></section>
-<section class="topic" id="ladder" data-order="29" data-group="ladder" data-num="L" data-title="The Ladder"></section>
-<section class="topic" id="mock" data-order="30" data-group="exam" data-num="X1" data-title="Mock quiz exam"><button class="btn primary" id="mockStart" type="button"></button><span class="qscore" id="mockLive" aria-live="polite"></span><div id="mockBox"></div><div id="mockResult" aria-live="polite"></div></section>
-<section class="topic" id="drills" data-order="31" data-group="exam" data-num="X2" data-title="Syntax recall drills"><span class="qscore" id="blankScore" aria-live="polite"></span><button class="btn" id="blankReset" type="button"></button><div id="blankList"></div></section>
-<section class="topic" id="bugs" data-order="32" data-group="exam" data-num="X3" data-title="Spot the bug"><span class="qscore" id="bugScore" aria-live="polite"></span><button class="btn" id="bugReset" type="button"></button><div id="bugList"></div></section>
-<section class="topic" id="order" data-order="33" data-group="exam" data-num="X4" data-title="Put the lines in order"><span class="qscore" id="parScore" aria-live="polite"></span><button class="btn" id="parReset" type="button"></button><div id="parList"></div></section>
-<section class="topic" id="mistakes" data-order="34" data-group="exam" data-num="X5" data-title="My mistakes"><div id="deckSummary" aria-live="polite"></div><button class="btn primary" id="deckGo" type="button"></button><button class="btn" id="deckClear" type="button"></button><div id="deckBox"></div></section>
-<section class="topic" id="practice" data-order="35" data-group="exam" data-num="X6" data-title="Practice problems"></section>
-<section class="topic" id="cards" data-order="36" data-group="exam" data-num="X7" data-title="Flashcards and glossary"></section>
-<section class="topic" id="cheat" data-order="37" data-group="exam" data-num="X8" data-title="Cheat sheet"></section>
+<section class="topic" id="ch18" data-order="29" data-group="found" data-num="18" data-title="Python toolkit: the standard library"></section>
+<section class="topic" id="ladder" data-order="30" data-group="ladder" data-num="L" data-title="The Ladder"></section>
+<section class="topic" id="mock" data-order="31" data-group="exam" data-num="X1" data-title="Mock quiz exam"><button class="btn primary" id="mockStart" type="button"></button><span class="qscore" id="mockLive" aria-live="polite"></span><div id="mockBox"></div><div id="mockResult" aria-live="polite"></div></section>
+<section class="topic" id="drills" data-order="32" data-group="exam" data-num="X2" data-title="Syntax recall drills"><span class="qscore" id="blankScore" aria-live="polite"></span><button class="btn" id="blankReset" type="button"></button><div id="blankList"></div></section>
+<section class="topic" id="bugs" data-order="33" data-group="exam" data-num="X3" data-title="Spot the bug"><span class="qscore" id="bugScore" aria-live="polite"></span><button class="btn" id="bugReset" type="button"></button><div id="bugList"></div></section>
+<section class="topic" id="order" data-order="34" data-group="exam" data-num="X4" data-title="Put the lines in order"><span class="qscore" id="parScore" aria-live="polite"></span><button class="btn" id="parReset" type="button"></button><div id="parList"></div></section>
+<section class="topic" id="mistakes" data-order="35" data-group="exam" data-num="X5" data-title="My mistakes"><div id="deckSummary" aria-live="polite"></div><button class="btn primary" id="deckGo" type="button"></button><button class="btn" id="deckClear" type="button"></button><div id="deckBox"></div></section>
+<section class="topic" id="practice" data-order="36" data-group="exam" data-num="X6" data-title="Practice problems"></section>
+<section class="topic" id="cards" data-order="37" data-group="exam" data-num="X7" data-title="Flashcards and glossary"></section>
+<section class="topic" id="cheat" data-order="38" data-group="exam" data-num="X8" data-title="Cheat sheet"></section>
 </div>
 </div>
 </main>
@@ -483,6 +484,7 @@ class MyHashMap:                           # LC 706 (and LC 705 with the value d
 <script defer src="../assets/runtime-6.js"></script>
 <script defer src="../assets/runtime-7.js"></script>
 <script defer src="../assets/runtime-8.js"></script>
+<script defer src="../assets/runtime-9.js"></script>
 <dialog id="cmdPaletteDialog" closedby="any" class="ada-dialog" aria-labelledby="cmdDlgTitle">
   <div class="ada-dlg-head">
     <strong id="cmdDlgTitle">Jump to Stop, Algorithm, or Ladder Problem</strong>

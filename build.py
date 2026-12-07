@@ -9,7 +9,7 @@ def tpl(path):
     s = open(path, encoding='utf-8').read()
     return {m.group(1): m.group(2).strip('\n') for m in re.finditer(r'<!--@@ (\w+) -->\n(.*?)(?=\n<!--@@ |\Z)', s, re.S)}
 T = {}
-for f in ('templates_a.html', 'templates_b.html', 'templates_c.html', 'templates_d.html'):
+for f in ('templates_a.html', 'templates_b.html', 'templates_c.html', 'templates_d.html', 'templates_e.html'):
     T.update(tpl(P('src', 'templates', f)))
 
 def replace_once(text, old, new, name):
@@ -55,6 +55,7 @@ ch14 = head('ch14', '14', 'Contest toolkit', 'Foundations line · Python, limits
 ch15 = head('ch15', '15', 'Bridges: tools you know, combined', 'Dynamic programming and greedy line · tree DP, DAG DP, binary search, union-find, heaps, trie', 'dp') + T['ch15'] + '\n</section>'
 ch16 = head('ch16', '16', 'Contest readiness', 'Foundations line · constraints, Python pitfalls, templates, interview, 3-hour mock', 'found') + T['ch16'] + '\n</section>'
 ch17 = head('ch17', '17', 'Appendix: beyond the outline', 'Foundations line · merge sort, amortised analysis, hashing, what comes next', 'found') + T['ch17'] + '\n</section>'
+ch18 = head('ch18', '18', 'Python toolkit: the standard library', 'Foundations line · sys, math, deque, Counter, heapq, bisect, itertools, functools', 'found') + T['ch18'] + '\n</section>'
 ladder = head('ladder', 'L', 'The Ladder', 'Practise at the edge of your ability', 'ladder') + T['ladder'] + '\n</section>'
 new_block = '\n\n'.join([
     '<!-- ===================================================== 11 -->', ch11,
@@ -64,6 +65,7 @@ new_block = '\n\n'.join([
     '<!-- ===================================================== 15 -->', ch15,
     '<!-- ===================================================== 16 -->', ch16,
     '<!-- ===================================================== 17 -->', ch17,
+    '<!-- ===================================================== 18 -->', ch18,
     '<!-- ===================================================== LADDER -->', ladder]) + '\n\n'
 
 # ---------- cut the old contest line (c1..c5) and drop in the new stops
@@ -95,7 +97,7 @@ if _dead:
 H = replace_once(H, '<a href="#ch9">stop 9</a></td></tr>\n<tr><td>Signal Propagation', '<a href="#ch10">stop 10</a></td></tr>\n<tr><td>Signal Propagation', 'signal-propagation-link')
 
 # ---------- intro, title, plan
-H = replace_once(H, '<h1>Algorithms from zero: 22 stops to exam day</h1>', '<h1>Algorithms from zero: 29 stops, then the Ladder</h1>', 'intro-h1')
+H = replace_once(H, '<h1>Algorithms from zero: 22 stops to exam day</h1>', '<h1>Algorithms from zero: 30 stops, then the Ladder</h1>', 'intro-h1')
 H = replace_once(H, '<title>ADA exam notes: complexity, sorting, trees, graphs, DP</title>', '<title>GOD OF ADA (single-page classic): complexity, sorting, trees, graphs, DP</title>', 'classic-title')
 _m = re.search(r'<p><b>Coding contest coming up\?</b>.*?</p>', H, re.S)
 if not _m: raise SystemExit('patch "intro-contest-paragraph": the "Coding contest coming up?" paragraph is gone from nb.html')
@@ -123,9 +125,9 @@ for k, (id_, old) in enumerate([('mock', 11), ('drills', 12), ('bugs', 13), ('or
 assert H.count('viewBox="0 0 940 170" width="940" height="170"') == 1
 H = H.replace('viewBox="0 0 940 170" width="940" height="170"', 'viewBox="0 0 940 200" width="940" height="200"')
 assert H.count('<g id="mapDots"></g>') == 1
-H = H.replace('<g id="mapDots"></g>', '<path d="M45 148 H375" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>')
+H = H.replace('<g id="mapDots"></g>', '<path d="M45 148 H425" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>')
 assert H.count('ch10:[870,60]};') == 1
-H = H.replace('ch10:[870,60]};', 'ch10:[870,60],ch11:[60,148],ch12:[110,148],ch13:[160,148],ch14:[210,148],ch15:[260,148],ch16:[310,148],ch17:[360,148]};')
+H = H.replace('ch10:[870,60]};', 'ch10:[870,60],ch11:[60,148],ch12:[110,148],ch13:[160,148],ch14:[210,148],ch15:[260,148],ch16:[310,148],ch17:[360,148],ch18:[410,148]};')
 
 # ---------- CSS
 css = '''
@@ -147,6 +149,28 @@ css = '''
 .fig svg{display:block;max-width:100%;height:auto;margin:0 auto}
 .fig figcaption{font-size:14.5px;color:var(--muted);margin-top:8px}
 .fig .gn circle{cursor:default}
+/* ---------- stop 18: Python toolkit labs ---------- */
+.pyrow{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;margin:6px 0}
+.pycell{display:flex;flex-direction:column;align-items:center;min-width:38px;padding:6px 6px 3px;border:2px solid var(--line);border-radius:8px;background:var(--surface);font-family:var(--f-mono,monospace);transition:background .2s,border-color .2s}
+.pycell b{font-size:15px;color:var(--ink)}
+.pycell span{font-size:11px;color:var(--muted)}
+.pycell.hot{background:var(--hl);border-color:var(--cur)}
+.pycell.ok{border-color:var(--good);background:var(--good-bg)}
+.pycell.dim{opacity:.35;border-style:dashed}
+.pygap{width:6px;align-self:stretch;position:relative;border-radius:3px}
+.pygap.on{width:auto;min-width:6px;background:transparent;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.pygap em{font-style:normal;font-size:11.5px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:99px}
+.pygap em.l{background:var(--accent-soft,var(--surface-2));color:var(--ink);border:1px solid var(--accent)}
+.pygap em.r{background:var(--warn-bg,var(--surface-2));color:var(--ink);border:1px solid var(--warn,var(--line))}
+.pybar-row{display:grid;grid-template-columns:minmax(110px,auto) 1fr auto;gap:10px;align-items:center;margin:4px 0;font-size:14px}
+.pybar{height:14px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.pybar i{display:block;height:100%;transition:width .4s}
+.pybar i.good{background:var(--good)} .pybar i.bad{background:var(--bad)}
+.pycount{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:10px 0}
+.pycount .lbl2,.pycmp .lbl2{font-family:var(--f-mono,monospace);font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.pygrp{font-size:14px;margin:3px 0}
+.pyiter{display:flex;flex-wrap:wrap;gap:5px;max-height:260px;overflow:auto}
+@media (prefers-reduced-motion:reduce){.pycell,.pybar i{transition:none}}
 </style>'''
 i = H.index('</style>'); H = H[:i] + css + H[i + len('</style>'):]
 
@@ -165,10 +189,12 @@ assert '</script>' not in cx
 lm = open(P('src', 'js', 'lc_mocks.js'), encoding='utf-8').read()
 gw = open(P('src', 'js', 'g_widgets.js'), encoding='utf-8').read()
 assert '</script>' not in gw
+pw = open(P('src', 'js', 'py_widgets.js'), encoding='utf-8').read()
+assert '</script>' not in pw
 core = H.index('/* ===== core helpers')
 ends = [m.start() + core for m in re.finditer('</script>', H[core:])]
 pos = ends[1] + len('</script>')
-H = H[:pos] + '\n<script>\n' + ew + '\n</script>\n<script>\n' + lj + '\n</script>\n<script>\n' + cx + '\n</script>\n<script>\n' + lm + '\n</script>\n<script>\n' + gw + '\n</script>' + H[pos:]
+H = H[:pos] + '\n<script>\n' + ew + '\n</script>\n<script>\n' + lj + '\n</script>\n<script>\n' + cx + '\n</script>\n<script>\n' + lm + '\n</script>\n<script>\n' + gw + '\n</script>\n<script>\n' + pw + '\n</script>' + H[pos:]
 
 open(P('dist', 'index.html'), 'w', encoding='utf-8').write(H)
 print('built', len(H), 'bytes')
