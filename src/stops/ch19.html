@@ -1,0 +1,102 @@
+<section class="topic" id="ch19" data-order="30" data-group="found" data-num="19" data-title="Exam patterns: what the assignments ask">
+<div class="topic-head"><div class="badge">19</div><div><div class="meta">Foundations line · topic frequency, graded papers, priority tiers</div><h2>Exam patterns: what the assignments ask</h2></div></div>
+<div class="box idea"><div class="lbl" data-ico="💡">Big idea</div><p>Your own course has already shown what it asks. Across the ADA - E and ADA Lab 2 - E assignments and contests there are <b>206 questions</b> (184 different ones). Counting them by topic and by <b>pattern</b> tells you where marks come from, so you can spend revision time in proportion. Time on a topic should follow how often it is asked, and how often it is asked in a graded paper.</p></div>
+
+<div class="box remember"><div class="lbl" data-ico="📌">How the numbers were gathered</div><p>The data is every in-class, post-class and contest question of the two subjects as listed on Newton School: 41 + 28 assignments, 7 ADA - E contests (Contest 1, Mid Sem, Contest 2 and their bonus and practice rounds), 2 Lab contests and the 3 TA practice contests. A <b>pattern</b> is a group of questions solved by the same idea, for example “Longest Common Subsequence, Edit Distance and Longest Palindromic Subsequence”. The groups are this site’s own, made by reading each problem statement. “Graded” means the Contest 1, Mid Sem, Contest 2 and Lab contest papers (27 questions). Difficulty is Newton’s own 1–5 label: 1–2 easy, 3 medium, 4–5 hard.</p></div>
+
+<h3 id="pm-count">1. Which topics get the most questions</h3>
+<p>The bar is the number of times a topic was asked in anything. The two right columns show how many of those were in graded papers and how many were hard (level 4–5).</p>
+<div class="pybar-row"><code>Dynamic Programming</code><div class="pybar"><i class="good" style="width:100%"></i></div><span>53</span></div>
+<div class="pybar-row"><code>Graphs</code><div class="pybar"><i class="good" style="width:83%"></i></div><span>44</span></div>
+<div class="pybar-row"><code>BST</code><div class="pybar"><i class="good" style="width:49%"></i></div><span>26</span></div>
+<div class="pybar-row"><code>Backtracking</code><div class="pybar"><i class="good" style="width:45%"></i></div><span>24</span></div>
+<div class="pybar-row"><code>Greedy</code><div class="pybar"><i class="good" style="width:42%"></i></div><span>22</span></div>
+<div class="pybar-row"><code>Heaps</code><div class="pybar"><i class="good" style="width:40%"></i></div><span>21</span></div>
+<div class="pybar-row"><code>Quick Sort</code><div class="pybar"><i class="good" style="width:19%"></i></div><span>10</span></div>
+<div class="pybar-row"><code>Binary tree (not BST)</code><div class="pybar"><i class="good" style="width:11%"></i></div><span>6</span></div>
+<div class="tbl-wrap"><table>
+<tr><th>Topic</th><th>Asked</th><th>Different questions</th><th>In graded papers</th><th>Hard (4–5)</th></tr>
+<tr><td>Dynamic Programming</td><td>53</td><td>44</td><td>3</td><td>10</td></tr>
+<tr><td>Graphs</td><td>44</td><td>41</td><td>5</td><td>7</td></tr>
+<tr><td>BST</td><td>26</td><td>24</td><td>5</td><td>0</td></tr>
+<tr><td>Backtracking</td><td>24</td><td>21</td><td>5</td><td>9</td></tr>
+<tr><td>Greedy</td><td>22</td><td>22</td><td>2</td><td>2</td></tr>
+<tr><td>Heaps</td><td>21</td><td>19</td><td>5</td><td>2</td></tr>
+<tr><td>Quick Sort</td><td>10</td><td>7</td><td>2</td><td>0</td></tr>
+<tr><td>Binary tree (not BST)</td><td>6</td><td>6</td><td>0</td><td>3</td></tr>
+</table></div>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Read the numbers with care</div><p>The count of questions follows how long the course spent on a topic, so DP is high partly because it was taught for weeks. The graded column is small (27 questions in total), so a difference of one or two is not a trend. The useful reading is the <b>shape</b>: DP, graphs, backtracking, BST and heaps each appeared in graded papers, so none of them can be skipped.</p></div>
+
+<h3 id="pm-exams">2. What the graded papers looked like</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Paper</th><th>Questions (Newton level in brackets)</th></tr>
+<tr><td>Contest 1 (85 marks)</td><td>Minimum in BST (2), Second Minimum in a Heap (2), Insertion in Min Heap (2), Validate BST (3), Quick Sort in descending order (3), Balanced BST from a binary tree (3). Bonus: Strange Prefix Median (4, two heaps), Delete K times in a BST (3).</td></tr>
+<tr><td>Mid Sem (70 marks)</td><td>Inorder of a BST (2), Adjacency matrix to edge list (2), Array to min-heap (2), Generate Parentheses (3), Min Cost Climbing Stairs (3), Signal Propagation at Time K (4, BFS from several start nodes), Palindrome Partitioning (4). Bonus: Longest Subsequence Repeated k Times (5, backtracking).</td></tr>
+<tr><td>Contest 2 (80 marks)</td><td>Bag of Coins (2), Apple Baskets (2), Count Graph Components (3), 0/1/2 Knapsack (3), Chakravyuh (5, a graph where every node has at most one outgoing edge).</td></tr>
+<tr><td>Lab contests</td><td>Coin Change II (3), Last Stone Weight (2), Largest Connected Component (3); and Partition around the first element (2), Combination Sum III (3), Generate All Permutations (3).</td></tr>
+</table></div>
+<p>Four things stand out.</p>
+<ol>
+<li><b>Easy marks are the base of every paper.</b> Each ADA - E paper opened with 2–3 level-2 questions on mechanics: BST minimum or inorder, heap insert or build, a graph conversion, a basic greedy pick. They are quick if you have written each one before.</li>
+<li><b>Mid-level questions are variants of class work.</b> “Insertion in Min Heap” is the class “Insert into Max-Heap” with the comparison flipped. “0/1/2 Knapsack” is 0/1 Knapsack where each item can be taken twice. “Quick Sort in descending order” changes one comparison. Know the base problem and each variant takes a few minutes.</li>
+<li><b>Backtracking was heavily graded.</b> The Mid Sem had two backtracking questions (Generate Parentheses, Palindrome Partitioning, both class problems), its level-5 bonus was backtracking too, and a Lab contest was Combination Sum III plus Generate All Permutations.</li>
+<li><b>The Mid Sem, Contest 2 and the bonus rounds each held a level 4–5 question not seen in class.</b> Signal Propagation, Chakravyuh and Strange Prefix Median were not exotic algorithms: BFS started from many nodes at once, a walk along single outgoing edges, and two heaps. They reward knowing the basic graph and heap tools well enough to combine them.</li>
+</ol>
+<div class="box tip"><div class="lbl" data-ico="➕">Reuse is highest in lab and practice contests</div><p>The Lab contests repeated class problems almost unchanged (5 of 6 questions), and the two ADA practice contests repeated 4 of 6. In the main ADA - E papers only Generate Parentheses and Palindrome Partitioning were exact repeats by title, so expect <b>variants</b> there, not copies.</p></div>
+
+<h3 id="pm-gap">3. Not yet tested in a graded paper</h3>
+<p>These topics were taught after the Mid Sem and none of them has appeared in a graded paper so far: <b>2D DP beyond knapsack (LCS, LIS, edit distance, grid paths, stock problems), greedy on intervals, graphs on grids, Dijkstra and topological sort</b>. In the assignments they account for over 50 questions. A topic that is taught but untested is the likeliest source of the next hard question, so treat these as high priority even though their “graded” count is zero.</p>
+
+<h3 id="pm-tiers">4. The priority list</h3>
+<p>Each row is a pattern. “Asked” is how many questions used it; “Graded” is how many were in a graded paper. The last column names the problems to be able to write from scratch.</p>
+
+<h4>Tier 1: the biggest share of marks</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern</th><th>Asked</th><th>Graded</th><th>Be able to solve</th><th>Stop</th></tr>
+<tr><td>Knapsack, subset sum, coin change</td><td>10</td><td>2</td><td>0/1 Knapsack, Unbounded Knapsack, Equal Sum Partition, Count Subsets with Sum K, Partitions with Given Difference, Coin Change I and II</td><td><a href="#ch9">9</a>, <a href="#ch10">10</a></td></tr>
+<tr><td>1D DP</td><td>9</td><td>1</td><td>Frog Jump (and with k distances), Min Cost Climbing Stairs, Tribonacci, House Robber, House Robber on a circle</td><td><a href="#ch9">9</a></td></tr>
+<tr><td>Two-string DP</td><td>10</td><td>0</td><td>LCS, printing the LCS, Edit Distance, Longest Palindromic Subsequence, Delete Operation for Two Strings, Distinct Subsequences</td><td><a href="#ch10">10</a></td></tr>
+<tr><td>Longest Increasing Subsequence family</td><td>11</td><td>0</td><td>LIS (O(n²) and O(n log n)), printing it, Number of LIS, Largest Divisible Subset, Bitonic, Russian Doll Envelopes</td><td><a href="#ch10">10</a></td></tr>
+<tr><td>Grid paths and stock states</td><td>12</td><td>0</td><td>Unique Paths (with obstacles), Minimum Path Sum, Triangle, Falling Path; Stock I–IV, with cooldown</td><td><a href="#ch10">10</a></td></tr>
+<tr><td>Connected components with DFS or BFS</td><td>8</td><td>2</td><td>Count components, largest component, all components, Count Connected Groups</td><td><a href="#ch8">8</a></td></tr>
+<tr><td>BFS distances, including from many sources</td><td>8</td><td>1</td><td>Shortest Path in Unweighted Graph, Node at Distance K, Spread of Infection, Rotting Oranges, Signal Propagation</td><td><a href="#ch8">8</a></td></tr>
+<tr><td>Cycle detection</td><td>3</td><td>0</td><td>Undirected (DFS with parent), directed (DFS colours or Kahn)</td><td><a href="#ch8">8</a>, <a href="#ch12">12</a></td></tr>
+<tr><td>Greedy: sort, then pick</td><td>11</td><td>2</td><td>Fractional Knapsack, Save People, Bag of Tokens, Maximize Greatness, Weak Characters</td><td><a href="#ch11">11</a></td></tr>
+<tr><td>Greedy on intervals</td><td>7</td><td>0</td><td>Non-Overlapping Intervals, N Meetings, Merge and Insert Interval, Minimum Platforms, Balloons</td><td><a href="#ch11">11</a></td></tr>
+</table></div>
+
+<h4>Tier 2: likely hard questions, plus mechanics that must be quick</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern</th><th>Asked</th><th>Graded</th><th>Be able to solve</th><th>Stop</th></tr>
+<tr><td>Dijkstra and weighted shortest paths</td><td>5</td><td>0</td><td>Dijkstra, Path with Least Effort, Min Cost Path on a grid, printing a shortest path</td><td><a href="#ch12">12</a></td></tr>
+<tr><td>Topological sort and DAGs</td><td>5</td><td>0</td><td>Course Schedule II, Eventual Safe States, Alien Dictionary, Shortest Path in a DAG</td><td><a href="#ch12">12</a></td></tr>
+<tr><td>Grid flood fill</td><td>4</td><td>0</td><td>Number of Islands, Enclaves, Surrounded Regions, Region Fill</td><td><a href="#ch8">8</a></td></tr>
+<tr><td>Backtracking: subsets, combinations, generate strings</td><td>12</td><td>2</td><td>Subsets (with duplicates), Combination Sum (I–III), Generate Parentheses, Password Generation, case combinations</td><td><a href="#ch6">6</a></td></tr>
+<tr><td>Backtracking: partition a string, permutations, boards</td><td>12</td><td>3</td><td>Palindrome Partitioning, Restore IP, Word Break II, Permutations, N-Queens, Rat in Maze, Word Search, Sudoku, root-to-leaf paths</td><td><a href="#ch6">6</a></td></tr>
+<tr><td>Heap mechanics</td><td>14</td><td>3</td><td>Insert, delete, build a heap from an array (min and max), check that an array is a heap, priority queue implementation, second minimum</td><td><a href="#ch5">5</a></td></tr>
+<tr><td>Heap as a tool</td><td>7</td><td>2</td><td>k-th largest in a stream, merge k sorted arrays, Last Stone Weight, two-heap median, hire k workers</td><td><a href="#ch5">5</a>, <a href="#ch18">18</a></td></tr>
+</table></div>
+
+<h4>Tier 3: reliable marks, learn once</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern</th><th>Asked</th><th>Graded</th><th>Be able to solve</th><th>Stop</th></tr>
+<tr><td>BST: inorder gives sorted order</td><td>10</td><td>2</td><td>Validate BST, k-th smallest, range sum, print in order, convert to sorted list</td><td><a href="#ch4">4</a></td></tr>
+<tr><td>BST: walk using the order</td><td>8</td><td>1</td><td>Search, insert, floor and ceil, predecessor and successor, minimum, lowest common ancestor</td><td><a href="#ch4">4</a></td></tr>
+<tr><td>BST deletion and rebuilding</td><td>8</td><td>2</td><td>Delete with 0, 1 or 2 children, trim a BST, balanced BST from a sorted array</td><td><a href="#ch4">4</a></td></tr>
+<tr><td>Quick Sort</td><td>10</td><td>2</td><td>Partition with first or last element as pivot, full sort, descending sort, quickselect, count potential pivots</td><td><a href="#ch3">3</a></td></tr>
+<tr><td>Graph representation</td><td>10</td><td>1</td><td>Matrix, list and edge list conversions, degree questions</td><td><a href="#ch7">7</a></td></tr>
+<tr><td>Binary tree recursion (not BST)</td><td>6</td><td>0</td><td>Depth, balanced check, right view, root-to-leaf sums, build from preorder and inorder</td><td><a href="#ch13">13</a></td></tr>
+<tr><td>Greedy: one or two passes</td><td>4</td><td>0</td><td>Gas Stations, Candy, Minimum Suffix Flips, increments to reach a target array</td><td><a href="#ch11">11</a></td></tr>
+</table></div>
+
+<h3 id="pm-plan">5. How to use this</h3>
+<ol>
+<li><b>Write each Tier 1 problem from a blank page</b>, then say the recurrence or the greedy rule aloud. If you cannot say it, you memorised code, and a variant will break you.</li>
+<li><b>For every base problem, make its variants.</b> Flip min and max, descending order, two copies of each item, a circular street, “print the answer” instead of “count it”. The graded papers did exactly this.</li>
+<li><b>Practise the hard step, not the whole problem.</b> For BFS the hard step is putting several start nodes in the queue before the loop; for heaps it is deciding what the heap stores; for backtracking it is the “undo” line.</li>
+<li><b>Keep Tier 3 warm.</b> Each is about ten minutes to review and covers the 2-mark questions that begin every paper. Doing them quickly leaves time for the hard question.</li>
+<li><b>Use the Ladder and its Mock End Sem</b> to check yourself under time, and the <a href="#ch16">contest readiness stop</a> for the constraints-to-algorithm table.</li>
+</ol>
+<div class="box remember"><div class="lbl" data-ico="📌">Summary</div><p>DP and graphs together are more than 45% of all questions, and backtracking, BST and heaps each appeared in graded papers. Easy and medium questions were class problems or small variants. The hard question was a new twist on a known tool. Topics taught after the Mid Sem (2D DP, interval greedy, Dijkstra, topological sort, grid graphs) have not been graded yet and are the most likely source of the next hard question.</p></div>
+<div class="quiz" data-quiz="x19"></div>
+</section>

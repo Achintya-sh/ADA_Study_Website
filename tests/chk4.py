@@ -21,7 +21,7 @@ async def main():
         nums = await pg.evaluate("[...document.querySelectorAll('#navLines .num')].map(e=>e.textContent)")
         check(len(nums) == len(set(nums)), 'sidebar numbers are unique (%d entries)' % len(nums))
         check(all(('X%d' % i) in nums for i in range(1, 9)), 'exam-prep stops are labelled X1..X8')
-        check(await pg.evaluate("document.getElementById('progTxt').textContent") == '0 of 30 stops understood', 'progress counts 29 stops')
+        check(await pg.evaluate("document.getElementById('progTxt').textContent") == '0 of 35 stops understood', 'progress counts 35 stops')
         # --- hero map
         ids = await pg.evaluate("[...document.querySelectorAll('#mapDots circle')].map(c=>c.dataset.id)")
         check(all(('ch%d' % i) in ids for i in range(11, 18)), 'hero map has dots for stops 11-17')

@@ -1,0 +1,321 @@
+{
+ "families": [
+  {
+   "id": "fam-bt-1",
+   "title": "Build a string one slot at a time, checking the rule before each step",
+   "spot": "Look for \"generate all ... of length n\", \"all permutations\", \"every possible string\" and rule lists such as \"no two consecutive characters are the same\" or \"at most two digits\". Also \"longest ... repeated k times\".",
+   "definition": "Backtracking means building an answer step by step and undoing a step when it leads nowhere. Here the answer is a string with slots (positions). For each slot you list the options, keep only the ones the rules allow, **choose** one, **explore** the next slot, then **un-choose** (undo) it so the next option starts from a clean state. Dropping an illegal option early is called pruning: it cuts off a whole branch of the search at once.",
+   "approach": [
+    "Decide what one slot is and what its options are: a fixed alphabet, the numbers 1 to N, or the two cases of a letter.",
+    "Write every rule as a small test on the partial answer plus the new character. Test only the last character or a running count, so each test is fast.",
+    "Decide when an answer is finished: usually length n. A rule that needs the whole string (such as \"at least one vowel\") is checked here, at the save step.",
+    "Loop over the options. If the test passes: append (choose), recurse to the next slot (explore), pop (un-choose).",
+    "Always save a copy of the partial answer, never the list itself, because the list keeps changing.",
+    "Estimate the output size first (10^n for passwords, n! for permutations, 2^L for case changes). It tells you how big n can be."
+   ],
+   "code": "def build(maxlen, options, allowed, is_done):\n    \"\"\"options(i)      -> choices for slot i\n    allowed(cur, ch)   -> may ch be appended to the partial answer cur?\n    is_done(cur)       -> is cur a finished answer worth saving?\"\"\"\n    res, cur = [], []\n    def go():\n        if is_done(cur):\n            res.append(tuple(cur))         # save a COPY, cur keeps changing\n        if len(cur) == maxlen:\n            return\n        for ch in options(len(cur)):\n            if allowed(cur, ch):           # prune: skip illegal choices now\n                cur.append(ch)             # choose\n                go()                       # explore the next slot\n                cur.pop()                  # un-choose\n    go()\n    return res\n",
+   "code_note": "Read it as: `options` says what may go in slot i, `allowed` says what is legal right now, and `is_done` says when to save. Only these three small functions (and `maxlen`) change between members.",
+   "example": "Take alphabet {a, b}, n = 3, rule: no two equal neighbours, save only at length 3. Start with cur = []. Slot 0: try a, legal, so cur = [a]. Slot 1: a equals the last character, skipped; b is legal, cur = [a, b]. Slot 2: a is legal, cur = [a, b, a], length 3, save aba, then pop. b is skipped (equals the last one). Pop back to [a], nothing left there, pop to []. Slot 0: try b, cur = [b]; then a gives [b, a]; then b gives [b, a, b], save bab. The final pops end the search. Answer: **aba, bab**",
+   "members": [
+    {
+     "title": "Generate All Permutations",
+     "level": 3,
+     "change": "options = the numbers 1 to N, allowed = the number is not already in cur, is_done = length N."
+    },
+    {
+     "title": "Password Generation",
+     "level": 3,
+     "change": "options = the 10 characters, allowed is always true, is_done = length n (10^n strings)."
+    },
+    {
+     "title": "Password Generation - 2",
+     "level": 3,
+     "change": "In allowed, reject a character equal to the last one and reject a third digit."
+    },
+    {
+     "title": "Password Generation 3",
+     "level": 4,
+     "change": "Add to allowed: @ not first, not last, not twice, no two digits side by side; add the \"at least one vowel\" test to is_done."
+    },
+    {
+     "title": "Possible Case Combinations of a String",
+     "level": 3,
+     "change": "options(i) = lowercase and uppercase of s[i] (only one option for a digit), allowed is always true."
+    },
+    {
+     "title": "Longest Subsequence Repeated k Times",
+     "level": 5,
+     "change": "options = letters that occur at least k times, allowed = `(cur + ch) * k` is still a subsequence of s, is_done is always true; keep the longest result, ties go to the largest string."
+    }
+   ],
+   "variations": [
+    {
+     "if": "The statement asks for the number of valid passwords, not the list.",
+     "then": "Replace `res.append` with a counter. For large n drop the recursion and count with a table over (last character, digits used so far)."
+    },
+    {
+     "if": "Characters may not repeat anywhere in the password (not just next to each other).",
+     "then": "Add `ch not in cur` to `allowed`. This turns the password problem into permutations of length n chosen from 10 characters."
+    },
+    {
+     "if": "The output must be in sorted order.",
+     "then": "Sort the options once. The search then visits strings in dictionary order, so the saved list is already sorted."
+    },
+    {
+     "if": "The input list for permutations contains duplicate numbers and repeated permutations are forbidden.",
+     "then": "Sort the numbers and keep a used flag per index. Skip an index if its value equals the previous value and the previous index is not in use."
+    },
+    {
+     "if": "A rule changes, for example \"exactly two digits\" or \"at least one capital letter\".",
+     "then": "Keep a running count and prune when it passes the limit (more than 2 digits). Check the lower bound (exactly 2) only in `is_done`."
+    },
+    {
+     "if": "Only the first valid answer, or the k-th one, is needed.",
+     "then": "Make `go` return True after the first save and stop all loops when it does. For the k-th, keep a counter and stop when it reaches k."
+    }
+   ],
+   "trap": "Checking the rules only after the whole string is built. That tests 10^n strings instead of cutting bad branches early, and it is the usual cause of a time limit error. Also, the \"last position\" test is `len(cur) == n - 1` before you append, not `n`."
+  },
+  {
+   "id": "fam-bt-2",
+   "title": "Subsets and combinations: pick items in order, never go backwards",
+   "spot": "Look for \"all possible subsets\", \"power set\", \"combinations that sum to target\", \"each number used at most once\", \"unlimited number of times\" and \"must not contain duplicate\".",
+   "definition": "A subset is any selection of items where order does not matter, so [1, 2] and [2, 1] are the same subset. To list each subset once, the search only moves forward: after you pick index i, the next pick must come from an index at or after `start`. `start` is the lowest index you are still allowed to pick.",
+   "approach": [
+    "Sort the numbers. Sorting puts equal values side by side and lets you stop early.",
+    "Write `go(start, left)`. First decide if the current list `cur` is an answer right now: any time for subsets, only when the size and the sum match for combinations.",
+    "Loop i from `start` to the end. Append `nums[i]` (choose), recurse, then pop (un-choose).",
+    "Pass `i + 1` as the next start if each item may be used once. Pass `i` if an item may be reused.",
+    "If the input has duplicates, skip `nums[i]` when `i > start` and it equals `nums[i-1]`. This means: do not start two branches with the same value at the same depth.",
+    "Prune: with sorted positive numbers, `break` as soon as `nums[i]` is bigger than what is left, and stop growing once the wanted size is reached."
+   ],
+   "code": "def combos(nums, reuse=False, skip_dups=False, k=None, target=None):\n    nums = sorted(nums)                    # sorting makes duplicates neighbours\n    res, cur = [], []\n    def go(start, left):\n        full = k is not None and len(cur) == k\n        if (k is None or full) and (target is None or left == 0):\n            res.append(cur[:])             # save a COPY\n        if full:\n            return                         # wanted size reached\n        for i in range(start, len(nums)):\n            if skip_dups and i > start and nums[i] == nums[i - 1]:\n                continue                   # same value at the same depth\n            if target is not None and nums[i] > left:\n                break                      # sorted and positive: rest too big\n            cur.append(nums[i])            # choose\n            go(i if reuse else i + 1, left - nums[i])   # explore\n            cur.pop()                      # un-choose\n    go(0, target or 0)\n    return res\n",
+   "code_note": "The four switches are `reuse`, `skip_dups`, `k` (wanted size) and `target` (wanted sum). Each member of the family is just a different setting of these switches. `reuse=True` needs a `target` or a `k`, or the search never ends.",
+   "example": "Subsets with duplicates on [1, 2, 2], with `skip_dups=True` and no `k` or `target`, so every node is an answer. go(0): save []. i = 0: take 1, go(1): save [1]. i = 1: take 2, go(2): save [1, 2]; i = 2 equals start, so take the second 2, go(3): save [1, 2, 2]. Back in go(1), i = 2 is after start and equals nums[1], so it is skipped. Back in go(0), i = 1: take 2, go(2): save [2]; i = 2 equals start, take 2, save [2, 2]. Last, i = 2 in go(0) is skipped as a repeat of nums[1]. Answer: **[], [1], [1,2], [1,2,2], [2], [2,2]**",
+   "members": [
+    {
+     "title": "Find Subsets",
+     "level": 3,
+     "change": "No switches: every node of the search is an answer (2^n subsets) and the items are distinct."
+    },
+    {
+     "title": "Subsets (II)",
+     "level": 4,
+     "change": "Turn on `skip_dups=True` so equal values do not create the same subset twice."
+    },
+    {
+     "title": "Combination sums",
+     "level": 3,
+     "change": "Turn on `reuse=True` with a `target`; items are distinct so no duplicate skip is needed."
+    },
+    {
+     "title": "Combination Sum III",
+     "level": 3,
+     "change": "Use nums = 1..9, `k` = the size, `target` = n, items used once; the search stops growing at size k."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Each number may be used once, but the input contains duplicates and a target sum is given (Combination Sum II).",
+     "then": "Turn on both `skip_dups=True` and `target`, with `reuse=False`."
+    },
+    {
+     "if": "Only the number of combinations is asked.",
+     "then": "Replace `res.append` with a counter. For a big target use a knapsack table: `ways[t] += ways[t - x]` looping coins outside, amounts inside."
+    },
+    {
+     "if": "All combinations of exactly k items from 1..n (no sum).",
+     "then": "Set only `k`. The result has C(n, k) lists."
+    },
+    {
+     "if": "Negative numbers or zeros may appear in the input.",
+     "then": "Remove the `break` that relies on sorted positive numbers, because a later number could bring the sum back down. Cap the depth with `k` so reuse cannot loop forever."
+    },
+    {
+     "if": "Order matters, so [1, 2] and [2, 1] count as different answers (ways to make change in order).",
+     "then": "Always recurse with start 0 instead of `i`, and drop the duplicate-skip rule. Use a memo on `left` for counting."
+    },
+    {
+     "if": "The rule is a different condition on the chosen items, such as sum at most T or product equal to P.",
+     "then": "Change the save test and the prune test to use a running sum or product; the loop, the choose and the un-choose stay as they are."
+    }
+   ],
+   "trap": "Using `i > 0` instead of `i > start` in the duplicate skip. That wrongly drops [1, 2, 2], because the second 2 is not a repeat at its own depth. Also forget to sort, or recurse with `i + 1` where reuse needs `i`, and the answers are wrong."
+  },
+  {
+   "id": "fam-bt-3",
+   "title": "Cut a string into pieces that each pass a test",
+   "spot": "Look for \"insert dots into s\", \"add spaces in s\", \"split so that every part is valid\" and \"without reordering or removing digits\".",
+   "definition": "A partition of a string is a way to cut it into consecutive pieces that use every character exactly once, in order. The search state is one number `i`: how much of the string is already used. The choice at each step is how long the next piece is.",
+   "approach": [
+    "Keep two things: `i`, the start of the unused tail, and `parts`, the pieces chosen so far.",
+    "If `i == len(s)`, every character is used. Save the split if it also passes the whole-split test (for example, exactly 4 parts).",
+    "Otherwise try each end position j after i. The piece is `s[i:j]`. Limit j to the longest piece that could ever be valid (3 digits for an IP part, the longest word for a dictionary).",
+    "Test the piece alone: no leading zero and at most 255, or present in the dictionary. Also test the count so far, such as fewer than 4 parts.",
+    "Append the piece, recurse from j, pop it.",
+    "Keep dictionary words in a set so each lookup is fast. If you only need to count the splits, remember the answer for each `i` so you do not repeat work."
+   ],
+   "code": "def cut(s, max_len, piece_ok, parts_ok):\n    \"\"\"piece_ok(piece, parts) -> may this piece be the next part?\n    parts_ok(parts)        -> is the finished split acceptable?\"\"\"\n    res, parts = [], []\n    def go(i):                             # i = how much of s is already used\n        if i == len(s):\n            if parts_ok(parts):\n                res.append(list(parts))    # save a COPY\n            return\n        for j in range(i + 1, min(len(s), i + max_len) + 1):\n            piece = s[i:j]\n            if piece_ok(piece, parts):     # test the piece alone\n                parts.append(piece)        # choose\n                go(j)                      # explore from j\n                parts.pop()                # un-choose\n    go(0)\n    return res\n",
+   "code_note": "`piece_ok` and `parts_ok` carry the whole meaning of the problem. Joining the pieces with dots or with spaces happens after the template returns.",
+   "example": "Word break on s = \"catsand\" with words {cat, cats, and, sand}, so max_len = 4. go(0): pieces c, ca fail; cat is a word, so parts = [cat], go(3). Pieces s, sa, san fail; sand is a word, go(7). i = 7 equals the length, save \"cat sand\". Pop back to go(0). The next piece cats is a word, go(4). Pieces a and an fail; and is a word, go(7), save \"cats and\". Answer: **cat sand, cats and**",
+   "members": [
+    {
+     "title": "Restore IP Address",
+     "level": 4,
+     "change": "`max_len` = 3; `piece_ok` = no leading zero (unless the piece is \"0\"), value at most 255, and fewer than 4 parts so far; `parts_ok` = exactly 4 parts; join with dots."
+    },
+    {
+     "title": "Word Break II",
+     "level": 4,
+     "change": "`max_len` = longest dictionary word; `piece_ok` = piece is in the word set; `parts_ok` is always true; join with spaces."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Palindrome partitioning: every piece must read the same forwards and backwards.",
+     "then": "Set `piece_ok` to `piece == piece[::-1]` and `max_len` to the whole length."
+    },
+    {
+     "if": "Only ask whether a valid split exists, or how many there are.",
+     "then": "Memoise on `i` (for example with `functools.lru_cache`) and return a boolean or a count instead of lists. This turns an exponential search into one that takes O(n · max_len) steps."
+    },
+    {
+     "if": "Different format, such as exactly 3 parts each at most 999, or a MAC-style address.",
+     "then": "Change `max_len`, the part count in `piece_ok` and `parts_ok`, and the value bound. The template does not change."
+    },
+    {
+     "if": "Find the split with the fewest words (or fewest cuts).",
+     "then": "Track the best length so far and prune any branch where `len(parts)` already reaches it."
+    },
+    {
+     "if": "Each dictionary word may be used at most once.",
+     "then": "Add `piece not in parts` to `piece_ok`."
+    },
+    {
+     "if": "Only the first valid split is wanted.",
+     "then": "Make `go` return True when it saves, and return at once when a recursive call returns True."
+    }
+   ],
+   "trap": "Forgetting that the pieces must use the whole string and the exact number of parts: without the `i == len(s)` and `len(parts) == 4` tests you return addresses such as 1.1.1.1 for 11111. Also, \"01\" and \"00\" are not valid IP parts, but \"0\" is."
+  },
+  {
+   "id": "fam-bt-4",
+   "title": "Walk a grid or tree along a path: mark, move, unmark",
+   "spot": "Look for \"find all paths from source to destination\", \"no cell can be visited more than once\", \"adjacent cells\" or \"horizontally or vertically\", and \"root to leaf paths\".",
+   "definition": "Here the answer is a path. At each step you move to a neighbour: a cell next to you in a grid, or a child in a tree. Because a path may not revisit a cell, you keep a `seen` set. You add a cell when you step on it and remove it when you step back. The removal is the key step: a different path may need that cell later.",
+   "approach": [
+    "Pick the nodes: grid cells `(r, c)`, or tree nodes. Write `nbrs(x)` to list the next nodes, each with a label (a move letter, or a value).",
+    "Pick the starting nodes: one fixed cell, every cell, or just the root.",
+    "Write `can_enter`: inside the grid, not blocked, letter matches, and so on. Write `is_goal`: the destination, the whole word matched, or a leaf.",
+    "On entering a node: mark it seen and add its label to the path (choose).",
+    "If it is a goal, save a copy of the path. If not, try every unseen neighbour (explore).",
+    "On leaving: remove the label and unmark the node (un-choose). For a tree no cycle is possible, so the seen set does no harm and does no work.",
+    "Order the neighbours so the output comes out in the order the statement wants (D, L, R, U gives sorted maze paths)."
+   ],
+   "code": "def walk(starts, nbrs, can_enter, is_goal):\n    \"\"\"starts: [(node, label)]   nbrs(x): [(label, next_node)]\n    can_enter(y, k): may y be the (k+1)-th node on the path?\n    is_goal(x, k): does the path ending at x (k nodes) count?\"\"\"\n    res, seen, path = [], set(), []\n    def go(x, label):\n        seen.add(x)                        # choose: mark visited\n        path.append(label)\n        if is_goal(x, len(seen)):\n            res.append(list(path))         # save a COPY\n        else:\n            for lab, y in nbrs(x):\n                if y not in seen and can_enter(y, len(seen)):\n                    go(y, lab)             # explore\n        path.pop()                         # un-choose\n        seen.discard(x)                    # unmark: other paths may use x\n    for s, lab in starts:\n        if can_enter(s, 0):\n            go(s, lab)\n    return res\n",
+   "code_note": "For a grid, make `nbrs((r, c))` return `[(d, (r + dr, c + dc)) for d, (dr, dc) in ...]` for the cells inside the grid. For a tree, `nbrs(node)` returns the children with their values as labels.",
+   "example": "A 2×2 maze that is all 1s, start (0,0), goal (1,1), neighbour order D, L, R, U. Enter (0,0). Try D: (1,0) is free, enter it. From there D and L leave the grid; R is (1,1), the goal, so save path D, R = \"DR\". Unmark (1,1) and (1,0). Back at (0,0), D and L are done; R gives (0,1), then D gives (1,1), the goal, so save \"RD\". Answer: **DR, RD**",
+   "members": [
+    {
+     "title": "Rat in Maze",
+     "level": 3,
+     "change": "Nodes are cells, neighbours in the order D, L, R, U, `can_enter` = cell is 1, goal = cell (n-1, n-1), one start (0,0); print -1 when the list is empty."
+    },
+    {
+     "title": "Word Search",
+     "level": 4,
+     "change": "Start from every cell; `can_enter(y, k)` = the letter at y equals `word[k]`; goal = k equals the word length; you only need True or False, so stop at the first hit."
+    },
+    {
+     "title": "Print all root to leaf paths",
+     "level": 3,
+     "change": "Nodes are tree nodes, neighbours are the left and right child with their values as labels, goal = a node with no children."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Count the paths instead of listing them.",
+     "then": "Replace the save with a counter. If only moves D and R are allowed, drop the seen set and count with a table: `ways[r][c] = ways[r-1][c] + ways[r][c-1]`."
+    },
+    {
+     "if": "The rat may only move down and right.",
+     "then": "Remove L and U from `nbrs`. Without cycles the seen set is not needed, and memoising on `(r, c)` works."
+    },
+    {
+     "if": "Find the shortest path, or the length of the shortest one.",
+     "then": "Use breadth-first search with a queue. If all shortest paths are wanted, keep the best length found so far and prune longer paths in this template."
+    },
+    {
+     "if": "Diagonal moves are allowed, or many words must be searched at once (Word Search II).",
+     "then": "Add the four diagonal offsets to `nbrs`. For many words store them in a trie and stop a branch as soon as no word starts with the letters on the path."
+    },
+    {
+     "if": "Root to leaf paths whose values add up to a target.",
+     "then": "Pass a running sum and save only at a leaf where the sum matches. With negative values you cannot prune early on a big sum."
+    },
+    {
+     "if": "The tree is general (each node has a list of children) or the rat may jump up to the number written in the cell.",
+     "then": "Change `nbrs` only: return every child, or every cell within the jump distance. Choose, explore, un-choose stay the same."
+    }
+   ],
+   "trap": "Forgetting to unmark the node on the way back (`seen.discard`): you then find only the first path. Also: saving `path` without copying it, treating a node with one child as a leaf, and continuing to move after reaching the destination."
+  },
+  {
+   "id": "fam-bt-5",
+   "title": "Place pieces one at a time using \"already used\" sets",
+   "spot": "Look for \"place n queens so that no two attack each other\", \"fill the empty cells so each row, column and box has each digit exactly once\" and \"return all distinct solutions\".",
+   "definition": "A constraint here means \"each resource may be used at most once\", for example column 3, or the digit 5 in row 2. Each placement uses up some resources. You keep a set `used` of resources already taken. A placement is legal exactly when none of its resources is in `used`, so the legality test takes constant time and you never rescan the board.",
+   "approach": [
+    "Choose the slots in the order you will fill them: rows 0 to n-1 for queens, the list of empty cells for Sudoku.",
+    "For each slot list the candidate values: the columns, or the digits 1 to 9.",
+    "For each (slot, value) list the resources it uses up. A queen at (r, c) uses column c, diagonal r−c and anti-diagonal r+c. A digit d at (r, c) uses (row r, d), (column c, d) and (box, d).",
+    "Put the resources of the pieces already on the board into `used` first (the digits given in Sudoku).",
+    "Skip a value if any of its resources is already used. Otherwise add them (choose), recurse to the next slot (explore), remove them (un-choose).",
+    "Decide how many answers you need. For \"all solutions\" keep going after a save. For \"one solution\" return True up the stack so nothing is undone.",
+    "To speed up, fill the slot with the fewest legal values first."
+   ],
+   "code": "def place(slots, choices, keys, used0=(), find_all=False):\n    \"\"\"slots: ids in the order we fill them; choices(s): candidate values;\n    keys(s, v): the resources that placing v at s uses up.\"\"\"\n    used, assign, res = set(used0), {}, []\n    def go(k):\n        if k == len(slots):\n            res.append(dict(assign))       # save a COPY\n            return not find_all            # True means: stop everything\n        s = slots[k]\n        for v in choices(s):\n            ks = keys(s, v)\n            if any(x in used for x in ks): # clashes with an earlier placement\n                continue\n            used.update(ks)                # choose\n            assign[s] = v\n            if go(k + 1):                  # explore\n                return True\n            used.difference_update(ks)     # un-choose\n            del assign[s]\n        return False\n    go(0)\n    return res\n",
+   "code_note": "The whole problem is in the three arguments: `slots`, `choices` and `keys`. Set `find_all=True` to collect every solution, or leave it False to stop at the first one.",
+   "example": "Four queens, rows are slots, `keys(r, c)` = column c, diagonal r−c, anti-diagonal r+c. Row 0 column 0: row 1 allows only column 2 or 3. Column 2 leaves row 2 with no legal column, column 3 leaves row 3 with no legal column, so both are undone and column 0 fails. Row 0 column 1: row 1 column 3, row 2 column 0, row 3 column 2 all pass, so save columns [1, 3, 0, 2]. Row 0 column 2: row 1 column 0, row 2 column 3, row 3 column 1, save [2, 0, 3, 1]. Row 0 column 3 fails. Answer: **2 solutions: [1,3,0,2] and [2,0,3,1]**",
+   "members": [
+    {
+     "title": "N-Queens",
+     "level": 4,
+     "change": "`slots` = rows, `choices` = columns, `keys` = column, diagonal and anti-diagonal, `find_all=True`; then draw each solution as rows of Q and dots."
+    },
+    {
+     "title": "Suduko Solver",
+     "level": 4,
+     "change": "`slots` = the empty cells, `choices` = digits 1 to 9, `keys` = row-digit, column-digit and box-digit, `used0` = the digits already given, stop at the first solution."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Only the number of solutions is asked (for example, count the N-Queens solutions).",
+     "then": "Count instead of building boards. For n up to about 14, store the three sets as bit masks so each test is a single AND."
+    },
+    {
+     "if": "Some squares are blocked or some queens are already on the board.",
+     "then": "Skip blocked columns in `choices`. Put the resources of the queens already placed into `used0` and fill only the remaining rows."
+    },
+    {
+     "if": "Other pieces: n rooks, n kings, or n knights.",
+     "then": "Only `keys` changes. Rooks use just the column (answer n!). Knights and kings need a check against the earlier squares they attack."
+    },
+    {
+     "if": "Diagonal Sudoku, 4×4 or 16×16 boards.",
+     "then": "Add the two diagonal resources to `keys` for the diagonal version. For other sizes change the digit range and the box size in the box formula."
+    },
+    {
+     "if": "Just check whether a given Sudoku board is valid.",
+     "then": "Do not search: go over the filled cells once, add each resource to a set, and answer False on the first repeat."
+    },
+    {
+     "if": "The board is large and the search is slow.",
+     "then": "Fill the cell with the fewest legal digits first, recomputed at each step. This cuts the search dramatically with the same template."
+    }
+   ],
+   "trap": "Not undoing everything on a failed branch (all the resources and the assignment), so later branches see phantom conflicts. In Sudoku, forgetting to load the given digits into `used` first, or continuing after the solution is found, which erases it."
+  }
+ ]
+}

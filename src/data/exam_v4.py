@@ -160,11 +160,26 @@ QUIZ = {
   Q('Why prefer math.isqrt(n) over int(math.sqrt(n)) for n near 10¹⁸?',
     ['sqrt uses floats and can be off by one; isqrt is exact', 'isqrt is the only one that accepts integers', 'sqrt is slower', 'There is no difference'], 0, 'Floats keep about 16 significant digits, so large square roots can round to the wrong integer.'),
  ],
+ 'x19': [
+  Q('Which two topics account for the most questions across the ADA assignments and contests?',
+    ['Dynamic programming and graphs', 'Sorting and heaps', 'BST and backtracking', 'Greedy and quick sort'], 0, 'DP (53) and graphs (44) together are over 45% of the 206 questions.'),
+  Q('“Insertion in Min Heap” appeared in Contest 1. How should you prepare for a question like it?',
+    ['Know insertion into a max-heap and flip the comparison', 'Memorise that exact problem', 'Skip it: it is too easy to be asked', 'Learn a different data structure'], 0, 'Graded questions were mostly variants of class problems: one change to a rule, a direction or a count.'),
+  Q('Which topics had not yet appeared in a graded paper at the time of this analysis?',
+    ['Dijkstra, topological sort, LCS and LIS, interval greedy, grid graphs', 'BST and heaps', 'Backtracking and quick sort', 'Connected components'], 0, 'They were taught after the Mid Sem. A taught but untested topic is a likely source of the next hard question.'),
+  Q('In the main ADA - E papers, what did the level 4–5 questions have in common?',
+    ['They combined known tools in a new way (multi-source BFS, two heaps)', 'They used algorithms never taught', 'They were all dynamic programming', 'They were copied from class'], 0, 'Signal Propagation, Chakravyuh and Strange Prefix Median were not exotic algorithms. They needed the basic graph and heap tools used in a new setting.'),
+  Q('You have two hours before a lab contest. Where do the numbers say to spend time first?',
+    ['Write each class problem of the recent topics from a blank page', 'Read the hardest problem of each topic', 'Revise only Tier 3 topics', 'Learn new libraries'], 0, 'Lab and practice contests repeated class problems almost unchanged, so fluency on the assigned problems pays directly.'),
+  Q('Why is a one-or-two-question difference in the “graded” column weak evidence?',
+    ['There are only 27 graded questions, so small gaps are noise', 'Graded papers are not real', 'Easy questions do not count', 'Hard questions are excluded'], 0, 'Read the shape instead: DP, graphs, backtracking, BST and heaps each appeared, so none can be skipped.'),
+ ],
 }
 
 # ------------------------------------------------------------------ extra mock-exam questions (appended)
 # x18 questions are written with the right answer first; spread the right answers over A–D, deterministically.
-for _k, _q in enumerate(QUIZ['x18']):
+for _key in ('x18', 'x19'):
+  for _k, _q in enumerate(QUIZ[_key]):
     _p, _c = (_k * 3 + 1) % 4, _q['o'][_q['a']]
     _q['o'] = [x for x in _q['o'] if x != _c]
     _q['o'].insert(_p, _c)
@@ -440,5 +455,5 @@ DATA = {'quiz': QUIZ, 'extra': EXTRA,
         'blanks': [{'t': b['t'], 'p': b['p'], 'c': b['c']} for b in BLANKS],
         'bugs': [_pub_bug(b) for b in BUGS],
         'parsons': [{'t': b['t'], 'p': b['p'], 'c': b['c'], 'why': b['why'], 'ok': b['ok']} for b in PARSONS],
-        'names': {'x15': 'Bridges between the tools', 'x16': 'Contest readiness', 'x17': 'Appendix: merge sort, amortised, hashing', 'x18': 'Python toolkit'},
-        'secmap': {'x15': 'ch15', 'x16': 'ch16', 'x17': 'ch17', 'x18': 'ch18'}}
+        'names': {'x15': 'Bridges between the tools', 'x16': 'Contest readiness', 'x17': 'Appendix: merge sort, amortised, hashing', 'x18': 'Python toolkit', 'x19': 'Exam patterns'},
+        'secmap': {'x15': 'ch15', 'x16': 'ch16', 'x17': 'ch17', 'x18': 'ch18', 'x19': 'ch19'}}

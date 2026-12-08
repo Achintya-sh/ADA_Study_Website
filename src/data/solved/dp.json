@@ -1,0 +1,335 @@
+{
+ "sections": [
+  {
+   "id": "sq-dp-1",
+   "title": "Grid and triangle paths",
+   "big_idea": "In these questions you walk across a grid or triangle and every step has only two or three allowed directions. So the best answer for a cell depends only on the one or two cells you could have come from. Fill a table cell by cell in an order that makes those earlier cells ready, and the answer sits in the last cell.",
+   "questions": [
+    {
+     "title": "Minimum Falling Path Sum",
+     "covers": [
+      "Minimum Falling Path Sum"
+     ],
+     "src": "Post class · 2D DP assignment · level 3",
+     "spot": "“starts at any element in the first row”, “directly below, diagonally left, diagonally right”, “minimum possible sum”.",
+     "idea": "State: `dp[i][j]` = the smallest sum of a falling path that ends at cell (i, j). Base: row 0 is just the grid values, because a path may start at any cell of the first row. Transition: `dp[i][j] = grid[i][j] + min(dp[i-1][j-1], dp[i-1][j], dp[i-1][j+1])`, skipping neighbours that fall outside the grid. Loops run top to bottom, row by row, so the row above is always ready. The answer is the minimum of the last row, because the path may end anywhere. We keep only the previous row to save memory.",
+     "code": "def min_fall_path_sum(grid):\n    # assumed signature: grid is an n x n list of lists\n    n = len(grid)\n    prev = grid[0][:]                 # base: row 0\n    for i in range(1, n):             # top -> bottom\n        cur = []\n        for j in range(n):\n            best = prev[j]            # directly above\n            if j > 0:\n                best = min(best, prev[j - 1])   # from upper-left\n            if j < n - 1:\n                best = min(best, prev[j + 1])   # from upper-right\n            cur.append(grid[i][j] + best)\n        prev = cur\n    return min(prev)                  # may end in any column",
+     "example": "Grid 1 2 3 / 4 5 6 / 7 8 9. Row 0 = [1, 2, 3]. Row 1: 4+min(1,2)=5, 5+min(1,2,3)=6, 6+min(2,3)=8, so [5, 6, 8]. Row 2: 7+min(5,6)=12, 8+min(5,6,8)=13, 9+min(6,8)=15, so [12, 13, 15]. Smallest in the last row is **12**.",
+     "trap": "Do not return `dp[n-1][n-1]`. The path can end in any column, so take the minimum of the whole last row. Also watch the edges: column 0 has no upper-left and the last column has no upper-right."
+    },
+    {
+     "title": "Triangle Path Sum",
+     "covers": [
+      "Triangle Path Sum"
+     ],
+     "src": "Post class · 2D DP assignment · level 3",
+     "spot": "“minimum path sum from top to bottom”, “index i or index i + 1 on the next row”.",
+     "idea": "Work from the bottom up. State: `dp[j]` = the smallest sum of a path that starts at the current row's cell j and goes down to the bottom. Base: the last row's own values. Transition: `dp[j] = tri[i][j] + min(dp[j], dp[j+1])`, because from (i, j) you can go to (i+1, j) or (i+1, j+1). Loops run from the second-last row up to row 0, and j goes left to right, which is safe because `dp[j]` and `dp[j+1]` still hold the row below when we use them. The answer is `dp[0]`. Going bottom-up avoids having to pick a best end cell.",
+     "code": "def minimum_total(tri):\n    # assumed signature: tri is a list of rows, row i has i+1 numbers\n    dp = tri[-1][:]                   # base: bottom row\n    for i in range(len(tri) - 2, -1, -1):   # bottom -> top\n        for j in range(i + 1):\n            dp[j] = tri[i][j] + min(dp[j], dp[j + 1])\n    return dp[0]",
+     "example": "Triangle 2 / 3 4 / 6 5 7 / 4 1 8 3. Start dp=[4,1,8,3]. Row 6 5 7: [6+min(4,1), 5+min(1,8), 7+min(8,3)] = [7, 6, 10]. Row 3 4: [3+min(7,6), 4+min(6,10)] = [9, 10]. Row 2: 2+min(9,10)=11. Answer **11** (path 2+3+5+1).",
+     "trap": "Top-down with only `dp[j]` and `dp[j-1]` is easy to get wrong at the row edges. Bottom-up needs no edge checks. Also remember row i has i+1 entries, so the j loop stops at i."
+    },
+    {
+     "title": "Minimum Path Sum",
+     "covers": [
+      "Minimum Path Sum",
+      "Maximum Collection"
+     ],
+     "src": "In class + post class · 2D DP assignment · level 3",
+     "spot": "“only move right or down”, “minimum possible sum along any path” (or “maximum number of coins” for the same grid).",
+     "idea": "State: `dp[i][j]` = best total (smallest sum, or largest coin count) of any path from the top-left to cell (i, j). Base: `dp[0][0] = grid[0][0]`; the first row and first column have only one way to arrive, so they are running sums. Transition: `dp[i][j] = grid[i][j] + best(dp[i-1][j], dp[i][j-1])`, where `best` is `min` for Minimum Path Sum and `max` for Maximum Collection. Loops run top to bottom and left to right, so both neighbours are filled first. The answer is the bottom-right cell. The two problems are the same code with `min` swapped for `max`.",
+     "code": "def grid_best(grid, pick):\n    # assumed signature: grid is an n x m list of lists\n    n, m = len(grid), len(grid[0])\n    dp = [[0] * m for _ in range(n)]\n    for i in range(n):                # top -> bottom\n        for j in range(m):            # left -> right\n            if i == 0 and j == 0:\n                dp[i][j] = grid[0][0]\n            elif i == 0:\n                dp[i][j] = dp[i][j - 1] + grid[i][j]\n            elif j == 0:\n                dp[i][j] = dp[i - 1][j] + grid[i][j]\n            else:\n                dp[i][j] = grid[i][j] + pick(dp[i - 1][j], dp[i][j - 1])\n    return dp[-1][-1]\n\ndef min_path_sum(grid):\n    return grid_best(grid, min)\n\ndef max_coins(grid):\n    return grid_best(grid, max)",
+     "example": "Minimum Path Sum on 1 3 1 / 1 5 1 / 4 2 1. Row 0: 1, 4, 5. Row 1: 2, 5+min(4,2)=7, 1+min(5,7)=6. Row 2: 6, 2+min(7,6)=8, 1+min(6,8)=7. Bottom-right is **7**. Maximum Collection on 1 2 / 3 4: dp = [1, 3] then [4, 4+max(3,4)=8], answer 8.",
+     "trap": "Forgetting the first row and first column: they have no cell above or left, so they must be filled as running sums, not with `min` or `max`. Another slip is using `min` on the maximum-coins question."
+    },
+    {
+     "title": "Unique Paths",
+     "covers": [
+      "Unique Paths",
+      "Unique Paths with obstacles"
+     ],
+     "src": "In class · 2D DP assignment · level 3",
+     "spot": "“total number of ways” to reach the corner, “only right or down”, and for the second one “obstacle is marked as 1” with the answer “modulo 10⁹ + 7”.",
+     "idea": "State: `dp[i][j]` = the number of ways to reach cell (i, j) from the start. Transition: `dp[i][j] = dp[i-1][j] + dp[i][j-1]`, since you arrive either from above or from the left. For a blocked cell, set `dp[i][j] = 0`. Base: the start has 1 way (0 if the start itself is blocked); with no obstacles the first row and column are all 1. Loops run top to bottom and left to right. We keep one row only: `dp[j]` already holds the value from the row above, so adding `dp[j-1]` (the left cell, already updated) gives the new value. Take the answer modulo 10⁹ + 7 in the obstacle version.",
+     "code": "def unique_paths(m, n):\n    # assumed signature: m rows, n columns, no obstacles\n    dp = [1] * n                      # first row: one way each\n    for _ in range(1, m):\n        for j in range(1, n):\n            dp[j] += dp[j - 1]        # above (old dp[j]) + left\n    return dp[-1]\n\ndef maze_obstacles(m, n, g):\n    # assumed signature: g is an m x n grid of 0 (free) / 1 (blocked)\n    MOD = 10**9 + 7\n    dp = [0] * n\n    dp[0] = 1 if g[0][0] == 0 else 0\n    for i in range(m):\n        for j in range(n):\n            if g[i][j] == 1:\n                dp[j] = 0             # blocked: no way through here\n            elif j > 0:\n                dp[j] = (dp[j] + dp[j - 1]) % MOD\n    return dp[-1]",
+     "example": "3 x 3 grid with the centre blocked. Row 0: [1, 1, 1]. Row 1: column 0 stays 1, centre is blocked so 0, last cell = 1 + 0 = 1, giving [1, 0, 1]. Row 2: 1, then 0+1 = 1, then 1+1 = 2. Answer **2**. Without obstacles a 3-row, 2-column grid gives [1,1] → [1,2] → [1,3], so 3 ways.",
+     "trap": "Setting a blocked cell to 0 is not enough if you forget to reset it each row: with the one-row trick you must write `dp[j] = 0` every time you meet a 1. Also remember the modulo 10⁹ + 7 in the obstacle version."
+    }
+   ]
+  },
+  {
+   "id": "sq-dp-2",
+   "title": "Longest increasing subsequence family",
+   "big_idea": "A subsequence keeps the original order but may skip elements. For each position i we ask: what is the best chain that ends exactly at i? We look back at every earlier j that can legally come just before i and extend the best of them. Counting, printing, divisibility and bitonic shapes are the same table with a small twist.",
+   "questions": [
+    {
+     "title": "Longest Increasing Subsequence",
+     "covers": [
+      "Longest Increasing Subsequence",
+      "Print Longest Increasing Subsequence"
+     ],
+     "src": "In class · 2D DP assignment · level 3",
+     "spot": "“longest strictly increasing subsequence”, “return any one of them” for the printing version.",
+     "idea": "State: `dp[i]` = the length of the longest strictly increasing subsequence that ends at index i. Base: every element alone is a chain of length 1. Transition: for every j < i with `nums[j] < nums[i]`, `dp[i] = max(dp[i], dp[j] + 1)`. Loops run i from left to right and j from 0 to i-1. The length answer is `max(dp)`, because the chain may end anywhere. To print it, also store `par[i]` = the j that gave the best value, then start at the index with the largest `dp` and follow `par` back to -1, then reverse the list. This is O(n²), fine for n ≤ 2500.",
+     "code": "def lis(nums):\n    # returns one longest strictly increasing subsequence as a list\n    n = len(nums)\n    if n == 0:\n        return []\n    dp = [1] * n                      # base: each element alone\n    par = [-1] * n                    # who came before i in the best chain\n    for i in range(n):                # left -> right\n        for j in range(i):\n            if nums[j] < nums[i] and dp[j] + 1 > dp[i]:\n                dp[i] = dp[j] + 1\n                par[i] = j\n    i = dp.index(max(dp))             # best chain ends here\n    out = []\n    while i != -1:                    # walk the parents back\n        out.append(nums[i])\n        i = par[i]\n    return out[::-1]\n\ndef length_of_lis(nums):\n    return len(lis(nums))",
+     "example": "nums = 10 9 2 5 3 7 101 18. dp = [1, 1, 1, 2, 2, 3, 4, 4] (for example 7 extends 5 or 3, so dp = 3; 101 extends 7, so dp = 4). Maximum is 4, so the length is **4**. Printing: start at 101, parent is 7, its parent is 5, its parent is 2, so the chain is [2, 5, 7, 101].",
+     "trap": "The statement says strictly increasing, so use `<` and not `<=`; equal numbers must not extend a chain. And the answer is `max(dp)`, not `dp[-1]`."
+    },
+    {
+     "title": "Number Of Longest Increasing Subsequence",
+     "covers": [
+      "Number Of Longest Increasing Subsequence"
+     ],
+     "src": "Post class · 2D DP assignment · level 3",
+     "spot": "“return the number of longest increasing subsequences”.",
+     "idea": "Keep two tables. State: `length[i]` = longest strictly increasing chain ending at i, and `count[i]` = how many chains of that best length end at i. Base: both are 1 for every element. Transition for each earlier j with `nums[j] < nums[i]`: if `length[j] + 1 > length[i]`, we found a longer chain, so set `length[i] = length[j] + 1` and `count[i] = count[j]`; else if `length[j] + 1 == length[i]`, we found another equally long way, so add `count[i] += count[j]`. Loops run left to right. The answer is the sum of `count[i]` over every i whose `length[i]` equals the overall maximum.",
+     "code": "def find_number_of_lis(nums):\n    n = len(nums)\n    if n == 0:\n        return 0\n    length = [1] * n                  # base: one chain (the element alone)\n    count = [1] * n\n    for i in range(n):                # left -> right\n        for j in range(i):\n            if nums[j] < nums[i]:\n                if length[j] + 1 > length[i]:\n                    length[i] = length[j] + 1   # strictly better: restart count\n                    count[i] = count[j]\n                elif length[j] + 1 == length[i]:\n                    count[i] += count[j]        # another way to tie\n    best = max(length)\n    return sum(c for l, c in zip(length, count) if l == best)",
+     "example": "nums = 1 3 5 4 7. length = [1, 2, 3, 3, 4], count = [1, 1, 1, 1, ?]. For 7: j=5 gives length 4 and count 1; then j=4 gives the same length 4, so count becomes 1 + 1 = 2. The longest length is 4 and only index 4 has it, so the answer is **2** ([1,3,5,7] and [1,3,4,7]).",
+     "trap": "Summing only `count[-1]` is wrong because a longest chain can end at several indices. Also reset the count (not add) when you find a strictly longer chain."
+    },
+    {
+     "title": "Largest Divisible Subset",
+     "covers": [
+      "Largest Divisible Subset"
+     ],
+     "src": "Post class · 2D DP assignment · level 3",
+     "spot": "“every pair satisfies a % b == 0 or b % a == 0”, “largest subset”, “return any”.",
+     "idea": "Sort the numbers first. After sorting, a divisible subset is a chain where each number divides the next, and divisibility is transitive (if a divides b and b divides c, then a divides c), so we only need to check the last element of the chain. State: `dp[i]` = size of the largest valid chain that ends at `nums[i]`. Base: 1. Transition: for j < i with `nums[i] % nums[j] == 0`, `dp[i] = max(dp[i], dp[j] + 1)`, remembering `par[i] = j`. Loops run left to right on the sorted array. Start at the index with the biggest `dp` and follow parents to rebuild the subset.",
+     "code": "def largest_divisible_subset(nums):\n    nums = sorted(nums)               # sorting makes the chain idea work\n    n = len(nums)\n    if n == 0:\n        return []\n    dp = [1] * n                      # base: each number alone\n    par = [-1] * n\n    for i in range(n):                # left -> right\n        for j in range(i):\n            if nums[i] % nums[j] == 0 and dp[j] + 1 > dp[i]:\n                dp[i] = dp[j] + 1\n                par[i] = j\n    i = dp.index(max(dp))\n    out = []\n    while i != -1:\n        out.append(nums[i])\n        i = par[i]\n    return out[::-1]",
+     "example": "nums = 3 4 16 8. Sorted: 3 4 8 16. dp = [1, 1, 2, 3] (8 extends 4; 16 extends 8). The best chain ends at 16, parent 8, parent 4, so the subset is [4, 8, 16] of size **3**.",
+     "trap": "Forgetting to sort breaks the chain logic. Also you do not need to compare all pairs: checking the last element of the chain is enough because of transitivity."
+    },
+    {
+     "title": "Longest Bitonic Subsequence",
+     "covers": [
+      "Longest Bitonic Subsequence"
+     ],
+     "src": "Post class · 2D DP assignment · level 3",
+     "spot": "“first strictly increasing, then strictly decreasing”, “a strictly increasing or decreasing sequence is not bitonic”.",
+     "idea": "A bitonic sequence has a peak. Build two tables. State: `inc[i]` = longest strictly increasing subsequence ending at i (left to right LIS). `dec[i]` = longest strictly decreasing subsequence starting at i (the same idea run from right to left). Base for both: 1. Transition for `inc`: `inc[i] = max(inc[j] + 1)` over j < i with `nums[j] < nums[i]`; for `dec`: `dec[i] = max(dec[j] + 1)` over j > i with `nums[j] < nums[i]`. If i is the peak, the length is `inc[i] + dec[i] - 1` (the peak is counted twice). Only count peaks where both `inc[i] > 1` and `dec[i] > 1`. We assume the answer is 0 if no valid shape exists.",
+     "code": "def lbs(nums):\n    n = len(nums)\n    inc = [1] * n                     # best rising chain ending at i\n    dec = [1] * n                     # best falling chain starting at i\n    for i in range(n):                # left -> right\n        for j in range(i):\n            if nums[j] < nums[i]:\n                inc[i] = max(inc[i], inc[j] + 1)\n    for i in range(n - 1, -1, -1):    # right -> left\n        for j in range(n - 1, i, -1):\n            if nums[j] < nums[i]:\n                dec[i] = max(dec[i], dec[j] + 1)\n    best = 0\n    for i in range(n):\n        if inc[i] > 1 and dec[i] > 1:     # a real up part and a real down part\n            best = max(best, inc[i] + dec[i] - 1)\n    return best",
+     "example": "nums = 1 11 2 10 4 5 2 1. inc = [1, 2, 2, 3, 3, 4, 2, 1]. dec = [1, 5, 2, 4, 3, 3, 2, 1] (for example from 11: 11, 10, 5, 2, 1). At the peak 10: 3 + 4 - 1 = 6. At 11: 2 + 5 - 1 = 6. At 5: 4 + 3 - 1 = 6. The largest is **6**.",
+     "trap": "The peak sits in both halves, so subtract 1 or you count it twice. And a plain increasing array (all `dec[i] = 1`) is not bitonic here, so skip peaks without both sides."
+    },
+    {
+     "title": "Russian Doll Envelopes",
+     "covers": [
+      "Russian Doll Envelopes"
+     ],
+     "src": "Post class · 2D DP assignment · level 4",
+     "spot": "“both width and height strictly greater”, “cannot rotate”, “maximum number of envelopes”.",
+     "idea": "Turn two dimensions into one. Sort by width ascending, and for equal widths by height descending. Now the answer is the longest strictly increasing subsequence of the heights. State: `tails[k]` = the smallest possible last height of an increasing chain of length k+1. Base: `tails` starts empty. Transition: for each height h, find the first position where `tails[pos] >= h` using binary search; replace it with h, or append h if there is none. Loops go once over the sorted envelopes. The answer is `len(tails)`. This is O(n log n); the plain `dp[i]` table (best chain ending at i) works too for n ≤ 1000.",
+     "code": "from bisect import bisect_left\n\ndef max_envelopes(envelopes):\n    # assumed signature: list of [w, h] pairs\n    env = sorted(envelopes, key=lambda e: (e[0], -e[1]))  # w up, h DOWN on ties\n    tails = []                        # tails[k] = smallest end of a chain of length k+1\n    for _, h in env:\n        pos = bisect_left(tails, h)   # first tail >= h (strict increase)\n        if pos == len(tails):\n            tails.append(h)\n        else:\n            tails[pos] = h\n    return len(tails)",
+     "example": "Envelopes (5,4) (6,4) (6,7) (2,3). Sorted by width, then height down: (2,3) (5,4) (6,7) (6,4). Heights 3, 4, 7, 4. tails: [3] → [3,4] → [3,4,7]; the last 4 replaces the 4 already there, so [3,4,7]. Length **3**.",
+     "trap": "If equal widths are sorted by height ascending, two envelopes of the same width can both be used (e.g. (2,2) and (2,3)), which is not allowed. That is why ties are sorted by height descending."
+    }
+   ]
+  },
+  {
+   "id": "sq-dp-3",
+   "title": "Longest common subsequence and its relatives",
+   "big_idea": "Two strings a and b, and a table where dp[i][j] describes the first i letters of a against the first j letters of b. When the last letters match you use the diagonal cell; when they do not, you drop one letter from one side and take the better of the two neighbours. Many questions (palindromes, deletions) are just LCS with the numbers rearranged.",
+   "questions": [
+    {
+     "title": "Longest Common Subsequences",
+     "covers": [
+      "Longest Common Subsequences",
+      "Print Longest Common Subsequences"
+     ],
+     "src": "In class · 2D DP assignment · level 3",
+     "spot": "“length of their longest common subsequence”, and for printing “return the longest common subsequence”.",
+     "idea": "A subsequence keeps letter order but may skip letters. State: `dp[i][j]` = LCS length of `a[:i]` and `b[:j]` (the first i and first j characters). Base: `dp[0][j] = dp[i][0] = 0`, since an empty string shares nothing. Transition: if `a[i-1] == b[j-1]`, then `dp[i][j] = dp[i-1][j-1] + 1`; otherwise `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`. Loops run i from 1 to n (outer) and j from 1 to m (inner), so the three neighbours are ready. The length is `dp[n][m]`. To print, start at (n, m): if the letters match, take that letter and move diagonally; otherwise move to the larger of the cell above or to the left. Reverse the collected letters at the end.",
+     "code": "def lcs_table(a, b):\n    n, m = len(a), len(b)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: zeros\n    for i in range(1, n + 1):         # top -> bottom\n        for j in range(1, m + 1):     # left -> right\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp\n\ndef longest_common_subsequence(a, b):\n    return lcs_table(a, b)[len(a)][len(b)]\n\ndef print_lcs(a, b):\n    dp = lcs_table(a, b)\n    i, j, out = len(a), len(b), []\n    while i > 0 and j > 0:            # walk back from the corner\n        if a[i - 1] == b[j - 1]:\n            out.append(a[i - 1])\n            i -= 1\n            j -= 1\n        elif dp[i - 1][j] >= dp[i][j - 1]:\n            i -= 1\n        else:\n            j -= 1\n    return \"\".join(reversed(out))",
+     "example": "a = abcde, b = ace. Rows for a, columns for '', a, c, e: row a = [0,1,1,1], b = [0,1,1,1], c = [0,1,2,2], d = [0,1,2,2], e = [0,1,2,3]. Length **3**. Walk back from (5,3): e=e take e; d vs c go up; c=c take c; b vs a go up; a=a take a. Reversed: \"ace\".",
+     "trap": "A mismatch must take the max of the two neighbours, not reset to 0 (that is the substring version). Also the table has size (n+1) x (m+1), with indexes shifted by one against the strings."
+    },
+    {
+     "title": "Find Longest common substring",
+     "covers": [
+      "Find Longest common substring"
+     ],
+     "src": "Post class · 2D DP assignment · level 3",
+     "spot": "“longest common substring” (letters must sit side by side, unlike a subsequence).",
+     "idea": "A substring is a block of consecutive letters. State: `dp[i][j]` = length of the longest common substring that ends exactly at `a[i-1]` and `b[j-1]`. Base: row 0 and column 0 are 0. Transition: if the two letters are equal, `dp[i][j] = dp[i-1][j-1] + 1`, else `dp[i][j] = 0`, because a mismatch breaks the block. Loops run i then j, both increasing. The answer is the largest value anywhere in the table, not the last cell, since the best block can end anywhere.",
+     "code": "def longest_common_substring(a, b):\n    n, m = len(a), len(b)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: zeros\n    best = 0\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1  # extend the block\n                best = max(best, dp[i][j])\n            else:\n                dp[i][j] = 0                     # block broken\n    return best",
+     "example": "a = abcdgh, b = acdghr. The block c, d, g, h matches ending at a's h and b's h: values along the diagonal are 1 (c), 2 (d), 3 (g), 4 (h). Maximum over the table is **4** (\"cdgh\").",
+     "trap": "This is the one place where a mismatch sets the cell to 0. Using `max` of the neighbours (the LCS rule) would count letters that are not side by side. Return the maximum cell, not `dp[n][m]`."
+    },
+    {
+     "title": "Longest Palindromic Subsequence",
+     "covers": [
+      "Longest Palindromic Subsequence",
+      "Minimum Insertion Steps to Make a String Palindrome"
+     ],
+     "src": "Post class · 2D DP assignment · level 3",
+     "spot": "“longest palindromic subsequence”, and “minimum insertions to make the string a palindrome”.",
+     "idea": "A palindrome reads the same both ways. State: `dp[i][j]` = length of the longest palindromic subsequence inside `s[i..j]`. Base: `dp[i][i] = 1` (one letter is a palindrome), and empty ranges are 0. Transition: if `s[i] == s[j]`, then `dp[i][j] = dp[i+1][j-1] + 2`; otherwise `dp[i][j] = max(dp[i+1][j], dp[i][j-1])`. Loops run i from the end down to 0 and j from i+1 up to the end, so the inner range and the two shorter ranges are ready. (Same answer as the LCS of s and its reverse.) For the insertion question: letters outside the longest palindromic subsequence each need one mirror insertion, so the answer is `len(s) - LPS`.",
+     "code": "def longest_palindrome_subseq(s):\n    n = len(s)\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n - 1, -1, -1):    # bottom -> top\n        dp[i][i] = 1                  # base: single letter\n        for j in range(i + 1, n):     # left -> right\n            if s[i] == s[j]:\n                inner = dp[i + 1][j - 1] if i + 1 <= j - 1 else 0\n                dp[i][j] = inner + 2\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n    return dp[0][n - 1] if n else 0\n\ndef min_insertions(s):\n    return len(s) - longest_palindrome_subseq(s)",
+     "example": "s = mbadm. Outer letters m and m match, so dp[0][4] = dp[1][3] + 2. Inside \"bad\", b ≠ d so dp[1][3] = max(dp[2][3], dp[1][2]) = max(1, 1) = 1. So the LPS is 3 (for example \"mam\"). Insertions: 5 - 3 = **2**. For \"cbbd\" the LPS is \"bb\", length 2.",
+     "trap": "When j = i+1 and the letters match, the inner range is empty, so `dp[i+1][j-1]` is not valid (it would read below the diagonal). Treat it as 0. And do not confuse subsequence with substring."
+    },
+    {
+     "title": "Delete Operation for Two Strings",
+     "covers": [
+      "Delete Operation for Two Strings"
+     ],
+     "src": "Post class · 2D DP assignment · level 3",
+     "spot": "“minimum number of steps to make the two strings the same”, “delete exactly one character from either string”.",
+     "idea": "After the deletions, both strings equal one common subsequence, and we want to keep as much as possible. So keep the longest common subsequence. State: `dp[i][j]` = LCS length of `a[:i]` and `b[:j]` (we keep one row at a time). Base: all zeros for the empty prefix. Transition: equal last letters give `diag + 1`, otherwise `max(up, left)`. Loops run i then j, increasing. Answer: `len(a) + len(b) - 2 * LCS`, since everything outside the LCS is deleted from each string.",
+     "code": "def min_distance(a, b):\n    m = len(b)\n    prev = [0] * (m + 1)              # LCS row for the empty prefix of a\n    for i in range(1, len(a) + 1):\n        cur = [0] * (m + 1)\n        for j in range(1, m + 1):\n            if a[i - 1] == b[j - 1]:\n                cur[j] = prev[j - 1] + 1\n            else:\n                cur[j] = max(prev[j], cur[j - 1])\n        prev = cur\n    return len(a) + len(b) - 2 * prev[m]",
+     "example": "a = sea, b = eat. The longest common subsequence is \"ea\", length 2. Steps = 3 + 3 - 2*2 = **2** (delete s from sea, delete t from eat). For newton / wt: LCS \"wt\" = 2, so 6 + 2 - 4 = 4.",
+     "trap": "Do not return `len(a) - LCS`: you must delete from both strings, so both lengths enter the formula. Also, the LCS can be 0, in which case you delete everything."
+    }
+   ]
+  },
+  {
+   "id": "sq-dp-4",
+   "title": "Edit-style two-string DP: costs and counting",
+   "big_idea": "Same two-string table as LCS, but the cells now hold a cost (delete weights, edit steps) or a count of ways. Decide what each cell stores, what happens when the last letters match, and what each allowed operation does to the indexes. The matching case usually reuses the diagonal.",
+   "questions": [
+    {
+     "title": "Minimum ASCII Delete Sum for Two Strings",
+     "covers": [
+      "Minimum ASCII Delete Sum for Two Strings"
+     ],
+     "src": "Post class · 2D DP assignment · level 4",
+     "spot": "“lowest ASCII sum of deleted characters to make two strings equal”.",
+     "idea": "State: `dp[i][j]` = the smallest total ASCII value of deleted characters that makes `a[:i]` and `b[:j]` equal. Base: `dp[i][0]` = sum of the ASCII codes of `a[:i]` (delete all of it), and `dp[0][j]` = the same for `b[:j]`. Transition: if `a[i-1] == b[j-1]`, no deletion needed, so `dp[i][j] = dp[i-1][j-1]`; else `dp[i][j] = min(dp[i-1][j] + ord(a[i-1]), dp[i][j-1] + ord(b[j-1]))` (delete a's letter or b's letter). Loops run i then j, increasing. The answer is `dp[n][m]`.",
+     "code": "def minimum_delete_sum(a, b):\n    n, m = len(a), len(b)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):         # base column: delete all of a[:i]\n        dp[i][0] = dp[i - 1][0] + ord(a[i - 1])\n    for j in range(1, m + 1):         # base row: delete all of b[:j]\n        dp[0][j] = dp[0][j - 1] + ord(b[j - 1])\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = min(dp[i - 1][j] + ord(a[i - 1]),\n                               dp[i][j - 1] + ord(b[j - 1]))\n    return dp[n][m]",
+     "example": "a = sea, b = eat (s=115, e=101, a=97, t=116). dp[2][1] (\"se\" vs \"e\") = 115 (delete s). dp[3][2] (\"sea\" vs \"ea\") matches a with a, so it equals dp[2][1] = 115. dp[3][3] = min(dp[2][3] + 97, dp[3][2] + 116) = min(425, 231) = **231**.",
+     "trap": "The base row and column are not 0 and not lengths: they are ASCII sums. Also, the answer is not 'delete the letters outside the plain LCS' because a longer-by-count common subsequence can cost more than a shorter but heavier one."
+    },
+    {
+     "title": "Edit Distance",
+     "covers": [
+      "Edit Distance"
+     ],
+     "src": "Post class · 2D DP assignment · level 4",
+     "spot": "“minimum number of operations to convert word1 to word2”, “insert, delete or replace a character”.",
+     "idea": "State: `dp[i][j]` = fewest operations to turn `a[:i]` into `b[:j]`. Base: `dp[i][0] = i` (delete all i letters) and `dp[0][j] = j` (insert all j letters). Transition: if `a[i-1] == b[j-1]`, no work, so `dp[i][j] = dp[i-1][j-1]`; otherwise `dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])`, which are delete, insert and replace in that order. Loops run i then j, increasing. The answer is `dp[n][m]`.",
+     "code": "def min_distance_edit(a, b):\n    n, m = len(a), len(b)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(n + 1):\n        dp[i][0] = i                  # delete everything\n    for j in range(m + 1):\n        dp[0][j] = j                  # insert everything\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = 1 + min(dp[i - 1][j],      # delete a[i-1]\n                                   dp[i][j - 1],      # insert b[j-1]\n                                   dp[i - 1][j - 1])  # replace\n    return dp[n][m]",
+     "example": "a = horse, b = ros. Rows (columns are '', r, o, s): '' = [0,1,2,3]; h = [1,1,2,3]; o = [2,2,1,2]; r = [3,2,2,2]; s = [4,3,3,2]; e = [5,4,4,3]. Answer **3** (replace h by r, delete r, delete e).",
+     "trap": "On a mismatch you must add 1 to the best of the three neighbours; people forget the +1 or forget that replace uses the diagonal. And don't skip the base row and column, they hold i and j."
+    },
+    {
+     "title": "Distinct Subsequences",
+     "covers": [
+      "Distinct Subsequences"
+     ],
+     "src": "Post class · 2D DP assignment · level 4",
+     "spot": "“number of distinct subsequences of s which equals t”.",
+     "idea": "State: `dp[i][j]` = the number of ways to pick `t[:j]` as a subsequence of `s[:i]`. Base: `dp[i][0] = 1` (the empty string can be formed in exactly one way: pick nothing) and `dp[0][j] = 0` for j > 0. Transition: `dp[i][j] = dp[i-1][j]` (ways that do not use `s[i-1]`), plus `dp[i-1][j-1]` when `s[i-1] == t[j-1]` (ways that use it as the last letter). Loops run i then j, increasing. The answer is `dp[len(s)][len(t)]`.",
+     "code": "def num_distinct(s, t):\n    n, m = len(s), len(t)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(n + 1):\n        dp[i][0] = 1                  # base: empty t, one way\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            dp[i][j] = dp[i - 1][j]               # skip s[i-1]\n            if s[i - 1] == t[j - 1]:\n                dp[i][j] += dp[i - 1][j - 1]      # use s[i-1]\n    return dp[n][m]",
+     "example": "s = aab, t = ab. Columns: '', a, ab. Row '' = [1,0,0]. Row a = [1,1,0]. Row aa = [1,2,0]. Row aab: first a-column 2, then for b: dp[2][2] + dp[2][1] = 0 + 2 = 2. Answer **2** (use either a with b). For rabbbit and rabbit the same table gives 3.",
+     "trap": "Forgetting the base `dp[i][0] = 1` makes every answer 0. Also, you must keep the 'skip' term even on a match, otherwise you only count ways that use the current letter."
+    }
+   ]
+  },
+  {
+   "id": "sq-dp-5",
+   "title": "Stock buy and sell: states of a small machine",
+   "big_idea": "At the end of each day you are in one of a few states (holding a share, not holding, or resting after a sale), and each day moves you between states. Write the best money value for each state and update them day by day from left to right. Each variant changes only which states exist or what a move costs.",
+   "questions": [
+    {
+     "title": "Best Time to Buy and Sell Stock III",
+     "covers": [
+      "Best Time to Buy and Sell Stock III",
+      "Best Time to Buy and Sell Stock IV"
+     ],
+     "src": "In class · 2D DP assignment · level 4",
+     "spot": "“at most two transactions” (III) or “at most k transactions” (IV), “must sell before you buy again”.",
+     "idea": "A transaction is one buy plus one sell. State: `buy[t]` = the best money after the t-th buy (money minus the price paid), and `sell[t]` = the best money after the t-th sell, both for the days seen so far. Base: `sell[t] = 0` (do nothing) and `buy[t] = -infinity` (not bought yet). Transition for each price p and each t from 1 to k: `buy[t] = max(buy[t], sell[t-1] - p)` and `sell[t] = max(sell[t], buy[t] + p)`. Loops run day by day (outer) and t from 1 to k (inner). The answer is `sell[k]`. Stock III is the case k = 2.",
+     "code": "def max_profit_k(k, prices):\n    NEG = float('-inf')\n    buy = [NEG] * (k + 1)             # buy[t]: money while holding for the t-th time\n    sell = [0] * (k + 1)              # sell[t]: money after the t-th sale\n    for p in prices:                  # day by day\n        for t in range(1, k + 1):\n            buy[t] = max(buy[t], sell[t - 1] - p)\n            sell[t] = max(sell[t], buy[t] + p)\n    return sell[k]\n\ndef max_profit_iii(prices):\n    return max_profit_k(2, prices)",
+     "example": "prices = 2 4 1, k = 2. After day 1 (p=2): buy = [-,-2,-2], sell = [0,0,0]. Day 2 (p=4): buy stays -2, sell[1] = 2, sell[2] = 2. Day 3 (p=1): buy[1] = -1, buy[2] = max(-2, 2-1) = 1, sell[2] = max(2, 1+1) = 2. Answer sell[2] = **2**. With prices 3 3 5 0 0 3 1 4 and k = 2 the same table gives 6.",
+     "trap": "Starting `buy` at 0 instead of minus infinity pretends you already own a free share. Also update `buy[t]` using `sell[t-1]` from the same day, not an older value, or the chain of transactions breaks."
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock with Cooldown",
+     "covers": [
+      "Best Time to Buy and Sell Stock with Cooldown"
+     ],
+     "src": "Post class · 2D DP assignment · level 4",
+     "spot": "“after you sell your stock, you cannot buy on the next day”.",
+     "idea": "Three states at the end of a day. State: `hold` = best money while holding a share; `sold` = best money if you sold today; `rest` = best money while not holding and free to buy tomorrow. Base: `hold = -infinity`, `sold = 0`, `rest = 0`. Transition (using yesterday's values): `sold = hold + p`; `hold = max(hold, rest - p)` (you can only buy from `rest`, which forces the cooldown); `rest = max(rest, sold_yesterday)`. Loop over the days left to right. The answer is `max(sold, rest)`, since you never want to end holding a share.",
+     "code": "def max_profit_cooldown(prices):\n    hold = float('-inf')              # holding a share\n    sold = 0                          # sold today (must rest tomorrow)\n    rest = 0                          # idle, free to buy\n    for p in prices:                  # day by day\n        prev_sold = sold\n        sold = hold + p               # sell what we held yesterday\n        hold = max(hold, rest - p)    # keep holding, or buy from rest\n        rest = max(rest, prev_sold)   # a sale yesterday becomes rest today\n    return max(sold, rest)",
+     "example": "prices = 1 2 3 0 2. Start hold=-inf, sold=0, rest=0. Day 1 (1): hold=-1. Day 2 (2): sold=1. Day 3 (3): sold=2, rest=1. Day 4 (0): hold=max(-1, 1-0)=1, rest=2. Day 5 (2): sold=1+2=3. Answer max(3, 2) = **3** (buy 1, sell 2, rest, buy 0, sell 2).",
+     "trap": "If you buy straight from `sold` you ignore the cooldown. The only road from a sale back to buying goes through `rest`, one day later. Also update in the right order: read yesterday's `sold` before overwriting it."
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock VI",
+     "covers": [
+      "Best Time to Buy and Sell Stock VI"
+     ],
+     "src": "Post class · 2D DP assignment · level 4",
+     "spot": "“as many transactions as you like”, “pay the transaction fee for each transaction”.",
+     "idea": "Two states. State: `hold` = best money while holding a share; `cash` = best money while not holding. Base: `cash = 0` and `hold = -prices[0]` (buy on day 0). Transition per price p: `cash = max(cash, hold + p - fee)` (sell and pay the fee once) and `hold = max(hold, cash - p)` (buy, no fee now). Loop the days left to right starting at day 1. The answer is `cash`. Paying the fee on the sell side only is enough, since each sale pairs with one purchase.",
+     "code": "def max_profit_fee(prices, fee):\n    cash = 0                          # base: not holding, no profit yet\n    hold = -prices[0]                 # base: bought on day 0\n    for p in prices[1:]:              # day by day\n        cash = max(cash, hold + p - fee)   # sell today (pay fee once)\n        hold = max(hold, cash - p)         # or buy today\n    return cash",
+     "example": "prices = 1 3 2 8 4 9, fee = 2. Start cash=0, hold=-1. Price 3: cash stays 0. Price 2: cash 0. Price 8: cash = -1+8-2 = 5, hold stays -1. Price 4: cash 5, hold = 5-4 = 1. Price 9: cash = 1+9-2 = 8. Answer **8**.",
+     "trap": "Do not charge the fee on both the buy and the sell; it is once per transaction. Return `cash`, not `hold`, because at the end you should not still own a share."
+    }
+   ]
+  },
+  {
+   "id": "sq-dp-6",
+   "title": "Tree DP: carry a value down from the root",
+   "big_idea": "A tree has no cycles, so every vertex has exactly one parent. If the best answer for a vertex depends only on its parent, compute it parent before child. Start at the root and push a small state (here a counter) down each edge.",
+   "questions": [
+    {
+     "title": "Network Technician's Mission",
+     "covers": [
+      "Network Technician's Mission"
+     ],
+     "src": "ADA Practice Contest II · level 3",
+     "spot": "“tree rooted at tower 1”, “path from tower 1 to that leaf never contains more than M consecutive hazardous towers”, “count the leaves”.",
+     "idea": "A leaf is a tower with no children. State: `run[v]` = how many hazardous towers in a row end at v on the path from the root (0 if v is safe). Base: `run[1] = 1` if tower 1 is hazardous, else 0. Transition: for a child u of v, `run[u] = run[v] + 1` if u is hazardous, else 0. If `run[u]` ever exceeds M, the whole subtree below u is dead, so do not visit it. Loops run top-down from the root with a stack (iterative, to avoid deep recursion with N up to 10⁵). Every leaf reached alive adds 1 to the count. We assume the signature (n, m, safe, edges) with `safe[i-1]` for tower i.",
+     "code": "def inspectable_leaves(n, m, safe, edges):\n    # assumed: safe[i-1] is 1/0 for tower i; edges is a list of (a, b)\n    adj = [[] for _ in range(n + 1)]\n    for a, b in edges:\n        adj[a].append(b)\n        adj[b].append(a)\n    run0 = 0 if safe[0] == 1 else 1   # base: root's hazard run\n    if run0 > m:\n        return 0\n    stack = [(1, 0, run0)]            # (node, parent, hazard run so far)\n    count = 0\n    while stack:                      # top -> down\n        v, par, run = stack.pop()\n        kids = [u for u in adj[v] if u != par]\n        if not kids:\n            count += 1                # alive leaf\n            continue\n        for u in kids:\n            r = run + 1 if safe[u - 1] == 0 else 0\n            if r <= m:                # prune dead branches\n                stack.append((u, v, r))\n    return count",
+     "example": "N=4, M=1, safe = 0 0 1 1, edges 1-2, 1-3, 1-4. Root is hazardous, run = 1 (allowed). Tower 2 is hazardous: run = 2 > 1, so it is dead. Towers 3 and 4 are safe: run = 0, both leaves alive. Answer **2**.",
+     "trap": "Reset the run to 0 at a safe tower: the limit is on consecutive hazardous towers, not the total. And the root counts: if tower 1 is hazardous it starts with run 1."
+    }
+   ]
+  },
+  {
+   "id": "sq-dp-7",
+   "title": "Greedy: sort, then pick",
+   "big_idea": "These need no table. Sort the data, or reduce each item to one number, and the best choice is simply the biggest few. Greedy works here because choosing a larger value never hurts the rest of the choices.",
+   "questions": [
+    {
+     "title": "The Cargo Weight Registry",
+     "covers": [
+      "The Cargo Weight Registry"
+     ],
+     "src": "Greedy assignment · in class · level 2",
+     "spot": "“sort the array in ascending order based on the second element of each row”.",
+     "idea": "Sort the rows by their second value using a key function. Python's sort is stable, meaning rows with equal keys keep their original order, which is allowed here. It runs in O(N log N), fine for N up to 10⁵. No table is needed; the key function does the work.",
+     "code": "def cargo_weight_registry(n, shipments):\n    # assumed signature: shipments is a list of [arrival, weight]\n    return sorted(shipments, key=lambda s: s[1])   # by weight",
+     "example": "Rows [30,200], [10,150], [40,300], [20,100], [10,250]. Weights 200, 150, 300, 100, 250 sort to 100, 150, 200, 250, 300, giving **[20,100], [10,150], [30,200], [10,250], [40,300]**.",
+     "trap": "Sorting by `s[0]` (arrival time) is the default for pairs. The key must be the second element."
+    },
+    {
+     "title": "Bag of Coins (Partial)",
+     "covers": [
+      "Bag of Coins (Partial)"
+     ],
+     "src": "ADA Contest 2 · coding (partial) · level 2",
+     "spot": "“maximum total value by picking at most two coins”.",
+     "idea": "All coin values are positive, so taking more coins never lowers the total. Take the two largest (or the only one if n = 1). Sort and add the last two values; a slice `[-2:]` handles n = 1 automatically.",
+     "code": "def bag_of_coins(c):\n    return sum(sorted(c)[-2:])        # two largest, or the only coin",
+     "example": "Coins 3 15 8 15 2 11 6. Sorted: 2 3 6 8 11 15 15. The last two are 15 and 15, so **30**. For a single coin 1000000000 the slice gives just that coin.",
+     "trap": "Do not remove duplicates: two coins of the same value (15 and 15) are two different coins, and both may be picked."
+    },
+    {
+     "title": "Apple Baskets (Partial)",
+     "covers": [
+      "Apple Baskets (Partial)"
+     ],
+     "src": "ADA Contest 2 · coding (partial) · level 2",
+     "spot": "“choose exactly k baskets and take all apples from every chosen basket”, “maximum number of apples”.",
+     "idea": "Taking a basket takes all its apples, so each basket is just one number, its total. The best k baskets are the k with the largest totals. Sum each row, sort the totals from largest to smallest, add the first k. The apple counts are never negative, so exactly k is the same as at most k.",
+     "code": "def max_apples(n, m, k, apples):\n    # assumed signature: apples is an n x m list of lists\n    totals = sorted((sum(row) for row in apples), reverse=True)\n    return sum(totals[:k])            # the k heaviest baskets",
+     "example": "Rows 3 9 1, 4 4 8, 7 2 6. Totals 13, 16, 15. With k = 2 take 16 and 15, so **31**.",
+     "trap": "Do not pick the k best single bags; the whole basket must be taken, so compare basket totals, not individual bags."
+    }
+   ]
+  }
+ ]
+}

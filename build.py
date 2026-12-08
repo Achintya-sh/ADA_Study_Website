@@ -9,7 +9,7 @@ def tpl(path):
     s = open(path, encoding='utf-8').read()
     return {m.group(1): m.group(2).strip('\n') for m in re.finditer(r'<!--@@ (\w+) -->\n(.*?)(?=\n<!--@@ |\Z)', s, re.S)}
 T = {}
-for f in ('templates_a.html', 'templates_b.html', 'templates_c.html', 'templates_d.html', 'templates_e.html'):
+for f in ('templates_a.html', 'templates_b.html', 'templates_c.html', 'templates_d.html', 'templates_e.html', 'templates_f.html'):
     T.update(tpl(P('src', 'templates', f)))
 
 def replace_once(text, old, new, name):
@@ -45,6 +45,58 @@ def head(id_, num, title, meta, group):
     return ('<section class="topic" id="%s" data-group="%s" data-num="%s" data-title="%s">\n'
             '<div class="topic-head"><div class="badge">%s</div><div><div class="meta">%s</div><h2>%s</h2></div></div>\n') % (id_, group, num, title, num, meta, title)
 
+# ---------- solved-question stops (rendered from src/data/solved/*.json)
+import html as _html
+def _fmt(t):
+    t = _html.escape(t, quote=False)
+    t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
+    return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
+
+def solved_stop(key, id_, num, title, meta, group, lead):
+    fam = json.load(open(P('src', 'data', 'solved', 'fam_' + key + '.json'), encoding='utf-8'))['families']
+    raw = json.load(open(P('src', 'data', 'solved', key + '.json'), encoding='utf-8'))
+    sol = {}
+    for sec in raw['sections']:
+        for q in sec['questions']:
+            for c in q['covers']:
+                sol[c] = (q['title'], q['code'])
+    nq = sum(len(f['members']) for f in fam)
+    out = [head(id_, num, title, meta, group),
+           '<div class="box idea"><div class="lbl" data-ico="💡">How to use this stop</div><p>%s</p>'
+           '<p>%d questions from your assignments and contests fall into %d <b>families</b>. A family is a set of questions solved by the same core idea. '
+           'Learn the method and the template once, check what changes for each known question, then read the variations an examiner could ask next. '
+           'Every template and solution here was run against a brute-force checker.</p>'
+           '<p class="sq-prog" aria-live="polite"></p></div>' % (_fmt(lead), nq, len(fam))]
+    for n, f in enumerate(fam):
+        code = f['code'].strip('\n')
+        assert '</script>' not in code, f['id']
+        rows = []
+        for m in f['members']:
+            t, c = sol[m['title']]
+            c = c.strip('\n')
+            assert '</script>' not in c, m['title']
+            same = '' if t == m['title'] else '<p class="also">Solved together with <b>%s</b>.</p>' % _fmt(t)
+            rows.append('<tr><td>%s</td><td>%s</td><td>%s<details><summary>Full solution</summary>%s<script type="text/plain" class="code">\n%s\n</script></details></td></tr>' % (
+                _fmt(m['title']), m['level'], _fmt(m['change']), same, c))
+        var = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (_fmt(v['if']), _fmt(v['then'])) for v in f['variations'])
+        out.append(
+            '<h3 id="%s">%s</h3>' % (f['id'], _fmt(f['title'])) +
+            '<article class="sq fam" id="q-%s"><div class="sq-head"><div class="src">%d question%s in this family</div>'
+            '<label class="sq-done"><input type="checkbox" data-sq="%s"><span>Got it</span></label></div>'
+            '<p class="spot"><b>Spot it:</b> %s</p><p><b>What it is.</b> %s</p>'
+            '<div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol>%s</ol></div>'
+            '<p><b>Template.</b></p><script type="text/plain" class="code">\n%s\n</script><p>%s</p>'
+            '<div class="box ex"><div class="lbl">Worked example</div><p>%s</p></div>'
+            '<h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr>%s</table></div>'
+            '<h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr>%s</table></div>'
+            '<div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>%s</p></div></article>' % (
+                f['id'], len(f['members']), '' if len(f['members']) == 1 else 's', f['id'],
+                _fmt(f['spot']), _fmt(f['definition']),
+                ''.join('<li>%s</li>' % _fmt(a) for a in f['approach']),
+                code, _fmt(f['code_note']), _fmt(f['example']), ''.join(rows), var, _fmt(f['trap'])))
+    out.append('</section>')
+    return '\n'.join(out)
+
 # ---------- new stops
 c2, c3, c4 = body('c2'), body('c3'), body('c4', keep_idea=True)
 ch11 = (head('ch11', '11', 'Greedy algorithms', 'Dynamic programming and greedy line · weeks 1–12', 'dp') + c4 + '\n' + T['ch11_extra'] + '\n' + T['ch11_more'] +
@@ -56,6 +108,11 @@ ch15 = head('ch15', '15', 'Bridges: tools you know, combined', 'Dynamic programm
 ch16 = head('ch16', '16', 'Contest readiness', 'Foundations line · constraints, Python pitfalls, templates, interview, 3-hour mock', 'found') + T['ch16'] + '\n</section>'
 ch17 = head('ch17', '17', 'Appendix: beyond the outline', 'Foundations line · merge sort, amortised analysis, hashing, what comes next', 'found') + T['ch17'] + '\n</section>'
 ch18 = head('ch18', '18', 'Python toolkit: the standard library', 'Foundations line · sys, math, deque, Counter, heapq, bisect, itertools, functools', 'found') + T['ch18'] + '\n</section>'
+ch20 = solved_stop('trees', 'ch20', '20', 'Solved: sorting, trees and heaps', 'Sorting and trees line · every Quick Sort, BST, tree and heap question from your assignments', 'trees', 'Quick Sort, BST and heap questions are the easy and medium marks in every graded paper. Learn the base problem, then its variants.')
+ch21 = solved_stop('bt', 'ch21', '21', 'Solved: backtracking', 'Backtracking line · every backtracking question from your assignments', 'bt', 'Backtracking was graded in the Mid Sem and in a Lab contest. All of these are the same choose, explore, un-choose loop.')
+ch22 = solved_stop('graph', 'ch22', '22', 'Solved: graphs', 'Graphs line · every graph question from your assignments', 'graph', 'Graphs are the second most asked topic. These cover representation, traversal, shortest paths and ordering.')
+ch23 = solved_stop('dp', 'ch23', '23', 'Solved: dynamic programming and leftovers', 'Dynamic programming and greedy line · every DP question from your assignments', 'dp', 'Dynamic programming is the most asked topic. For each one, say the state, the transition and the base case before you code.')
+ch19 = head('ch19', '19', 'Exam patterns: what the assignments ask', 'Foundations line · topic frequency, graded papers, priority tiers', 'found') + T['ch19'] + '\n</section>'
 ladder = head('ladder', 'L', 'The Ladder', 'Practise at the edge of your ability', 'ladder') + T['ladder'] + '\n</section>'
 new_block = '\n\n'.join([
     '<!-- ===================================================== 11 -->', ch11,
@@ -66,6 +123,11 @@ new_block = '\n\n'.join([
     '<!-- ===================================================== 16 -->', ch16,
     '<!-- ===================================================== 17 -->', ch17,
     '<!-- ===================================================== 18 -->', ch18,
+    '<!-- ===================================================== 19 -->', ch19,
+    '<!-- ===================================================== 20 -->', ch20,
+    '<!-- ===================================================== 21 -->', ch21,
+    '<!-- ===================================================== 22 -->', ch22,
+    '<!-- ===================================================== 23 -->', ch23,
     '<!-- ===================================================== LADDER -->', ladder]) + '\n\n'
 
 # ---------- cut the old contest line (c1..c5) and drop in the new stops
@@ -97,7 +159,7 @@ if _dead:
 H = replace_once(H, '<a href="#ch9">stop 9</a></td></tr>\n<tr><td>Signal Propagation', '<a href="#ch10">stop 10</a></td></tr>\n<tr><td>Signal Propagation', 'signal-propagation-link')
 
 # ---------- intro, title, plan
-H = replace_once(H, '<h1>Algorithms from zero: 22 stops to exam day</h1>', '<h1>Algorithms from zero: 30 stops, then the Ladder</h1>', 'intro-h1')
+H = replace_once(H, '<h1>Algorithms from zero: 22 stops to exam day</h1>', '<h1>Algorithms from zero: 35 stops, then the Ladder</h1>', 'intro-h1')
 H = replace_once(H, '<title>ADA exam notes: complexity, sorting, trees, graphs, DP</title>', '<title>GOD OF ADA (single-page classic): complexity, sorting, trees, graphs, DP</title>', 'classic-title')
 _m = re.search(r'<p><b>Coding contest coming up\?</b>.*?</p>', H, re.S)
 if not _m: raise SystemExit('patch "intro-contest-paragraph": the "Coding contest coming up?" paragraph is gone from nb.html')
@@ -125,9 +187,9 @@ for k, (id_, old) in enumerate([('mock', 11), ('drills', 12), ('bugs', 13), ('or
 assert H.count('viewBox="0 0 940 170" width="940" height="170"') == 1
 H = H.replace('viewBox="0 0 940 170" width="940" height="170"', 'viewBox="0 0 940 200" width="940" height="200"')
 assert H.count('<g id="mapDots"></g>') == 1
-H = H.replace('<g id="mapDots"></g>', '<path d="M45 148 H425" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>')
+H = H.replace('<g id="mapDots"></g>', '<path d="M45 148 H675" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>')
 assert H.count('ch10:[870,60]};') == 1
-H = H.replace('ch10:[870,60]};', 'ch10:[870,60],ch11:[60,148],ch12:[110,148],ch13:[160,148],ch14:[210,148],ch15:[260,148],ch16:[310,148],ch17:[360,148],ch18:[410,148]};')
+H = H.replace('ch10:[870,60]};', 'ch10:[870,60],ch11:[60,148],ch12:[110,148],ch13:[160,148],ch14:[210,148],ch15:[260,148],ch16:[310,148],ch17:[360,148],ch18:[410,148],ch19:[460,148],ch20:[510,148],ch21:[560,148],ch22:[610,148],ch23:[660,148]};')
 
 # ---------- CSS
 css = '''
@@ -171,6 +233,15 @@ css = '''
 .pygrp{font-size:14px;margin:3px 0}
 .pyiter{display:flex;flex-wrap:wrap;gap:5px;max-height:260px;overflow:auto}
 @media (prefers-reduced-motion:reduce){.pycell,.pybar i{transition:none}}
+.sq{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:18px 0;background:var(--surface)}
+.sq.done{border-color:var(--good)}
+.sq>.sq-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:6px}
+.sq .sq-title{font-weight:700;font-size:17px;flex:1 1 220px}
+.sq .src{font-size:12.5px;color:var(--muted)}
+.sq .also{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.sq-done{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.sq .spot{margin:6px 0}
+.sq-prog{font-size:13px;color:var(--muted);margin:4px 0 0}
 </style>'''
 i = H.index('</style>'); H = H[:i] + css + H[i + len('</style>'):]
 
@@ -189,7 +260,7 @@ assert '</script>' not in cx
 lm = open(P('src', 'js', 'lc_mocks.js'), encoding='utf-8').read()
 gw = open(P('src', 'js', 'g_widgets.js'), encoding='utf-8').read()
 assert '</script>' not in gw
-pw = open(P('src', 'js', 'py_widgets.js'), encoding='utf-8').read()
+pw = open(P('src', 'js', 'py_widgets.js'), encoding='utf-8').read() + '\n' + open(P('src', 'js', 'solved.js'), encoding='utf-8').read()
 assert '</script>' not in pw
 core = H.index('/* ===== core helpers')
 ends = [m.start() + core for m in re.finditer('</script>', H[core:])]

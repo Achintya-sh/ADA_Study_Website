@@ -1,0 +1,221 @@
+{
+ "sections": [
+  {
+   "id": "sq-bt-1",
+   "title": "Board and grid search",
+   "big_idea": "You walk through a grid or board one cell at a time. At each step you **choose** a move, **explore** what comes next, then **un-choose** (undo the move) so the next try starts clean. If a move breaks a rule, you stop that branch at once. That early stop is what makes backtracking fast.",
+   "questions": [
+    {
+     "title": "Rat in Maze",
+     "covers": [
+      "Rat in Maze"
+     ],
+     "src": "Post class · Backtracking assignment · level 3",
+     "spot": "“find all possible valid paths”, “no cell can be visited more than once”, moves U D L R.",
+     "idea": "Do a depth-first walk from (0,0). Mark the current cell as visited (choose), try the four moves (explore), then unmark it (un-choose) so other paths may use that cell. When you reach (n-1,n-1), save the path string. Trying the moves in the order D, L, R, U gives the paths already in sorted order. If the list is empty, return `[\"-1\"]`.",
+     "code": "def findPath(maze, n):                 # assumed signature\n    if maze[0][0] == 0 or maze[n-1][n-1] == 0:\n        return [\"-1\"]\n    seen = [[False] * n for _ in range(n)]\n    res = []\n    def go(r, c, path):\n        if r == n - 1 and c == n - 1:  # reached the goal\n            res.append(path)\n            return\n        seen[r][c] = True              # choose\n        for ch, dr, dc in (('D', 1, 0), ('L', 0, -1), ('R', 0, 1), ('U', -1, 0)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < n and 0 <= nc < n and maze[nr][nc] == 1 and not seen[nr][nc]:\n                go(nr, nc, path + ch)  # explore\n        seen[r][c] = False             # un-choose\n    go(0, 0, \"\")\n    return res or [\"-1\"]",
+     "example": "maze [[1,1],[1,1]], n=2. From (0,0) try D: go to (1,0). From there D is out, L is out, R reaches (1,1): path \"DR\". Back at (0,0) un-mark and try R: go to (0,1), then D reaches (1,1): path \"RD\". L and U from (0,0) are out of the grid. Answer **[\"DR\", \"RD\"]**.",
+     "trap": "Forgetting to set `seen[r][c] = False` on the way back. Then the first path blocks every other path through that cell and you miss answers. Also check the start and end cell are not 0."
+    },
+    {
+     "title": "Word Search",
+     "covers": [
+      "Word Search"
+     ],
+     "src": "Post class · Backtracking assignment · level 4",
+     "spot": "“sequentially connecting letters from adjacent cells”, “the same cell can only be used at most once”.",
+     "idea": "Try every cell as the start of the word. From a cell, the letter must match `word[i]`. Then try the four neighbours for `word[i+1]`. To stop reusing a cell, overwrite it with `#` while you explore (choose), and put the letter back after (un-choose). If `i` reaches the length of the word, the whole word was matched.",
+     "code": "def exist(board, word):\n    m, n = len(board), len(board[0])\n    def dfs(r, c, i):\n        if i == len(word):                 # every letter matched\n            return True\n        if not (0 <= r < m and 0 <= c < n) or board[r][c] != word[i]:\n            return False\n        keep = board[r][c]\n        board[r][c] = '#'                  # choose: mark as used\n        found = (dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or\n                 dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1))\n        board[r][c] = keep                 # un-choose: restore the letter\n        return found\n    return any(dfs(r, c, 0) for r in range(m) for c in range(n))",
+     "example": "board [[A,B],[C,D]], word \"ABDC\". Start at A(0,0): matches A, mark it. Right to B(0,1): matches B. Down to D(1,1): matches D. Left to C(1,0): matches C. i is now 4 = length, so True. The word \"ABA\" would fail: after A and B the only A is the used cell. Answer for \"ABDC\": **true**.",
+     "trap": "Not restoring the cell after the recursive call. Another trap: checking the bounds after reading `board[r][c]`, which crashes on the edge."
+    },
+    {
+     "title": "N-Queens",
+     "covers": [
+      "N-Queens"
+     ],
+     "src": "In class · Backtracking assignment · level 4",
+     "spot": "“place n queens … no two queens attack each other”, “return all distinct solutions”.",
+     "idea": "Place one queen per row, row by row. For row r, try each column c. A column is safe if no earlier queen shares the column, the diagonal `r-c`, or the anti-diagonal `r+c`. Keep three sets for these checks so each test is O(1). Add to the sets (choose), recurse to the next row (explore), remove from the sets (un-choose). When r equals n, build the board strings.",
+     "code": "def solveNQueens(n):                       # returns list of boards\n    cols, d1, d2, pos, res = set(), set(), set(), [], []\n    def place(r):\n        if r == n:                         # all rows filled\n            res.append(['.' * c + 'Q' + '.' * (n - c - 1) for c in pos])\n            return\n        for c in range(n):\n            if c in cols or (r - c) in d1 or (r + c) in d2:\n                continue                   # attacked: prune\n            cols.add(c); d1.add(r - c); d2.add(r + c); pos.append(c)   # choose\n            place(r + 1)                                               # explore\n            cols.remove(c); d1.remove(r - c); d2.remove(r + c); pos.pop()  # un-choose\n    place(0)\n    return res",
+     "example": "n=4. Row 0 col 0: row 1 cols 0,1 are attacked, col 2 is fine; then row 2 has no safe cell, so undo. Row 0 col 1: row 1 col 3, row 2 col 0, row 3 col 2 all fit, giving columns [1,3,0,2] = `.Q..`, `...Q`, `Q...`, `..Q.`. Row 0 col 2 gives the mirror [2,0,3,1]. Row 0 col 3 fails. Answer **2 solutions**.",
+     "trap": "The judge prints boards in sorted order but this loop finds them in a different order, so sort the list before printing. Also remember two diagonal sets: `r-c` and `r+c`."
+    },
+    {
+     "title": "Suduko Solver",
+     "covers": [
+      "Suduko Solver"
+     ],
+     "src": "In class · Backtracking assignment · level 4",
+     "spot": "“fill in the empty cells”, “each digit once in each row, column and 3x3 box”.",
+     "idea": "List all the empty cells first. For the k-th empty cell try the digits 1 to 9. A digit is allowed if it is not already in that row, column, or 3x3 box (keep a set for each). Write the digit (choose) and go to cell k+1 (explore). If that returns False, erase the digit (un-choose) and try the next one. If no digit fits, return False so the caller backs up. The board is changed in place.",
+     "code": "def solve_sudoku(board):                   # board: 9 lists of 9 chars, '.' = empty\n    rows = [set() for _ in range(9)]\n    cols = [set() for _ in range(9)]\n    boxes = [set() for _ in range(9)]\n    empty = []\n    for r in range(9):\n        for c in range(9):\n            d = board[r][c]\n            if d == '.':\n                empty.append((r, c))\n            else:\n                rows[r].add(d); cols[c].add(d); boxes[r // 3 * 3 + c // 3].add(d)\n    def go(k):\n        if k == len(empty):\n            return True                    # every cell filled\n        r, c = empty[k]\n        b = r // 3 * 3 + c // 3\n        for d in '123456789':\n            if d in rows[r] or d in cols[c] or d in boxes[b]:\n                continue\n            board[r][c] = d; rows[r].add(d); cols[c].add(d); boxes[b].add(d)  # choose\n            if go(k + 1):                                                     # explore\n                return True\n            board[r][c] = '.'; rows[r].discard(d); cols[c].discard(d); boxes[b].discard(d)  # un-choose\n        return False\n    go(0)",
+     "example": "Sample puzzle, first empty cell (0,2). Its row has 5,3,7. Its column has 8. Its box has 5,3,6,9,8. So the banned digits are 3,5,6,7,8,9 and the candidates are 1, 2, 4. Digits 1 and 2 later lead to a dead end, so the search backs up. The digit 4 survives to the end. Cell (0,2) = **4**, and row 0 becomes 534678912.",
+     "trap": "Forgetting to erase the digit from the three sets when you undo, or returning True/False wrongly so the search keeps going after the board is solved."
+    }
+   ]
+  },
+  {
+   "id": "sq-bt-2",
+   "title": "Cut a string into pieces",
+   "big_idea": "You stand at index i of a string and decide how long the next piece is. Try each length, check the piece is allowed (valid number, word in the dictionary, still a subsequence), then continue from the end of that piece. Undo the piece and try the next length. A valid piece rule is what cuts the search down.",
+   "questions": [
+    {
+     "title": "Restore IP Address",
+     "covers": [
+      "Restore IP Address"
+     ],
+     "src": "Post class · Backtracking assignment · level 4",
+     "spot": "“insert dots into s to form all possible valid IP addresses”, “no leading zeros”, “between 0 and 255”.",
+     "idea": "An address has exactly 4 parts, each 1 to 3 digits long. At position i, try a part of length 1, 2 or 3. Reject it if it runs past the string, if it has a leading zero and length above 1, or if its value is above 255. After 4 parts, the address is good only if you used the whole string. Stopping at 4 parts is the pruning.",
+     "code": "def restore_ip(s):                         # returns list of valid addresses\n    res = []\n    def go(i, parts):\n        if len(parts) == 4:\n            if i == len(s):                # used every digit\n                res.append('.'.join(parts))\n            return\n        for L in (1, 2, 3):\n            seg = s[i:i + L]\n            if len(seg) < L:               # ran off the end\n                break\n            if (L > 1 and seg[0] == '0') or int(seg) > 255:\n                continue                   # leading zero or too big\n            parts.append(seg)              # choose\n            go(i + L, parts)               # explore\n            parts.pop()                    # un-choose\n    go(0, [])\n    return res",
+     "example": "s = \"010010\". First part: \"0\" is fine (a lone 0), \"01\" and \"010\" have a leading zero. From \"10010\" split into 3 parts: lengths (2,1,2) gives 10, 0, 10 → `0.10.0.10`. Lengths (3,1,1) gives 100, 1, 0 → `0.100.1.0`. Every other split has a part like 01 or 001. Answer **[\"0.10.0.10\", \"0.100.1.0\"]**.",
+     "trap": "Allowing `\"0\"` as a part is fine, but `\"01\"` or `\"00\"` is not. Also forgetting to demand that the 4 parts use the whole string gives wrong answers like `1.1.1.1` for `11111`."
+    },
+    {
+     "title": "Word Break II",
+     "covers": [
+      "Word Break II"
+     ],
+     "src": "In class · Backtracking assignment · level 4",
+     "spot": "“add spaces in s to construct a sentence”, “each word is a valid dictionary word”, “return all such sentences”.",
+     "idea": "At index i, try every end j. If `s[i:j]` is in the dictionary, take it as the next word and continue from j. When i reaches the end of the string, join the words with spaces and save the sentence. Put the dictionary in a set so each lookup is quick, and never try words longer than the longest dictionary word. A word may be reused. For long strings with many repeats, add memoisation (cache the answer for each i).",
+     "code": "def word_break(s, wordDict):               # returns list of sentences\n    words = set(wordDict)\n    maxlen = max(map(len, words), default=0)\n    res = []\n    def go(i, path):\n        if i == len(s):                    # whole string split\n            res.append(' '.join(path))\n            return\n        for j in range(i + 1, min(len(s), i + maxlen) + 1):\n            w = s[i:j]\n            if w in words:\n                path.append(w)             # choose\n                go(j, path)                # explore\n                path.pop()                 # un-choose\n    go(0, [])\n    return res",
+     "example": "s = \"catsand\", dict {cat, cats, and, sand}. From 0: take \"cat\", then from 3 take \"sand\" → reaches the end: `cat sand`. Undo. Take \"cats\", then from 4 take \"and\" → `cats and`. Other pieces (c, ca, catsa...) are not words. Answer **[\"cat sand\", \"cats and\"]**.",
+     "trap": "Returning only one sentence, or only checking whether a split exists (that is Word Break I). Here you must collect every sentence, so you can not stop at the first success."
+    },
+    {
+     "title": "Longest Subsequence Repeated k Times",
+     "covers": [
+      "Longest Subsequence Repeated k Times"
+     ],
+     "src": "In class · ADA MidSem optional bonus coding · level 5",
+     "spot": "“longest subsequence repeated k times”, “lexicographically largest”.",
+     "idea": "A subsequence keeps the order of letters but may skip some. Build a candidate string letter by letter. A candidate `t` is good if `t * k` is a subsequence of s. If `t * k` fails, every longer string starting with `t` also fails, so you stop that branch. Only letters that appear at least k times in s can be used, and since the length is under n/k (at most 7), the search is small. Keep the best: longer wins, ties go to the larger string.",
+     "code": "from collections import Counter\n\ndef longest_subseq_repeated(s, k):         # returns \"\" if none (print as \"\")\n    cnt = Counter(s)\n    chars = sorted((c for c in cnt if cnt[c] >= k), reverse=True)\n    best = \"\"\n    def ok(t):                             # is t*k a subsequence of s?\n        it = iter(s)\n        return all(ch in it for ch in t * k)\n    def go(cur):\n        nonlocal best\n        if len(cur) > len(best) or (len(cur) == len(best) and cur > best):\n            best = cur\n        for c in chars:\n            nxt = cur + c                  # choose\n            if ok(nxt):                    # prune if nxt*k is not a subsequence\n                go(nxt)                    # explore (string is immutable: undo is free)\n    go(\"\")\n    return best",
+     "example": "s = \"abacbc\", k=2. Each of a, b, c appears twice. Try c: \"cc\" fits, but \"cccc\", \"cbcb\", \"caca\" do not, so best = \"c\". Try b: \"bb\" fits; then \"bc\" works (\"bcbc\" is in s) so best = \"bc\"; \"bb\"+... fails. Try a: \"ab\" works (\"abab\") but \"ab\" < \"bc\". \"ac\" fails. Answer **bc**.",
+     "trap": "Checking `t` instead of `t * k` as a subsequence. Also forgetting the tie rule: among equal lengths you need the lexicographically largest, not the first found."
+    }
+   ]
+  },
+  {
+   "id": "sq-bt-3",
+   "title": "Permutations and generating strings",
+   "big_idea": "You fill positions one at a time and at each position try every allowed choice. A permutation uses each item once; a password lets you reuse characters. Rules that fail early (like \"no two equal neighbours\") are checked as you build, so bad prefixes are dropped immediately instead of being generated and filtered later.",
+   "questions": [
+    {
+     "title": "Generate All Permutations",
+     "covers": [
+      "Generate All Permutations"
+     ],
+     "src": "In class · Backtracking assignment · level 3",
+     "spot": "“all possible permutations of the numbers from 1 to N”, “every number exactly once”.",
+     "idea": "Build the permutation one slot at a time. For each slot try every number that is not yet used. Mark it used and append it (choose), recurse to fill the next slot (explore), then pop it and unmark it (un-choose). When the list has N numbers, copy it into the answer. There are N! results.",
+     "code": "def print_permutation(n):                  # returns list of permutations\n    res, used = [], [False] * (n + 1)\n    def go(cur):\n        if len(cur) == n:\n            res.append(cur[:])             # copy! cur keeps changing\n            return\n        for x in range(1, n + 1):\n            if not used[x]:\n                used[x] = True; cur.append(x)      # choose\n                go(cur)                            # explore\n                cur.pop(); used[x] = False         # un-choose\n    go([])\n    return res",
+     "example": "n=3. Slot 1 = 1: slot 2 = 2, slot 3 = 3 gives [1,2,3]; undo; slot 2 = 3, slot 3 = 2 gives [1,3,2]. Slot 1 = 2 gives [2,1,3], [2,3,1]. Slot 1 = 3 gives [3,1,2], [3,2,1]. Answer **6 permutations (3!)**.",
+     "trap": "Appending `cur` itself instead of a copy `cur[:]`. All results then end up empty at the end because the same list was popped back to []."
+    },
+    {
+     "title": "Possible Case Combinations of a String",
+     "covers": [
+      "Possible Case Combinations of a String"
+     ],
+     "src": "Post class · Backtracking assignment · level 3",
+     "spot": "“transform every letter individually to be lowercase or uppercase”.",
+     "idea": "Go through the string position by position. A digit has one option (itself). A letter has two options: lowercase and uppercase. Try each option, recurse to the next position, and when you reach the end save the built string. Letters give 2 choices each, so a string with L letters gives 2^L answers. Using `dict.fromkeys` removes the duplicate option for digits while keeping order.",
+     "code": "def generatePermutations(s):               # returns list of strings\n    res, cur = [], []\n    def go(i):\n        if i == len(s):\n            res.append(''.join(cur))\n            return\n        ch = s[i]\n        for o in dict.fromkeys((ch.lower(), ch.upper())):  # 1 option for digits\n            cur.append(o)                  # choose\n            go(i + 1)                      # explore\n            cur.pop()                      # un-choose\n    go(0)\n    return res",
+     "example": "s = \"a1b2\". Position 0: a or A. Position 1: only 1. Position 2: b or B. Position 3: only 2. That gives a1b2, a1B2, A1b2, A1B2. Answer **4 strings = 2^2** (two letters).",
+     "trap": "Treating digits like letters and producing the same string twice. For a digit `lower()` and `upper()` are equal, so de-duplicate (or just skip the branch)."
+    },
+    {
+     "title": "Password Generation",
+     "covers": [
+      "Password Generation",
+      "Password Generation - 2",
+      "Password Generation 3"
+     ],
+     "src": "In class · Backtracking assignment and post class · level 3 to 4",
+     "spot": "“generate all passwords of length n using chars aeiou1234@”, then “no two consecutive same”, “at most two digits”, “@ not first or last”.",
+     "idea": "All three are the same tree: fill n positions, trying each of the 10 characters. Version 1 has no rule. Version 2 adds: not equal to the previous character, and at most 2 digits. Version 3 adds: `@` not first or last and at most once, no two digits side by side, and at least one vowel. Check each rule while adding a character (prune early), and check the vowel rule at the end. Counts are passed as arguments, so the undo happens automatically.",
+     "code": "def passwords(n, level):                   # level = 1, 2 or 3; returns list\n    D, V, res = set(\"1234\"), set(\"aeiou\"), []\n    def go(pw, digits, ats, vowels):\n        if len(pw) == n:\n            if level < 3 or vowels > 0:    # v3 needs a vowel\n                res.append(pw)\n            return\n        for c in \"aeiou1234@\":\n            if level >= 2:\n                if pw and pw[-1] == c: continue          # no equal neighbours\n                if c in D and digits == 2: continue      # at most 2 digits\n            if level >= 3:\n                if c == '@' and (not pw or len(pw) == n - 1 or ats == 1):\n                    continue               # @ not first, not last, only once\n                if c in D and pw and pw[-1] in D: continue   # no adjacent digits\n            go(pw + c, digits + (c in D), ats + (c == '@'), vowels + (c in V))\n    go(\"\", 0, 0, 0)\n    return res                             # driver prints one per line",
+     "example": "n=2. Level 1: 10 × 10 = **100**. Level 2: the first char has 10 options, the second any except the same one, so 10 × 9 = **90**. Level 3: `@` cannot be first or last, and with n=2 every position is first or last, so only vowels and digits remain; digit-digit is banned: vowel-vowel 5×4=20, vowel-digit 5×4=20, digit-vowel 5×4=20, total **60**.",
+     "trap": "Checking all the rules only after the password is built (10^5 strings, slow and messy) instead of while building. Also, `@` at the last position is `len(pw) == n - 1` before you add it."
+    }
+   ]
+  },
+  {
+   "id": "sq-bt-4",
+   "title": "Subsets and combination sums",
+   "big_idea": "Every item is either taken or skipped. A subset is a choice of items; a combination sum is a subset (sometimes with repeats) whose total hits a target. Keep a `start` index so you only look forward and never build the same set in a different order. Prune when the running total goes past the target.",
+   "questions": [
+    {
+     "title": "Find Subsets",
+     "covers": [
+      "Find Subsets"
+     ],
+     "src": "In class · Backtracking assignment · level 3",
+     "spot": "“all possible subsets (the power set)”, “unique elements”.",
+     "idea": "For each element you make a yes/no choice. At index i, first take `nums[i]` (choose), recurse on i+1 (explore), pop it (un-choose); then skip it and recurse on i+1. When i reaches the end, the current list is one subset. n elements give 2^n subsets.",
+     "code": "def findSubsets(nums):                     # returns list of subsets\n    res = []\n    def go(i, cur):\n        if i == len(nums):\n            res.append(cur[:])             # copy the current subset\n            return\n        cur.append(nums[i])                # choose: take it\n        go(i + 1, cur)                     # explore\n        cur.pop()                          # un-choose\n        go(i + 1, cur)                     # skip it\n    go(0, [])\n    return res",
+     "example": "nums = [1,2]. Take 1: take 2 → [1,2]; skip 2 → [1]. Skip 1: take 2 → [2]; skip 2 → []. Answer **[[1,2],[1],[2],[]]**, which is 2^2 = 4 subsets.",
+     "trap": "Saving `cur` without copying. Also remember the empty subset `[]` and the full set are both valid answers."
+    },
+    {
+     "title": "Subsets (II)",
+     "covers": [
+      "Subsets (II)"
+     ],
+     "src": "Heaps and backtracking assignment · level 4",
+     "spot": "“array that may contain duplicates”, “solution set must not contain duplicate subsets”.",
+     "idea": "Sort first so equal numbers sit side by side. Use the loop style: every call records the current subset, then loops over `i` from `start`. If `nums[i]` equals `nums[i-1]` and `i > start`, skip it. This says: at the same depth, do not start a subset with the same value twice. Taking the repeated number after its twin is still allowed (that is how [2,2] is built).",
+     "code": "def subsetsWithDup(nums):                  # returns list of subsets\n    nums.sort()                            # equal values become neighbours\n    res = []\n    def go(start, cur):\n        res.append(cur[:])                 # every path is a subset\n        for i in range(start, len(nums)):\n            if i > start and nums[i] == nums[i - 1]:\n                continue                   # same value at same depth: skip\n            cur.append(nums[i])            # choose\n            go(i + 1, cur)                 # explore\n            cur.pop()                      # un-choose\n    go(0, [])\n    return res",
+     "example": "nums = [1,2,2]. Record []. Take 1: record [1]; take 2 → [1,2]; take second 2 → [1,2,2]; at depth 1 the second 2 is skipped (same as before). Back at the top take the first 2: record [2], then [2,2]; the second 2 at the top level is skipped. Answer **[[], [1], [1,2], [1,2,2], [2], [2,2]]**.",
+     "trap": "Writing `i > 0` instead of `i > start`. That wrongly skips [1,2,2] because the second 2 is a repeat of the first even though the first was taken. And you must sort first."
+    },
+    {
+     "title": "Combination sums",
+     "covers": [
+      "Combination sums"
+     ],
+     "src": "In class · Backtracking assignment · level 3",
+     "spot": "“distinct integers”, “same number may be chosen an unlimited number of times”, “sum to target”.",
+     "idea": "Sort the numbers. At each step try every number from index `start` onward. Subtract it from what is left (choose) and recurse with the same index `i`, not `i+1`, because reuse is allowed. Passing `i` (never an earlier index) stops [1,2] and [2,1] counting as two answers. When `left == 0`, save the combination. Since the list is sorted, once a number is bigger than `left`, break.",
+     "code": "def combinationSum(nums, target):          # returns list of combinations\n    nums.sort()\n    res = []\n    def go(start, left, cur):\n        if left == 0:                      # hit the target\n            res.append(cur[:])\n            return\n        for i in range(start, len(nums)):\n            if nums[i] > left:             # sorted: the rest are too big\n                break\n            cur.append(nums[i])            # choose\n            go(i, left - nums[i], cur)     # explore: i again = reuse allowed\n            cur.pop()                      # un-choose\n    go(0, target, [])\n    return res",
+     "example": "nums = [1,2,3], target 3. Take 1 (left 2): take 1 (left 1): take 1 (left 0) → [1,1,1]; back, take 2 not allowed (2 > 1). Back to left 2: take 2 (left 0) → [1,2]. Top level take 2 (left 1): 2 > 1 breaks. Take 3 (left 0) → [3]. Answer **[[1,1,1], [1,2], [3]]**.",
+     "trap": "Recursing with `i + 1` (that is the no-reuse version) or with `0` (that gives repeated orderings). The right choice is `i`."
+    },
+    {
+     "title": "Combination Sum III",
+     "covers": [
+      "Combination Sum III"
+     ],
+     "src": "Post class · Backtracking assignment · level 3",
+     "spot": "“k numbers that sum up to n”, “only numbers 1 through 9”, “each number used at most once”.",
+     "idea": "Pick digits in increasing order from 1 to 9, each at most once, so recurse with `d + 1`. Stop when you have k digits: save if the sum left is 0, otherwise drop. Prune when the digit is already bigger than what is left to reach.",
+     "code": "def CombinationSumThree(k, n):             # returns list of combinations\n    res = []\n    def go(start, left, cur):\n        if len(cur) == k:                  # picked k digits\n            if left == 0:\n                res.append(cur[:])\n            return\n        for d in range(start, 10):\n            if d > left:                   # too big: the rest are too\n                break\n            cur.append(d)                  # choose\n            go(d + 1, left - d, cur)       # explore: next digit is larger\n            cur.pop()                      # un-choose\n    go(1, n, [])\n    return res",
+     "example": "k=3, n=9. Pick 1. Then 2 (left 6): the third digit must be exactly 6 → [1,2,6]. Then 3 (left 5): third digit 5 → [1,3,5] (4 leaves 1, no). Then 4 (left 4): the next digits are 5 or more, too big, so stop. Pick 2, then 3 (left 4): third digit 4 → [2,3,4]. Starting from 3 or more, the smallest sum 3+4+5 = 12 is over 9. Answer **[[1,2,6], [1,3,5], [2,3,4]]**.",
+     "trap": "Reusing a digit (recursing with `d` instead of `d + 1`). Also you need exactly k digits, not just the right sum."
+    }
+   ]
+  },
+  {
+   "id": "sq-bt-5",
+   "title": "Tree paths",
+   "big_idea": "A tree is a natural backtracking map. Walk down from the root keeping the current path in a list. At a leaf (a node with no children) save a copy of the path. On the way back up, pop the node so the list matches the parent again.",
+   "questions": [
+    {
+     "title": "Print all root to leaf paths",
+     "covers": [
+      "Print all root to leaf paths"
+     ],
+     "src": "Post class · Backtracking assignment · level 3",
+     "spot": "“return all root to leaf paths”.",
+     "idea": "Use depth-first search with a shared list `path`. Entering a node: append its value (choose). If it has no left and no right child, it is a leaf, so copy the path into the answer. Otherwise go into the left child, then the right child (explore). On leaving, pop the value (un-choose). Going left before right gives the order in the sample.",
+     "code": "def rootToLeafPaths(root):                 # node has .val, .left, .right\n    res = []\n    def go(node, path):\n        if node is None:                   # empty child: nothing to do\n            return\n        path.append(node.val)              # choose\n        if node.left is None and node.right is None:\n            res.append(path[:])            # leaf: save a copy\n        else:\n            go(node.left, path)            # explore\n            go(node.right, path)\n        path.pop()                         # un-choose\n    go(root, [])\n    return res",
+     "example": "Tree from the sample: 50 has left child 25 (a leaf) and right child 12; 12 has leaves 37 and 30. Path [50], then [50,25] is a leaf → save, pop. Then [50,12], go to 37 → save [50,12,37], pop; 30 → save [50,12,30]. Answer **[[50,25], [50,12,37], [50,12,30]]**.",
+     "trap": "Saving the path at every node instead of only at leaves, treating a node with one child as a leaf, or storing `path` without copying it."
+    }
+   ]
+  }
+ ]
+}

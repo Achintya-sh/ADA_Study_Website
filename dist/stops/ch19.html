@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exam patterns: what the assignments ask — GOD OF ADA</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("ada-theme2"));if(!t)t=localStorage.getItem("color-scheme");if(t==="dark"||t==="light"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}var lc=localStorage.getItem("ada-left-collapsed");if(lc==="1")r.setAttribute("data-left-collapsed","1");var oc=localStorage.getItem("ada-ots-collapsed");if(oc==="1"||oc==="0")r.setAttribute("data-ots-collapsed",oc);var lw=parseInt(localStorage.getItem("ada-left-rail-w")||"",10);if(lw>=180&&lw<=420)r.style.setProperty("--user-left-rail-w",lw+"px");var ow=parseInt(localStorage.getItem("ada-ots-w")||"",10);if(ow>=200&&ow<=380)r.style.setProperty("--user-ots-w",ow+"px");var ww=localStorage.getItem("ada-wb-w");if(ww&&/^(\d{3,4}px|\d{2}vw)$/.test(ww))r.style.setProperty("--user-wb-w",ww);}catch(_){}</script>
+<script>try{var d=document.documentElement,f=JSON.parse(localStorage.getItem("ada-focus")||"null");if(!f||typeof f!=="object"||Array.isArray(f))f={};if(f.on===true)d.setAttribute("data-focus","1");d.setAttribute("data-focus-accent",f.accent==="calm"?"calm":"vivid");if(f.palette==="site")d.setAttribute("data-focus-palette","site");var fo=f.font;if(fo==="lexend"||fo==="plex"||fo==="system")d.setAttribute("data-read-font",fo);if(f.size==="18"||f.size==="20"||f.size==="22")d.setAttribute("data-read-size",f.size);if(f.spacing==="wide")d.setAttribute("data-read-spacing","wide");if(f.measure==="64")d.setAttribute("data-read-measure","64");if(f.motion==="reduce")d.setAttribute("data-fm-motion","reduce");if(fo==="lexend"||fo==="plex"){var l=document.createElement("link");l.id="fmFontLink";l.rel="stylesheet";l.href=fo==="lexend"?"https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap";document.head.appendChild(l);}}catch(_){try{document.documentElement.setAttribute("data-focus-accent","vivid");}catch(__){}}</script>
+<meta name="description" content="Stop 19, Exam patterns: what the assignments ask. Your own course has already shown what it asks. Across the ADA - E and ADA Lab 2 - E assignments and…">
+<meta name="theme-color" content="#1b6c80">
+<meta property="og:site_name" content="GOD OF ADA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exam patterns: what the assignments ask — GOD OF ADA">
+<meta property="og:description" content="Stop 19, Exam patterns: what the assignments ask. Your own course has already shown what it asks. Across the ADA - E and ADA Lab 2 - E assignments and…">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="atlas-shell" data-page-kind="stop" data-active-route="ch19">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="siteTopBar" role="banner">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+    <button type="button" id="leftRailToggleBtn" class="stb-btn stb-icon-btn" aria-controls="rail" aria-expanded="true" title="Toggle Study Map sidebar ([)" aria-label="Toggle Study Map sidebar">◧</button>
+    <a class="stb-brand" href="../hub.html">
+      <span class="stb-mark">ADA</span>
+      <span class="stb-brand-text">GOD OF ADA</span>
+    </a>
+    <span class="stb-breadcrumb">/ [Stop 19] Exam patterns: what the assignments ask</span>
+  </div>
+  <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
+    <span>Search 35 stops, 380 problems &amp; templates…</span>
+    <span class="stb-kbd">⌘K</span>
+  </button>
+  <div class="stb-actions">
+    <a class="stb-btn" href="../hub.html" title="Command Hub" aria-label="Command Hub"><span aria-hidden="true">🗺️</span> <span class="stb-lbl">Hub</span></a>
+    <a class="stb-btn" href="../ladder.html" title="380-Problem Ladder" aria-label="Ladder (380)"><span aria-hidden="true">🪜</span> <span class="stb-lbl">Ladder (380)</span></a>
+    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" aria-label="Workbench Split" aria-keyshortcuts="\" title="Toggle Split Workbench (\)"><span aria-hidden="true">⧉</span> <span class="stb-lbl-md">Workbench Split</span></button>
+    <button type="button" id="rightRailToggleBtn" class="stb-btn stb-icon-btn" aria-expanded="true" title="Toggle Right Sidebar (])" aria-label="Toggle Right Sidebar">◨</button>
+    <button type="button" id="exportImportBtn" class="stb-btn" aria-label="Backup / Sync" title="Export or Import Progress JSON (Backup / Sync)"><span aria-hidden="true">⇅</span> <span class="stb-lbl-md">Backup / Sync</span></button>
+    <span id="fmStreak" class="fm-streak" hidden aria-live="polite"></span>
+    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" aria-label="Focus mode" aria-keyshortcuts="F" title="Focus mode and reading settings (F)"><span aria-hidden="true">◎</span> <span class="stb-lbl-md">Focus</span></button>
+    <button type="button" id="topThemeBtn" class="stb-btn stb-icon-btn" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button>
+  </div>
+</div>
+
+<div id="readBar" aria-hidden="true"></div>
+<button class="menu-btn" id="menuBtn" aria-controls="rail" aria-expanded="false">☰ Topics</button>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Topics">
+  <div class="rail-head"><strong>Study map</strong><button class="theme-btn" id="themeBtn" aria-label="Switch light or dark theme">◐ Theme</button></div>
+  <div class="progress" id="progTxt">0 of 0 stops understood</div>
+  <div class="pbar" aria-hidden="true"><i id="progBar"></i></div>
+  <label for="searchIn" class="sr">Search the notes</label>
+  <input type="search" id="searchIn" placeholder="Search: heap, O(n log n), BFS…" autocomplete="off">
+  <p class="search-msg" id="searchMsg" aria-live="polite"></p>
+  <button class="theme-btn" id="quickBtn" type="button" aria-pressed="false">⚡ Quick review (20 min)</button>
+  <div id="navLines"></div>
+</nav>
+<div id="leftRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Study Map sidebar" aria-controls="rail" tabindex="0" title="Drag to resize Study Map · Double-click to reset"></div>
+<main class="main" id="main" tabindex="-1">
+<div class="col">
+<div class="box tip" id="quickBanner" data-group="exam" hidden><div class="lbl" data-ico="⚡">Quick review mode is on</div><p>Each stop shows only its big idea, exam traps, the additions to your notes and its Remember summaries, followed by the full cheat sheet. About 20 minutes end to end. Turn it off in the sidebar to get the full notes, labs and drills back.</p></div>
+<div id="activeStopStage">
+<section class="topic" id="ch19" data-order="30" data-group="found" data-num="19" data-title="Exam patterns: what the assignments ask">
+<div class="topic-head"><div class="badge">19</div><div><div class="meta">Foundations line · topic frequency, graded papers, priority tiers</div><h2>Exam patterns: what the assignments ask</h2></div></div>
+<div class="box idea"><div class="lbl" data-ico="💡">Big idea</div><p>Your own course has already shown what it asks. Across the ADA - E and ADA Lab 2 - E assignments and contests there are <b>206 questions</b> (184 different ones). Counting them by topic and by <b>pattern</b> tells you where marks come from, so you can spend revision time in proportion. Time on a topic should follow how often it is asked, and how often it is asked in a graded paper.</p></div>
+
+<div class="box remember"><div class="lbl" data-ico="📌">How the numbers were gathered</div><p>The data is every in-class, post-class and contest question of the two subjects as listed on Newton School: 41 + 28 assignments, 7 ADA - E contests (Contest 1, Mid Sem, Contest 2 and their bonus and practice rounds), 2 Lab contests and the 3 TA practice contests. A <b>pattern</b> is a group of questions solved by the same idea, for example “Longest Common Subsequence, Edit Distance and Longest Palindromic Subsequence”. The groups are this site’s own, made by reading each problem statement. “Graded” means the Contest 1, Mid Sem, Contest 2 and Lab contest papers (27 questions). Difficulty is Newton’s own 1–5 label: 1–2 easy, 3 medium, 4–5 hard.</p></div>
+
+<h3 id="pm-count">1. Which topics get the most questions</h3>
+<p>The bar is the number of times a topic was asked in anything. The two right columns show how many of those were in graded papers and how many were hard (level 4–5).</p>
+<div class="pybar-row"><code>Dynamic Programming</code><div class="pybar"><i class="good" style="width:100%"></i></div><span>53</span></div>
+<div class="pybar-row"><code>Graphs</code><div class="pybar"><i class="good" style="width:83%"></i></div><span>44</span></div>
+<div class="pybar-row"><code>BST</code><div class="pybar"><i class="good" style="width:49%"></i></div><span>26</span></div>
+<div class="pybar-row"><code>Backtracking</code><div class="pybar"><i class="good" style="width:45%"></i></div><span>24</span></div>
+<div class="pybar-row"><code>Greedy</code><div class="pybar"><i class="good" style="width:42%"></i></div><span>22</span></div>
+<div class="pybar-row"><code>Heaps</code><div class="pybar"><i class="good" style="width:40%"></i></div><span>21</span></div>
+<div class="pybar-row"><code>Quick Sort</code><div class="pybar"><i class="good" style="width:19%"></i></div><span>10</span></div>
+<div class="pybar-row"><code>Binary tree (not BST)</code><div class="pybar"><i class="good" style="width:11%"></i></div><span>6</span></div>
+<div class="tbl-wrap"><table>
+<tr><th>Topic</th><th>Asked</th><th>Different questions</th><th>In graded papers</th><th>Hard (4–5)</th></tr>
+<tr><td>Dynamic Programming</td><td>53</td><td>44</td><td>3</td><td>10</td></tr>
+<tr><td>Graphs</td><td>44</td><td>41</td><td>5</td><td>7</td></tr>
+<tr><td>BST</td><td>26</td><td>24</td><td>5</td><td>0</td></tr>
+<tr><td>Backtracking</td><td>24</td><td>21</td><td>5</td><td>9</td></tr>
+<tr><td>Greedy</td><td>22</td><td>22</td><td>2</td><td>2</td></tr>
+<tr><td>Heaps</td><td>21</td><td>19</td><td>5</td><td>2</td></tr>
+<tr><td>Quick Sort</td><td>10</td><td>7</td><td>2</td><td>0</td></tr>
+<tr><td>Binary tree (not BST)</td><td>6</td><td>6</td><td>0</td><td>3</td></tr>
+</table></div>
+<div class="box trap"><div class="lbl" data-ico="⚠️">Read the numbers with care</div><p>The count of questions follows how long the course spent on a topic, so DP is high partly because it was taught for weeks. The graded column is small (27 questions in total), so a difference of one or two is not a trend. The useful reading is the <b>shape</b>: DP, graphs, backtracking, BST and heaps each appeared in graded papers, so none of them can be skipped.</p></div>
+
+<h3 id="pm-exams">2. What the graded papers looked like</h3>
+<div class="tbl-wrap"><table>
+<tr><th>Paper</th><th>Questions (Newton level in brackets)</th></tr>
+<tr><td>Contest 1 (85 marks)</td><td>Minimum in BST (2), Second Minimum in a Heap (2), Insertion in Min Heap (2), Validate BST (3), Quick Sort in descending order (3), Balanced BST from a binary tree (3). Bonus: Strange Prefix Median (4, two heaps), Delete K times in a BST (3).</td></tr>
+<tr><td>Mid Sem (70 marks)</td><td>Inorder of a BST (2), Adjacency matrix to edge list (2), Array to min-heap (2), Generate Parentheses (3), Min Cost Climbing Stairs (3), Signal Propagation at Time K (4, BFS from several start nodes), Palindrome Partitioning (4). Bonus: Longest Subsequence Repeated k Times (5, backtracking).</td></tr>
+<tr><td>Contest 2 (80 marks)</td><td>Bag of Coins (2), Apple Baskets (2), Count Graph Components (3), 0/1/2 Knapsack (3), Chakravyuh (5, a graph where every node has at most one outgoing edge).</td></tr>
+<tr><td>Lab contests</td><td>Coin Change II (3), Last Stone Weight (2), Largest Connected Component (3); and Partition around the first element (2), Combination Sum III (3), Generate All Permutations (3).</td></tr>
+</table></div>
+<p>Four things stand out.</p>
+<ol>
+<li><b>Easy marks are the base of every paper.</b> Each ADA - E paper opened with 2–3 level-2 questions on mechanics: BST minimum or inorder, heap insert or build, a graph conversion, a basic greedy pick. They are quick if you have written each one before.</li>
+<li><b>Mid-level questions are variants of class work.</b> “Insertion in Min Heap” is the class “Insert into Max-Heap” with the comparison flipped. “0/1/2 Knapsack” is 0/1 Knapsack where each item can be taken twice. “Quick Sort in descending order” changes one comparison. Know the base problem and each variant takes a few minutes.</li>
+<li><b>Backtracking was heavily graded.</b> The Mid Sem had two backtracking questions (Generate Parentheses, Palindrome Partitioning, both class problems), its level-5 bonus was backtracking too, and a Lab contest was Combination Sum III plus Generate All Permutations.</li>
+<li><b>The Mid Sem, Contest 2 and the bonus rounds each held a level 4–5 question not seen in class.</b> Signal Propagation, Chakravyuh and Strange Prefix Median were not exotic algorithms: BFS started from many nodes at once, a walk along single outgoing edges, and two heaps. They reward knowing the basic graph and heap tools well enough to combine them.</li>
+</ol>
+<div class="box tip"><div class="lbl" data-ico="➕">Reuse is highest in lab and practice contests</div><p>The Lab contests repeated class problems almost unchanged (5 of 6 questions), and the two ADA practice contests repeated 4 of 6. In the main ADA - E papers only Generate Parentheses and Palindrome Partitioning were exact repeats by title, so expect <b>variants</b> there, not copies.</p></div>
+
+<h3 id="pm-gap">3. Not yet tested in a graded paper</h3>
+<p>These topics were taught after the Mid Sem and none of them has appeared in a graded paper so far: <b>2D DP beyond knapsack (LCS, LIS, edit distance, grid paths, stock problems), greedy on intervals, graphs on grids, Dijkstra and topological sort</b>. In the assignments they account for over 50 questions. A topic that is taught but untested is the likeliest source of the next hard question, so treat these as high priority even though their “graded” count is zero.</p>
+
+<h3 id="pm-tiers">4. The priority list</h3>
+<p>Each row is a pattern. “Asked” is how many questions used it; “Graded” is how many were in a graded paper. The last column names the problems to be able to write from scratch.</p>
+
+<h4>Tier 1: the biggest share of marks</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern</th><th>Asked</th><th>Graded</th><th>Be able to solve</th><th>Stop</th></tr>
+<tr><td>Knapsack, subset sum, coin change</td><td>10</td><td>2</td><td>0/1 Knapsack, Unbounded Knapsack, Equal Sum Partition, Count Subsets with Sum K, Partitions with Given Difference, Coin Change I and II</td><td><a href="ch9.html">9</a>, <a href="ch10.html">10</a></td></tr>
+<tr><td>1D DP</td><td>9</td><td>1</td><td>Frog Jump (and with k distances), Min Cost Climbing Stairs, Tribonacci, House Robber, House Robber on a circle</td><td><a href="ch9.html">9</a></td></tr>
+<tr><td>Two-string DP</td><td>10</td><td>0</td><td>LCS, printing the LCS, Edit Distance, Longest Palindromic Subsequence, Delete Operation for Two Strings, Distinct Subsequences</td><td><a href="ch10.html">10</a></td></tr>
+<tr><td>Longest Increasing Subsequence family</td><td>11</td><td>0</td><td>LIS (O(n²) and O(n log n)), printing it, Number of LIS, Largest Divisible Subset, Bitonic, Russian Doll Envelopes</td><td><a href="ch10.html">10</a></td></tr>
+<tr><td>Grid paths and stock states</td><td>12</td><td>0</td><td>Unique Paths (with obstacles), Minimum Path Sum, Triangle, Falling Path; Stock I–IV, with cooldown</td><td><a href="ch10.html">10</a></td></tr>
+<tr><td>Connected components with DFS or BFS</td><td>8</td><td>2</td><td>Count components, largest component, all components, Count Connected Groups</td><td><a href="ch8.html">8</a></td></tr>
+<tr><td>BFS distances, including from many sources</td><td>8</td><td>1</td><td>Shortest Path in Unweighted Graph, Node at Distance K, Spread of Infection, Rotting Oranges, Signal Propagation</td><td><a href="ch8.html">8</a></td></tr>
+<tr><td>Cycle detection</td><td>3</td><td>0</td><td>Undirected (DFS with parent), directed (DFS colours or Kahn)</td><td><a href="ch8.html">8</a>, <a href="ch12.html">12</a></td></tr>
+<tr><td>Greedy: sort, then pick</td><td>11</td><td>2</td><td>Fractional Knapsack, Save People, Bag of Tokens, Maximize Greatness, Weak Characters</td><td><a href="ch11.html">11</a></td></tr>
+<tr><td>Greedy on intervals</td><td>7</td><td>0</td><td>Non-Overlapping Intervals, N Meetings, Merge and Insert Interval, Minimum Platforms, Balloons</td><td><a href="ch11.html">11</a></td></tr>
+</table></div>
+
+<h4>Tier 2: likely hard questions, plus mechanics that must be quick</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern</th><th>Asked</th><th>Graded</th><th>Be able to solve</th><th>Stop</th></tr>
+<tr><td>Dijkstra and weighted shortest paths</td><td>5</td><td>0</td><td>Dijkstra, Path with Least Effort, Min Cost Path on a grid, printing a shortest path</td><td><a href="ch12.html">12</a></td></tr>
+<tr><td>Topological sort and DAGs</td><td>5</td><td>0</td><td>Course Schedule II, Eventual Safe States, Alien Dictionary, Shortest Path in a DAG</td><td><a href="ch12.html">12</a></td></tr>
+<tr><td>Grid flood fill</td><td>4</td><td>0</td><td>Number of Islands, Enclaves, Surrounded Regions, Region Fill</td><td><a href="ch8.html">8</a></td></tr>
+<tr><td>Backtracking: subsets, combinations, generate strings</td><td>12</td><td>2</td><td>Subsets (with duplicates), Combination Sum (I–III), Generate Parentheses, Password Generation, case combinations</td><td><a href="ch6.html">6</a></td></tr>
+<tr><td>Backtracking: partition a string, permutations, boards</td><td>12</td><td>3</td><td>Palindrome Partitioning, Restore IP, Word Break II, Permutations, N-Queens, Rat in Maze, Word Search, Sudoku, root-to-leaf paths</td><td><a href="ch6.html">6</a></td></tr>
+<tr><td>Heap mechanics</td><td>14</td><td>3</td><td>Insert, delete, build a heap from an array (min and max), check that an array is a heap, priority queue implementation, second minimum</td><td><a href="ch5.html">5</a></td></tr>
+<tr><td>Heap as a tool</td><td>7</td><td>2</td><td>k-th largest in a stream, merge k sorted arrays, Last Stone Weight, two-heap median, hire k workers</td><td><a href="ch5.html">5</a>, <a href="ch18.html">18</a></td></tr>
+</table></div>
+
+<h4>Tier 3: reliable marks, learn once</h4>
+<div class="tbl-wrap"><table>
+<tr><th>Pattern</th><th>Asked</th><th>Graded</th><th>Be able to solve</th><th>Stop</th></tr>
+<tr><td>BST: inorder gives sorted order</td><td>10</td><td>2</td><td>Validate BST, k-th smallest, range sum, print in order, convert to sorted list</td><td><a href="ch4.html">4</a></td></tr>
+<tr><td>BST: walk using the order</td><td>8</td><td>1</td><td>Search, insert, floor and ceil, predecessor and successor, minimum, lowest common ancestor</td><td><a href="ch4.html">4</a></td></tr>
+<tr><td>BST deletion and rebuilding</td><td>8</td><td>2</td><td>Delete with 0, 1 or 2 children, trim a BST, balanced BST from a sorted array</td><td><a href="ch4.html">4</a></td></tr>
+<tr><td>Quick Sort</td><td>10</td><td>2</td><td>Partition with first or last element as pivot, full sort, descending sort, quickselect, count potential pivots</td><td><a href="ch3.html">3</a></td></tr>
+<tr><td>Graph representation</td><td>10</td><td>1</td><td>Matrix, list and edge list conversions, degree questions</td><td><a href="ch7.html">7</a></td></tr>
+<tr><td>Binary tree recursion (not BST)</td><td>6</td><td>0</td><td>Depth, balanced check, right view, root-to-leaf sums, build from preorder and inorder</td><td><a href="ch13.html">13</a></td></tr>
+<tr><td>Greedy: one or two passes</td><td>4</td><td>0</td><td>Gas Stations, Candy, Minimum Suffix Flips, increments to reach a target array</td><td><a href="ch11.html">11</a></td></tr>
+</table></div>
+
+<h3 id="pm-plan">5. How to use this</h3>
+<ol>
+<li><b>Write each Tier 1 problem from a blank page</b>, then say the recurrence or the greedy rule aloud. If you cannot say it, you memorised code, and a variant will break you.</li>
+<li><b>For every base problem, make its variants.</b> Flip min and max, descending order, two copies of each item, a circular street, “print the answer” instead of “count it”. The graded papers did exactly this.</li>
+<li><b>Practise the hard step, not the whole problem.</b> For BFS the hard step is putting several start nodes in the queue before the loop; for heaps it is deciding what the heap stores; for backtracking it is the “undo” line.</li>
+<li><b>Keep Tier 3 warm.</b> Each is about ten minutes to review and covers the 2-mark questions that begin every paper. Doing them quickly leaves time for the hard question.</li>
+<li><b>Use the Ladder and its Mock End Sem</b> to check yourself under time, and the <a href="ch16.html">contest readiness stop</a> for the constraints-to-algorithm table.</li>
+</ol>
+<div class="box remember"><div class="lbl" data-ico="📌">Summary</div><p>DP and graphs together are more than 45% of all questions, and backtracking, BST and heaps each appeared in graded papers. Easy and medium questions were class problems or small variants. The hard question was a new twist on a known tool. Topics taught after the Mid Sem (2D DP, interval greedy, Dijkstra, topological sort, grid graphs) have not been graded yet and are the most likely source of the next hard question.</p></div>
+<div class="quiz" data-quiz="x19"></div>
+</section>
+<nav class="stop-pager" aria-label="Stop pagination"><a href="ch18.html"><span class="sp-dir">← Previous Stop [18]</span><span class="sp-name">Python toolkit: the standard library</span></a><a href="ch20.html" style="text-align:right"><span class="sp-dir">Next Stop [20] →</span><span class="sp-name">Solved: sorting, trees and heaps</span></a></nav>
+</div>
+<div id="adaOffstagePool" hidden style="display:none!important" aria-hidden="true">
+<header class="hero" id="top">
+  <h1>Algorithms from zero: 35 stops, then the Ladder</h1>
+  <p class="lede">Everything in your algorithms course, from reading the code and counting operations to filling a two-dimensional DP table. Each stop teaches one idea, lets you run it step by step, then checks you understood. Follow the line in order; later stops lean on earlier ones. The half stops (0.5, 1.5, …) are short bridges: the background the next stop quietly assumes, taught before you need it. Built from your lecture notes and the CLRS supplement, with the gaps filled in.</p>
+  <figure class="hero-map" aria-label="Route map of all topics">
+    <svg viewBox="0 0 940 200" width="940" height="200" role="img" aria-labelledby="mapT"><title id="mapT">The five lines: Foundations, Sorting and trees, Backtracking, Graphs, Dynamic programming</title>
+      <g stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M30 60 H190" stroke="var(--l-found)"/>
+        <path d="M190 60 H400" stroke="var(--l-trees)"/>
+        <path d="M400 60 C420 60 420 110 440 110 H520" stroke="var(--l-bt)"/>
+        <path d="M520 110 H700" stroke="var(--l-graph)"/>
+        <path d="M700 110 C720 110 720 60 740 60 H910" stroke="var(--l-dp)"/>
+      </g>
+      <path d="M45 148 H675" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>
+      <g font-size="13" font-weight="700">
+        <text x="30" y="30" style="fill:var(--l-found)">Foundations</text>
+        <text x="200" y="30" style="fill:var(--l-trees)">Sorting and trees</text>
+        <text x="425" y="152" style="fill:var(--l-bt)">Backtracking</text>
+        <text x="560" y="152" style="fill:var(--l-graph)">Graphs</text>
+        <text x="760" y="30" style="fill:var(--l-dp)">Dynamic programming</text>
+      </g>
+    </svg>
+  </figure>
+</header>
+
+<section class="box tip" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">What changed</div>
+  <p>The separate Contest line is gone: its templates now sit inside the topic that owns them, under <i>Patterns for contests</i>. New stops: <a href="#ch11">11 Greedy</a>, <a href="#ch12">12 Graphs II</a>, <a href="#ch13">13 Monotonic stacks</a>, <a href="#ch14">14 Contest toolkit</a>. <a href="#ladder">The Ladder</a> holds every practice problem, from warm-ups to the Ego tier, with XP, ranks and a streak.</p>
+  <p><b>Version 4:</b> a rebuilt <a href="#ch12">Graphs II</a> (topological sort, Dijkstra, Bellman–Ford, Floyd–Warshall and spanning trees in full), greedy exchange arguments, memo → table → one-row conversions in <a href="#ch10">stop 10</a>, new stops <a href="#ch15">15 Bridges</a>, <a href="#ch16">16 Contest readiness</a> and <a href="#ch17">17 Appendix</a>, three-problem LeetCode mocks on the Ladder, and new quiz, spot-the-bug, fill-in and ordering items. The exam-prep stops are now labelled X1 to X8.</p>
+  <p><b>Version 6:</b> weighted graphs and monotonic structures, researched from university and textbook sources: a new <a href="#ch7">weights section in stop 7</a>; labs in <a href="#ch12">stop 12</a> for topological sort, 0-1 BFS, Bellman–Ford, Floyd–Warshall, Kruskal and Prim, and union-find, plus diagrams; and stack and deque labs with fuller theory in <a href="#ch13">stop 13</a>.</p>
+</section>
+
+<section class="box idea" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">How every stop is built</div>
+  <p>Each topic follows the same order so you always know where you are:</p>
+  <ul>
+    <li><b>Big idea</b>: the topic in one or two sentences. If you remember nothing else, remember this.</li>
+    <li><b>Teacher's notes</b>: the intuition behind the rules, built up slowly from zero.</li>
+    <li><b>Rules, then code</b>: every structure starts from its definition, then its operations, in Python that reads like pseudocode.</li>
+    <li><b>Worked examples</b>: traced by hand, one row per step, the way the exam wants them.</li>
+    <li><b>Lab</b>: an interactive playground. Predict what the next step will do before you press Next, then try your own arrays, trees and graphs.</li>
+    <li><b>Exam traps</b> and <b>Added: missing from your notes</b>: the mistakes that lose marks, and the gaps and corrections in the lecture notes.</li>
+    <li><b>Check yourself</b>: a short quiz with explanations. Answer before reading on; guessing then correcting is how memory forms.</li>
+  </ul>
+  <p>Between the main stops sit <b>half stops</b> (dashed badges, smaller dots on the map). Each one is a bridge: the theory the next stop takes for granted, with its own lab and quiz.</p>
+  <p>When a stop feels solid, press <b>Mark as understood</b>. Your progress is saved in this browser.</p>
+</section>
+
+<section class="box warnbox" data-group="exam">
+  <div class="lbl" data-ico="⏰">A plan in five sessions</div>
+  <ul class="plan">
+    <li><b>Session 1, 3 h</b> Stops 0 to 2.5: reading and tracing code, growth and induction, complexity and the Master theorem</li>
+    <li><b>Session 2, 3½ h</b> Stops 3 to 5.5: Quick Sort, references and linked lists, BSTs, complete trees, heaps</li>
+    <li><b>Session 3, 3 h</b> Stops 6 to 8.5: counting choices, backtracking, graph notation, graphs, DFS and BFS</li>
+    <li><b>Session 4, 3 h</b> Stops 9 to 10.5: caches and greedy, dynamic programming in one and two dimensions, choosing a technique</li>
+    <li><b>Session 5, 3 h</b> Stops 11 to 14: greedy, Graphs II, monotonic stacks and the toolkit, then your first Ladder problems at the Foundation tier</li>
+    <li><b>Session 6, 3 h</b> Stops 15 to 17: tools combined, contest readiness (type the template sheet from memory), then the three-hour mock contest</li>
+    <li><b>Session 7, 1½ h</b> Take the mock quiz, then the syntax drills, spot the bug and put the lines in order. Every miss is saved to My mistakes automatically.</li>
+    <li><b>Night before</b> Sleep. Sleep is when the day's learning gets stored; an all-nighter costs more marks than it earns.</li>
+    <li><b>Exam morning</b> Clear your My mistakes deck, write out two practice problems by hand, then a last skim in quick review mode.</li>
+  </ul>
+  <p><b>Coding contests and the end-sem?</b> Every topic ends with a <i>Patterns for contests</i> section: the words that give a problem away, tested Python templates, and the twists, with the problems from your own contests marked. Stops 11–17 add greedy, Graphs II, monotonic stacks, the contest toolkit, tools combined, contest readiness and an appendix beyond the outline. <b>The Ladder</b> (last stop before Exam prep) holds the practice problems for every topic, rated on both Codeforces and LeetCode scales.</p>
+  <p>Short on time? The highest-value stops for a written algorithms exam are 2, 3, 4, 5, 8 and 9. For each half stop, take its quiz first: if you get at most one wrong, skim the Remember box and move on.</p>
+</section>
+
+<!-- ===================================================== 0 -->
+
+<section class="topic" id="ch0" data-order="0" data-group="found" data-num="0" data-title="Prerequisites primer"></section>
+<section class="topic half" id="b0" data-order="1" data-group="found" data-num="0.5" data-title="Tracing code by hand"></section>
+<section class="topic" id="ch1" data-order="2" data-group="found" data-num="1" data-title="Problem-solving foundations"></section>
+<section class="topic half" id="b1" data-order="3" data-group="found" data-num="1.5" data-title="Growth, limits and induction"></section>
+<section class="topic" id="ch2" data-order="4" data-group="found" data-num="2" data-title="Complexity analysis"></section>
+<section class="topic half" id="b2" data-order="5" data-group="trees" data-num="2.5" data-title="Swaps, pointers and partitions"></section>
+<section class="topic" id="ch3" data-order="6" data-group="trees" data-num="3" data-title="Quick Sort"></section>
+<section class="topic half" id="b3" data-order="7" data-group="trees" data-num="3.5" data-title="Names, references, linked lists"></section>
+<section class="topic" id="ch4" data-order="8" data-group="trees" data-num="4" data-title="Binary Search Trees"></section>
+<section class="topic half" id="b4" data-order="9" data-group="trees" data-num="4.5" data-title="Complete trees and priority queues"></section>
+<section class="topic" id="ch5" data-order="10" data-group="trees" data-num="5" data-title="Heaps"></section>
+<section class="topic half" id="b5" data-order="11" data-group="bt" data-num="5.5" data-title="Counting choices"></section>
+<section class="topic" id="ch6" data-order="12" data-group="bt" data-num="6" data-title="Backtracking"></section>
+<section class="topic half" id="b6" data-order="13" data-group="graph" data-num="6.5" data-title="Pairs, sets and grids"></section>
+<section class="topic" id="ch7" data-order="14" data-group="graph" data-num="7" data-title="Graphs: concepts and representation"></section>
+<section class="topic half" id="b7" data-order="15" data-group="graph" data-num="7.5" data-title="One loop, two bags"></section>
+<section class="topic" id="ch8" data-order="16" data-group="graph" data-num="8" data-title="DFS and BFS"></section>
+<section class="topic half" id="b8" data-order="17" data-group="dp" data-num="8.5" data-title="Caches and greedy choices"></section>
+<section class="topic" id="ch9" data-order="18" data-group="dp" data-num="9" data-title="Dynamic Programming I"></section>
+<section class="topic half" id="b9" data-order="19" data-group="dp" data-num="9.5" data-title="Prefixes and 2D tables"></section>
+<section class="topic" id="ch10" data-order="20" data-group="dp" data-num="10" data-title="Dynamic Programming II (2D)"></section>
+<section class="topic half" id="b10" data-order="21" data-group="exam" data-num="10.5" data-title="Choosing the technique"></section>
+<section class="topic" id="ch11" data-order="22" data-group="dp" data-num="11" data-title="Greedy algorithms"></section>
+<section class="topic" id="ch12" data-order="23" data-group="graph" data-num="12" data-title="Graphs II: order, cycles, weights"></section>
+<section class="topic" id="ch13" data-order="24" data-group="trees" data-num="13" data-title="Monotonic stacks and queues"></section>
+<section class="topic" id="ch14" data-order="25" data-group="found" data-num="14" data-title="Contest toolkit"></section>
+<section class="topic" id="ch15" data-order="26" data-group="dp" data-num="15" data-title="Bridges: tools you know, combined"></section>
+<section class="topic" id="ch16" data-order="27" data-group="found" data-num="16" data-title="Contest readiness"></section>
+<section class="topic" id="ch17" data-order="28" data-group="found" data-num="17" data-title="Appendix: beyond the outline"></section>
+<section class="topic" id="ch18" data-order="29" data-group="found" data-num="18" data-title="Python toolkit: the standard library"></section>
+<section class="topic" id="ch20" data-order="31" data-group="trees" data-num="20" data-title="Solved: sorting, trees and heaps"></section>
+<section class="topic" id="ch21" data-order="32" data-group="bt" data-num="21" data-title="Solved: backtracking"></section>
+<section class="topic" id="ch22" data-order="33" data-group="graph" data-num="22" data-title="Solved: graphs"></section>
+<section class="topic" id="ch23" data-order="34" data-group="dp" data-num="23" data-title="Solved: dynamic programming and leftovers"></section>
+<section class="topic" id="ladder" data-order="35" data-group="ladder" data-num="L" data-title="The Ladder"></section>
+<section class="topic" id="mock" data-order="36" data-group="exam" data-num="X1" data-title="Mock quiz exam"><button class="btn primary" id="mockStart" type="button"></button><span class="qscore" id="mockLive" aria-live="polite"></span><div id="mockBox"></div><div id="mockResult" aria-live="polite"></div></section>
+<section class="topic" id="drills" data-order="37" data-group="exam" data-num="X2" data-title="Syntax recall drills"><span class="qscore" id="blankScore" aria-live="polite"></span><button class="btn" id="blankReset" type="button"></button><div id="blankList"></div></section>
+<section class="topic" id="bugs" data-order="38" data-group="exam" data-num="X3" data-title="Spot the bug"><span class="qscore" id="bugScore" aria-live="polite"></span><button class="btn" id="bugReset" type="button"></button><div id="bugList"></div></section>
+<section class="topic" id="order" data-order="39" data-group="exam" data-num="X4" data-title="Put the lines in order"><span class="qscore" id="parScore" aria-live="polite"></span><button class="btn" id="parReset" type="button"></button><div id="parList"></div></section>
+<section class="topic" id="mistakes" data-order="40" data-group="exam" data-num="X5" data-title="My mistakes"><div id="deckSummary" aria-live="polite"></div><button class="btn primary" id="deckGo" type="button"></button><button class="btn" id="deckClear" type="button"></button><div id="deckBox"></div></section>
+<section class="topic" id="practice" data-order="41" data-group="exam" data-num="X6" data-title="Practice problems"></section>
+<section class="topic" id="cards" data-order="42" data-group="exam" data-num="X7" data-title="Flashcards and glossary"></section>
+<section class="topic" id="cheat" data-order="43" data-group="exam" data-num="X8" data-title="Cheat sheet"></section>
+</div>
+</div>
+</main>
+<div id="rightRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize right sidebar" tabindex="0" title="Drag to resize right pane · Double-click to reset"></div>
+<aside id="onThisStop" aria-label="On this stop">
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>On This Stop</span>
+      <button type="button" id="otsCollapseBtn" class="ots-collapse-btn" title="Collapse Outline (])" aria-label="Collapse Outline sidebar">»</button>
+    </div>
+    <button type="button" id="otsDoneBtn" class="stb-btn" style="width:100%;justify-content:center;margin-bottom:10px;font-weight:600;">○ Mark Stop Understood</button>
+    <ul id="onThisStopList" class="ots-list"></ul>
+  </div>
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>Practice on Ladder</span>
+      <span>Top Picks</span>
+    </div>
+    <div id="otsLadderList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
+    <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--fs-border);padding-top:8px;">
+      <a class="stb-btn" href="../ladder.html">🪜 Open Full Ladder (380)</a>
+      <a class="stb-btn" href="../exam/mock.html">⚡ Take 20-Q Mock Exam</a>
+      <a class="stb-btn" href="../exam/mistakes.html">🎯 Review Mistakes Deck</a>
+      <a class="stb-btn" href="../exam/cheat.html">📋 Final Template Sheet</a>
+    </div>
+  </div>
+</aside>
+
+<aside id="workbenchDock" data-group="found" aria-label="Interactive Workbench Split Pane">
+  <div class="wb-header">
+    <strong style="font-size:13px;white-space:nowrap;">Interactive Workbench</strong>
+    <div class="wb-tabs">
+      <button type="button" class="wb-tab active" data-wb-tab="code">Code</button>
+      <button type="button" class="wb-tab" data-wb-tab="labs">Labs</button>
+      <button type="button" class="wb-tab" data-wb-tab="quiz">Quiz</button>
+      <button type="button" id="wbWidthCycleBtn" class="wb-close-btn" title="Cycle Workbench width (Compact / 50-50 / Wide)" aria-label="Cycle Workbench width">⇔</button>
+      <button type="button" id="workbenchCloseBtn" class="wb-close-btn" title="Close Split Workbench (\)" aria-label="Close Split Workbench">✕</button>
+    </div>
+  </div>
+  <div id="workbenchBody" class="wb-body"></div>
+</aside>
+</div>
+<script defer src="../assets/runtime-1.js"></script>
+<script defer src="../assets/runtime-2.js"></script>
+<script defer src="../assets/runtime-3.js"></script>
+<script defer src="../assets/runtime-4.js"></script>
+<script defer src="../assets/runtime-5.js"></script>
+<script defer src="../assets/runtime-6.js"></script>
+<script defer src="../assets/runtime-7.js"></script>
+<script defer src="../assets/runtime-8.js"></script>
+<script defer src="../assets/runtime-9.js"></script>
+<dialog id="cmdPaletteDialog" closedby="any" class="ada-dialog" aria-labelledby="cmdDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="cmdDlgTitle">Jump to Stop, Algorithm, or Ladder Problem</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Esc</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <input type="search" id="cmdSearchInput" placeholder="Type e.g. Dijkstra, Kahn, Tree DP, Chakravyuh, LC 743…" style="width:100%;padding:9px 12px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);font-size:14px;" />
+    <div id="cmdSearchResults" class="cmd-results"></div>
+  </div>
+  <div class="ada-dlg-foot">
+    <span><kbd>⌘K</kbd> Search</span>
+    <span><kbd>[</kbd> Study Map</span>
+    <span><kbd>]</kbd> Right Pane</span>
+    <span><kbd>\</kbd> Workbench</span>
+    <span><kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Prev/Next Stop</span>
+  </div>
+</dialog>
+
+<dialog id="exportImportDialog" closedby="any" class="ada-dialog" aria-labelledby="expDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="expDlgTitle">Portable Progress — Export / Import JSON (Roadmap P1)</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Close</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <p style="margin:0 0 12px;font-size:13px;color:var(--fs-muted);">Export your understood stops, 380-problem Ladder ticks, and Mistakes Deck to a JSON file, or paste/import an export from another device. Merging never overwrites newer progress.</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button type="button" id="downloadExportBtn" class="stb-btn">⬇ Download Progress (.json)</button>
+      <button type="button" id="applyImportBtn" class="stb-btn">⬆ Merge Imported JSON</button>
+    </div>
+    <textarea id="importJsonTextarea" rows="7" placeholder='{"app":"ada-notebook","schema":1,"data":{...}}' style="width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);"></textarea>
+    <div id="importFeedbackMsg" style="margin-top:8px;font-size:13px;font-weight:500;"></div>
+  </div>
+</dialog>
+
+<button type="button" id="backToTopBtn" class="stb-btn back-to-top-btn" hidden aria-label="Scroll back to top" title="Scroll back to top">↑ Top</button>
+<script async src="../assets/search-text.js"></script>
+<script defer src="../assets/route_init.js"></script>
+<script defer src="../assets/store.js"></script>
+<script defer src="../assets/site_shell.js"></script>
+<script defer src="../assets/focus_mode.js"></script>
+</body>
+</html>

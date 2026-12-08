@@ -1,0 +1,565 @@
+{
+ "sections": [
+  {
+   "id": "sq-trees-1",
+   "title": "Build a balanced BST from sorted data",
+   "big_idea": "A balanced BST has the middle value as its root: about half of the values go to the left subtree and half to the right, and each half is built the same way. So the recipe is always: get the values into sorted order, take the middle one as the root, then recurse on the left half and on the right half. The height ends up near log₂ n.",
+   "questions": [
+    {
+     "title": "Convert Sorted Array to Balanced BST",
+     "covers": [
+      "Convert Sorted Array to Balanced BST",
+      "Complete Binary search tree"
+     ],
+     "src": "BST class assignment · level 3",
+     "spot": "\"sorted in strictly increasing order\" and \"height-balanced Binary Search Tree\": a sorted list is already the inorder walk of the answer, so you only have to choose the roots.",
+     "idea": "The inorder walk of a BST (left, node, right) is sorted order. So the sorted array tells you the inorder of the tree and you only decide who is the root. Take the middle element as the root: the left part of the array becomes the left subtree and the right part becomes the right subtree, so their sizes differ by at most 1. Build each part with the same rule. The question called Complete Binary search tree is the same build with `mid = (lo + hi) // 2`.",
+     "code": "class Node:                              # assumed node: .val .left .right\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef sortedArrayToBST(nums):              # also used for buildCBST(arr)\n    def build(lo, hi):                   # build from nums[lo..hi]\n        if lo > hi:\n            return None                  # empty range: no node\n        mid = (lo + hi) // 2             # middle value becomes the root\n        return Node(nums[mid], build(lo, mid - 1), build(mid + 1, hi))\n    return build(0, len(nums) - 1)",
+     "example": "nums = [-10, -3, 0, 5, 9]. build(0,4): mid = 2, root is 0. Left part build(0,1): mid = 0, node -10, and its right part build(1,1) gives -3. Right part build(3,4): mid = 3, node 5, and build(4,4) gives 9. Tree: 0 with left -10 (right child -3) and right 5 (right child 9). Preorder is **0 -10 -3 5 9**.",
+     "trap": "Keep one rule for the middle. `(lo + hi) // 2` picks the lower middle; the upper middle gives a different (also valid) tree, which matters if the output is compared exactly. A \"complete\" tree is a stricter shape than a balanced one, but the lower-middle build is what the samples follow."
+    },
+    {
+     "title": "Create a Balanced BST from a Binary Tree (Partial)",
+     "covers": [
+      "Create a Balanced BST from a Binary Tree (Partial)"
+     ],
+     "src": "ADA Contest 1 - Coding (85 marks) · level 3",
+     "spot": "\"binary tree containing N distinct integers\" and \"structure ... does not need to be preserved\": only the set of values matters, so throw the shape away.",
+     "idea": "The input is an ordinary binary tree, so its inorder walk is NOT sorted. Collect every value (any order), sort them, and you are back to building a balanced BST from sorted data. Take the middle as the root and recurse on both halves. Collect with a stack, not recursion, in case the input tree is a long chain.",
+     "code": "class Node:                              # assumed node: .val .left .right\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef balanceBST(root):\n    vals, stack = [], [root] if root else []\n    while stack:                         # visit every node once\n        node = stack.pop()\n        vals.append(node.val)\n        for child in (node.left, node.right):\n            if child:\n                stack.append(child)\n    vals.sort()                          # the original tree is not a BST\n    def build(lo, hi):\n        if lo > hi:\n            return None\n        mid = (lo + hi) // 2\n        return Node(vals[mid], build(lo, mid - 1), build(mid + 1, hi))\n    return build(0, len(vals) - 1)",
+     "example": "Tree: 10 with left child 5, and 5 has left child 2. Collected values: 10, 5, 2. Sorted: [2, 5, 10]. Middle is 5, so root 5, left child 2, right child 10. Preorder **5 2 10**, inorder 2 5 10.",
+     "trap": "Do not assume the inorder walk of the input is sorted; that is only true for a BST. Always sort the collected values first."
+    }
+   ]
+  },
+  {
+   "id": "sq-trees-2",
+   "title": "Deleting from a BST, and trimming one",
+   "big_idea": "First walk down to the node with the BST rule (smaller key goes left, bigger goes right). A node to delete has 0, 1 or 2 children. With 0 or 1 child, the child (or None) simply takes its place. With 2 children, copy the inorder predecessor (largest value in the left subtree) or the successor into the node, then delete that copied node from its subtree, where it has at most one child. Trimming a range is the same walk with a range check instead of one key.",
+   "questions": [
+    {
+     "title": "Delete Node in a BST",
+     "covers": [
+      "Deleting a node with 1 or 0 child in BST",
+      "BST Deletion Using Inorder Predecessor",
+      "Delete Node in a BST",
+      "Delete K times in a BST"
+     ],
+     "src": "In class · Deletion in BST · level 3",
+     "spot": "\"delete the node with the given key in the BST\" (and \"replace its value with its inorder predecessor\", \"k deletion operations\"): walk down by the BST rule, then fix the three child cases.",
+     "idea": "Recursive rule: if key < node.val, the answer is in the left subtree; if bigger, in the right; otherwise this node is the one to remove. No left child: return the right child (this also covers a leaf, where both are None). No right child: return the left child. Two children: find the predecessor (go left once, then right as far as possible), copy its value into this node, and delete that value from the left subtree. If the key is missing the walk falls off the tree and returns None up the chain, so nothing changes. For K deletions just repeat the delete for each key and keep the returned root.",
+     "code": "import sys\nsys.setrecursionlimit(100000)            # trees can be as tall as N\n\ndef deleteNode(root, key):               # also delete_node / deleteFromBST\n    if root is None:\n        return None                      # key not in tree: nothing to do\n    if key < root.val:\n        root.left = deleteNode(root.left, key)\n    elif key > root.val:\n        root.right = deleteNode(root.right, key)\n    else:\n        if root.left is None:            # 0 or 1 child: lift the other child\n            return root.right\n        if root.right is None:\n            return root.left\n        pred = root.left                 # 2 children: inorder predecessor\n        while pred.right:\n            pred = pred.right\n        root.val = pred.val              # copy its value up\n        root.left = deleteNode(root.left, pred.val)   # remove the copy below\n    return root\n\ndef deleteKvalues(root, values):\n    for v in values:                     # a missing value is simply ignored\n        root = deleteNode(root, v)\n    return root",
+     "example": "BST: 15 with left 10 (children 8 and 12) and right 20. Delete 15. It has two children. Predecessor = go left to 10, then right to 12. Copy 12 into the root, then delete 12 from the left subtree (it is a leaf, so it disappears). Result: root 12, left 10 (child 8), right 20. Level order **12 10 20 8**.",
+     "trap": "In the two-children case, delete the predecessor's VALUE from the left subtree after copying it up; do not forget this step or the value appears twice. Also assign the recursive result back (`root.left = ...`), otherwise the tree is not rewired."
+    },
+    {
+     "title": "Trim a Binary Search Tree",
+     "covers": [
+      "Trim a Binary Search Tree"
+     ],
+     "src": "Post class · Deletion in BST · level 3",
+     "spot": "\"trim the tree such that all its remaining node values fall ... in the inclusive range [low, high]\": cut away whole subtrees using the BST order.",
+     "idea": "Look at the root. If root.val < low, the root and its whole left subtree are too small, so the answer is the trimmed right subtree. If root.val > high, the answer is the trimmed left subtree. Otherwise the root stays, and you trim its left and right children. Each call either discards a node or keeps it, so the work is one pass.",
+     "code": "import sys\nsys.setrecursionlimit(100000)\n\ndef trim_bst(root, low, high):\n    if root is None:\n        return None\n    if root.val < low:                   # root + left side too small: drop them\n        return trim_bst(root.right, low, high)\n    if root.val > high:                  # root + right side too big\n        return trim_bst(root.left, low, high)\n    root.left = trim_bst(root.left, low, high)    # root is inside the range\n    root.right = trim_bst(root.right, low, high)\n    return root",
+     "example": "Tree: 3 with left 1 (right child 2) and right 4. Range [2, 4]. Root 3 is inside, so trim both sides. Left node 1 < 2: it is dropped and we return trim(its right child 2) = 2. Right node 4 is inside and stays. New tree: 3 with left 2 and right 4. Inorder **2 3 4**.",
+     "trap": "When a node is out of range, do not just delete it: its OTHER subtree may still contain valid values, so return the trimmed other side."
+    }
+   ]
+  },
+  {
+   "id": "sq-trees-3",
+   "title": "Inorder walk = sorted order",
+   "big_idea": "Inorder means: left subtree, then the node, then right subtree. On a BST this visits the values in increasing order. So questions about sorted output, the k-th smallest, a range, a running sum or \"is this a valid BST\" all become one walk in that order. Walking right, node, left gives decreasing order. Use an explicit stack so a tall tree does not overflow Python's recursion limit.",
+   "questions": [
+    {
+     "title": "Convert BST to a sorted linked list",
+     "covers": [
+      "Convert BST to a sorted linked list"
+     ],
+     "src": "Post class · Deletion in BST · level 1",
+     "spot": "\"convert this tree into a sorted, single-linked list completely in-place using inorder traversal\": visit nodes in sorted order and chain them with `right`.",
+     "idea": "Do an inorder walk and keep a pointer `prev` to the node visited just before. For each visited node, set `prev.right = node` and clear `node.left`. The first node visited is the smallest and becomes the head. No new nodes are created. The last node is the maximum, whose right pointer is already None.",
+     "code": "def bst_to_sorted_list(root):            # nodes: .val .left .right\n    head = prev = None\n    stack, cur = [], root\n    while stack or cur:\n        while cur:                       # go as far left as possible\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()                # next node in sorted order\n        if prev is None:\n            head = cur                   # smallest node is the head\n        else:\n            prev.right = cur             # chain with the right pointer\n        cur.left = None                  # left is already traversed\n        prev = cur\n        cur = cur.right\n    return head",
+     "example": "BST: 4 with left 2 and right 5. Visit 2: it is the first, so head = 2. Visit 4: set 2.right = 4. Visit 5: set 4.right = 5. All left pointers are cleared. Following the right pointers from the head gives **2 4 5**.",
+     "trap": "Clear `cur.left` only after the node has been taken off the stack (its left subtree is finished). Clearing it earlier loses the left subtree."
+    },
+    {
+     "title": "Difference in operations",
+     "covers": [
+      "Difference in operations"
+     ],
+     "src": "BST class assignment · level 2",
+     "spot": "\"difference between the product and the sum of minimum and maximum elements of the binary search tree\": the minimum is the leftmost node and the maximum is the rightmost.",
+     "idea": "In a BST the smallest value is found by going left until you cannot, and the largest by going right until you cannot. No full traversal is needed: two walks of length equal to the height. Then compute `min * max - (min + max)`.",
+     "code": "def calculateDifference(root):\n    lo = root\n    while lo.left:                       # leftmost node = minimum\n        lo = lo.left\n    hi = root\n    while hi.right:                      # rightmost node = maximum\n        hi = hi.right\n    return lo.val * hi.val - (lo.val + hi.val)",
+     "example": "BST with root 5, left 3 (children 2 and 4, and 2 has a left child 1), right 6. Leftmost: 5 → 3 → 2 → 1, so min = 1. Rightmost: 5 → 6, so max = 6. Product 6, sum 7. Answer **-1**.",
+     "trap": "The result can be negative (as above). With a single node, min and max are the same node, so the formula is `v*v - 2*v`."
+    },
+    {
+     "title": "Find the k'th smallest element in BST",
+     "covers": [
+      "Find the k'th smallest element in BST"
+     ],
+     "src": "ADA Practice Contest 1 -E · level 2",
+     "spot": "\"kth smallest value (1-indexed)\" in a BST: the k-th node visited by an inorder walk.",
+     "idea": "Inorder visits values in increasing order, so the k-th visited node is the k-th smallest. Walk with a stack and count visited nodes; stop as soon as the count reaches k, so you do not need to visit the rest.",
+     "code": "def kth_smallest(root, k):               # 1-indexed\n    stack, cur = [], root\n    while stack or cur:\n        while cur:                       # dive to the leftmost node\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()                # visit in sorted order\n        k -= 1\n        if k == 0:\n            return cur.val               # k-th visited node\n        cur = cur.right",
+     "example": "BST: 5 with left 3 (children 2 and 4, node 2 has left child 1) and right 6. k = 3. Inorder order: 1, 2, 3, 4, 5, 6. Counting down: visit 1 (k=2), visit 2 (k=1), visit 3 (k=0) → stop. Answer **3**.",
+     "trap": "k is 1-indexed: check `k == 0` after decrementing, not before. Do not collect all values first if you can stop early."
+    },
+    {
+     "title": "Print BST in sorted order",
+     "covers": [
+      "Print BST in sorted order"
+     ],
+     "src": "Post class · Deletion in BST · level 3",
+     "spot": "\"return the list containing the values of all the nodes in sorted order\" of a BST: that is exactly an inorder traversal.",
+     "idea": "Do an inorder walk and append each value to a list. Here equal values are allowed in the right subtree, but the walk is still left, node, right, so the list comes out non-decreasing. No sorting is needed, and the cost is O(n).",
+     "code": "def sorted_order(root):\n    out, stack, cur = [], [], root\n    while stack or cur:\n        while cur:                       # go left as far as possible\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()\n        out.append(cur.val)              # visit the node\n        cur = cur.right                  # then its right subtree\n    return out",
+     "example": "BST: 50 with left 25 (children 12, 37) and right 87 (children 62, 90). Inorder: 12, 25, 37, 50, 62, 87, 90. List **[12, 25, 37, 50, 62, 87, 90]**.",
+     "trap": "Do not sort the answer again; if the output is wrong the walk order is wrong. Visiting node before left (preorder) is not sorted."
+    },
+    {
+     "title": "Update keys in a BST",
+     "covers": [
+      "Update keys in a BST"
+     ],
+     "src": "BST class assignment · level 3",
+     "spot": "\"every node is updated to contain the sum of all greater keys\" plus its own value: a running total of the keys in decreasing order.",
+     "idea": "Walk the BST in REVERSE inorder (right, node, left), which visits the keys from largest to smallest. Keep a running total. At each node add its value to the total and store the total back into the node. Then each node holds its own value plus every greater value.",
+     "code": "def updateBST(root):\n    total = 0                            # sum of everything visited so far\n    stack, cur = [], root\n    while stack or cur:\n        while cur:                       # dive to the RIGHTMOST node\n            stack.append(cur)\n            cur = cur.right\n        cur = stack.pop()\n        total += cur.val                 # includes all greater keys\n        cur.val = total\n        cur = cur.left\n    return root",
+     "example": "BST: 5 with left 3 (children 2, 4) and right 6 (right child 7). Reverse inorder: 7, 6, 5, 4, 3, 2. Running totals: 7, 13, 18, 22, 25, 27. So 7→7, 6→13, 5→18, 4→22, 3→25, 2→27. Root becomes **18**.",
+     "trap": "Going left-first gives a sum of SMALLER keys instead. Also update the total before overwriting `cur.val`, or you add the wrong number."
+    },
+    {
+     "title": "Range Sum of BST",
+     "covers": [
+      "Range Sum of BST"
+     ],
+     "src": "Quick Sort class assignment · level 3",
+     "spot": "\"sum of values of all nodes with a value in the inclusive range [low, high]\": use the BST order to skip subtrees that cannot contain range values.",
+     "idea": "If node.val < low, the node and everything in its left subtree are too small, so only the right subtree can contribute. If node.val > high, only the left subtree can. Otherwise the node counts, and both subtrees are searched. This skips whole parts of the tree.",
+     "code": "import sys\nsys.setrecursionlimit(100000)\n\ndef rangeSumBST(root, low, high):\n    if root is None:\n        return 0\n    if root.val < low:                   # left side is even smaller: skip it\n        return rangeSumBST(root.right, low, high)\n    if root.val > high:                  # right side is even bigger: skip it\n        return rangeSumBST(root.left, low, high)\n    return (root.val + rangeSumBST(root.left, low, high)\n            + rangeSumBST(root.right, low, high))",
+     "example": "BST: 5 with left 3 (children 2, 4) and right 6 (right child 7). Range [3, 6]. Node 5 is inside: 5 + left + right. Left node 3 inside: 3 + (node 2 < 3 → look right → nothing) + 4. Right node 6 inside: 6 + (its right 7 > 6 → look left → nothing). Total 5 + 3 + 4 + 6 = **18**.",
+     "trap": "Both ends are inclusive, so use `<` and `>` for skipping, not `<=` and `>=`. Do not scan the whole tree if the question gives you a BST."
+    },
+    {
+     "title": "Check for BST",
+     "covers": [
+      "Check for BST",
+      "Validate BST (NOT Partial)"
+     ],
+     "src": "Quick Sort class assignment · level 3",
+     "spot": "\"determine if it is a valid binary search tree\" where left must be \"less than\" and right \"greater than\": every node must fit between bounds set by ALL its ancestors.",
+     "idea": "Checking only `left.val < node.val < right.val` is not enough, because a deep node can break an ancestor's rule. Pass down an allowed open interval (lo, hi). The root may be anything. Going left, the upper bound becomes the node's value; going right, the lower bound becomes the node's value. If any node is not strictly inside its interval, the tree is not a BST. Strict bounds also make equal values invalid, as these statements require.",
+     "code": "def isBST(root):\n    stack = [(root, float('-inf'), float('inf'))]\n    while stack:\n        node, lo, hi = stack.pop()\n        if node is None:\n            continue\n        if not (lo < node.val < hi):     # STRICT: duplicates are invalid\n            return False\n        stack.append((node.left, lo, node.val))    # left < this node\n        stack.append((node.right, node.val, hi))   # right > this node\n    return True",
+     "example": "Tree: 5 with left 1 and right 4, and 4 has children 3 and 6. Root 5: bounds (-inf, inf) fine. Node 1: bounds (-inf, 5) fine. Node 4: bounds (5, inf) but 4 is not > 5, so stop. Answer **False**.",
+     "trap": "The parent-child check alone says this tree is fine at node 4's children (3 < 4 < 6) but the tree is invalid because 3 sits in the right subtree of 5. Also, `<=` instead of `<` would wrongly accept a duplicate such as a left child equal to its parent."
+    }
+   ]
+  },
+  {
+   "id": "sq-trees-4",
+   "title": "Walk down using the BST order",
+   "big_idea": "At every node compare the target with node.val and go to exactly ONE child, so a walk from the root costs O(height), not O(n). While walking, remember the last node where you turned right (a candidate for \"largest smaller value\") and the last node where you turned left (a candidate for \"smallest larger value\"). Predecessor, successor, floor, ceiling, search, insert, minimum and LCA are all this one walk with small changes.",
+   "questions": [
+    {
+     "title": "Inorder Predecessor and Successor in BST",
+     "covers": [
+      "Inorder Predecessor and Successor in BST"
+     ],
+     "src": "BST class assignment · level 2",
+     "spot": "\"maximum value strictly smaller than the key\" and \"minimum value strictly greater\": the last right-turn and the last left-turn on the walk.",
+     "idea": "Walk down from the root. If node.val < key, this node is a candidate predecessor (store it) and the better one is on the right. If node.val > key, it is a candidate successor, and the better one is on the left. If node.val == key, the predecessor (if any) is the maximum of its left subtree and the successor the minimum of its right subtree. Start both answers as -1 for \"does not exist\".",
+     "code": "def find_pre_suc(root, key):             # returns [predecessor, successor]\n    pre = suc = -1\n    cur = root\n    while cur:\n        if cur.val < key:\n            pre = cur.val                # smaller than key: candidate\n            cur = cur.right\n        elif cur.val > key:\n            suc = cur.val                # bigger than key: candidate\n            cur = cur.left\n        else:                            # key found: look inside its subtrees\n            t = cur.left\n            while t and t.right:\n                t = t.right              # max of left subtree\n            if t:\n                pre = t.val\n            t = cur.right\n            while t and t.left:\n                t = t.left               # min of right subtree\n            if t:\n                suc = t.val\n            break\n    return [pre, suc]",
+     "example": "BST: 50 with left 30 (20, 40) and right 70 (60, 80). Key 65 is not in the tree. 50 < 65: pre = 50, go right. 70 > 65: suc = 70, go left. 60 < 65: pre = 60, go right. Right is empty: stop. Answer **[60, 70]**.",
+     "trap": "Strictly smaller/greater: when the key itself is in the tree, do not return the key as its own predecessor. Keep the key-found case separate."
+    },
+    {
+     "title": "Find Floor and Ceil in a BST",
+     "covers": [
+      "Find Floor and Ceil in a BST"
+     ],
+     "src": "BST class assignment · level 2",
+     "spot": "\"floor: greatest value ≤ X\" and \"ceiling: smallest value ≥ X\": same walk as predecessor/successor, but equality counts.",
+     "idea": "Walk down from the root. If node.val == X, both floor and ceiling are X. If node.val < X, it is a floor candidate, so store it and go right. If node.val > X, it is a ceiling candidate, so store it and go left. Start both at -1. An empty tree gives [-1, -1].",
+     "code": "def find_floor_ceil(root, x):            # returns [floor, ceiling]\n    floor = ceil = -1\n    cur = root\n    while cur:\n        if cur.val == x:\n            return [x, x]                # exact match is both\n        if cur.val < x:\n            floor = cur.val              # best \"≤ x\" so far\n            cur = cur.right\n        else:\n            ceil = cur.val               # best \"≥ x\" so far\n            cur = cur.left\n    return [floor, ceil]",
+     "example": "BST: 20 with left 8 (4, 12) and right 22. X = 25. 20 < 25: floor = 20, go right. 22 < 25: floor = 22, go right. Empty: stop. Ceiling never set. Answer **[22, -1]**.",
+     "trap": "Unlike predecessor/successor, an exact match is allowed here, so check `==` first. Initialise with -1, not with the root value."
+    },
+    {
+     "title": "Insertion into BST",
+     "covers": [
+      "Insertion into BST"
+     ],
+     "src": "BST class assignment · level 2",
+     "spot": "\"insert\" a new \"value\" that is \"guaranteed\" not to exist: walk down like a search until you fall off the tree, and attach the new node there.",
+     "idea": "A new key always becomes a leaf. Start at the root and go left if the value is smaller, right if it is bigger. When the child you want is empty, attach the new node there. If the tree is empty, the new node is the new root. Return the root.",
+     "code": "class Node:                              # assumed node: .val .left .right\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef insertIntoBST(root, val):\n    if root is None:\n        return Node(val)                 # empty tree: new root\n    cur = root\n    while True:\n        if val < cur.val:\n            if cur.left is None:\n                cur.left = Node(val)     # found the empty slot\n                break\n            cur = cur.left\n        else:\n            if cur.right is None:\n                cur.right = Node(val)\n                break\n            cur = cur.right\n    return root",
+     "example": "BST: 40 with left 20 (10, 30) and right 60 (50, 70). Insert 25. 25 < 40: go left to 20. 25 > 20: go right to 30. 25 < 30: left slot of 30 is empty, so attach there. Level order **40 20 60 10 30 50 70 -1 -1 25**.",
+     "trap": "Return the root, because an empty input tree needs a new root. Do not rebuild or re-sort the tree; one walk is enough."
+    },
+    {
+     "title": "Minimum in BST (Partial)",
+     "covers": [
+      "Minimum in BST (Partial)"
+     ],
+     "src": "ADA Contest 1 - Coding (85 marks) · level 2",
+     "spot": "\"find the minimum element in this given BST\": it is the leftmost node.",
+     "idea": "In a BST every smaller value is in the left subtree. So the minimum is found by going left until there is no left child. An empty tree has no minimum, so return -1.",
+     "code": "def minValue(root):\n    if root is None:\n        return -1                        # no such value\n    while root.left:                     # keep going left\n        root = root.left\n    return root.val",
+     "example": "BST: 5 with left 4 (left child 3, and 3 has left child 1) and right 6. Go left: 5 → 4 → 3 → 1. Node 1 has no left child. Answer **1**.",
+     "trap": "The minimum is not always a leaf. In the tree 9 → right child 10 → right child 11, the minimum is the root 9, which has no left child."
+    },
+    {
+     "title": "Searching a key in a Binary Search Tree",
+     "covers": [
+      "Searching a key in a Binary Search Tree",
+      "Book Searching"
+     ],
+     "src": "BST class assignment · level 3",
+     "spot": "\"determine whether the book exists\" / \"Search if the value key exist\" in a BST: compare with the node and go to one side only.",
+     "idea": "At each node: if key equals node.val, found. If key is smaller, it can only be in the left subtree; if bigger, only in the right. Falling off the tree (None) means the key is absent. This is binary search on a tree and costs O(height). One question wants True/False, the other 1/0; the walk is the same.",
+     "code": "def findBook(root, key):                 # returns True / False\n    cur = root\n    while cur:\n        if key == cur.val:\n            return True\n        cur = cur.left if key < cur.val else cur.right\n    return False\n\ndef search_in_bst(root, key):            # same walk, returns 1 / 0\n    return 1 if findBook(root, key) else 0",
+     "example": "BST: 50 with left 25 (12, 30) and right 75 (60, 85), and 60 has a left child 52 and a right child 70. Key 60. 60 > 50: right to 75. 60 < 75: left to 60. Equal. Answer **True** (1).",
+     "trap": "Do not search both subtrees; the BST rule tells you which single side to follow. Return the value type the statement asks for (bool vs 1/0)."
+    },
+    {
+     "title": "Lowest Common Ancestor in a BST",
+     "covers": [
+      "Lowest Common Ancestor in a BST"
+     ],
+     "src": "BST class assignment · level 3",
+     "spot": "\"lowest common ancestor\" of two values in a BST, where the values \"may or may not be present\": the first node where the two values go to different sides.",
+     "idea": "Standing at a node, if both values are smaller go left; if both are bigger go right. The first node where they split (one goes left and one right, or one of them equals the node) is the LCA, because every deeper node would lose one of them. Since the values may be missing, first check that both exist with an ordinary BST search; if either is absent return None.",
+     "code": "def LCA(root, n1, n2):                   # returns the node, or None\n    def has(v):                          # plain BST search\n        cur = root\n        while cur:\n            if v == cur.val:\n                return True\n            cur = cur.left if v < cur.val else cur.right\n        return False\n    if not (has(n1) and has(n2)):\n        return None                      # a value is missing: no answer\n    cur = root\n    while cur:\n        if n1 < cur.val and n2 < cur.val:\n            cur = cur.left               # both on the left\n        elif n1 > cur.val and n2 > cur.val:\n            cur = cur.right              # both on the right\n        else:\n            return cur                   # they split here (or one equals cur)",
+     "example": "BST: 5 with left 4 (left child 3) and right 6 (right child 7, whose right child is 8). n1 = 7, n2 = 8. At 5: both bigger, go right to 6. At 6: both bigger, go right to 7. At 7: n1 = 7 is not smaller or bigger than 7, so they split. LCA is **7**.",
+     "trap": "A node counts as its own descendant, so when one value equals the current node, that node is the LCA. Do not forget the existence check; without it a missing value returns a wrong node."
+    }
+   ]
+  },
+  {
+   "id": "sq-trees-5",
+   "title": "Plain tree recursion",
+   "big_idea": "Treat every subtree as a smaller copy of the same question: solve the left subtree, solve the right subtree, then combine the two answers at the current node. Write the base case first (an empty subtree, `None`). For questions about levels (views, depth) a level-by-level loop works just as well and avoids deep recursion.",
+   "questions": [
+    {
+     "title": "Is Height Balanced Binary Tree?",
+     "covers": [
+      "Is Height Balanced Binary Tree?"
+     ],
+     "src": "ADA Practice Contest I · level 3",
+     "spot": "\"height balanced if the depth of the two subtrees of every node never differs by more than one\": compute heights bottom-up and check at every node.",
+     "idea": "Height of a tree is the number of nodes on its longest root-to-leaf path (empty = 0). Write a helper that returns the height of a subtree, or -1 if somewhere inside it the tree is already unbalanced. At a node, get both child heights; if either is -1 or they differ by more than 1, return -1; otherwise return `1 + max(l, r)`. The tree is balanced if the final answer is not -1. This visits each node once.",
+     "code": "import sys\nsys.setrecursionlimit(100000)\n\ndef is_height_balanced(root):\n    def h(node):                         # height, or -1 if unbalanced inside\n        if node is None:\n            return 0\n        l = h(node.left)\n        if l < 0:\n            return -1                    # left side already broken\n        r = h(node.right)\n        if r < 0 or abs(l - r) > 1:\n            return -1\n        return 1 + max(l, r)\n    return h(root) >= 0",
+     "example": "Tree: 1 with left 2 and right 3; 2 has children 4 and 5; 5 has a left child 6. h(4) = 1. h(6) = 1, so h(5) = 2. At node 2: l = 1, r = 2, fine, height 3. h(3) = 1. At root: l = 3, r = 1, difference 2 > 1 → -1. Answer **False**.",
+     "trap": "The rule applies at EVERY node, not just the root. Computing the height separately at each node makes it O(n²); the -1 trick keeps it O(n)."
+    },
+    {
+     "title": "Target Sum In BT",
+     "covers": [
+      "Target Sum In BT"
+     ],
+     "src": "ADA Practice Contest II · level 3",
+     "spot": "\"a path starting from the root and ending at a leaf node such that the sum ... is equal to targetSum\": subtract the node value as you go down and test at the leaves.",
+     "idea": "Going down, carry the remaining sum: at each node subtract node.val. At a leaf (no children), the path works if the remaining sum equals the leaf's value. At a non-leaf, the answer is True if the left OR the right subtree has a path with the reduced target. An empty tree has no path, so it returns False.",
+     "code": "import sys\nsys.setrecursionlimit(100000)\n\ndef has_path_sum(root, targetSum):\n    if root is None:\n        return False                     # no node, no path\n    if root.left is None and root.right is None:\n        return root.val == targetSum     # leaf: the path must end exactly here\n    rest = targetSum - root.val          # what the rest of the path must add up to\n    return has_path_sum(root.left, rest) or has_path_sum(root.right, rest)",
+     "example": "Tree: 1 with left 2 (left child 4, whose right child is 7) and right 3 (children 5 and 6; 5 has children 8 and 9). Target 10. At 1: rest 9. Go to 3: rest 6. Go to 6: it is a leaf and 6 == 6 → True. Answer **True** (path 1 → 3 → 6).",
+     "trap": "The path must END at a leaf. In a tree 1 → 2 with target 1, the prefix 1 has the right sum but node 1 is not a leaf, so the answer is False. Do not return True just because the running sum hit the target."
+    },
+    {
+     "title": "Maximum Depth of BT",
+     "covers": [
+      "Maximum Depth of BT"
+     ],
+     "src": "ADA Practice Contest II · level 3",
+     "spot": "\"maximum depth ... number of nodes along the longest path from the root node down to the farthest leaf\": count the levels.",
+     "idea": "Process the tree one level at a time. Start with the list [root]. While the current level is not empty, add 1 to the depth and replace the level with all the children of its nodes. The number of rounds is the number of levels, which is the depth. An empty tree has depth 0. This avoids deep recursion on tall trees.",
+     "code": "def max_depth(root):\n    depth = 0\n    level = [root] if root else []       # nodes of the current level\n    while level:\n        depth += 1                       # one more level exists\n        level = [c for n in level for c in (n.left, n.right) if c]\n    return depth",
+     "example": "Tree: 10 with children 20 and 30; 20 has children 40 and 50. Level 1: [10] → depth 1. Level 2: [20, 30] → depth 2. Level 3: [40, 50] → depth 3. Next level: empty. Answer **3**.",
+     "trap": "Depth counts NODES on the path here (a single node has depth 1), and an empty tree is 0. Counting edges would be one less."
+    },
+    {
+     "title": "Right Side View of tree",
+     "covers": [
+      "Right Side View of tree"
+     ],
+     "src": "ADA Practice Contest II · level 4",
+     "spot": "\"right view ... for each level in the tree, only the last (rightmost) node\": go level by level and keep the last node of each level.",
+     "idea": "Process the tree level by level, keeping the nodes of each level in left-to-right order. The last node in each level is the one you see from the right. Build the next level from the children of the current one, taking left child before right child so the order stays left to right. The judge calls the function `left_view` but asks for the right view.",
+     "code": "def left_view(root):                     # judge's name; returns the RIGHT view\n    out = []\n    level = [root] if root else []       # nodes of one level, left to right\n    while level:\n        out.append(level[-1].val)        # rightmost node of this level\n        level = [c for n in level for c in (n.left, n.right) if c]\n    return out",
+     "example": "Tree: 1 with children 2 and 3; 2 has children 4, 5; 3 has a right child 6; 4 has a right child 7; 6 has a left child 8. Levels: [1], [2, 3], [4, 5, 6], [7, 8]. Last of each: 1, 3, 6, 8. Right view **[1, 3, 6, 8]**.",
+     "trap": "The rightmost node of a level can be a LEFT child (a node on the left side that has no right neighbour below it, like 8 above). So you must look at whole levels, not just follow right pointers."
+    },
+    {
+     "title": "Maximum Path Sum from Root to Leaf",
+     "covers": [
+      "Maximum Path Sum from Root to Leaf"
+     ],
+     "src": "ADA Practice Contest II · level 4",
+     "spot": "\"maximum possible sum of values along any path starting from the root node and ending at a leaf node\": best of the two children's best, plus this node.",
+     "idea": "Let best(node) be the largest root-to-leaf sum inside the subtree of that node. At a leaf it is the leaf's own value. Otherwise it is node.val plus the larger of best(left) and best(right), looking only at children that exist. A node with one child must take that child, because the path has to end at a leaf.",
+     "code": "import sys\nsys.setrecursionlimit(100000)\n\ndef MaxPathSum(root):\n    if root.left is None and root.right is None:\n        return root.val                  # leaf: the path ends here\n    kids = [c for c in (root.left, root.right) if c]   # only real children\n    return root.val + max(MaxPathSum(c) for c in kids)",
+     "example": "Tree: 1 with left 2 (left child 4, whose right child is 7) and right 3 (children 5 and 6; 5 has children 8 and 9). Best below 4 is 4 + 7 = 11, so best(2) = 2 + 11 = 13. Best below 5 is 5 + 9 = 14, below 6 is 6, so best(3) = 3 + 14 = 17. Root: 1 + max(13, 17) = **18**.",
+     "trap": "Do not treat a missing child as a path with sum 0 when the node has another child: for a node with one child the path must continue into that child. Also, this is root-to-leaf, not the best path anywhere in the tree."
+    },
+    {
+     "title": "Construct a Binary Tree from Preorder and Inorder",
+     "covers": [
+      "Construct a Binary Tree from Preorder and Inorder"
+     ],
+     "src": "ADA Practice Contest II · level 4",
+     "spot": "\"pre-order and in-order traversal arrays ... construct the binary tree\": preorder gives each root first, inorder tells which values are left of it.",
+     "idea": "Preorder is: root, left subtree, right subtree. So the next unused preorder value is always the root of the subtree you are building. Find that value in the inorder list: everything to its left belongs to the left subtree, everything to its right to the right subtree. Build the left subtree first (preorder uses left before right), then the right. A dictionary from value to inorder index makes the lookup O(1); this needs distinct values.",
+     "code": "import sys\nsys.setrecursionlimit(100000)\n\nclass Node:                              # assumed node: .val .left .right\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef build_tree(preorder, inorder):\n    pos = {v: i for i, v in enumerate(inorder)}   # value -> inorder index\n    nxt = iter(preorder)                 # hands out roots in preorder\n    def build(lo, hi):                   # subtree is inorder[lo..hi]\n        if lo > hi:\n            return None\n        node = Node(next(nxt))           # next preorder value is the root\n        mid = pos[node.val]\n        node.left = build(lo, mid - 1)   # left first, matching preorder\n        node.right = build(mid + 1, hi)\n        return node\n    return build(0, len(inorder) - 1)",
+     "example": "preorder = [1, 2, 4, 3, 5, 7, 8, 6], inorder = [4, 2, 1, 7, 5, 8, 3, 6]. Root 1 (inorder position 2). Left part [4, 2]: next preorder value 2, whose left part is [4], giving 2 with left child 4. Right part [7, 5, 8, 3, 6]: next value 3; its left part [7, 5, 8] has root 5 with children 7 and 8; its right part [6] is node 6. Result: 1 with left 2 (left child 4) and right 3 (children 5 and 6; 5 has children 7 and 8). Level order **1 2 3 4 -1 5 6 -1 -1 7 8**.",
+     "trap": "Build the LEFT subtree before the right one. If you build the right first, the preorder pointer hands out the wrong values."
+    }
+   ]
+  },
+  {
+   "id": "sq-trees-6",
+   "title": "Heap as an array: insert, delete, build, check",
+   "big_idea": "A heap is a complete binary tree stored in a plain list. For index i (0-based) the parent is (i-1)//2 and the children are 2i+1 and 2i+2. A min-heap keeps every parent ≤ its children (a max-heap: ≥). Insert: put the new value at the end, then swap it UP while it beats its parent. Delete the root: move the last value to the root, then swap it DOWN with the better child until it fits. Both walk one root-to-leaf path, so they cost O(log n).",
+   "questions": [
+    {
+     "title": "Add to Maximum",
+     "covers": [
+      "Add to Maximum"
+     ],
+     "src": "Post class · Heaps · level 1",
+     "spot": "\"Find the current maximum element ... remove one occurrence ... add x ... insert the new value back\": repeatedly take the max and put a changed value back, which is a priority queue.",
+     "idea": "Each step needs the current maximum, removes it, and inserts a new number. A max-heap does exactly this in O(log n) per step. Python's `heapq` is a min-heap, so store negated values. For each x: pop the max, add x, push the result back. After all operations the answer is the top of the heap.",
+     "code": "import heapq\n\ndef add_to_maximum(nums, ops):\n    heap = [-v for v in nums]            # negate: min-heap acts as max-heap\n    heapq.heapify(heap)\n    for x in ops:\n        top = -heapq.heappop(heap)       # current maximum\n        heapq.heappush(heap, -(top + x)) # put the changed value back\n    return -heap[0]                      # final maximum",
+     "example": "nums = [1, 4, 2], ops = [3, -5, 10]. x = 3: max 4 becomes 7, array {1, 2, 7}. x = -5: max 7 becomes 2, array {1, 2, 2}. x = 10: max is 2, becomes 12, array {1, 2, 12}. Final maximum **12**.",
+     "trap": "Re-take the maximum every step: after a big value drops (7 → 2 above) a different element becomes the maximum. Remember to negate when reading the top back."
+    },
+    {
+     "title": "Second Minimum in a Heap",
+     "covers": [
+      "Second Minimum in a Heap"
+     ],
+     "src": "ADA Contest 1 - Coding (85 marks) · level 2",
+     "spot": "\"array heap ... representing a valid min-heap\" and \"second smallest value\": the smallest is at index 0, so the second smallest must be one of its two children.",
+     "idea": "In a min-heap the root is the minimum. Every other value is below one of the root's children, and a value is never smaller than its parent. So the second smallest is the smaller of the root's children, at indices 1 and 2. No sorting or searching is needed: O(1).",
+     "code": "def findMinimum(heap):                   # heap: valid min-heap list, n >= 2\n    if len(heap) == 2:\n        return heap[1]                   # only one child exists\n    return min(heap[1], heap[2])         # children of the root",
+     "example": "heap = [5, 20, 8, 25, 22, 15, 12]. Root 5 is the minimum. Its children are index 1 (value 20) and index 2 (value 8). The smaller is 8. Answer **8**.",
+     "trap": "Do not just return `heap[1]`: the second smallest is often at index 2 (as in the example). Also guard the case n = 2, where index 2 does not exist."
+    },
+    {
+     "title": "Insertion in Min Heap (Partial)",
+     "covers": [
+      "Insertion in Min Heap (Partial)",
+      "Insert into Max-Heap"
+     ],
+     "src": "ADA Contest 1 - Coding (85 marks) · level 2",
+     "spot": "\"insert a new element into the heap while maintaining the Min-Heap property\" / \"bottom-to-top (up-heapify) swapping\": append at the end and swap with the parent while the rule is broken.",
+     "idea": "Append x as the last element, so the tree stays complete. Then fix the heap going up: while the new element is not at the root and it should sit above its parent (smaller than it for a min-heap, bigger for a max-heap), swap them. Stop as soon as the parent is fine. At most the height of the tree swaps happen. The max-heap version only flips the comparison.",
+     "code": "def insert(heap, x, is_max=False):       # in place; also returns the heap\n    better = (lambda a, b: a > b) if is_max else (lambda a, b: a < b)\n    heap.append(x)                       # keep the tree complete\n    i = len(heap) - 1\n    while i > 0:\n        p = (i - 1) // 2                 # parent index\n        if not better(heap[i], heap[p]):\n            break                        # parent is fine: stop\n        heap[i], heap[p] = heap[p], heap[i]\n        i = p                            # continue from the parent's slot\n    return heap",
+     "example": "Min-heap [2, 3, 8, 6, 5], insert 1. Append: [2, 3, 8, 6, 5, 1]; 1 is at index 5, parent index 2 holds 8 > 1, swap: [2, 3, 1, 6, 5, 8]. Now 1 is at index 2, parent index 0 holds 2 > 1, swap. Index 0 is the root: stop. Heap **[1, 3, 2, 6, 5, 8]**.",
+     "trap": "The parent of index i is `(i - 1) // 2`, not `i // 2` (that is for 1-based arrays). Do not stop after one swap; the new value may have to climb several levels."
+    },
+    {
+     "title": "Delete from Min-Heap",
+     "covers": [
+      "Delete from Min-Heap",
+      "Delete from Max-Heap"
+     ],
+     "src": "ADA Practice Contest III · level 2",
+     "spot": "\"Remove the root element from the heap array, and restore the heap property\" (top-to-bottom / down-heapify): move the last element to the root and sift it down.",
+     "idea": "Save the root (the answer). Remove the last element and put it in the root slot, so the tree stays complete. Now fix it going down: look at the children, pick the better one (the smaller for a min-heap, the larger for a max-heap), and swap if that child beats the current value. Repeat from the child's position until no child is better or there are no children. The only difference between the two questions is the comparison.",
+     "code": "def delete_from_heap(heap, is_max=False):    # returns the old root\n    before = (lambda a, b: a > b) if is_max else (lambda a, b: a < b)\n    top, last = heap[0], heap.pop()      # last leaf is removed\n    if heap:\n        heap[0] = last                   # and placed at the root\n        i, n = 0, len(heap)\n        while True:\n            c = 2 * i + 1                # left child\n            if c + 1 < n and before(heap[c + 1], heap[c]):\n                c += 1                   # the right child is better\n            if c >= n or not before(heap[c], heap[i]):\n                break                    # no children, or order already fine\n            heap[i], heap[c] = heap[c], heap[i]\n            i = c\n    return top",
+     "example": "Min-heap [2, 10, 15, 23, 20, 21]. Root 2 is returned. Remove last (21) and put it at the root: [21, 10, 15, 23, 20]. Children 10 and 15, better is 10 < 21, swap: [10, 21, 15, 23, 20]. Now 21 at index 1 has children 23 and 20; better is 20 < 21, swap: [10, 20, 15, 23, 21]. Returns 2 and the heap is **[10, 20, 15, 23, 21]**.",
+     "trap": "Swap with the BETTER child (smaller in a min-heap), not just any child, or the other child ends up violating the rule. Handle the case where the heap has one element: after removal it is empty."
+    },
+    {
+     "title": "Check MAX Heap",
+     "covers": [
+      "Check MAX Heap"
+     ],
+     "src": "Post class · Heaps · level 3",
+     "spot": "\"check whether this array satisfies the Max-Heap property\": every parent ≥ its children, with children at 2i+1 and 2i+2.",
+     "idea": "Only the parent-child rule must hold, because it chains down the tree. Check every non-root index i against its parent at `(i - 1) // 2`: the parent must be ≥ the child. If one pair fails, it is not a max-heap. This is one pass, O(n). Equal values are fine since the rule is ≥.",
+     "code": "def is_max_heap(arr):\n    for i in range(1, len(arr)):         # every non-root node\n        if arr[(i - 1) // 2] < arr[i]:   # parent smaller than child\n            return False\n    return True",
+     "example": "arr = [9, 15, 10, 7, 12, 11]. i = 1: parent index 0 holds 9, child 15, and 9 < 15, so the rule is broken. Answer **False**.",
+     "trap": "Do not use `<=` in the failing test: equal parent and child is allowed. Do not compare siblings with each other; heaps do not order siblings."
+    },
+    {
+     "title": "Heap from Array",
+     "covers": [
+      "Heap from Array",
+      "Build Min Heap"
+     ],
+     "src": "Post class · Heaps · level 3",
+     "spot": "\"Convert the array into a valid Max-Heap using ... up-heapify\" and \"Build a Min Heap from the given array\": either insert the values one by one, or fix parents from the bottom up.",
+     "idea": "Method 1 (up-heapify, O(n log n)): start with an empty heap and insert the values one at a time with sift-up. Method 2 (bottom-up, O(n)): for each parent from the last one (index n//2 - 1) down to the root, sift that value DOWN into its subtree. Leaves are already one-element heaps, so they are skipped. When a statement names a method, use that one, because the exact final array depends on it.",
+     "code": "def build_heap(values):                  # MAX-heap by repeated up-heapify\n    heap = []\n    for x in values:\n        heap.append(x)\n        i = len(heap) - 1\n        while i > 0 and heap[(i - 1) // 2] < heap[i]:\n            heap[(i - 1) // 2], heap[i] = heap[i], heap[(i - 1) // 2]\n            i = (i - 1) // 2\n    return heap\n\ndef build_minheap(a):                    # MIN-heap, bottom-up, in place\n    n = len(a)\n    for s in range(n // 2 - 1, -1, -1):  # last parent up to the root\n        i = s\n        while True:                      # sift a[i] down\n            c = 2 * i + 1\n            if c >= n:\n                break\n            if c + 1 < n and a[c + 1] < a[c]:\n                c += 1                   # smaller child\n            if a[i] <= a[c]:\n                break\n            a[i], a[c] = a[c], a[i]\n            i = c",
+     "example": "Up-heapify on [10, 2, 15, 7, 12, 90] (max-heap). Insert 10: [10]. Insert 2: [10, 2]. Insert 15: swaps with 10 → [15, 2, 10]. Insert 7: swaps with 2 → [15, 7, 10, 2]. Insert 12: swaps with 7 → [15, 12, 10, 2, 7]. Insert 90: swaps with 10, then with 15 → **[90, 12, 15, 2, 7, 10]**.",
+     "trap": "In the bottom-up method you must go from the last parent DOWN to the root (decreasing index), never from the root up, or the lower levels are not yet heaps. In the insert method the loop must keep climbing until the parent is fine."
+    },
+    {
+     "title": "Implementation of Priority Queue",
+     "covers": [
+      "Implementation of Priority Queue",
+      "Implementation of MAX Priority Queue"
+     ],
+     "src": "Post class · Heaps · level 3",
+     "spot": "\"push(x) ... getMin() ... pop()\" (and the max version with \"empty()\" and \"size()\"): a priority queue is just a heap with push, peek and pop.",
+     "idea": "Keep a list as the heap. `push` appends and sifts up. `pop` returns the root and sifts the moved last element down. `getMin` (or `getMax`) just reads index 0. `empty` and `size` look at the list length. One class handles both versions: a flag decides whether \"better\" means smaller or bigger, and the two get functions are the same method.",
+     "code": "class PriorityQueue:\n    def __init__(self, is_max=False):\n        self.h, self.mx = [], is_max\n    def _up(self, a, b):                 # should a sit above b?\n        return a > b if self.mx else a < b\n    def push(self, x):\n        h = self.h\n        h.append(x)\n        i = len(h) - 1\n        while i and self._up(h[i], h[(i - 1) // 2]):     # sift up\n            h[i], h[(i - 1) // 2] = h[(i - 1) // 2], h[i]\n            i = (i - 1) // 2\n    def getMin(self): return self.h[0]   # the root is the top item\n    getMax = getMin\n    def empty(self): return not self.h\n    def size(self): return len(self.h)\n    def pop(self):\n        h = self.h\n        top, last = h[0], h.pop()\n        if h:                            # sift the moved element down\n            h[0], i = last, 0\n            while 2 * i + 1 < len(h):\n                c = 2 * i + 1\n                if c + 1 < len(h) and self._up(h[c + 1], h[c]):\n                    c += 1\n                if not self._up(h[c], h[i]):\n                    break\n                h[i], h[c] = h[c], h[i]\n                i = c\n        return top",
+     "example": "Min version: push 5 → [5]; push 3 → [3, 5]; push 7 → [3, 5, 7]. pop returns 3 and the last element 7 moves to the root: [7, 5], sift down: 5 is better, swap → [5, 7]. getMin returns 5. pop returns 5, leaving [7]. getMin returns **7**.",
+     "trap": "Peeking does not remove anything; only `pop` does. Do not call pop on an empty queue, and in the max version make sure both the sift up and the sift down use the same flipped comparison."
+    }
+   ]
+  },
+  {
+   "id": "sq-trees-7",
+   "title": "Use a heap as a tool",
+   "big_idea": "Reach for a heap whenever the problem keeps asking for the current smallest or largest item of a collection that changes. A heap of size k that keeps only the k best items so far has the k-th best on top. Two heaps (a max-heap for the lower half and a min-heap for the upper half) give the median at any time. Python's `heapq` is a min-heap, so push negated numbers when you need a max-heap.",
+   "questions": [
+    {
+     "title": "Last Stone Weight",
+     "covers": [
+      "Last Stone Weight"
+     ],
+     "src": "ADA Lab - 2 Contest | Section E · level 2",
+     "spot": "\"choose the heaviest two stones and smash them\" again and again: you need the two largest items of a changing collection.",
+     "idea": "Put all weights in a max-heap (negated for `heapq`). Repeat: pop the two largest y ≥ x. If they are different, push back y - x (the rest of the heavier stone). If they are equal, both vanish. When at most one stone remains, return it, or 0 if none. Each smash costs O(log n).",
+     "code": "import heapq\n\ndef lastStoneWeight(stones):\n    h = [-s for s in stones]             # negate: heapq is a min-heap\n    heapq.heapify(h)\n    while len(h) > 1:\n        y = -heapq.heappop(h)            # heaviest\n        x = -heapq.heappop(h)            # second heaviest\n        if y != x:\n            heapq.heappush(h, -(y - x))  # what is left of the heavier stone\n    return -h[0] if h else 0",
+     "example": "stones = [1, 9, 5]. Take 9 and 5: not equal, push 4 → {1, 4}. Take 4 and 1: push 3 → {3}. One stone left. Answer **3**.",
+     "trap": "Re-pick the two heaviest after every smash, because the new stone can again be the heaviest. Return 0, not an error, when everything cancels."
+    },
+    {
+     "title": "Merge K sorted array",
+     "covers": [
+      "Merge K sorted array"
+     ],
+     "src": "Post class · Heaps · level 3",
+     "spot": "\"K arrays ... each row sorted ... combine ... into a single array in non-decreasing order\": always take the smallest of the K current front elements.",
+     "idea": "The next value of the merged output is the smallest among the first unused element of each array. Keep those K candidates in a min-heap as (value, array index, position). Pop the smallest, append it to the output, and push the next element from the same array if it has one. Total cost is O(N log K) for N values, better than sorting everything.",
+     "code": "import heapq\n\ndef merge_k(arrays):\n    heap = [(a[0], i, 0) for i, a in enumerate(arrays) if a]   # first of each\n    heapq.heapify(heap)\n    out = []\n    while heap:\n        v, i, j = heapq.heappop(heap)    # smallest front element\n        out.append(v)\n        if j + 1 < len(arrays[i]):       # next element of the same array\n            heapq.heappush(heap, (arrays[i][j + 1], i, j + 1))\n    return out",
+     "example": "arrays = [[1, 3], [2, 4]]. Heap starts with (1, array 0) and (2, array 1). Pop 1 → push 3 from array 0. Pop 2 → push 4 from array 1. Pop 3, pop 4. Output **[1, 2, 3, 4]**.",
+     "trap": "Store the array index and position in the heap entry so you know where to get the next value from. Do not push all elements at once; that is just sorting and wastes the sorted-ness."
+    },
+    {
+     "title": "Kth largest element in a stream",
+     "covers": [
+      "Kth largest element in a stream"
+     ],
+     "src": "In class · Heaps · level 3",
+     "spot": "\"kth largest element for each element in the stream\": keep only the k largest values so far in a min-heap; its top is the k-th largest.",
+     "idea": "Maintain a min-heap that holds the k largest numbers seen so far. When it grows past size k, pop the smallest (it can never be in the top k again). Then the smallest of those k numbers, the heap top, is the k-th largest overall. While fewer than k numbers have arrived, the answer does not exist, so output -1. Each step is O(log k).",
+     "code": "import heapq\n\ndef kth_in_stream(stream, k):\n    heap, out = [], []                   # min-heap of the k largest so far\n    for x in stream:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)          # drop the smallest of k+1\n        out.append(heap[0] if len(heap) == k else -1)\n    return out",
+     "example": "k = 4, stream [1, 2, 3, 4, 5, 6]. After 1, 2, 3 the heap has fewer than 4 items: -1, -1, -1. After 4: heap {1, 2, 3, 4}, top 1. After 5: push 5, pop 1, heap {2, 3, 4, 5}, top 2. After 6: heap {3, 4, 5, 6}, top 3. Output **-1 -1 -1 1 2 3**.",
+     "trap": "Use a MIN-heap for the k largest (the smallest of them is the k-th largest). Do not report the heap top before the heap has k items."
+    },
+    {
+     "title": "Minimum operations to make array non-Increasing",
+     "covers": [
+      "Minimum operations to make array non-Increasing"
+     ],
+     "src": "ADA Practice Contest III · level 3",
+     "spot": "\"minimum number of operations ... increment or decrement by 1\" to make the array \"non-increasing\": a greedy with a heap of earlier values.",
+     "idea": "The cheapest final values can be chosen from the original numbers. Sweep left to right and keep a min-heap of earlier values. Push the current v. If the smallest earlier value is below v, the sequence would rise there, which is not allowed. Fix it at cost `v - smallest`: pop that smallest and push v again (it now acts as if the earlier element had been raised to v). Sum the costs. This is the classic \"slope trick\".",
+     "code": "import heapq\n\ndef minOperations(n, a):\n    ans, h = 0, []                       # h: min-heap of values chosen so far\n    for v in a:\n        heapq.heappush(h, v)\n        if h[0] < v:                     # an earlier value is below v: a rise\n            ans += v - heapq.heappop(h)  # pay to lift it up to v\n            heapq.heappush(h, v)\n    return ans",
+     "example": "a = [3, 1, 5, 1]. v = 3: heap {3}, no rise. v = 1: heap {1, 3}, smallest 1 is not below 1. v = 5: heap {1, 3, 5}, smallest 1 < 5: pay 4, pop 1, push 5, heap {3, 5, 5}. v = 1: heap {1, 3, 5, 5}, no rise. Total **4**.",
+     "trap": "Push v before comparing, and push v a second time after paying. Skipping the second push undercounts later fixes. A plain \"only fix adjacent pairs\" greedy gives the wrong total."
+    },
+    {
+     "title": "Sum of Kth Largest and Smallest in a Stream",
+     "covers": [
+      "Sum of Kth Largest and Smallest in a Stream"
+     ],
+     "src": "ADA Practice Contest III · level 3",
+     "spot": "\"after adding each element ... the sum of the Kth smallest and Kth largest\": one capped heap for each side.",
+     "idea": "Use two heaps of size at most K. Heap `small` is a max-heap holding the K smallest values seen so far, so its top is the K-th smallest. Heap `large` is a min-heap holding the K largest values, so its top is the K-th largest. For each new number, push it into both and pop the extra item (the largest in `small`, the smallest in `large`). Add the two tops for the answer. The starting array is added the same way before the queries.",
+     "code": "import heapq\n\ndef kthLargestSmallest(nums, queries, K):\n    small, large = [], []                # small: K smallest (max-heap, negated)\n    def add(x):                          # large: K largest (min-heap)\n        heapq.heappush(small, -x)\n        if len(small) > K:\n            heapq.heappop(small)         # drop the biggest of the small side\n        heapq.heappush(large, x)\n        if len(large) > K:\n            heapq.heappop(large)         # drop the smallest of the large side\n    for x in nums:\n        add(x)\n    out = []\n    for q in queries:\n        add(q)\n        out.append(-small[0] + large[0]) # Kth smallest + Kth largest\n    return out",
+     "example": "nums = [1, 3, 5, 7, 9], K = 2, queries [2, 4, 10]. After the start: small = {1, 3} (top 3), large = {7, 9} (top 7). Add 2: small {1, 2} top 2, large unchanged top 7: sum 9. Add 4: small unchanged top 2, large top 7: sum 9. Add 10: large {9, 10} top 9: sum 11. Output **[9, 9, 11]**.",
+     "trap": "Each heap must be capped at K items, not K+1. Do not forget to negate the values in the max-heap when reading its top."
+    },
+    {
+     "title": "Strange Prefix Median",
+     "covers": [
+      "Strange Prefix Median"
+     ],
+     "src": "(Optional) ADA Contest 1 - Bonus Coding · level 4",
+     "spot": "\"median of every odd-length prefix\": a running median, which two heaps keep up to date.",
+     "idea": "Keep the smaller half of the numbers in a max-heap `lo` and the larger half in a min-heap `hi`, with `lo` allowed to be one bigger. After each insertion, make sure every value of `lo` is ≤ every value of `hi` and the sizes are balanced. For an odd count, the median is the top of `lo`. Insert by pushing through `lo` into `hi`, then move one back if `hi` got bigger. Each prefix costs O(log n); sorting each prefix would be far too slow.",
+     "code": "import heapq\n\ndef odd_prefix_medians(a):\n    lo, hi, out = [], [], []             # lo: max-heap (negated), hi: min-heap\n    for i, x in enumerate(a):\n        heapq.heappush(lo, -x)\n        heapq.heappush(hi, -heapq.heappop(lo))      # biggest of lo goes to hi\n        if len(hi) > len(lo):\n            heapq.heappush(lo, -heapq.heappop(hi))  # keep lo as big as hi, or +1\n        if i % 2 == 0:                   # prefix length i+1 is odd\n            out.append(-lo[0])           # median = top of lo\n    return out",
+     "example": "a = [2, 1, 5, 7, 2]. After 2: lo {2}, median 2. After 1: lo {1}, hi {2}. After 5: lo {1, 2}, hi {5}, median 2. After 7: lo {1, 2}, hi {5, 7}. After 2: lo {1, 2, 2}, hi {5, 7}, median 2. Output **[2, 2, 2]**.",
+     "trap": "Only report at odd lengths, where the median is a single middle element. Always push through the other heap first so the halves stay ordered, instead of pushing the new value into whichever heap is shorter."
+    },
+    {
+     "title": "Minimum Cost to Hire K Workers",
+     "covers": [
+      "Minimum Cost to Hire K Workers"
+     ],
+     "src": "ADA Practice Contest III · level 4",
+     "spot": "\"paid in the ratio of their quality\" and \"at least their minimum wage expectation\": everyone in the group is paid at the same rate per quality unit, and that rate is set by the most demanding worker.",
+     "idea": "For worker i the rate they accept is `wage / quality`. If you hire a group, everyone is paid at the group's highest rate R, so the cost is `R × (sum of qualities)`. Sort workers by rate. Going through them in that order, the current worker has the highest rate so far, so R is his rate. You then want the k smallest qualities among those seen: keep a max-heap of chosen qualities and its sum, popping the largest when the heap exceeds k. For each time the heap has k workers, the cost is `sum × rate`; take the minimum.",
+     "code": "import heapq\n\ndef mincostToHireWorkers(quality, wage, k):\n    workers = sorted((w / q, q) for q, w in zip(quality, wage))   # by rate\n    heap, qsum, best = [], 0, float('inf')   # heap: max-heap of qualities\n    for rate, q in workers:              # this worker sets the group's rate\n        heapq.heappush(heap, -q)\n        qsum += q\n        if len(heap) > k:\n            qsum += heapq.heappop(heap)  # remove the largest quality (negated)\n        if len(heap) == k:\n            best = min(best, qsum * rate)\n    return round(best, 2)",
+     "example": "quality = [10, 20, 5], wage = [70, 50, 30], k = 2. Rates: 7, 2.5, 6. Sorted by rate: (2.5, q 20), (6, q 5), (7, q 10). After two workers: sum 25 × rate 6 = 150. Add (7, 10): heap {20, 5, 10}, drop 20, sum 15 × rate 7 = 105. Best **105.00**.",
+     "trap": "The rate must be the largest in the group, so process workers in increasing rate order and use the CURRENT worker's rate, not the lowest. Dropping the worker with the largest quality is what keeps the sum small."
+    }
+   ]
+  },
+  {
+   "id": "sq-trees-8",
+   "title": "Partition and QuickSort",
+   "big_idea": "Partition rearranges a part of an array around a pivot value: smaller values to its left, bigger values to its right, and the pivot lands in its final sorted position. QuickSort partitions, then sorts the two sides the same way. QuickSelect partitions but recurses only into the side that contains the rank you want. Picking a random pivot avoids the slow case of an already sorted input.",
+   "questions": [
+    {
+     "title": "Count the Number of Potential Pivots",
+     "covers": [
+      "Count the Number of Potential Pivots"
+     ],
+     "src": "Quick Sort class assignment · level 3",
+     "spot": "\"all elements to its left are smaller than it, and all elements to its right are greater\": a prefix maximum and a suffix minimum.",
+     "idea": "An element x at index i could have been a pivot if the largest value before it is smaller than x and the smallest value after it is larger than x. Build the suffix minima in one pass from the right, then sweep from the left while tracking the maximum so far. Count the indices that satisfy both. Total O(n); checking every pair would be O(n²).",
+     "code": "def count_pivots(arr, n):\n    right_min = [0] * n                  # right_min[i] = min of arr[i+1:]\n    m = float('inf')\n    for i in range(n - 1, -1, -1):\n        right_min[i] = m\n        m = min(m, arr[i])\n    cnt, left_max = 0, float('-inf')     # left_max = max of arr[:i]\n    for i in range(n):\n        if left_max < arr[i] < right_min[i]:\n            cnt += 1\n        left_max = max(left_max, arr[i])\n    return cnt",
+     "example": "arr = [6, 1, 4, 7, 13, 10, 17, 19]. 6: later 1 is smaller, no. 1: left max 6 is bigger, no. 4: left max 6, no. 7: left max 6 < 7 and right min 10 > 7, yes. 13: right has 10, no. 10: left has 13, no. 17: left max 13 < 17 < right min 19, yes. 19: left max 17 < 19, nothing on the right, yes. Count **3**.",
+     "trap": "The first and last elements need care: an empty left side has maximum -infinity and an empty right side has minimum +infinity. Values are distinct, so strict `<` is correct."
+    },
+    {
+     "title": "Quick Select (Kth Smallest)",
+     "covers": [
+      "Quick Select (Kth Smallest)"
+     ],
+     "src": "Quick Sort class assignment · level 3",
+     "spot": "\"find the K-th smallest element ... using the Quick Select algorithm\": partition once, then continue only in the side that holds position K.",
+     "idea": "Partition the current range around a pivot. The pivot lands at its final sorted index p. If p equals the target index k-1, the pivot is the answer. If p is smaller, the answer is in the right part, so continue there; otherwise continue in the left part. Only one side is processed each time, so the average cost is O(n). A random pivot avoids the O(n²) worst case.",
+     "code": "import random\n\ndef kth_smallest(arr, k):                # k is 1-indexed\n    a, lo, hi = arr[:], 0, len(arr) - 1  # work on a copy\n    k -= 1                               # target index in sorted order\n    while True:\n        r = random.randint(lo, hi)\n        a[r], a[hi] = a[hi], a[r]        # random pivot, parked at the end\n        p, i = a[hi], lo\n        for j in range(lo, hi):\n            if a[j] < p:\n                a[i], a[j] = a[j], a[i]  # smaller values go to the front\n                i += 1\n        a[i], a[hi] = a[hi], a[i]        # pivot lands at its final index i\n        if i == k:\n            return a[i]\n        if i < k:\n            lo = i + 1                   # answer is to the right\n        else:\n            hi = i - 1                   # answer is to the left",
+     "example": "arr = [7, 10, 4, 3, 20, 15], k = 3, so target index 2. Say the pivot is the last element each time. Pivot 15 lands at index 4: [7, 10, 4, 3, 15, 20]. 4 > 2, so look at the left part [7, 10, 4, 3]. Pivot 3 lands at index 0: [3, 10, 4, 7]. 0 < 2, so look at [10, 4, 7]. Pivot 7 lands at index 2: [3, 4, 7, 10]. 2 == 2, so the answer is **7**.",
+     "trap": "Convert k to a 0-based index once, and compare the pivot's final index, not its value. Copy the input if the caller may need it unchanged."
+    },
+    {
+     "title": "Partition the Array Using First Element as Pivot",
+     "covers": [
+      "Partition the Array Using First Element as Pivot",
+      "Partition the Array Using Last Element as Pivot"
+     ],
+     "src": "Quick Sort class assignment · level 2",
+     "spot": "\"perform one partition step of QuickSort ... using arr[lo] as the pivot\" (or the last element): a single in-place scan that moves smaller values to the front.",
+     "idea": "Keep a boundary `i` so that everything up to `i` is on the smaller side. Scan with `j`; whenever arr[j] belongs on the smaller side, grow the boundary and swap arr[j] into it. At the end swap the pivot into the slot just after the smaller side. The pivot is then at its final sorted index, which you return. With the first element as pivot, park it at `lo` and scan from lo+1 using `<`. With the last element as pivot, scan from lo to hi-1 using `<=`.",
+     "code": "def partition_first(arr, lo, hi):        # pivot = arr[lo]; judge: partition_array\n    pivot, i = arr[lo], lo               # arr[lo+1..i] are smaller than pivot\n    for j in range(lo + 1, hi + 1):\n        if arr[j] < pivot:\n            i += 1\n            arr[i], arr[j] = arr[j], arr[i]\n    arr[lo], arr[i] = arr[i], arr[lo]    # pivot to its final place\n    return i\n\ndef partition_last(arr, lo, hi):         # pivot = arr[hi]; \"<=\" goes left\n    pivot, i = arr[hi], lo - 1           # arr[lo..i] are <= pivot\n    for j in range(lo, hi):\n        if arr[j] <= pivot:\n            i += 1\n            arr[i], arr[j] = arr[j], arr[i]\n    arr[i + 1], arr[hi] = arr[hi], arr[i + 1]\n    return i + 1",
+     "example": "First-element pivot on [6, 1, 4, 7, 13, 10, 17, 19]: pivot 6. 1 < 6, boundary moves to 1 (swap with itself). 4 < 6, boundary moves to 2. The rest are bigger. Swap the pivot with index 2: [4, 1, 6, 7, 13, 10, 17, 19]. Returns **2**.",
+     "trap": "Return the pivot's final index, not the boundary before the last swap. With the last element as pivot, equal values go to the left (`<=`) as the statement says; use `<` and you get a different array."
+    },
+    {
+     "title": "Implementing Quick Sort",
+     "covers": [
+      "Implementing Quick Sort",
+      "Sort Students by Marks",
+      "Implementing Quick Sort - Reverse Sorted (Partial)"
+     ],
+     "src": "Quick Sort class assignment · level 3",
+     "spot": "\"sort the array using the Quick Sort algorithm\" (ascending, descending, or students by marks then name): the same QuickSort with a different \"comes before\" rule.",
+     "idea": "Pick a random pivot and split the range in three: values that come before the pivot, equal to it, and after it. Then sort the first and last parts the same way. To change the order, only change the `before(a, b)` test: `a < b` for ascending, `a > b` for descending, and `(marks, name)` tuple comparison for students (marks first, then name as the tie-break). The three-way split keeps many equal values fast, and recursing into the smaller part while looping on the bigger one keeps the recursion shallow.",
+     "code": "import random\n\ndef quick_sort(a, lo, hi, before=lambda x, y: x < y):\n    while lo < hi:\n        p = a[random.randint(lo, hi)]    # random pivot value\n        lt, i, gt = lo, lo, hi           # a[lo:lt] < p, a[gt+1:hi+1] > p\n        while i <= gt:\n            if before(a[i], p):\n                a[lt], a[i] = a[i], a[lt]\n                lt += 1\n                i += 1\n            elif before(p, a[i]):\n                a[i], a[gt] = a[gt], a[i]\n                gt -= 1                  # swapped-in value is not checked yet\n            else:\n                i += 1                   # equal to the pivot: stays in the middle\n        if lt - lo < hi - gt:            # recurse on the smaller part only\n            quick_sort(a, lo, lt - 1, before)\n            lo = gt + 1\n        else:\n            quick_sort(a, gt + 1, hi, before)\n            hi = lt - 1\n\n# ascending: quick_sort(nums, 0, len(nums) - 1)\n# descending: quick_sort(nums, 0, len(nums) - 1, lambda x, y: x > y)\n# students [name, marks]: before = lambda x, y: (x[1], x[0]) < (y[1], y[0])",
+     "example": "Ascending on [3, 1, 2] with pivot 2. i = 0: 3 is after 2, swap it to the end: [2, 1, 3], gt = 1. i = 0: 2 equals the pivot, i = 1. i = 1: 1 is before 2, swap with position lt = 0: [1, 2, 3]. Now i passes gt, so the parts are [1], [2], [3]. Sorted **[1, 2, 3]**. For students, Alice 85 and Bob 85 compare as (85, Alice) < (85, Bob), so Alice comes first.",
+     "trap": "With many equal values, a plain two-way partition slows down to O(n²); the middle band of equal values avoids that. For descending order just flip `before`, and for students compare the whole (marks, name) pair, never only the marks."
+    }
+   ]
+  }
+ ]
+}

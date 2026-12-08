@@ -1,0 +1,415 @@
+{
+ "sections": [
+  {
+   "id": "sq-graph-1",
+   "title": "BFS: levels, shortest hops, multi-source",
+   "big_idea": "BFS (breadth-first search) visits vertices in rings: first the start, then everything one edge away, then two edges away, and so on. Because it uses a queue (first in, first out), the first time it reaches a vertex is by a path with the fewest edges. So any question that says shortest, fewest steps or exactly k away on an unweighted graph is one BFS. If several vertices start infected or marked, put them all in the queue at distance 0 (multi-source BFS).",
+   "questions": [
+    {
+     "title": "BFS (single source)",
+     "covers": [
+      "BFS (single source)"
+     ],
+     "src": "In class · BFS assignment · level 2",
+     "spot": "“Perform a Breadth-First Search … starting from the given source vertex”: the answer is the order in which a queue visits the vertices.",
+     "idea": "Keep a queue and a `seen` array. Take a vertex off the front, record it, then push each unseen neighbour to the back and mark it seen immediately. Visiting neighbours in the order they appear in the adjacency list gives the order the judge expects. Cost is O(n + m): every vertex enters the queue once and every edge is looked at twice.",
+     "code": "from collections import deque\n\n# assumed signature (judge builds the input): bfsOfGraph(n, edges, src) -> list\ndef bfsOfGraph(n, edges, src):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:                 # undirected: add both directions\n        adj[u].append(v)\n        adj[v].append(u)\n    seen = [False] * n\n    seen[src] = True\n    q = deque([src])\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True         # mark when PUSHED, not when popped\n                q.append(v)\n    return order",
+     "example": "n=5, edges 0-2, 0-3, 0-1, 2-4, src=2. adj[2]=[0,4], adj[0]=[2,3,1]. Queue [2] → pop 2, push 0, 4 → pop 0, push 3, 1 (2 is seen) → pop 4 (nothing new) → pop 3 → pop 1. Order: **2 0 4 3 1**",
+     "trap": "Mark a vertex as seen when you push it. If you mark it only when you pop it, the same vertex can be pushed many times and the order (and speed) goes wrong."
+    },
+    {
+     "title": "Shortest Path in Unweighted Graph",
+     "covers": [
+      "Shortest Path in Unweighted Graph"
+     ],
+     "src": "In class · BFS assignment · level 3",
+     "spot": "“shortest distance (number of edges) from S to E … output -1 if unreachable”: unweighted shortest path is BFS.",
+     "idea": "Run BFS from S and store `dist[v]`, the number of edges on the best path found. A vertex's distance is its parent's distance plus 1, and BFS reaches it first by the shortest route. If `dist[E]` is still -1 when the queue empties, E is not reachable. With many test cases, build arrays of size N for each test only, because the sum of N is bounded but T can be 100000.",
+     "code": "from collections import deque\n\n# one test case; vertices are 1..n\ndef shortest_dist(n, edges, S, E):\n    adj = [[] for _ in range(n + 1)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    dist = [-1] * (n + 1)              # -1 means \"not reached yet\"\n    dist[S] = 0\n    q = deque([S])\n    while q:\n        u = q.popleft()\n        if u == E:\n            break                      # first time we pop E is its shortest distance\n        for v in adj[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return dist[E]",
+     "example": "n=5, S=1, E=5, edges 1-2, 1-3, 2-4, 3-4, 4-5. dist[1]=0. Pop 1: dist[2]=dist[3]=1. Pop 2: dist[4]=2. Pop 3: 4 already set. Pop 4: dist[5]=3. Answer **3**. With no edges (second sample) dist[5] stays -1, so the answer is **-1**.",
+     "trap": "Do not allocate `[...] * 100001` for every test case when T is large; size the arrays by that test's N. Also S may equal E, which gives distance 0."
+    },
+    {
+     "title": "Node at Distance K",
+     "covers": [
+      "Node at Distance K"
+     ],
+     "src": "Post class · BFS assignment · level 3",
+     "spot": "“Find all vertices whose shortest distance from S is exactly K”.",
+     "idea": "Do one BFS from S to get the shortest distance of every vertex, then list the vertices whose distance equals K. Shortest distance is the key word: a vertex that is reachable by a longer walk still has its own (smaller) shortest distance. Print the vertices in ascending order, or -1 if none.",
+     "code": "from collections import deque\n\ndef nodes_at_distance(n, edges, K, S):     # vertices 1..n\n    adj = [[] for _ in range(n + 1)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    dist = [-1] * (n + 1)\n    dist[S] = 0\n    q = deque([S])\n    while q:\n        u = q.popleft()\n        for v in adj[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    res = [v for v in range(1, n + 1) if dist[v] == K]   # already ascending\n    return res if res else [-1]",
+     "example": "n=6, K=2, S=1, edges 1-2, 1-3, 2-4, 2-5, 3-6, 5-6. dist: 1→0; 2,3→1; 4,5 (via 2) and 6 (via 3) → 2. Vertices with dist 2: **4 5 6**. Note 6 is also reachable as 1-2-5-6 (length 3) but its shortest distance is 2.",
+     "trap": "K can be 0, and then the answer is S itself. Also K larger than any distance gives -1, not an empty line."
+    },
+    {
+     "title": "Equidistant Nodes in Graph",
+     "covers": [
+      "Equidistant Nodes in Graph"
+     ],
+     "src": "Post class · BFS assignment · level 3",
+     "spot": "“d(A, V) = d(B, V)” and “reachable from both A and B”: two BFS runs, then compare the distance arrays.",
+     "idea": "Run BFS from A to get `dA`, and BFS from B to get `dB`. Keep every vertex V where both distances exist and are equal. A and B themselves count if the condition holds (for example A is valid only when d(B, A) = 0, which needs A = B).",
+     "code": "from collections import deque\n\ndef equidistant(n, edges, A, B):          # vertices 1..n\n    adj = [[] for _ in range(n + 1)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n\n    def bfs(s):\n        dist = [-1] * (n + 1)\n        dist[s] = 0\n        q = deque([s])\n        while q:\n            u = q.popleft()\n            for v in adj[u]:\n                if dist[v] == -1:\n                    dist[v] = dist[u] + 1\n                    q.append(v)\n        return dist\n\n    dA, dB = bfs(A), bfs(B)\n    res = [v for v in range(1, n + 1) if dA[v] != -1 and dA[v] == dB[v]]\n    return res if res else [-1]",
+     "example": "n=5, A=1, B=2, edges 1-2, 1-3, 2-3, 3-4, 4-5. dA = [1:0, 2:1, 3:1, 4:2, 5:3]; dB = [1:1, 2:0, 3:1, 4:2, 5:3]. Equal at 3, 4, 5 (vertices 1 and 2 differ: 0 vs 1). Answer **3 4 5**.",
+     "trap": "Unreachable vertices have dist -1 in both arrays, and -1 == -1 looks equal. Always test `dA[v] != -1` first."
+    },
+    {
+     "title": "Shortest Path In Binary Matrix",
+     "covers": [
+      "Shortest Path In Binary Matrix"
+     ],
+     "src": "In class · Graphs assignment · level 3",
+     "spot": "“shortest clear path” on a grid with “8-directionally connected” moves: each cell is a vertex, each step costs 1, so BFS.",
+     "idea": "Treat each 0-cell as a vertex with up to 8 neighbours. BFS from (0,0) gives the fewest cells on a path, because every step costs the same. Store the length in cells (start counts as 1) and return it when (n-1, n-1) is reached. If the start or end cell is 1, or the queue empties first, return -1.",
+     "code": "from collections import deque\n\ndef shortestPathBinaryMatrix(grid):\n    n = len(grid)\n    if grid[0][0] == 1 or grid[n-1][n-1] == 1:\n        return -1\n    dist = [[0] * n for _ in range(n)]     # 0 = unvisited, else path length in cells\n    dist[0][0] = 1\n    q = deque([(0, 0)])\n    while q:\n        r, c = q.popleft()\n        if (r, c) == (n - 1, n - 1):\n            return dist[r][c]\n        for dr in (-1, 0, 1):\n            for dc in (-1, 0, 1):          # 8 directions (0,0 is skipped: already visited)\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < n and 0 <= nc < n and grid[nr][nc] == 0 and dist[nr][nc] == 0:\n                    dist[nr][nc] = dist[r][c] + 1\n                    q.append((nr, nc))\n    return -1",
+     "example": "grid [[0,1],[1,0]]. dist[0][0]=1. Pop (0,0): the diagonal neighbour (1,1) is 0 and unvisited, so dist[1][1]=2. Pop (1,1): it is the target, return **2**. For the 3x3 sample the top-left cell is 1, so we return **-1** immediately.",
+     "trap": "Check the start and end cells before the BFS: a blocked start must give -1 (a 1x1 grid with 0 gives 1). The length counts cells, not moves."
+    },
+    {
+     "title": "Spread of Infection",
+     "covers": [
+      "Spread of Infection"
+     ],
+     "src": "In class · BFS assignment · level 3",
+     "spot": "“K distinct cities are infected … minimum time required for the infection to spread to all N cities”: all sources start together, so multi-source BFS.",
+     "idea": "Push all K infected cities into the queue at distance 0 before starting. BFS then spreads from all of them at the same speed, and `dist[v]` is the time city v gets infected (the distance to its nearest source). The answer is the largest distance, or -1 if some city was never reached.",
+     "code": "from collections import deque\n\ndef spread_time(n, edges, sources):       # cities 1..n\n    adj = [[] for _ in range(n + 1)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    dist = [-1] * (n + 1)\n    q = deque()\n    for c in sources:                     # ALL sources start at time 0\n        dist[c] = 0\n        q.append(c)\n    while q:\n        u = q.popleft()\n        for v in adj[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    if -1 in dist[1:]:\n        return -1\n    return max(dist[1:])",
+     "example": "n=6, sources {1, 6}, edges 1-2, 2-3, 3-4, 4-5, 5-6, 6-1. Time 0: 1 and 6. Time 1: 2 (from 1) and 5 (from 6). Time 2: 3 (from 2) and 4 (from 5). The largest distance is **2**.",
+     "trap": "Do not run a separate BFS for each source and add the times. Start one BFS with every source in the queue. Also remember the -1 case for cities in a part of the graph with no source."
+    }
+   ]
+  },
+  {
+   "id": "sq-graph-2",
+   "title": "DFS and connected components",
+   "big_idea": "A connected component is a group of vertices that can all reach each other. To count or list components, loop over every vertex; when you meet one you have not seen, start a search (DFS or BFS) from it, mark everything it reaches, and that is one component. A union-find (DSU) structure does the same job: every edge merges two groups, and the number of groups left is the number of components. Use loops with an explicit stack, not recursion, because a path of 100000 vertices overflows Python's default recursion limit of about 1000.",
+   "questions": [
+    {
+     "title": "DFS of Graph",
+     "covers": [
+      "DFS of Graph"
+     ],
+     "src": "In class · DFS assignment · level 2",
+     "spot": "“Perform a Depth First Traversal of the graph”: go as deep as possible along one neighbour before trying the next.",
+     "idea": "DFS follows one path to its end, then backs up and tries the next neighbour. We use an explicit stack instead of recursion. Push the neighbours in reverse order so the first neighbour in the list is popped first, and mark a vertex as visited when you pop it. This produces exactly the same order as the recursive version. Start from vertex 0 as the statement implies.",
+     "code": "# assumed signature: dfsOfGraph(n, edges) -> list, starting at vertex 0\ndef dfsOfGraph(n, edges):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    visited = [False] * n\n    order = []\n    stack = [0]\n    while stack:\n        u = stack.pop()\n        if visited[u]:\n            continue                      # may be pushed twice: skip on pop\n        visited[u] = True\n        order.append(u)\n        for v in reversed(adj[u]):        # reversed so adj[u][0] is popped first\n            if not visited[v]:\n                stack.append(v)\n    return order",
+     "example": "n=5, edges 0-2, 0-3, 0-1, 2-4. adj[0]=[2,3,1], adj[2]=[0,4]. Stack [0]: pop 0, push 1,3,2. Pop 2, visit, push 4 (0 is visited). Pop 4, visit. Pop 3, visit. Pop 1, visit. Order **0 2 4 3 1**.",
+     "trap": "With an explicit stack the visited check must be on pop (a vertex can sit in the stack twice). Recursion would crash with depth up to 100000 in Python. If a statement says the graph may be disconnected, wrap this in `for s in range(n)`."
+    },
+    {
+     "title": "Count connected components",
+     "covers": [
+      "Count connected components",
+      "Count Connected Groups",
+      "Count Graph Components (Partial)"
+     ],
+     "src": "Contest · ADA Practice Contest 2 · level 3",
+     "spot": "“number of connected components” / “connected groups”: each edge can merge two groups, and isolated vertices count as groups too.",
+     "idea": "Start with n separate groups. For each edge, find the leader (root) of both endpoints; if they differ, merge them and subtract one from the count. What remains is the number of components. This is union-find (DSU): `find(x)` walks up to the leader, and path halving keeps it fast. It is a loop, so there is no recursion problem. Use `first=1` when vertices are numbered from 1.",
+     "code": "def count_components(n, edges, first=0):\n    # vertices are first .. first+n-1  (first=1 for the 1-indexed problems)\n    parent = list(range(n + first))\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]   # path halving\n            x = parent[x]\n        return x\n    comps = n\n    for u, v in edges:\n        ru, rv = find(u), find(v)\n        if ru != rv:                        # different groups: merge\n            parent[ru] = rv\n            comps -= 1\n    return comps",
+     "example": "V=5, edges 0-1, 2-1, 3-4. Start comps=5. Edge 0-1 merges: 4. Edge 2-1 merges: 3. Edge 3-4 merges: 2. Answer **2**. For n=4 with no edges nothing merges, so the answer is **4**.",
+     "trap": "Start the count at n, not 0, so isolated vertices are counted. With 1-indexed vertices make the parent array size n+1 (here the `first` argument does that)."
+    },
+    {
+     "title": "All connected components",
+     "covers": [
+      "All connected components"
+     ],
+     "src": "In class · DFS assignment · level 3",
+     "spot": "“return all the connected components” as lists of vertices.",
+     "idea": "Loop over every vertex. When one is unseen, run an iterative DFS from it and collect every vertex it reaches into one list. That list is one component. Sorting each list and scanning vertices in increasing order makes the output deterministic, even though the judge accepts any order.",
+     "code": "def connectedComponents(n, edges):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    seen = [False] * n\n    comps = []\n    for s in range(n):\n        if seen[s]:\n            continue\n        seen[s] = True\n        comp, stack = [], [s]\n        while stack:\n            u = stack.pop()\n            comp.append(u)\n            for v in adj[u]:\n                if not seen[v]:\n                    seen[v] = True\n                    stack.append(v)\n        comps.append(sorted(comp))\n    return comps",
+     "example": "n=7, edges 0-1, 2-3, 3-4, 5-6. s=0 collects {0,1}. s=1 is seen. s=2 reaches 3 then 4: {2,3,4}. s=5 collects {5,6}. Result **[[0,1],[2,3,4],[5,6]]**.",
+     "trap": "Isolated vertices are components of size 1 and must appear in the output. Starting the DFS only from vertex 0 would miss every other component."
+    },
+    {
+     "title": "Largest Size of Connected Component",
+     "covers": [
+      "Largest Size of Connected Component"
+     ],
+     "src": "Post class · DFS assignment · level 3",
+     "spot": "“size of the largest connected component” with many test cases: components again, but keep a size per group.",
+     "idea": "Use union-find with a `size` array. When two different groups merge, add the smaller size into the larger one (union by size). At the end the answer is the biggest size among all roots. The size array is only correct at roots, so read it through `find`. Build the arrays fresh for each test case, since the sums of N and M over all tests are bounded.",
+     "code": "def largest_component(n, edges):           # one test case; vertices 1..n\n    parent = list(range(n + 1))\n    size = [1] * (n + 1)\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    for u, v in edges:\n        ru, rv = find(u), find(v)\n        if ru != rv:\n            if size[ru] < size[rv]:\n                ru, rv = rv, ru            # ru is the bigger group\n            parent[rv] = ru\n            size[ru] += size[rv]\n    return max(size[find(v)] for v in range(1, n + 1))",
+     "example": "Test 1: N=5, edges 1-2, 2-3, 3-4, 4-1. Vertices 1,2,3,4 all merge into one group of size 4; vertex 5 stays size 1. Largest **4**. Test 2: N=3, edge 1-2 gives a group of size 2 and vertex 3 alone. Largest **2**.",
+     "trap": "`size[v]` is meaningless for a non-root v, so always use `size[find(v)]`. A graph with no edges has answer 1, not 0."
+    },
+    {
+     "title": "Mike the Traveller",
+     "covers": [
+      "Mike the Traveller"
+     ],
+     "src": "Post class · DFS assignment · level 3",
+     "spot": "“Determine whether it is possible to reach city B from city A”: pure reachability, so one search from A.",
+     "idea": "Run an iterative DFS (or BFS) from A over the undirected roads and see whether B gets marked. If A equals B the answer is YES because zero roads are allowed. Print YES or NO. You do not need distances, so DFS with a stack is enough.",
+     "code": "def can_reach(n, edges, A, B):            # cities 1..n\n    adj = [[] for _ in range(n + 1)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    seen = [False] * (n + 1)\n    seen[A] = True\n    stack = [A]\n    while stack:\n        u = stack.pop()\n        for v in adj[u]:\n            if not seen[v]:\n                seen[v] = True\n                stack.append(v)\n    return \"YES\" if seen[B] else \"NO\"",
+     "example": "n=5, A=1, B=5, edges 1-2, 2-3, 3-4, 4-5. From 1 we mark 2, then 3, 4, 5. seen[5] is True so the answer is **YES**. If 5 were joined to nothing, seen[5] would stay False and the answer would be **NO**.",
+     "trap": "Mark seen[A] before the loop so A=B works. Do not use recursion: a chain of 100000 cities exceeds Python's recursion limit."
+    }
+   ]
+  },
+  {
+   "id": "sq-graph-3",
+   "title": "Grid flood fill (islands and regions)",
+   "big_idea": "A grid is a graph in disguise: each cell is a vertex, and its neighbours are the 4 cells next to it (up, down, left, right). To find a region, start at one cell and spread to every neighbouring cell that matches a rule (land, same colour, letter O). Counting regions means starting a fresh spread each time you meet an unvisited matching cell. Use a stack or queue loop, because a 100 by 100 grid can make a recursion 10000 deep.",
+   "questions": [
+    {
+     "title": "Number of Islands (DFS)",
+     "covers": [
+      "Number of Islands (DFS)"
+     ],
+     "src": "In class · Graphs, Graph on Grids assignment · level 3",
+     "spot": "“island is formed by connecting adjacent lands horizontally or vertically” and “number of islands”: count connected components in a grid.",
+     "idea": "Scan every cell. When you find a 1 that you have not visited, that is a new island: add 1 to the count and flood it, turning every connected 1 into 0 so it is never counted again. The flood uses an explicit stack. Mutating the grid replaces the visited array.",
+     "code": "# assumed signature: numIslands(mat, n, m) -> int   (this version edits mat)\ndef numIslands(mat, n, m):\n    count = 0\n    for i in range(n):\n        for j in range(m):\n            if mat[i][j] == 1:\n                count += 1                  # new island found\n                mat[i][j] = 0               # sink it so it is not counted again\n                stack = [(i, j)]\n                while stack:\n                    r, c = stack.pop()\n                    for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n                        if 0 <= nr < n and 0 <= nc < m and mat[nr][nc] == 1:\n                            mat[nr][nc] = 0\n                            stack.append((nr, nc))\n    return count",
+     "example": "Grid rows: 11000 / 11000 / 00100 / 00011. Cell (0,0) is land: count=1 and the flood sinks (0,0),(0,1),(1,0),(1,1). Cell (2,2) is land: count=2. Cell (3,3) is land: it sinks (3,3),(3,4), count=3. Answer **3**.",
+     "trap": "Only 4 directions here (no diagonals). If the statement needs the grid kept, copy it first, because this code sinks the land."
+    },
+    {
+     "title": "Region Fill",
+     "covers": [
+      "Region Fill"
+     ],
+     "src": "In class · Graphs, Graph on Grids assignment · level 3",
+     "spot": "“flood fill … change the color of any 4-directionally adjacent pixels that have the same original color”.",
+     "idea": "Remember the original colour C of the start pixel. Recolour the start, then keep spreading to 4-neighbours that still have colour C, recolouring each when you push it. Recolouring at push time doubles as the visited mark. If the new colour already equals C, nothing needs to change (and the spread would never terminate without this check).",
+     "code": "# assumed signature: floodFill(image, sr, sc, color) -> image\ndef floodFill(image, sr, sc, color):\n    C = image[sr][sc]\n    if C == color:\n        return image                       # nothing to do; avoids looping forever\n    M, N = len(image), len(image[0])\n    image[sr][sc] = color\n    stack = [(sr, sc)]\n    while stack:\n        r, c = stack.pop()\n        for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n            if 0 <= nr < M and 0 <= nc < N and image[nr][nc] == C:\n                image[nr][nc] = color      # recolour = mark visited\n                stack.append((nr, nc))\n    return image",
+     "example": "Image 111 / 110 / 101, start (1,1), colour 2. C=1. Spread from (1,1) to (0,1) and (1,0); then (0,0), (0,2), (2,0). Pixel (1,2) is 0, (2,1) is 0 and (2,2) is 1 but cut off by zeros. Result **222 / 220 / 201**.",
+     "trap": "Compare with the original colour C, not the new one, and return early when `C == color`. Otherwise the fill revisits cells endlessly."
+    },
+    {
+     "title": "Surrounded Regions",
+     "covers": [
+      "Surrounded Regions"
+     ],
+     "src": "Post class · Graphs, Graph on Grids assignment · level 3",
+     "spot": "“regions of O completely surrounded by X … no path of adjacent O cells that can reach any cell on the boundary”.",
+     "idea": "Think backwards. An O region is safe if it touches the border. So first start from every O on the border and flood to mark all connected O cells as safe (use the letter S). Everything still O afterwards is surrounded: turn it into X. Finally turn S back into O.",
+     "code": "def capture(board):                       # board: list of strings\n    M, N = len(board), len(board[0])\n    g = [list(row) for row in board]\n    stack = [(r, c) for r in range(M) for c in range(N)\n             if (r in (0, M - 1) or c in (0, N - 1)) and g[r][c] == 'O']\n    for r, c in stack:\n        g[r][c] = 'S'                      # border O is safe\n    while stack:\n        r, c = stack.pop()\n        for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n            if 0 <= nr < M and 0 <= nc < N and g[nr][nc] == 'O':\n                g[nr][nc] = 'S'\n                stack.append((nr, nc))\n    return [''.join('O' if ch == 'S' else 'X' for ch in row) for row in g]",
+     "example": "Board XXXX / XOOX / XXOX / XOXX. The only border O is (3,1); it becomes S and has no O neighbours. The O cells (1,1),(1,2),(2,2) never get marked, so they become X. S turns back into O. Result **XXXX / XXXX / XXXX / XOXX**.",
+     "trap": "Do not flood from the inner O cells and try to decide later. Start from the border. And do not flip safe cells to X by mistake: use a third letter so the two groups stay distinct."
+    }
+   ]
+  },
+  {
+   "id": "sq-graph-4",
+   "title": "Cycle detection",
+   "big_idea": "A cycle is a path that comes back to where it started. The test depends on whether edges have a direction. In an undirected graph, an edge that joins two vertices already connected means a cycle. In a directed graph, you must respect directions: peel off vertices with no incoming edges one by one (Kahn's algorithm); if some vertices can never be peeled, they sit on or behind a cycle.",
+   "questions": [
+    {
+     "title": "Detect cycle in an undirected graph",
+     "covers": [
+      "Detect cycle in an undirected graph"
+     ],
+     "src": "In class · DFS assignment · level 3",
+     "spot": "“detect if there is a cycle in the undirected graph”: an edge whose two ends are already connected closes a cycle.",
+     "idea": "Use union-find (DSU), a structure that keeps vertices in groups. Go through the edges one by one. If both ends already have the same group leader, they were already connected, so this edge closes a cycle: return True. Otherwise merge the two groups. If you finish without that happening, there is no cycle. A graph is a forest (no cycle) exactly when it has at most n minus components edges.",
+     "code": "def isCyclic(n, edges):\n    parent = list(range(n))\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n    for u, v in edges:\n        ru, rv = find(u), find(v)\n        if ru == rv:                 # already connected -> this edge closes a cycle\n            return True\n        parent[ru] = rv              # otherwise merge the two groups\n    return False",
+     "example": "n=4, edges 0-1, 1-2, 2-3, 3-0, 0-2. Edge 0-1 merges {0,1}; 1-2 merges {0,1,2}; 2-3 merges all four. Edge 3-0: both ends already in the same group, so **True**. For the path 0-1, 1-2, 2-3 every edge merges two different groups, so **False**.",
+     "trap": "Use this only for undirected graphs. On a directed graph, the edges 0→1, 1→2, 2→3, 0→3 would wrongly look cyclic."
+    },
+    {
+     "title": "Detect cycle in a directed graph",
+     "covers": [
+      "Detect cycle in a directed graph"
+     ],
+     "src": "In class · DFS assignment · level 3",
+     "spot": "“Directed Graph … check whether it contains any cycle”: directions matter, so try to topologically sort it and see if some vertices are left over.",
+     "idea": "Kahn's algorithm: count the in-degree (number of incoming edges) of each vertex. Put all vertices with in-degree 0 in a queue. Pop one, count it, and decrease the in-degree of its out-neighbours; any that reach 0 join the queue. If the number of popped vertices is less than n, the leftovers are stuck behind a cycle. It uses a loop, so there is no recursion depth issue.",
+     "code": "from collections import deque\n\ndef isCyclic(n, edges):                  # edges are directed u -> v\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    for u, v in edges:\n        adj[u].append(v)\n        indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    done = 0\n    while q:\n        u = q.popleft()\n        done += 1\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return done < n                      # some vertices never became free -> cycle",
+     "example": "n=4, edges 0→1, 1→2, 2→3, 0→3. In-degrees: 0:0, 1:1, 2:1, 3:2. Pop 0: 1 becomes 0 and 3 drops to 1. Pop 1: 2 becomes 0. Pop 2: 3 becomes 0. Pop 3. done=4=n, so **False**. For sample 1 (edges 0→1, 1→2, 2→3, 3→0, 0→2) every vertex has in-degree at least 1, so the queue starts empty, done=0<4, and the answer is **True**.",
+     "trap": "Do not reuse the undirected union-find test here: the edges 0→1, 1→2, 0→2 form no directed cycle. Self-loops (u→u) are cycles and Kahn's algorithm correctly never frees that vertex."
+    }
+   ]
+  },
+  {
+   "id": "sq-graph-5",
+   "title": "Topological order and DAGs",
+   "big_idea": "A DAG (directed acyclic graph) is a directed graph with no cycles. A topological order lists the vertices so that every edge goes from earlier to later. Kahn's algorithm builds it: repeatedly take a vertex with no remaining incoming edges. Questions about prerequisites, ordering rules, letters that must come before others, and shortest paths in a DAG all start by building the right edges (before → after) and then running this one routine.",
+   "questions": [
+    {
+     "title": "Course Schedule II",
+     "covers": [
+      "Course Schedule II"
+     ],
+     "src": "In class · Topological Sorting assignment · level 3",
+     "spot": "“must take course b first if you want to take course a … return the ordering … empty array if impossible”: a topological order, or [] on a cycle.",
+     "idea": "For each pair [a, b] draw an edge b → a (b must come first). Run Kahn's algorithm: queue all courses with no prerequisites, pop one, append it to the order, and free any course whose last prerequisite it was. If the order has fewer than n courses, a cycle blocks the rest, so return an empty list.",
+     "code": "from collections import deque\n\ndef findOrder(n, A):                      # A[i] = [a, b]: take b before a\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    for a, b in A:\n        adj[b].append(a)                  # edge b -> a\n        indeg[a] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    return order if len(order) == n else []",
+     "example": "n=4, pairs [1,0], [2,0], [3,1], [3,2]. Edges 0→1, 0→2, 1→3, 2→3. In-degrees: 0:0, 1:1, 2:1, 3:2. Queue [0] → order [0], frees 1 and 2 → order [0,1], 3 drops to 1 → order [0,1,2], 3 is freed → order **[0, 1, 2, 3]**.",
+     "trap": "The pair [a, b] means b comes first, so the edge points from b to a. Reversing it gives the reversed order. Return [] (not a partial order) when a cycle exists."
+    },
+    {
+     "title": "Find Eventual Safe States",
+     "covers": [
+      "Find Eventual Safe States"
+     ],
+     "src": "Post class · Topological Sorting assignment · level 3",
+     "spot": "“safe node if every possible path starting from that node leads to a terminal node”: nodes that cannot reach a cycle.",
+     "idea": "A terminal node (no outgoing edges) is safe. A node is safe if all its out-neighbours are safe. So run Kahn's algorithm on the reversed graph: start from the terminal nodes, and each time a node becomes safe, reduce the out-degree count of everyone who points to it. A node whose count hits 0 has only safe neighbours, so it is safe too. Nodes on or leading into a cycle never reach 0.",
+     "code": "from collections import deque\n\n# assumed signature: graph[i] = list of nodes that i points to\ndef eventualSafeNodes(n, graph):\n    out = [len(graph[i]) for i in range(n)]      # remaining unsafe out-edges\n    rev = [[] for _ in range(n)]                 # rev[v] = nodes pointing to v\n    for u in range(n):\n        for v in graph[u]:\n            rev[v].append(u)\n    q = deque(i for i in range(n) if out[i] == 0)   # terminal nodes\n    safe = [False] * n\n    while q:\n        v = q.popleft()\n        safe[v] = True\n        for u in rev[v]:\n            out[u] -= 1\n            if out[u] == 0:                      # all of u's targets are safe\n                q.append(u)\n    return [i for i in range(n) if safe[i]]",
+     "example": "n=7, edges 0→1, 0→2, 1→2, 1→3, 2→5, 3→0, 4→5. Out-degrees: 0:2, 1:2, 2:1, 3:1, 4:1, 5:0, 6:0. Queue [5, 6]. Pop 5: out[2]=0 and out[4]=0, both join. Pop 6, 2, 4: node 0 and 1 drop to 1 but stay positive (they reach the cycle 0→1→3→0). Safe nodes **2 4 5 6**.",
+     "trap": "A self-loop makes a node unsafe, and the code handles it because the node never reaches out-degree 0. Remember to sort or scan in index order, since the answer must be ascending."
+    },
+    {
+     "title": "Course Schedule IV",
+     "covers": [
+      "Course Schedule IV"
+     ],
+     "src": "In class · Topological Sorting assignment · level 3",
+     "spot": "“Prerequisites can also be indirect … answer whether course u is a prerequisite of course v”: many reachability queries on a small DAG.",
+     "idea": "Course u is a prerequisite of v exactly when v is reachable from u. Because n is at most 100, compute the whole reachability table once with Floyd–Warshall style closure: if i reaches k and k reaches j then i reaches j. Then each query is a table lookup in O(1). Here a pair [a, b] is an edge a → b.",
+     "code": "def checkIfPrerequisite(n, prerequisites, queries):\n    reach = [[False] * n for _ in range(n)]\n    for a, b in prerequisites:            # a must be taken before b: edge a -> b\n        reach[a][b] = True\n    for k in range(n):                    # allow k as a middle stop\n        for i in range(n):\n            if reach[i][k]:\n                for j in range(n):\n                    if reach[k][j]:\n                        reach[i][j] = True\n    return [reach[u][v] for u, v in queries]",
+     "example": "n=3, prerequisites [1,2], [1,0], [2,0] mean edges 1→2, 1→0, 2→0. Closure adds nothing new (1→0 already exists). Query (1,0): True. Query (1,2): True. Answer **[True, True]**. In the first sample, pair [1,0] is an edge 1→0, so query (0,1) is False and (1,0) is True: **[False, True]**.",
+     "trap": "Direction again: here [a, b] means a is the prerequisite, so the edge is a → b. Keep the loop order k outermost, otherwise the closure misses paths."
+    },
+    {
+     "title": "Shortest path in Directed Acyclic Graph",
+     "covers": [
+      "Shortest path in Directed Acyclic Graph"
+     ],
+     "src": "In class · Topological Sorting assignment · level 3",
+     "spot": "“Directed Acyclic Graph … shortest path from the source vertex 0 to all the vertices” with weights: relax edges in topological order.",
+     "idea": "In a DAG, process vertices in topological order. When you reach u, every path into u has already been considered, so `dist[u]` is final. Relax each edge u → v by setting `dist[v] = min(dist[v], dist[u] + w)`. This is O(n + m), faster than Dijkstra, and it works even with negative weights. Vertices never reached keep infinity and are reported as -1.",
+     "code": "from collections import deque\n\ndef shortestPath(n, m, edges):            # edges: (u, v, w), source is 0\n    adj = [[] for _ in range(n)]\n    indeg = [0] * n\n    for u, v, w in edges:\n        adj[u].append((v, w))\n        indeg[v] += 1\n    q = deque(i for i in range(n) if indeg[i] == 0)\n    order = []                            # topological order (Kahn)\n    while q:\n        u = q.popleft()\n        order.append(u)\n        for v, w in adj[u]:\n            indeg[v] -= 1\n            if indeg[v] == 0:\n                q.append(v)\n    INF = float('inf')\n    dist = [INF] * n\n    dist[0] = 0\n    for u in order:\n        if dist[u] == INF:\n            continue                      # not reachable from 0\n        for v, w in adj[u]:\n            dist[v] = min(dist[v], dist[u] + w)\n    return [-1 if d == INF else d for d in dist]",
+     "example": "n=6, edges 0→1 (2), 0→4 (1), 4→5 (4), 4→2 (2), 1→2 (3), 2→3 (6), 5→3 (1). Topological order: 0, 1, 4, 5, 2, 3. From 0: d1=2, d4=1. From 1: d2=5. From 4: d5=5, d2=min(5,3)=3. From 5: d3=6. From 2: 3+6=9, no change. Answer **[0, 2, 3, 6, 1, 5]**.",
+     "trap": "Do not relax in plain vertex-number order: it is only correct in topological order. Unreachable vertices need -1, so test `dist[u] == INF` before relaxing from it."
+    },
+    {
+     "title": "Alien Dictionary",
+     "covers": [
+      "Alien Dictionary"
+     ],
+     "src": "Post class · Topological Sorting assignment · level 4",
+     "spot": "“words … sorted lexicographically by the rules of this new language”, order of letters unknown: each adjacent word pair gives one ordering rule.",
+     "idea": "Compare each word with the next one. At the first position where they differ, the letter in the first word must come before the letter in the second word: that is an edge. Only adjacent pairs and only the first difference matter. Then topologically sort the letters with Kahn's algorithm. If not all letters can be placed (a cycle), or if a longer word comes before its own prefix (like abc before ab), the claim is impossible and the answer is the empty string.",
+     "code": "from collections import deque\n\ndef alienOrder(words):\n    letters = {c for w in words for c in w}\n    adj = {c: set() for c in letters}\n    indeg = {c: 0 for c in letters}\n    for a, b in zip(words, words[1:]):\n        for x, y in zip(a, b):\n            if x != y:\n                if y not in adj[x]:           # count each rule only once\n                    adj[x].add(y)\n                    indeg[y] += 1\n                break                         # only the FIRST difference counts\n        else:                                 # no difference found in the shared part\n            if len(a) > len(b):\n                return \"\"                     # \"abc\" before \"ab\" is impossible\n    q = deque(sorted(c for c in letters if indeg[c] == 0))\n    out = []\n    while q:\n        c = q.popleft()\n        out.append(c)\n        for d in sorted(adj[c]):\n            indeg[d] -= 1\n            if indeg[d] == 0:\n                q.append(d)\n    return \"\".join(out) if len(out) == len(letters) else \"\"",
+     "example": "words wrt, wrf, er, ett, rftt. wrt vs wrf: first difference t before f. wrf vs er: w before e. er vs ett: r before t. ett vs rftt: e before r. Chain w → e → r → t → f. Kahn pops w, e, r, t, f. Answer **wertf**.",
+     "trap": "Check the prefix case (a longer word before its own prefix is invalid) and store edges in a set so a repeated rule does not inflate the in-degree. Also include letters that appear in no rule."
+    }
+   ]
+  },
+  {
+   "id": "sq-graph-6",
+   "title": "Dijkstra: weighted shortest paths",
+   "big_idea": "When edges (or cells) have different non-negative costs, BFS is no longer enough, because the path with the fewest edges may cost more. Dijkstra's algorithm fixes this: keep a min-heap of (distance, vertex), always pop the closest unfinished vertex, and relax its edges (try to improve each neighbour's distance). Skip heap entries that are older than the best known distance. A grid with cell costs and four-way moves is the same thing: each cell is a vertex and entering a cell costs its value.",
+   "questions": [
+    {
+     "title": "Dijkstra's Algorithm",
+     "covers": [
+      "Dijkstra's Algorithm"
+     ],
+     "src": "In class · Shortest Paths assignment · level 3",
+     "spot": "“weighted graph … compute the shortest path from the source node to all other nodes”, weights up to 10^6 and no negatives: Dijkstra with a heap.",
+     "idea": "Set `dist[src] = 0` and everything else to infinity. Pop the smallest (d, u) from a heap. If d is bigger than `dist[u]`, it is a stale entry, so skip it. Otherwise try each edge u-v with weight w: if `d + w` is smaller than `dist[v]`, update it and push the new pair. The cost is O((n + m) log n). Report -1 for unreachable nodes.",
+     "code": "import heapq\n\ndef shortestPaths(n, src, edges):         # edges: [u, v, w] undirected\n    adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n        adj[v].append((u, w))\n    INF = float('inf')\n    dist = [INF] * n\n    dist[src] = 0\n    pq = [(0, src)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist[u]:\n            continue                       # stale heap entry\n        for v, w in adj[u]:\n            nd = d + w\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(pq, (nd, v))\n    return [-1 if x == INF else x for x in dist]",
+     "example": "n=4, edges 0-1 (4), 0-2 (2), 1-2 (5), 1-3 (10), 2-3 (3), src=0. Pop (0,0): dist1=4, dist2=2. Pop (2,2): via 2 node 1 would be 7 (no), node 3 becomes 5. Pop (4,1): node 3 via 1 is 14 (no). Pop (5,3). Answer **[0, 4, 2, 5]**.",
+     "trap": "Dijkstra is wrong with negative edge weights. Also the stale-entry check `d > dist[u]` is what keeps the running time low; without it the algorithm is still correct but can be slow."
+    },
+    {
+     "title": "Min Cost Path",
+     "covers": [
+      "Min Cost Path"
+     ],
+     "src": "In class · Graphs assignment · level 4",
+     "spot": "“move to any of the 4 adjacent cells … minimum total cost”: up and left moves are allowed, so a simple right/down DP does not work; use Dijkstra on the grid.",
+     "idea": "Each cell is a vertex; stepping into a cell costs that cell's value. The start cell's own cost is included, so `dist[0][0] = A[0][0]`. Run Dijkstra with a heap of (cost, row, col) and stop when the bottom-right cell is popped. A cheap detour that goes up or left can beat the direct route, which is why plain DP over right/down moves fails.",
+     "code": "import heapq\n\ndef min_cost(A):                          # A is n x n, cost counted for every visited cell\n    n = len(A)\n    INF = float('inf')\n    dist = [[INF] * n for _ in range(n)]\n    dist[0][0] = A[0][0]\n    pq = [(A[0][0], 0, 0)]\n    while pq:\n        d, r, c = heapq.heappop(pq)\n        if d > dist[r][c]:\n            continue\n        if (r, c) == (n - 1, n - 1):\n            return d                      # first pop of the target is optimal\n        for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n            if 0 <= nr < n and 0 <= nc < n:\n                nd = d + A[nr][nc]\n                if nd < dist[nr][nc]:\n                    dist[nr][nc] = nd\n                    heapq.heappush(pq, (nd, nr, nc))",
+     "example": "Grid [[1,9],[1,1]]. Start cost 1. Pop (1,0,0): (1,0) costs 1 so dist=2, (0,1) costs 9 so dist=10. Pop (2,1,0): (1,1) gets 3. Pop (3,1,1): it is the target, return **3**. The route down then right beats the route through the 9.",
+     "trap": "Count the start cell's cost too (the statement says both ends are included). Do not use a DP that only moves right and down: the optimum can wind around expensive cells."
+    },
+    {
+     "title": "Print Unique Shortest Path Grid",
+     "covers": [
+      "Print Unique Shortest Path Grid"
+     ],
+     "src": "Post class · Shortest Paths assignment · level 4",
+     "spot": "“Output the number of cells in this path, followed by the coordinates of each cell”: Dijkstra on the grid, plus remembering where each cell came from.",
+     "idea": "Same grid Dijkstra as the min-cost version, but also store `par[v]`, the cell from which the best distance to v was found. When the target is reached, walk back from it through `par` to the start and reverse the list. Print its length, then each cell as 1-based (row, column). Costs can be 0, so use a strict `<` when updating a distance. For a 1000 by 1000 grid use flat indexes to keep it fast.",
+     "code": "import heapq\n\ndef unique_path(A):                       # returns list of 1-based (row, col)\n    N, M = len(A), len(A[0])\n    INF = float('inf')\n    dist = [INF] * (N * M)\n    par = [-1] * (N * M)\n    dist[0] = A[0][0]\n    pq = [(A[0][0], 0)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist[u]:\n            continue\n        if u == N * M - 1:\n            break\n        r, c = divmod(u, M)\n        for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n            if 0 <= nr < N and 0 <= nc < M:\n                v = nr * M + nc\n                if d + A[nr][nc] < dist[v]:\n                    dist[v] = d + A[nr][nc]\n                    par[v] = u            # remember how we got here\n                    heapq.heappush(pq, (dist[v], v))\n    path, u = [], N * M - 1\n    while u != -1:\n        path.append(u)\n        u = par[u]\n    path.reverse()\n    return [(u // M + 1, u % M + 1) for u in path]",
+     "example": "Grid 1 5 5 / 1 1 5 / 5 1 1. Costs of the zig-zag (1,1)→(2,1)→(2,2)→(3,2)→(3,3) are 1+1+1+1+1 = 5, and every other route costs more. Walking `par` back from (3,3) gives (3,2), (2,2), (2,1), (1,1); reversed, the path is **5 cells: (1,1) (2,1) (2,2) (3,2) (3,3)**.",
+     "trap": "Store the parent only when the distance strictly improves, and reverse the walked path at the end. Print the count first, then the cells, and remember coordinates are 1-based."
+    },
+    {
+     "title": "Find the Shortest Route",
+     "covers": [
+      "Find the Shortest Route"
+     ],
+     "src": "In class · Graphs assignment · level 4",
+     "spot": "“find the shortest path from vertex 0 to vertex n - 1 … print any one of them”: Dijkstra plus a parent array to rebuild the path.",
+     "idea": "Run Dijkstra from 0 and, whenever you improve `dist[v]`, set `par[v] = u`. If `dist[n-1]` is still infinity, return [-1]. Otherwise walk from n-1 back through `par` until you reach 0, then reverse. With n up to 100000 use a loop for this walk, not recursion.",
+     "code": "import heapq\n\ndef dijkstra(n, edges):                   # returns the path 0 -> n-1, or [-1]\n    adj = [[] for _ in range(n)]\n    for u, v, w in edges:\n        adj[u].append((v, w))\n        adj[v].append((u, w))\n    INF = float('inf')\n    dist = [INF] * n\n    par = [-1] * n\n    dist[0] = 0\n    pq = [(0, 0)]\n    while pq:\n        d, u = heapq.heappop(pq)\n        if d > dist[u]:\n            continue\n        for v, w in adj[u]:\n            if d + w < dist[v]:\n                dist[v] = d + w\n                par[v] = u\n                heapq.heappush(pq, (dist[v], v))\n    if dist[n - 1] == INF:\n        return [-1]\n    path, u = [], n - 1\n    while u != -1:\n        path.append(u)\n        u = par[u]\n    return path[::-1]",
+     "example": "n=5, edges 0-1 (2), 0-2 (4), 1-2 (1), 1-3 (7), 2-4 (3), 3-4 (1). dist: 0:0, 1:2, 2:3 (via 1), 4:6 (via 2), 3:9. par[4]=2, par[2]=1, par[1]=0. Walking back gives 4, 2, 1, 0; reversed: **0 1 2 4** (cost 6).",
+     "trap": "Return [-1] (a list) when there is no route. If n is 1 the path is just [0]. Any shortest route is accepted, so tied routes may differ from the sample."
+    }
+   ]
+  },
+  {
+   "id": "sq-graph-7",
+   "title": "Graph representations and degrees",
+   "big_idea": "A graph can be stored three ways: an edge list (a list of pairs), an adjacency list (for each vertex, the list of its neighbours), and an adjacency matrix (an n by n table with 1 where an edge exists). Converting between them is just a loop. For an undirected graph every edge is stored in both directions, so the matrix is symmetric. The degree of a vertex is the number of edges at it; in a directed graph the out-degree counts edges leaving it and the in-degree counts edges entering it.",
+   "questions": [
+    {
+     "title": "Edge List to Adjacency List",
+     "covers": [
+      "Edge List to Adjacency List",
+      "Edge List to Adjacency Matrix",
+      "Adjacency list from graph",
+      "Adjacency matrix from graph"
+     ],
+     "src": "In class · Graphs assignment · level 1-2",
+     "spot": "“Given an edge list … convert it into its adjacency list / adjacency matrix”, and the picture versions: read the edges off the drawing, then fill the same structures.",
+     "idea": "For the adjacency list, make n empty lists and, for each edge (u, v), append v to u's list and u to v's list (undirected). Sort each list so neighbours come in ascending order like the judge shows. For the matrix, make an n by n table of zeros and set `mat[u][v]` and `mat[v][u]` to 1. For the picture problems, first write down the edges you see in the image (for a triangle: 0-1, 0-2, 1-2), then use the same code.",
+     "code": "# judge names: convertToAdjList(n, edgeList) and convertToAdjMatrix(n, edgeList)\ndef convertToAdjList(n, edgeList):\n    adj = [[] for _ in range(n)]\n    for u, v in edgeList:\n        adj[u].append(v)               # undirected: both directions\n        adj[v].append(u)\n    return [sorted(a) for a in adj]    # ascending neighbours, as in the samples\n\ndef convertToAdjMatrix(n, edgeList):\n    mat = [[0] * n for _ in range(n)]\n    for u, v in edgeList:\n        mat[u][v] = 1\n        mat[v][u] = 1                  # symmetric\n    return mat",
+     "example": "n=4, edges 0-1, 1-2, 2-3, 3-0, 0-2, 1-3 (every pair, so K4). List: 0→[1,2,3], 1→[0,2,3], 2→[0,1,3], 3→[0,1,2]. Matrix: **0 1 1 1 / 1 0 1 1 / 1 1 0 1 / 1 1 1 0**. For the picture of a triangle the list is **1 2 / 0 2 / 0 1** and the matrix is **0 1 1 / 1 0 1 / 1 1 0**.",
+     "trap": "Forgetting the reverse direction (v to u) leaves the structure half empty. Without the sort, the order of neighbours follows the input order and may not match the expected output (for the edges above, vertex 0 would get 1, 3, 2)."
+    },
+    {
+     "title": "Adjacency Matrix to Adjacency List",
+     "covers": [
+      "Adjacency Matrix to Adjacency List",
+      "Adjacency List to Adjacency Matrix"
+     ],
+     "src": "Post class · Graphs, Graph Representation assignment · level 1-2",
+     "spot": "“Given the adjacency matrix … convert it into its adjacency list” (and the reverse): a straight scan of one structure to fill the other.",
+     "idea": "Matrix to list: for each row i, the neighbours are the column numbers j where `adjMat[i][j]` is 1. List to matrix: start with a table of zeros and, for each i and each j in `adjList[i]`, set `mat[i][j] = 1`. The list already holds both directions for an undirected graph, so no extra symmetry step is needed. The matrix costs O(n squared) space; the list costs O(n + m).",
+     "code": "# judge names: convertToAdjList(n, adjMat) and convertToAdjMatrix(n, adjList)\ndef matrixToList(n, adjMat):\n    return [[j for j in range(n) if adjMat[i][j] == 1] for i in range(n)]\n\ndef listToMatrix(n, adjList):\n    mat = [[0] * n for _ in range(n)]\n    for i in range(n):\n        for j in adjList[i]:\n            mat[i][j] = 1                  # both (i,j) and (j,i) are in the lists already\n    return mat",
+     "example": "Matrix rows: [0,1,1], [1,0,0], [1,0,0]. Row 0 has 1s at columns 1 and 2, so list[0]=[1,2]; row 1 has a 1 at column 0, so list[1]=[0]; row 2 gives [0]. Result **[[1,2],[0],[0]]**. Going back, listToMatrix puts a 1 at (0,1), (0,2), (1,0), (2,0) and returns the original matrix.",
+     "trap": "The statement's custom-input section describes an edge list, but your function receives the matrix (or list) itself; do not try to read edges from it. Keep the diagonal 0 unless the graph has self-loops."
+    },
+    {
+     "title": "Absolute degree max",
+     "covers": [
+      "Absolute degree max",
+      "Absolute degree sum"
+     ],
+     "src": "Post class · Graphs, Graph Representation assignment · level 2",
+     "spot": "“maximum / sum of the absolute difference between the in-degree and out-degree of any vertex” in a directed graph.",
+     "idea": "For each vertex we only need in-degree minus out-degree. Make one array `diff`. For each directed edge u → v, add 1 to `diff[u]` (an out-edge) and subtract 1 from `diff[v]` (an in-edge). The sign does not matter because we take the absolute value, so |in − out| = |diff|. The maximum version takes the max of these, the sum version adds them up.",
+     "code": "def degree_diffs(n, edgeList):         # out-degree minus in-degree per vertex\n    diff = [0] * n\n    for u, v in edgeList:\n        diff[u] += 1                   # out-edge of u\n        diff[v] -= 1                   # in-edge of v\n    return diff\n\ndef maxAbsoluteDegreeDiff(n, edgeList):\n    return max(abs(x) for x in degree_diffs(n, edgeList))\n\ndef sumOfAbsoluteDegreeDiff(n, edgeList):\n    return sum(abs(x) for x in degree_diffs(n, edgeList))",
+     "example": "n=4, edges 0→1, 0→2, 1→2, 2→3. diff: vertex 0 gets +2; vertex 1 gets +1 and −1 = 0; vertex 2 gets −2 and +1 = −1; vertex 3 gets −1. So diff = [2, 0, −1, −1]. Max of absolute values: **2**. Sum of absolute values: **4**.",
+     "trap": "Take the absolute value of each vertex's difference before the max or sum; summing the signed values always gives 0. Include vertices with no edges (they contribute 0)."
+    }
+   ]
+  },
+  {
+   "id": "sq-graph-8",
+   "title": "Functional graph (at most one out-edge per node)",
+   "big_idea": "If every node has at most one outgoing edge, the graph is a set of chains that end either at a dead end (-1) or in a cycle. Following the edges from a node, you walk down a single path. The nodes you can reach are exactly the nodes on that path. So the answer for a node is easy to get from the node after it, and every node only needs to be worked out once.",
+   "questions": [
+    {
+     "title": "Chakravyuh (Partial)",
+     "covers": [
+      "Chakravyuh (Partial)"
+     ],
+     "src": "Contest · ADA Contest 2 · level 5",
+     "spot": "“Each node has at most one outgoing edge … number of distinct nodes you can reach this way, counting v itself” for every v, with n up to 10^5.",
+     "idea": "Walking from every node separately is O(n squared) and too slow for the large subtask. Instead, walk from each unvisited node and record the walk. Three things can stop the walk: a dead end (-1), a node already finished, or a node on the current walk (a new cycle). If it is a cycle, every node on the cycle reaches exactly the cycle length of nodes. The nodes before the cycle (the tail) then get the answer of the next node plus one, filled in backwards. Every node is handled once, so the total is O(n).",
+     "code": "def chakravyuh(a):                        # a[i] = next node or -1\n    n = len(a)\n    ans = [0] * n\n    state = [0] * n                       # 0 new, 1 on current walk, 2 finished\n    for s in range(n):\n        path, v = [], s\n        while v != -1 and state[v] == 0:\n            state[v] = 1\n            path.append(v)\n            v = a[v]\n        tail = path\n        if v != -1 and state[v] == 1:     # walked into our own walk: a cycle\n            i = path.index(v)\n            for x in path[i:]:\n                ans[x] = len(path) - i    # cycle nodes all reach the whole cycle\n            tail = path[:i]\n        base = ans[v] if v != -1 else 0   # answer of the node after the tail\n        for x in reversed(tail):\n            base += 1\n            ans[x] = base\n        for x in path:\n            state[x] = 2\n    return ans",
+     "example": "a = [4, 3, -1, 2, 1]. Walk from 0: 0→4→1→3→2→(-1). No cycle, base=0. Fill backwards: node 2 gets 1, node 3 gets 2, node 1 gets 3, node 4 gets 4, node 0 gets 5. Answer **5 3 1 2 4**. For a = [1,4,5,0,3,4], the walk 0→1→4→3→0 is a cycle of length 4, so nodes 0,1,4,3 get 4; then 5 gets 5 and 2 gets 6.",
+     "trap": "Do not just compute 1 + ans[next] for everyone: on a cycle that never terminates. Handle the cycle first. For the n = 10^5 subtask avoid recursion (a long chain is 100000 deep) and avoid walking from every node."
+    }
+   ]
+  }
+ ]
+}

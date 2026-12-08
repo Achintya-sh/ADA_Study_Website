@@ -1,0 +1,516 @@
+{
+ "families": [
+  {
+   "id": "fam-dp-1",
+   "title": "One walker on a grid: grid and triangle paths",
+   "spot": "A walker moves only right and down (or down-left, down, down-right) and you must find the \"minimum path sum\", the \"maximum coins\" or \"the number of unique paths\".",
+   "definition": "A path DP walks over a table where each cell is reached from a few fixed neighbour cells (its parents). We store, for every cell, the best answer of any path that ends there. Because the allowed moves only go forward, the parents are always filled before the cell itself.",
+   "approach": [
+    "State: `dp[i][j]` = the best value (smallest sum, largest sum, or number of ways) over all legal paths that end at cell (i, j).",
+    "Parents: list the cells you may arrive from. Right/down moves give above and left. A falling path gives upper-left, above and upper-right. A triangle gives upper-left and above.",
+    "Base case: a cell with no parent inside the grid is a start cell. Its value is just its own cell value (or 1 way for a counting question).",
+    "Transition: `dp[i][j] = cell + best(parent values)`. Use `min` or `max` for optimising, and the sum of the parents (no cell value added) for counting.",
+    "Loop order: rows top to bottom, columns left to right, so every parent is ready.",
+    "Answer: the bottom-right cell if the walker must end in the corner. If the walker may end anywhere in the last row, take `min` or `max` of the whole last row."
+   ],
+   "code": "def grid_dp(grid, join, moves=((-1, 0), (0, -1)), end=None):\n    # dp[i][j] = best value of a path that ends at cell (i, j)\n    # join(cell, prev): combine a cell with the dp values of its parents\n    #   (prev is empty at a start cell)\n    n = len(grid)\n    dp = [[None] * len(row) for row in grid]\n    for i in range(n):                          # top -> bottom\n        for j in range(len(grid[i])):           # left -> right\n            prev = [dp[i + di][j + dj] for di, dj in moves\n                    if 0 <= i + di and 0 <= j + dj < len(grid[i + di])]\n            dp[i][j] = join(grid[i][j], prev)\n    return dp[-1][-1] if end is None else end(dp[-1])\n\n# Minimum path sum (right/down, end in the corner)\nmin_path = lambda g: grid_dp(g, lambda c, p: c + (min(p) if p else 0))",
+   "code_note": "`moves` lists the parent offsets, `join` says how a cell combines its parents' values, and `end` says where the answer sits (`None` means the bottom-right corner). A new member usually changes only `join`, `moves` or `end`.",
+   "example": "Grid [[1,3,1],[1,5,1],[4,2,1]], minimum path sum, right/down. Row 0 has only a left parent: 1, 4, 5. Row 1: first cell 1+1 = 2; then 5+min(4,2) = 7; then 1+min(5,7) = 6. Row 2: first cell 4+2 = 6; then 2+min(7,6) = 8; then 1+min(6,8) = 7. The path ends in the corner. Answer: **7**",
+   "members": [
+    {
+     "title": "Minimum Path Sum",
+     "level": 3,
+     "change": "Use `join = c + min(parents)` with the default right/down moves and the corner as the end."
+    },
+    {
+     "title": "Maximum Collection",
+     "level": 3,
+     "change": "Same template with `max` instead of `min`; coins are never negative, so `max` is safe."
+    },
+    {
+     "title": "Unique Paths",
+     "level": 3,
+     "change": "Count instead of optimise: `join = sum(parents)` (1 at the start) on a grid of zeros; no cell value is added."
+    },
+    {
+     "title": "Unique Paths with obstacles",
+     "level": 3,
+     "change": "Same counting join, but a blocked cell (value 1) gives 0, and take the result modulo 10⁹ + 7."
+    },
+    {
+     "title": "Minimum Falling Path Sum",
+     "level": 3,
+     "change": "Set `moves` to upper-left, above, upper-right, use `min`, and set `end=min` because the path may finish in any column."
+    },
+    {
+     "title": "Triangle Path Sum",
+     "level": 3,
+     "change": "Set `moves` to upper-left and above (rows have different lengths, which the bounds check handles), use `min`, and set `end=min` over the last row."
+    }
+   ],
+   "variations": [
+    {
+     "if": "The question asks for the best path but also wants the path printed",
+     "then": "Store a second table `par[i][j]` holding which parent won, then walk back from the end cell and reverse."
+    },
+    {
+     "if": "Diagonal moves are added (right, down and down-right)",
+     "then": "Add `(-1, -1)` to `moves`. Nothing else changes."
+    },
+    {
+     "if": "Cells can be negative and you want the maximum (or minimum)",
+     "then": "The template is unchanged. Just never assume 0 is a floor: use only real parent values or the cell alone."
+    },
+    {
+     "if": "The grid is huge and memory is tight",
+     "then": "Keep only the previous row. For right/down moves, update one row in place: `dp[j] = cell + best(dp[j], dp[j-1])`."
+    },
+    {
+     "if": "The walker may start at any cell of the top row and move down, down-left or down-right",
+     "then": "Every top-row cell has no parent, so it is already a start cell; use the three falling moves and `end=min` or `end=max`."
+    },
+    {
+     "if": "Count the paths that also hit a required cell",
+     "then": "Run the counting DP twice (start to the cell, cell to the end) and multiply the two counts."
+    }
+   ],
+   "trap": "Forgetting that the first row and first column have only one parent. Do not feed a missing neighbour into `min` or `max`; skip it. And if the walker may end anywhere, do not return the corner."
+  },
+  {
+   "id": "fam-dp-2",
+   "title": "Two strings, one table: LCS and its cousins",
+   "spot": "Two strings and the words \"longest common subsequence\", \"longest common substring\", or \"delete characters from both strings to make them equal\".",
+   "definition": "A subsequence keeps the order of letters but may skip some. A substring is a block of letters side by side. For two strings we build a table where cell (i, j) answers the same question for the first i letters of `a` and the first j letters of `b`. Looking at the last letters of the two prefixes tells us what to do.",
+   "approach": [
+    "State: `dp[i][j]` = answer for the prefixes `a[:i]` and `b[:j]`. The table has size (n+1) x (m+1), shifted by one against the strings.",
+    "Base case: an empty prefix shares nothing, so row 0 and column 0 are all 0.",
+    "Transition: if `a[i-1] == b[j-1]`, take the diagonal plus 1. If they differ, subsequence version: `max(up, left)`. Substring version: reset to 0.",
+    "Loop order: `i` from 1 to n, `j` from 1 to m, so up, left and diagonal are ready.",
+    "Answer: `dp[n][m]` for the subsequence version; the largest cell anywhere for the substring version.",
+    "To print a string, walk back from the corner: on a match take the letter and go diagonal, otherwise go to the larger neighbour. Reverse at the end."
+   ],
+   "code": "def lcs(a, b, substring=False):\n    n, m = len(a), len(b)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: empty prefix -> 0\n    best, end = 0, 0\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            elif substring:\n                dp[i][j] = 0                      # the block is broken\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n            if dp[i][j] > best:\n                best, end = dp[i][j], i\n    if substring:\n        return best, a[end - best:end]\n    i, j, out = n, m, []                          # walk back to print one LCS\n    while i and j:\n        if a[i - 1] == b[j - 1]:\n            out.append(a[i - 1]); i -= 1; j -= 1\n        elif dp[i - 1][j] >= dp[i][j - 1]:\n            i -= 1\n        else:\n            j -= 1\n    return dp[n][m], \"\".join(reversed(out))",
+   "code_note": "It returns a pair: the length and one example string. The only line that separates the subsequence and substring versions is the mismatch line (`max(up, left)` versus `0`). Derived answers such as deletions are a formula on the returned length.",
+   "example": "a = \"abcde\", b = \"ace\". Prefix table, columns are \"\", a, ac, ace. Row \"\": 0 0 0 0. Row a: 0 1 1 1. Row ab: 0 1 1 1. Row abc: 0 1 2 2. Row abcd: 0 1 2 2. Row abcde: 0 1 2 3. Walking back from the corner picks e, c, a, so the string is \"ace\". Answer: **3 (\"ace\")**",
+   "members": [
+    {
+     "title": "Longest Common Subsequences",
+     "level": 3,
+     "change": "Use the template as it is and read the length from the first part of the result."
+    },
+    {
+     "title": "Print Longest Common Subsequences",
+     "level": 3,
+     "change": "Use the second part of the result, which comes from the walk back through the table."
+    },
+    {
+     "title": "Find Longest common substring",
+     "level": 3,
+     "change": "Call with `substring=True`: a mismatch resets the cell to 0 and the answer is the largest cell."
+    },
+    {
+     "title": "Delete Operation for Two Strings",
+     "level": 3,
+     "change": "Keep the LCS and delete the rest from both: answer is `len(a) + len(b) - 2 * length`."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Print all LCS strings instead of one",
+     "then": "In the walk back, when `up == left` branch into both directions and collect the results in a set."
+    },
+    {
+     "if": "Shortest common supersequence (shortest string with both as subsequences)",
+     "then": "Length is `len(a) + len(b) - LCS`. To print it, walk back and also output the letters you skip."
+    },
+    {
+     "if": "Minimum insertions and deletions to turn `a` into `b`",
+     "then": "Delete `len(a) - LCS` letters and insert `len(b) - LCS` letters."
+    },
+    {
+     "if": "LCS of three strings",
+     "then": "Add a third index: `dp[i][j][k]`, with `+1` on a triple match and `max` of the three one-step-back cells otherwise."
+    },
+    {
+     "if": "Longest common substring must also be printed, or count how many substrings tie",
+     "then": "Keep `end` (done in the template) for printing; for counting, count each cell that equals the maximum."
+    },
+    {
+     "if": "Memory is limited (only the length is needed)",
+     "then": "Keep two rows. Row `i` needs only row `i-1`, so the length version fits in O(m) space."
+    }
+   ],
+   "trap": "Using the subsequence rule (`max`) for the substring question, or the other way round. A mismatch must reset to 0 only for substrings. For deletions, remember both strings lose letters, so both lengths enter the formula."
+  },
+  {
+   "id": "fam-dp-3",
+   "title": "Two strings, a cost or a count: edit distance and friends",
+   "spot": "Two strings and \"minimum number of operations\", \"minimum ASCII sum of deleted characters\" or \"count the number of distinct subsequences\".",
+   "definition": "This is the LCS table again, but the cells hold a cost (a price you minimise) or a count (the number of ways) rather than a length. The base row and column are no longer zeros: turning a prefix into the empty string, or building from nothing, has its own price or count. The loop and the table are the same as before; only the two rules change.",
+   "approach": [
+    "State: `dp[i][j]` = cheapest cost (or number of ways) to relate `a[:i]` to `b[:j]`.",
+    "Base case: fill row 0 and column 0 carefully. Edit distance: `dp[i][0] = i`, `dp[0][j] = j`. ASCII deletes: running sums of `ord`. Distinct subsequences: `dp[i][0] = 1`, `dp[0][j] = 0`.",
+    "Match rule (last letters equal): cost versions copy the diagonal; the counting version adds the diagonal on top of the skip.",
+    "Mismatch rule: cost versions take the cheapest allowed move plus its price (delete, insert, replace); the counting version just skips the letter.",
+    "Loop order: `i` then `j`, both increasing.",
+    "Answer: `dp[n][m]`."
+   ],
+   "code": "def two_string(a, b, col0, row0, match, miss):\n    # col0(i), row0(j): base values; match/miss(dp, i, j): value of cell (i, j)\n    n, m = len(a), len(b)\n    dp = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(n + 1):\n        dp[i][0] = col0(i)                       # a[:i] against the empty string\n    for j in range(1, m + 1):\n        dp[0][j] = row0(j)                       # empty string against b[:j]\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            rule = match if a[i - 1] == b[j - 1] else miss\n            dp[i][j] = rule(dp, i, j)\n    return dp[n][m]\n\ndef edit_distance(a, b):                         # a worked instance\n    return two_string(a, b, lambda i: i, lambda j: j,\n                      lambda d, i, j: d[i - 1][j - 1],\n                      lambda d, i, j: 1 + min(d[i - 1][j], d[i][j - 1], d[i - 1][j - 1]))",
+   "code_note": "The four function arguments are the whole family: base column, base row, match rule, mismatch rule. `edit_distance` shows one choice. Another member swaps in its own four lambdas (for ASCII deletes the base values are prefix sums of `ord`, and a mismatch pays `ord` of the deleted letter).",
+   "example": "Edit distance from \"ab\" to \"b\". Base: column 0, 1, 2 for prefixes \"\", a, ab; row 0, 1 for \"\", b. Cell (a, b) is a mismatch: 1 + min(up 1, left 1, diagonal 0) = 1. Cell (ab, b) is a match: copy the diagonal, which is cell (a, \"\") = 1. Answer: **1 (delete the a)**",
+   "members": [
+    {
+     "title": "Edit Distance",
+     "level": 4,
+     "change": "Base column `i`, base row `j`; match copies the diagonal; mismatch is `1 + min(up, left, diagonal)`."
+    },
+    {
+     "title": "Minimum ASCII Delete Sum for Two Strings",
+     "level": 4,
+     "change": "Base values are prefix sums of `ord`; a match copies the diagonal; a mismatch is `min(up + ord(a[i-1]), left + ord(b[j-1]))`."
+    },
+    {
+     "title": "Distinct Subsequences",
+     "level": 4,
+     "change": "Count with `a` as the big string and `b` as the target: base column 1, base row 0; every cell starts at `up` (skip), and a match adds the diagonal; there is no 'mismatch' penalty."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Different prices for insert, delete and replace",
+     "then": "Replace the three `1`s in the mismatch rule by the three prices; the base column and row become multiples of the delete price and insert price."
+    },
+    {
+     "if": "Only insertions and deletions are allowed (no replace)",
+     "then": "Drop the diagonal term on a mismatch, so the rule is `1 + min(up, left)`. The answer equals `len(a) + len(b) - 2 * LCS`."
+    },
+    {
+     "if": "Print the sequence of operations",
+     "then": "Keep the table, then walk back from the corner choosing the neighbour that explains the value; record delete, insert, replace or keep."
+    },
+    {
+     "if": "Count the number of ways with a modulus",
+     "then": "Take every addition modulo 10⁹ + 7; counts grow fast."
+    },
+    {
+     "if": "Is `a` a subsequence of `b`, or are the strings at distance at most k",
+     "then": "Check `dp[n][m] <= k`; or, for a pure subsequence test, advance one pointer through `b` and no table is needed."
+    },
+    {
+     "if": "Memory is limited",
+     "then": "Row `i` uses row `i-1` only, so keep two rows (three cells of context for the diagonal)."
+    }
+   ],
+   "trap": "A wrong base row or column. Edit distance has `i` and `j`, ASCII deletes have sums, distinct subsequences has `dp[i][0] = 1`. Also, on a mismatch in edit distance you must add the `+1`."
+  },
+  {
+   "id": "fam-dp-4",
+   "title": "One string, a range table: palindromic subsequence",
+   "spot": "One string and \"longest palindromic subsequence\", or \"minimum insertions (or deletions) to make the string a palindrome\".",
+   "definition": "A palindrome reads the same forwards and backwards. Here one string needs a table over its ranges: cell (i, j) holds the answer for the piece `s[i..j]`. We look at the two end letters of the piece. If they match, they wrap a smaller piece. If not, we drop one of them.",
+   "approach": [
+    "State: `dp[i][j]` = length of the longest palindromic subsequence inside `s[i..j]` (both ends included).",
+    "Base case: `dp[i][i] = 1` because one letter is a palindrome. An empty range counts as 0.",
+    "Transition: if `s[i] == s[j]` then `dp[i][j] = dp[i+1][j-1] + 2`; else `dp[i][j] = max(dp[i+1][j], dp[i][j-1])`.",
+    "Loop order: `i` from the last index down to 0 and `j` from `i+1` up to the end, so the inner piece and the two shorter pieces are ready.",
+    "Answer: `dp[0][n-1]`. For \"make it a palindrome\" questions the answer is `n - dp[0][n-1]`: every letter outside the kept palindrome needs one action."
+   ],
+   "code": "def lps(s):\n    n = len(s)\n    if n == 0:\n        return 0\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n - 1, -1, -1):            # i goes down\n        dp[i][i] = 1                          # base: one letter\n        for j in range(i + 1, n):             # j goes up\n            if s[i] == s[j]:\n                inner = dp[i + 1][j - 1] if i + 1 <= j - 1 else 0\n                dp[i][j] = inner + 2\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n    return dp[0][n - 1]\n\ndef min_insertions(s):\n    return len(s) - lps(s)                    # each leftover letter needs a mirror",
+   "code_note": "`lps` is the whole family; the second function is one line of arithmetic on top. The only fiddly line is `inner`, which guards the empty range when `j = i + 1`. The same length comes from the LCS of `s` and its reverse.",
+   "example": "s = \"bbab\". Singles are 1. Pairs: (b,b) = 2; (b,a) = 1; (a,b) = 1. Triples: (bba) ends differ, so max(1, 2) = 2; (bab) ends match, so inner (a) 1 + 2 = 3. Whole string: ends match, inner (ba) = 1, so 1 + 2 = 3. The palindrome is \"bbb\", so the insertions needed are 4 - 3. Answer: **LPS = 3, insertions = 1**",
+   "members": [
+    {
+     "title": "Longest Palindromic Subsequence",
+     "level": 3,
+     "change": "Return `dp[0][n-1]` from the template unchanged."
+    },
+    {
+     "title": "Minimum Insertion Steps to Make a String Palindrome",
+     "level": 3,
+     "change": "Return `len(s) - lps(s)`; the kept letters are the palindrome, the rest need a mirror letter."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Minimum deletions to make the string a palindrome",
+     "then": "The same number: `n - LPS`."
+    },
+    {
+     "if": "Longest palindromic substring (letters side by side)",
+     "then": "Use a boolean table `pal[i][j]` that is true when ends match and the inside is a palindrome, or expand around every centre. Keep the longest."
+    },
+    {
+     "if": "Print the palindrome",
+     "then": "Walk back from (0, n-1): on a match store the letter pair and move inward, otherwise move to the larger neighbour."
+    },
+    {
+     "if": "Count palindromic subsequences",
+     "then": "On a match add both shorter ranges plus 1 (the pair itself); on a mismatch use inclusion-exclusion with the overlap."
+    },
+    {
+     "if": "Minimum cuts to split into palindromic pieces",
+     "then": "Use the palindrome table plus a 1D `cut[i]` = best cuts for the prefix; try every earlier palindromic piece."
+    },
+    {
+     "if": "k insertions allowed: can the string be fixed?",
+     "then": "Check `n - LPS <= k`."
+    }
+   ],
+   "trap": "Reading the empty inner range when `j = i + 1`: `dp[i+1][j-1]` is below the diagonal and means 0, not a stored value. And do not mix up subsequence and substring."
+  },
+  {
+   "id": "fam-dp-5",
+   "title": "Chains in a list: LIS and its cousins",
+   "spot": "A list of numbers (or pairs) and \"longest increasing subsequence\", \"number of longest\", \"largest divisible subset\", \"bitonic\" or \"nested envelopes\".",
+   "definition": "A chain is a subsequence where every neighbouring pair obeys a rule, for example \"the next number is bigger\" or \"the next divides evenly\". We find the longest chain by asking, for every element, how long the best chain that ends right there is. The rule is a yes or no question on two numbers, so changing the rule gives a new problem with the same code.",
+   "approach": [
+    "State: `length[i]` = length of the longest valid chain that ends at index `i`. Optionally `count[i]` (number of such chains) and `par[i]` (the previous index, to print).",
+    "Base case: every element alone is a chain of length 1 with count 1 and no parent.",
+    "Transition: for every earlier `j` where the rule `ok(nums[j], nums[i])` holds, try `length[j] + 1`. If it beats `length[i]`, take it and copy `count[j]`. If it ties, add `count[j]`.",
+    "Loop order: `i` from left to right, `j` from 0 to `i-1`. That is O(n²).",
+    "Answer: the maximum of `length`, never the last cell. The count is the sum of `count[i]` over all `i` that reach the maximum. To print, follow `par` from the best index and reverse.",
+    "If the question needs a pre-step (sort the numbers, or turn two columns into one), do it before the loops."
+   ],
+   "code": "def chain_dp(nums, ok=lambda x, y: x < y):\n    # ok(x, y): may y come right after x in the chain?\n    n = len(nums)\n    if n == 0:\n        return 0, 0, [], []\n    length = [1] * n                 # best chain ending at i\n    count = [1] * n                  # how many chains of that length end at i\n    par = [-1] * n                   # previous index in one best chain\n    for i in range(n):               # left -> right\n        for j in range(i):\n            if ok(nums[j], nums[i]):\n                if length[j] + 1 > length[i]:\n                    length[i], count[i], par[i] = length[j] + 1, count[j], j\n                elif length[j] + 1 == length[i]:\n                    count[i] += count[j]\n    best = max(length)               # the chain may end anywhere\n    ways = sum(c for l, c in zip(length, count) if l == best)\n    i, chain = length.index(best), []\n    while i != -1:                   # follow parents back\n        chain.append(nums[i])\n        i = par[i]\n    return best, ways, chain[::-1], length",
+   "code_note": "It returns `(best length, number of best chains, one best chain, length table)`. The rule `ok` is the line that changes. The length table is returned because the bitonic question needs it from both directions.",
+   "example": "nums = [1, 3, 5, 4, 7] with the rule \"strictly bigger\". Lengths: 1 gives 1; 3 gives 2; 5 gives 3; 4 gives 3 (after 1, 3); 7 gives 4. Counts: 7 can follow 5 or 4, both of length 3 with one chain each, so its count is 1 + 1 = 2. Only 7 reaches 4, so the number of longest chains is 2 (they are 1,3,5,7 and 1,3,4,7). Answer: **length 4, count 2**",
+   "members": [
+    {
+     "title": "Longest Increasing Subsequence",
+     "level": 3,
+     "change": "Use the default rule and read the best length."
+    },
+    {
+     "title": "Print Longest Increasing Subsequence",
+     "level": 3,
+     "change": "Read the third value of the result; it comes from following `par`."
+    },
+    {
+     "title": "Number Of Longest Increasing Subsequence",
+     "level": 3,
+     "change": "Read the second value, the sum of counts over all indices that reach the best length."
+    },
+    {
+     "title": "Largest Divisible Subset",
+     "level": 3,
+     "change": "Sort first, use the rule `y % x == 0`, and print the chain; transitivity means only the last element needs checking."
+    },
+    {
+     "title": "Longest Bitonic Subsequence",
+     "level": 3,
+     "change": "Run the template left to right for `inc`, run it on the reversed list for `dec`, and take the best `inc[i] + dec[i] - 1` where both exceed 1."
+    },
+    {
+     "title": "Russian Doll Envelopes",
+     "level": 4,
+     "change": "Sort by width up and height down on ties, then take the longest strictly increasing chain of heights; use binary search with a `tails` list when n is large."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Non-decreasing instead of strictly increasing",
+     "then": "Change the rule to `x <= y`."
+    },
+    {
+     "if": "Longest decreasing, or longest increasing then decreasing",
+     "then": "Decreasing: rule `x > y`. Increasing then decreasing is the bitonic recipe."
+    },
+    {
+     "if": "Maximise the SUM of the chain instead of its length",
+     "then": "Make the table `best[i] = nums[i] + max(best[j])` over valid `j`; start from `nums[i]` and answer with the maximum."
+    },
+    {
+     "if": "n is large (10⁵ and more)",
+     "then": "Switch to the `tails` list: `tails[k]` is the smallest ending of a chain of length k+1; use `bisect_left` for strict, `bisect_right` for non-decreasing. It is O(n log n) but does not count or print easily."
+    },
+    {
+     "if": "Minimum deletions to make the list sorted",
+     "then": "Answer is `n - LIS` (non-decreasing rule if equal values are allowed)."
+    },
+    {
+     "if": "Longest chain of pairs, intervals or boxes",
+     "then": "Sort by the first key (with the tie rule that stops equal keys chaining), then run the template on the second key."
+    }
+   ],
+   "trap": "Using the wrong comparison: strictly increasing needs `<`. Also return the maximum of the table (not the last cell), and when counting reset the count on a strictly longer chain instead of adding."
+  },
+  {
+   "id": "fam-dp-6",
+   "title": "Buy and sell stock: a small state machine",
+   "spot": "A list of daily prices and \"at most k transactions\", \"a transaction fee\" or \"a cooldown day after selling\".",
+   "definition": "Each day you are in one of a few situations: holding a share, or not holding one. A DP keeps the best money you can have in each situation, and each new price moves money between the situations. A transaction is one buy plus the matching sell. Limits like k, a fee, or a rest day change which moves are allowed.",
+   "approach": [
+    "State: `hold[t]` = best money while holding the t-th share, and `free[t]` = best money while not holding, after t sales.",
+    "Base case: `free[t] = 0` (do nothing is always possible) and `hold[t] = -infinity` (you cannot hold something you have not bought).",
+    "Buy move: `hold[t] = max(hold[t], free[t-1] - price)`. Sell move: `free[t] = max(free[t], hold[t] + price - fee)`.",
+    "A cooldown means the money for a buy must come from the `free` values of one day further back, so keep a short history.",
+    "Loop order: days left to right in the outer loop, `t` inside.",
+    "Answer: `free[k]`, never `hold`, because you should not end holding a share. With no limit on transactions, the index `t` can be dropped (one pair of states)."
+   ],
+   "code": "def stock(prices, k=1, fee=0, cool=0):\n    # k=None means unlimited transactions; cool = days of rest after a sale\n    NEG = float('-inf')\n    unl = k is None\n    K = 1 if unl else k\n    hold = [NEG] * (K + 1)                       # holding the t-th share\n    free = [0] * (K + 1)                         # not holding, t sales done\n    hist = [free[:] for _ in range(cool + 1)]    # free values of recent days\n    for p in prices:                             # day by day\n        base = hist[0]                           # money allowed to buy with\n        for t in range(1, K + 1):\n            src = t if unl else t - 1\n            hold[t] = max(hold[t], base[src] - p)        # buy\n            free[t] = max(free[t], hold[t] + p - fee)    # sell (fee once)\n        hist.append(free[:])\n        hist.pop(0)\n    return free[K]",
+   "code_note": "`k`, `fee` and `cool` are the three knobs; the buy line and the sell line are the whole transition. `base` is yesterday's `free` normally, and an older day's `free` when a cooldown exists. For an unlimited number of transactions pass `k=None`.",
+   "example": "prices [1, 3, 2, 8], fee 2, unlimited transactions. Start hold = -inf, free = 0. Day 1 (price 1): hold = -1, free = max(0, -1+1-2) = 0. Day 3: hold stays -1, free = max(0, -1+3-2) = 0. Day 2: hold stays -1, free = 0. Day 8: free = max(0, -1+8-2) = 5. The best is to buy at 1 and sell at 8, paying one fee of 2. Answer: **5**",
+   "members": [
+    {
+     "title": "Best Time to Buy and Sell Stock III",
+     "level": 4,
+     "change": "Call with `k=2`."
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock IV",
+     "level": 4,
+     "change": "Call with the given `k`; if `k >= n/2` it is the same as unlimited, so use `k=None`."
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock VI",
+     "level": 4,
+     "change": "Call with `k=None` and the given `fee`; the fee is charged on the sale only."
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock with Cooldown",
+     "level": 4,
+     "change": "Call with `k=None` and `cool=1` so a buy can only use money that was free before the previous day."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Only one transaction allowed (the classic version)",
+     "then": "Call with `k=1`; or keep the lowest price so far and the best `price - lowest`."
+    },
+    {
+     "if": "Unlimited transactions, no fee, no cooldown",
+     "then": "`k=None`, `fee=0`, `cool=0`. This equals the sum of every positive day-to-day rise."
+    },
+    {
+     "if": "The fee is charged on the buy instead of the sell",
+     "then": "Subtract the fee in the buy line instead: `base[src] - p - fee`. The answer is the same."
+    },
+    {
+     "if": "Cooldown of two days after a sale",
+     "then": "Pass `cool=2`; the history list then keeps three snapshots."
+    },
+    {
+     "if": "Print the days of the buys and sells",
+     "then": "Store the day of the choice with each state (or keep parent pointers), then walk back from `free[k]`."
+    },
+    {
+     "if": "At most k transactions AND a fee",
+     "then": "Both knobs at once: pass `k` and `fee` together."
+    }
+   ],
+   "trap": "Starting `hold` at 0 (pretending to own a free share) instead of minus infinity, charging the fee twice, or returning `hold`. With a cooldown, buying straight after a sale is the classic wrong answer."
+  },
+  {
+   "id": "fam-dp-7",
+   "title": "A value carried down a tree: root-to-leaf conditions",
+   "spot": "A tree rooted at node 1 and a rule about the path from the root, for example \"never more than M consecutive hazardous towers\" or \"count the good leaves\".",
+   "definition": "A tree has no cycles, so there is exactly one path from the root to any node. A leaf is a node with no children. In this top-down DP, each node stores a small state describing its root path so far (here, the current run of hazardous nodes). A child computes its state from its parent's, and a branch whose state breaks the rule is cut off.",
+   "approach": [
+    "State: for each node, a small summary of the root path ending there, for example `run` = consecutive hazardous nodes so far.",
+    "Base case: the root's state comes from the root alone (run 1 if hazardous, else 0). If it already breaks the rule, the answer is 0.",
+    "Transition: child state = a function of the parent state and the child (a hazardous child extends the run, a safe child resets it to 0).",
+    "Prune: if the child's state breaks the limit, do not visit its subtree.",
+    "Loop order: go top-down with an explicit stack (not recursion), because N can reach 10⁵ and Python's recursion limit is small.",
+    "Answer: count the leaves reached alive. Build the tree with undirected adjacency lists and skip the parent when finding children."
+   ],
+   "code": "def tree_down(n, edges, root_state, step):\n    # root_state: state at node 1 (None if the root already fails)\n    # step(state, v): state of child v, or None if the branch dies\n    adj = [[] for _ in range(n + 1)]\n    for a, b in edges:\n        adj[a].append(b)\n        adj[b].append(a)\n    if root_state is None:\n        return 0\n    stack, leaves = [(1, 0, root_state)], 0      # (node, parent, state)\n    while stack:\n        v, par, state = stack.pop()\n        kids = [u for u in adj[v] if u != par]\n        if not kids:\n            leaves += 1                          # an alive leaf\n        for u in kids:\n            s = step(state, u)\n            if s is not None:\n                stack.append((u, v, s))\n    return leaves\n\n# Hazard-run version: safe[v] is 1 for safe, 0 for hazardous (tower v)\ndef inspectable(n, m, safe, edges):\n    r0 = 0 if safe[1] else 1\n    step = lambda run, v: (0 if safe[v] else run + 1) if safe[v] or run + 1 <= m else None\n    return tree_down(n, edges, r0 if r0 <= m else None, step)",
+   "code_note": "`tree_down` is the family; `step` is the line that changes. In `inspectable` the state is the current run of hazards; a safe node resets it and a hazardous one adds 1, and `None` means the branch is dead. Here `safe` is indexed by tower number (index 0 is unused).",
+   "example": "Sample: M = 1, towers 1 to 4 have flags 0 0 1 1 (0 means hazardous), edges 1-2, 1-3, 1-4. The root, tower 1, is hazardous, so run = 1, which is within M. Child 2 is hazardous: run 2 > 1, so the branch is cut. Child 3 is safe: run 0, an alive leaf. Child 4 is safe: run 0, an alive leaf. Answer: **2**",
+   "members": [
+    {
+     "title": "Network Technician's Mission",
+     "level": 3,
+     "change": "The state is the current hazard run; reset it at a safe tower, add 1 at a hazardous one, prune when it exceeds M, count the alive leaves."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Count all reachable nodes, not just leaves",
+     "then": "Increase the counter for every popped node instead of only for leaves."
+    },
+    {
+     "if": "The limit is on the TOTAL number of hazardous towers on the path",
+     "then": "Make the state a running total: `total + 1` if hazardous else `total`; prune above the limit."
+    },
+    {
+     "if": "Find the maximum number of consecutive hazards over all valid paths",
+     "then": "Carry `(run, best_so_far)` as the state and take the maximum over leaves."
+    },
+    {
+     "if": "The tree is not rooted at 1, or the root is given",
+     "then": "Pass the other root to the stack's first entry; the parent check handles the rest."
+    },
+    {
+     "if": "Need information from the subtree (size, sum, height of each node)",
+     "then": "Go bottom-up: record nodes in DFS order, then process that order in reverse so every child is ready before its parent."
+    },
+    {
+     "if": "Print the valid leaves in sorted order",
+     "then": "Append the leaf's id to a list instead of counting, then sort it."
+    }
+   ],
+   "trap": "Resetting the run only at safe towers is right; the limit is on consecutive hazards, not the total. Also count the root's own hazard, and use a stack: recursion fails on a 10⁵-deep chain."
+  },
+  {
+   "id": "fam-dp-8",
+   "title": "Sort, then take the best few: greedy picking",
+   "spot": "\"Sort the rows by the second value\", \"the maximum total from at most two coins\", or \"choose exactly k baskets and take everything\".",
+   "definition": "A greedy method makes the best-looking choice at each step and never changes its mind. When every item has a single score and choices do not interact, you sort by that score and take items from the best end. There is no table: the key (the thing you sort by) is the whole idea.",
+   "approach": [
+    "Decide the score of one item: a column, a coin value, or the sum of a row.",
+    "Sort all items by that score. Python's `sorted` is stable, so ties keep their original order.",
+    "Sort from the largest down if you want the largest total, or from the smallest up if the question wants ascending order.",
+    "Take the first k items (or all of them for a pure sorting question).",
+    "Combine the taken items as the question says, usually a sum.",
+    "Check that taking more never hurts (values are not negative); if values can be negative, a plain 'top k' may be wrong and you must stop early."
+   ],
+   "code": "def sort_then_pick(items, key=lambda x: x, k=None, largest=True):\n    # sort by `key`; return all items or the first k of them\n    ranked = sorted(items, key=key, reverse=largest)\n    return ranked if k is None else ranked[:k]\n\n# Examples:\n# sort rows by their second value\nby_weight = lambda rows: sort_then_pick(rows, key=lambda r: r[1], largest=False)\n# best two coins (or the only coin)\ntwo_coins = lambda coins: sum(sort_then_pick(coins, k=2))\n# best k baskets by total\nbest_baskets = lambda rows, k: sum(sum(r) for r in sort_then_pick(rows, key=sum, k=k))",
+   "code_note": "The whole family is one call: choose the `key`, the direction (`largest`) and how many to take (`k`). The three lambdas are the three known members.",
+   "example": "Apple baskets [[3,9,1],[4,4,8],[7,2,6]] with k = 2. The key is the row sum, so totals are 13, 16, 15. Sorted from largest: 16, 15, 13. Take the first two: 16 + 15. Answer: **31**",
+   "members": [
+    {
+     "title": "The Cargo Weight Registry",
+     "level": 2,
+     "change": "Sort ascending with the key `row[1]` and return every row."
+    },
+    {
+     "title": "Bag of Coins (Partial)",
+     "level": 2,
+     "change": "Sort the values from largest, take `k = 2` (or fewer if there is only one coin), and add them."
+    },
+    {
+     "title": "Apple Baskets (Partial)",
+     "level": 2,
+     "change": "The key is the basket's total; sort from largest, take `k` baskets, and add the totals."
+    }
+   ],
+   "variations": [
+    {
+     "if": "Sort by one column, then by another on ties",
+     "then": "Use a tuple key such as `(row[1], row[0])`."
+    },
+    {
+     "if": "Pick at most k items, but some values are negative",
+     "then": "After sorting from largest, stop as soon as the next value is not positive."
+    },
+    {
+     "if": "Pick the k smallest instead of the k largest",
+     "then": "Use `largest=False`."
+    },
+    {
+     "if": "A pair of values must be at most X (two pointers)",
+     "then": "Sort, then keep one pointer at each end: if the pair fits, count it and move both; otherwise move the right pointer in."
+    },
+    {
+     "if": "Very large n and only the top k are needed",
+     "then": "Use `heapq.nlargest(k, items, key=...)`, which is O(n log k)."
+    },
+    {
+     "if": "Pick items under a weight limit to maximise value",
+     "then": "Sorting by value per weight is only right if items are divisible (fractional knapsack); for whole items it needs the DP knapsack."
+    }
+   ],
+   "trap": "Choosing the wrong key, for example sorting rows by the first element when the question says second, or comparing single bags when the whole basket must be taken. Also keep duplicate values: two coins of 15 are two coins."
+  }
+ ]
+}

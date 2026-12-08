@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solved: backtracking — GOD OF ADA</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("ada-theme2"));if(!t)t=localStorage.getItem("color-scheme");if(t==="dark"||t==="light"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}var lc=localStorage.getItem("ada-left-collapsed");if(lc==="1")r.setAttribute("data-left-collapsed","1");var oc=localStorage.getItem("ada-ots-collapsed");if(oc==="1"||oc==="0")r.setAttribute("data-ots-collapsed",oc);var lw=parseInt(localStorage.getItem("ada-left-rail-w")||"",10);if(lw>=180&&lw<=420)r.style.setProperty("--user-left-rail-w",lw+"px");var ow=parseInt(localStorage.getItem("ada-ots-w")||"",10);if(ow>=200&&ow<=380)r.style.setProperty("--user-ots-w",ow+"px");var ww=localStorage.getItem("ada-wb-w");if(ww&&/^(\d{3,4}px|\d{2}vw)$/.test(ww))r.style.setProperty("--user-wb-w",ww);}catch(_){}</script>
+<script>try{var d=document.documentElement,f=JSON.parse(localStorage.getItem("ada-focus")||"null");if(!f||typeof f!=="object"||Array.isArray(f))f={};if(f.on===true)d.setAttribute("data-focus","1");d.setAttribute("data-focus-accent",f.accent==="calm"?"calm":"vivid");if(f.palette==="site")d.setAttribute("data-focus-palette","site");var fo=f.font;if(fo==="lexend"||fo==="plex"||fo==="system")d.setAttribute("data-read-font",fo);if(f.size==="18"||f.size==="20"||f.size==="22")d.setAttribute("data-read-size",f.size);if(f.spacing==="wide")d.setAttribute("data-read-spacing","wide");if(f.measure==="64")d.setAttribute("data-read-measure","64");if(f.motion==="reduce")d.setAttribute("data-fm-motion","reduce");if(fo==="lexend"||fo==="plex"){var l=document.createElement("link");l.id="fmFontLink";l.rel="stylesheet";l.href=fo==="lexend"?"https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap";document.head.appendChild(l);}}catch(_){try{document.documentElement.setAttribute("data-focus-accent","vivid");}catch(__){}}</script>
+<meta name="description" content="Stop 21, Solved: backtracking. Backtracking was graded in the Mid Sem and in a Lab contest. All of these are the same choose, explore, un-choose loop.">
+<meta name="theme-color" content="#1b6c80">
+<meta property="og:site_name" content="GOD OF ADA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solved: backtracking — GOD OF ADA">
+<meta property="og:description" content="Stop 21, Solved: backtracking. Backtracking was graded in the Mid Sem and in a Lab contest. All of these are the same choose, explore, un-choose loop.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="atlas-shell" data-page-kind="stop" data-active-route="ch21">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="siteTopBar" role="banner">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+    <button type="button" id="leftRailToggleBtn" class="stb-btn stb-icon-btn" aria-controls="rail" aria-expanded="true" title="Toggle Study Map sidebar ([)" aria-label="Toggle Study Map sidebar">◧</button>
+    <a class="stb-brand" href="../hub.html">
+      <span class="stb-mark">ADA</span>
+      <span class="stb-brand-text">GOD OF ADA</span>
+    </a>
+    <span class="stb-breadcrumb">/ [Stop 21] Solved: backtracking</span>
+  </div>
+  <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
+    <span>Search 35 stops, 380 problems &amp; templates…</span>
+    <span class="stb-kbd">⌘K</span>
+  </button>
+  <div class="stb-actions">
+    <a class="stb-btn" href="../hub.html" title="Command Hub" aria-label="Command Hub"><span aria-hidden="true">🗺️</span> <span class="stb-lbl">Hub</span></a>
+    <a class="stb-btn" href="../ladder.html" title="380-Problem Ladder" aria-label="Ladder (380)"><span aria-hidden="true">🪜</span> <span class="stb-lbl">Ladder (380)</span></a>
+    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" aria-label="Workbench Split" aria-keyshortcuts="\" title="Toggle Split Workbench (\)"><span aria-hidden="true">⧉</span> <span class="stb-lbl-md">Workbench Split</span></button>
+    <button type="button" id="rightRailToggleBtn" class="stb-btn stb-icon-btn" aria-expanded="true" title="Toggle Right Sidebar (])" aria-label="Toggle Right Sidebar">◨</button>
+    <button type="button" id="exportImportBtn" class="stb-btn" aria-label="Backup / Sync" title="Export or Import Progress JSON (Backup / Sync)"><span aria-hidden="true">⇅</span> <span class="stb-lbl-md">Backup / Sync</span></button>
+    <span id="fmStreak" class="fm-streak" hidden aria-live="polite"></span>
+    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" aria-label="Focus mode" aria-keyshortcuts="F" title="Focus mode and reading settings (F)"><span aria-hidden="true">◎</span> <span class="stb-lbl-md">Focus</span></button>
+    <button type="button" id="topThemeBtn" class="stb-btn stb-icon-btn" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button>
+  </div>
+</div>
+
+<div id="readBar" aria-hidden="true"></div>
+<button class="menu-btn" id="menuBtn" aria-controls="rail" aria-expanded="false">☰ Topics</button>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Topics">
+  <div class="rail-head"><strong>Study map</strong><button class="theme-btn" id="themeBtn" aria-label="Switch light or dark theme">◐ Theme</button></div>
+  <div class="progress" id="progTxt">0 of 0 stops understood</div>
+  <div class="pbar" aria-hidden="true"><i id="progBar"></i></div>
+  <label for="searchIn" class="sr">Search the notes</label>
+  <input type="search" id="searchIn" placeholder="Search: heap, O(n log n), BFS…" autocomplete="off">
+  <p class="search-msg" id="searchMsg" aria-live="polite"></p>
+  <button class="theme-btn" id="quickBtn" type="button" aria-pressed="false">⚡ Quick review (20 min)</button>
+  <div id="navLines"></div>
+</nav>
+<div id="leftRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Study Map sidebar" aria-controls="rail" tabindex="0" title="Drag to resize Study Map · Double-click to reset"></div>
+<main class="main" id="main" tabindex="-1">
+<div class="col">
+<div class="box tip" id="quickBanner" data-group="exam" hidden><div class="lbl" data-ico="⚡">Quick review mode is on</div><p>Each stop shows only its big idea, exam traps, the additions to your notes and its Remember summaries, followed by the full cheat sheet. About 20 minutes end to end. Turn it off in the sidebar to get the full notes, labs and drills back.</p></div>
+<div id="activeStopStage">
+<section class="topic" id="ch21" data-order="32" data-group="bt" data-num="21" data-title="Solved: backtracking">
+<div class="topic-head"><div class="badge">21</div><div><div class="meta">Backtracking line · every backtracking question from your assignments</div><h2>Solved: backtracking</h2></div></div>
+
+<div class="box idea"><div class="lbl" data-ico="💡">How to use this stop</div><p>Backtracking was graded in the Mid Sem and in a Lab contest. All of these are the same choose, explore, un-choose loop.</p><p>17 questions from your assignments and contests fall into 5 <b>families</b>. A family is a set of questions solved by the same core idea. Learn the method and the template once, check what changes for each known question, then read the variations an examiner could ask next. Every template and solution here was run against a brute-force checker.</p><p class="sq-prog" aria-live="polite"></p></div>
+<h3 id="fam-bt-1">Build a string one slot at a time, checking the rule before each step</h3><article class="sq fam" id="q-fam-bt-1"><div class="sq-head"><div class="src">6 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-bt-1"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "generate all ... of length n", "all permutations", "every possible string" and rule lists such as "no two consecutive characters are the same" or "at most two digits". Also "longest ... repeated k times".</p><p><b>What it is.</b> Backtracking means building an answer step by step and undoing a step when it leads nowhere. Here the answer is a string with slots (positions). For each slot you list the options, keep only the ones the rules allow, <b>choose</b> one, <b>explore</b> the next slot, then <b>un-choose</b> (undo) it so the next option starts from a clean state. Dropping an illegal option early is called pruning: it cuts off a whole branch of the search at once.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Decide what one slot is and what its options are: a fixed alphabet, the numbers 1 to N, or the two cases of a letter.</li><li>Write every rule as a small test on the partial answer plus the new character. Test only the last character or a running count, so each test is fast.</li><li>Decide when an answer is finished: usually length n. A rule that needs the whole string (such as "at least one vowel") is checked here, at the save step.</li><li>Loop over the options. If the test passes: append (choose), recurse to the next slot (explore), pop (un-choose).</li><li>Always save a copy of the partial answer, never the list itself, because the list keeps changing.</li><li>Estimate the output size first (10^n for passwords, n! for permutations, 2^L for case changes). It tells you how big n can be.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def build(maxlen, options, allowed, is_done):
+    """options(i)      -> choices for slot i
+    allowed(cur, ch)   -> may ch be appended to the partial answer cur?
+    is_done(cur)       -> is cur a finished answer worth saving?"""
+    res, cur = [], []
+    def go():
+        if is_done(cur):
+            res.append(tuple(cur))         # save a COPY, cur keeps changing
+        if len(cur) == maxlen:
+            return
+        for ch in options(len(cur)):
+            if allowed(cur, ch):           # prune: skip illegal choices now
+                cur.append(ch)             # choose
+                go()                       # explore the next slot
+                cur.pop()                  # un-choose
+    go()
+    return res
+</script><p>Read it as: <code>options</code> says what may go in slot i, <code>allowed</code> says what is legal right now, and <code>is_done</code> says when to save. Only these three small functions (and <code>maxlen</code>) change between members.</p><div class="box ex"><div class="lbl">Worked example</div><p>Take alphabet {a, b}, n = 3, rule: no two equal neighbours, save only at length 3. Start with cur = []. Slot 0: try a, legal, so cur = [a]. Slot 1: a equals the last character, skipped; b is legal, cur = [a, b]. Slot 2: a is legal, cur = [a, b, a], length 3, save aba, then pop. b is skipped (equals the last one). Pop back to [a], nothing left there, pop to []. Slot 0: try b, cur = [b]; then a gives [b, a]; then b gives [b, a, b], save bab. The final pops end the search. Answer: <b>aba, bab</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Generate All Permutations</td><td>3</td><td>options = the numbers 1 to N, allowed = the number is not already in cur, is_done = length N.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def print_permutation(n):                  # returns list of permutations
+    res, used = [], [False] * (n + 1)
+    def go(cur):
+        if len(cur) == n:
+            res.append(cur[:])             # copy! cur keeps changing
+            return
+        for x in range(1, n + 1):
+            if not used[x]:
+                used[x] = True; cur.append(x)      # choose
+                go(cur)                            # explore
+                cur.pop(); used[x] = False         # un-choose
+    go([])
+    return res
+</script></details></td></tr><tr><td>Password Generation</td><td>3</td><td>options = the 10 characters, allowed is always true, is_done = length n (10^n strings).<details><summary>Full solution</summary><script type="text/plain" class="code">
+def passwords(n, level):                   # level = 1, 2 or 3; returns list
+    D, V, res = set("1234"), set("aeiou"), []
+    def go(pw, digits, ats, vowels):
+        if len(pw) == n:
+            if level < 3 or vowels > 0:    # v3 needs a vowel
+                res.append(pw)
+            return
+        for c in "aeiou1234@":
+            if level >= 2:
+                if pw and pw[-1] == c: continue          # no equal neighbours
+                if c in D and digits == 2: continue      # at most 2 digits
+            if level >= 3:
+                if c == '@' and (not pw or len(pw) == n - 1 or ats == 1):
+                    continue               # @ not first, not last, only once
+                if c in D and pw and pw[-1] in D: continue   # no adjacent digits
+            go(pw + c, digits + (c in D), ats + (c == '@'), vowels + (c in V))
+    go("", 0, 0, 0)
+    return res                             # driver prints one per line
+</script></details></td></tr><tr><td>Password Generation - 2</td><td>3</td><td>In allowed, reject a character equal to the last one and reject a third digit.<details><summary>Full solution</summary><p class="also">Solved together with <b>Password Generation</b>.</p><script type="text/plain" class="code">
+def passwords(n, level):                   # level = 1, 2 or 3; returns list
+    D, V, res = set("1234"), set("aeiou"), []
+    def go(pw, digits, ats, vowels):
+        if len(pw) == n:
+            if level < 3 or vowels > 0:    # v3 needs a vowel
+                res.append(pw)
+            return
+        for c in "aeiou1234@":
+            if level >= 2:
+                if pw and pw[-1] == c: continue          # no equal neighbours
+                if c in D and digits == 2: continue      # at most 2 digits
+            if level >= 3:
+                if c == '@' and (not pw or len(pw) == n - 1 or ats == 1):
+                    continue               # @ not first, not last, only once
+                if c in D and pw and pw[-1] in D: continue   # no adjacent digits
+            go(pw + c, digits + (c in D), ats + (c == '@'), vowels + (c in V))
+    go("", 0, 0, 0)
+    return res                             # driver prints one per line
+</script></details></td></tr><tr><td>Password Generation 3</td><td>4</td><td>Add to allowed: @ not first, not last, not twice, no two digits side by side; add the "at least one vowel" test to is_done.<details><summary>Full solution</summary><p class="also">Solved together with <b>Password Generation</b>.</p><script type="text/plain" class="code">
+def passwords(n, level):                   # level = 1, 2 or 3; returns list
+    D, V, res = set("1234"), set("aeiou"), []
+    def go(pw, digits, ats, vowels):
+        if len(pw) == n:
+            if level < 3 or vowels > 0:    # v3 needs a vowel
+                res.append(pw)
+            return
+        for c in "aeiou1234@":
+            if level >= 2:
+                if pw and pw[-1] == c: continue          # no equal neighbours
+                if c in D and digits == 2: continue      # at most 2 digits
+            if level >= 3:
+                if c == '@' and (not pw or len(pw) == n - 1 or ats == 1):
+                    continue               # @ not first, not last, only once
+                if c in D and pw and pw[-1] in D: continue   # no adjacent digits
+            go(pw + c, digits + (c in D), ats + (c == '@'), vowels + (c in V))
+    go("", 0, 0, 0)
+    return res                             # driver prints one per line
+</script></details></td></tr><tr><td>Possible Case Combinations of a String</td><td>3</td><td>options(i) = lowercase and uppercase of s[i] (only one option for a digit), allowed is always true.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def generatePermutations(s):               # returns list of strings
+    res, cur = [], []
+    def go(i):
+        if i == len(s):
+            res.append(''.join(cur))
+            return
+        ch = s[i]
+        for o in dict.fromkeys((ch.lower(), ch.upper())):  # 1 option for digits
+            cur.append(o)                  # choose
+            go(i + 1)                      # explore
+            cur.pop()                      # un-choose
+    go(0)
+    return res
+</script></details></td></tr><tr><td>Longest Subsequence Repeated k Times</td><td>5</td><td>options = letters that occur at least k times, allowed = <code>(cur + ch) * k</code> is still a subsequence of s, is_done is always true; keep the longest result, ties go to the largest string.<details><summary>Full solution</summary><script type="text/plain" class="code">
+from collections import Counter
+
+def longest_subseq_repeated(s, k):         # returns "" if none (print as "")
+    cnt = Counter(s)
+    chars = sorted((c for c in cnt if cnt[c] >= k), reverse=True)
+    best = ""
+    def ok(t):                             # is t*k a subsequence of s?
+        it = iter(s)
+        return all(ch in it for ch in t * k)
+    def go(cur):
+        nonlocal best
+        if len(cur) > len(best) or (len(cur) == len(best) and cur > best):
+            best = cur
+        for c in chars:
+            nxt = cur + c                  # choose
+            if ok(nxt):                    # prune if nxt*k is not a subsequence
+                go(nxt)                    # explore (string is immutable: undo is free)
+    go("")
+    return best
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>The statement asks for the number of valid passwords, not the list.</td><td>Replace <code>res.append</code> with a counter. For large n drop the recursion and count with a table over (last character, digits used so far).</td></tr><tr><td>Characters may not repeat anywhere in the password (not just next to each other).</td><td>Add <code>ch not in cur</code> to <code>allowed</code>. This turns the password problem into permutations of length n chosen from 10 characters.</td></tr><tr><td>The output must be in sorted order.</td><td>Sort the options once. The search then visits strings in dictionary order, so the saved list is already sorted.</td></tr><tr><td>The input list for permutations contains duplicate numbers and repeated permutations are forbidden.</td><td>Sort the numbers and keep a used flag per index. Skip an index if its value equals the previous value and the previous index is not in use.</td></tr><tr><td>A rule changes, for example "exactly two digits" or "at least one capital letter".</td><td>Keep a running count and prune when it passes the limit (more than 2 digits). Check the lower bound (exactly 2) only in <code>is_done</code>.</td></tr><tr><td>Only the first valid answer, or the k-th one, is needed.</td><td>Make <code>go</code> return True after the first save and stop all loops when it does. For the k-th, keep a counter and stop when it reaches k.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Checking the rules only after the whole string is built. That tests 10^n strings instead of cutting bad branches early, and it is the usual cause of a time limit error. Also, the "last position" test is <code>len(cur) == n - 1</code> before you append, not <code>n</code>.</p></div></article>
+<h3 id="fam-bt-2">Subsets and combinations: pick items in order, never go backwards</h3><article class="sq fam" id="q-fam-bt-2"><div class="sq-head"><div class="src">4 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-bt-2"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "all possible subsets", "power set", "combinations that sum to target", "each number used at most once", "unlimited number of times" and "must not contain duplicate".</p><p><b>What it is.</b> A subset is any selection of items where order does not matter, so [1, 2] and [2, 1] are the same subset. To list each subset once, the search only moves forward: after you pick index i, the next pick must come from an index at or after <code>start</code>. <code>start</code> is the lowest index you are still allowed to pick.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Sort the numbers. Sorting puts equal values side by side and lets you stop early.</li><li>Write <code>go(start, left)</code>. First decide if the current list <code>cur</code> is an answer right now: any time for subsets, only when the size and the sum match for combinations.</li><li>Loop i from <code>start</code> to the end. Append <code>nums[i]</code> (choose), recurse, then pop (un-choose).</li><li>Pass <code>i + 1</code> as the next start if each item may be used once. Pass <code>i</code> if an item may be reused.</li><li>If the input has duplicates, skip <code>nums[i]</code> when <code>i &gt; start</code> and it equals <code>nums[i-1]</code>. This means: do not start two branches with the same value at the same depth.</li><li>Prune: with sorted positive numbers, <code>break</code> as soon as <code>nums[i]</code> is bigger than what is left, and stop growing once the wanted size is reached.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def combos(nums, reuse=False, skip_dups=False, k=None, target=None):
+    nums = sorted(nums)                    # sorting makes duplicates neighbours
+    res, cur = [], []
+    def go(start, left):
+        full = k is not None and len(cur) == k
+        if (k is None or full) and (target is None or left == 0):
+            res.append(cur[:])             # save a COPY
+        if full:
+            return                         # wanted size reached
+        for i in range(start, len(nums)):
+            if skip_dups and i > start and nums[i] == nums[i - 1]:
+                continue                   # same value at the same depth
+            if target is not None and nums[i] > left:
+                break                      # sorted and positive: rest too big
+            cur.append(nums[i])            # choose
+            go(i if reuse else i + 1, left - nums[i])   # explore
+            cur.pop()                      # un-choose
+    go(0, target or 0)
+    return res
+</script><p>The four switches are <code>reuse</code>, <code>skip_dups</code>, <code>k</code> (wanted size) and <code>target</code> (wanted sum). Each member of the family is just a different setting of these switches. <code>reuse=True</code> needs a <code>target</code> or a <code>k</code>, or the search never ends.</p><div class="box ex"><div class="lbl">Worked example</div><p>Subsets with duplicates on [1, 2, 2], with <code>skip_dups=True</code> and no <code>k</code> or <code>target</code>, so every node is an answer. go(0): save []. i = 0: take 1, go(1): save [1]. i = 1: take 2, go(2): save [1, 2]; i = 2 equals start, so take the second 2, go(3): save [1, 2, 2]. Back in go(1), i = 2 is after start and equals nums[1], so it is skipped. Back in go(0), i = 1: take 2, go(2): save [2]; i = 2 equals start, take 2, save [2, 2]. Last, i = 2 in go(0) is skipped as a repeat of nums[1]. Answer: <b>[], [1], [1,2], [1,2,2], [2], [2,2]</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Find Subsets</td><td>3</td><td>No switches: every node of the search is an answer (2^n subsets) and the items are distinct.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def findSubsets(nums):                     # returns list of subsets
+    res = []
+    def go(i, cur):
+        if i == len(nums):
+            res.append(cur[:])             # copy the current subset
+            return
+        cur.append(nums[i])                # choose: take it
+        go(i + 1, cur)                     # explore
+        cur.pop()                          # un-choose
+        go(i + 1, cur)                     # skip it
+    go(0, [])
+    return res
+</script></details></td></tr><tr><td>Subsets (II)</td><td>4</td><td>Turn on <code>skip_dups=True</code> so equal values do not create the same subset twice.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def subsetsWithDup(nums):                  # returns list of subsets
+    nums.sort()                            # equal values become neighbours
+    res = []
+    def go(start, cur):
+        res.append(cur[:])                 # every path is a subset
+        for i in range(start, len(nums)):
+            if i > start and nums[i] == nums[i - 1]:
+                continue                   # same value at same depth: skip
+            cur.append(nums[i])            # choose
+            go(i + 1, cur)                 # explore
+            cur.pop()                      # un-choose
+    go(0, [])
+    return res
+</script></details></td></tr><tr><td>Combination sums</td><td>3</td><td>Turn on <code>reuse=True</code> with a <code>target</code>; items are distinct so no duplicate skip is needed.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def combinationSum(nums, target):          # returns list of combinations
+    nums.sort()
+    res = []
+    def go(start, left, cur):
+        if left == 0:                      # hit the target
+            res.append(cur[:])
+            return
+        for i in range(start, len(nums)):
+            if nums[i] > left:             # sorted: the rest are too big
+                break
+            cur.append(nums[i])            # choose
+            go(i, left - nums[i], cur)     # explore: i again = reuse allowed
+            cur.pop()                      # un-choose
+    go(0, target, [])
+    return res
+</script></details></td></tr><tr><td>Combination Sum III</td><td>3</td><td>Use nums = 1..9, <code>k</code> = the size, <code>target</code> = n, items used once; the search stops growing at size k.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def CombinationSumThree(k, n):             # returns list of combinations
+    res = []
+    def go(start, left, cur):
+        if len(cur) == k:                  # picked k digits
+            if left == 0:
+                res.append(cur[:])
+            return
+        for d in range(start, 10):
+            if d > left:                   # too big: the rest are too
+                break
+            cur.append(d)                  # choose
+            go(d + 1, left - d, cur)       # explore: next digit is larger
+            cur.pop()                      # un-choose
+    go(1, n, [])
+    return res
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Each number may be used once, but the input contains duplicates and a target sum is given (Combination Sum II).</td><td>Turn on both <code>skip_dups=True</code> and <code>target</code>, with <code>reuse=False</code>.</td></tr><tr><td>Only the number of combinations is asked.</td><td>Replace <code>res.append</code> with a counter. For a big target use a knapsack table: <code>ways[t] += ways[t - x]</code> looping coins outside, amounts inside.</td></tr><tr><td>All combinations of exactly k items from 1..n (no sum).</td><td>Set only <code>k</code>. The result has C(n, k) lists.</td></tr><tr><td>Negative numbers or zeros may appear in the input.</td><td>Remove the <code>break</code> that relies on sorted positive numbers, because a later number could bring the sum back down. Cap the depth with <code>k</code> so reuse cannot loop forever.</td></tr><tr><td>Order matters, so [1, 2] and [2, 1] count as different answers (ways to make change in order).</td><td>Always recurse with start 0 instead of <code>i</code>, and drop the duplicate-skip rule. Use a memo on <code>left</code> for counting.</td></tr><tr><td>The rule is a different condition on the chosen items, such as sum at most T or product equal to P.</td><td>Change the save test and the prune test to use a running sum or product; the loop, the choose and the un-choose stay as they are.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Using <code>i &gt; 0</code> instead of <code>i &gt; start</code> in the duplicate skip. That wrongly drops [1, 2, 2], because the second 2 is not a repeat at its own depth. Also forget to sort, or recurse with <code>i + 1</code> where reuse needs <code>i</code>, and the answers are wrong.</p></div></article>
+<h3 id="fam-bt-3">Cut a string into pieces that each pass a test</h3><article class="sq fam" id="q-fam-bt-3"><div class="sq-head"><div class="src">2 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-bt-3"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "insert dots into s", "add spaces in s", "split so that every part is valid" and "without reordering or removing digits".</p><p><b>What it is.</b> A partition of a string is a way to cut it into consecutive pieces that use every character exactly once, in order. The search state is one number <code>i</code>: how much of the string is already used. The choice at each step is how long the next piece is.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Keep two things: <code>i</code>, the start of the unused tail, and <code>parts</code>, the pieces chosen so far.</li><li>If <code>i == len(s)</code>, every character is used. Save the split if it also passes the whole-split test (for example, exactly 4 parts).</li><li>Otherwise try each end position j after i. The piece is <code>s[i:j]</code>. Limit j to the longest piece that could ever be valid (3 digits for an IP part, the longest word for a dictionary).</li><li>Test the piece alone: no leading zero and at most 255, or present in the dictionary. Also test the count so far, such as fewer than 4 parts.</li><li>Append the piece, recurse from j, pop it.</li><li>Keep dictionary words in a set so each lookup is fast. If you only need to count the splits, remember the answer for each <code>i</code> so you do not repeat work.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def cut(s, max_len, piece_ok, parts_ok):
+    """piece_ok(piece, parts) -> may this piece be the next part?
+    parts_ok(parts)        -> is the finished split acceptable?"""
+    res, parts = [], []
+    def go(i):                             # i = how much of s is already used
+        if i == len(s):
+            if parts_ok(parts):
+                res.append(list(parts))    # save a COPY
+            return
+        for j in range(i + 1, min(len(s), i + max_len) + 1):
+            piece = s[i:j]
+            if piece_ok(piece, parts):     # test the piece alone
+                parts.append(piece)        # choose
+                go(j)                      # explore from j
+                parts.pop()                # un-choose
+    go(0)
+    return res
+</script><p><code>piece_ok</code> and <code>parts_ok</code> carry the whole meaning of the problem. Joining the pieces with dots or with spaces happens after the template returns.</p><div class="box ex"><div class="lbl">Worked example</div><p>Word break on s = "catsand" with words {cat, cats, and, sand}, so max_len = 4. go(0): pieces c, ca fail; cat is a word, so parts = [cat], go(3). Pieces s, sa, san fail; sand is a word, go(7). i = 7 equals the length, save "cat sand". Pop back to go(0). The next piece cats is a word, go(4). Pieces a and an fail; and is a word, go(7), save "cats and". Answer: <b>cat sand, cats and</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Restore IP Address</td><td>4</td><td><code>max_len</code> = 3; <code>piece_ok</code> = no leading zero (unless the piece is "0"), value at most 255, and fewer than 4 parts so far; <code>parts_ok</code> = exactly 4 parts; join with dots.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def restore_ip(s):                         # returns list of valid addresses
+    res = []
+    def go(i, parts):
+        if len(parts) == 4:
+            if i == len(s):                # used every digit
+                res.append('.'.join(parts))
+            return
+        for L in (1, 2, 3):
+            seg = s[i:i + L]
+            if len(seg) < L:               # ran off the end
+                break
+            if (L > 1 and seg[0] == '0') or int(seg) > 255:
+                continue                   # leading zero or too big
+            parts.append(seg)              # choose
+            go(i + L, parts)               # explore
+            parts.pop()                    # un-choose
+    go(0, [])
+    return res
+</script></details></td></tr><tr><td>Word Break II</td><td>4</td><td><code>max_len</code> = longest dictionary word; <code>piece_ok</code> = piece is in the word set; <code>parts_ok</code> is always true; join with spaces.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def word_break(s, wordDict):               # returns list of sentences
+    words = set(wordDict)
+    maxlen = max(map(len, words), default=0)
+    res = []
+    def go(i, path):
+        if i == len(s):                    # whole string split
+            res.append(' '.join(path))
+            return
+        for j in range(i + 1, min(len(s), i + maxlen) + 1):
+            w = s[i:j]
+            if w in words:
+                path.append(w)             # choose
+                go(j, path)                # explore
+                path.pop()                 # un-choose
+    go(0, [])
+    return res
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Palindrome partitioning: every piece must read the same forwards and backwards.</td><td>Set <code>piece_ok</code> to <code>piece == piece[::-1]</code> and <code>max_len</code> to the whole length.</td></tr><tr><td>Only ask whether a valid split exists, or how many there are.</td><td>Memoise on <code>i</code> (for example with <code>functools.lru_cache</code>) and return a boolean or a count instead of lists. This turns an exponential search into one that takes O(n · max_len) steps.</td></tr><tr><td>Different format, such as exactly 3 parts each at most 999, or a MAC-style address.</td><td>Change <code>max_len</code>, the part count in <code>piece_ok</code> and <code>parts_ok</code>, and the value bound. The template does not change.</td></tr><tr><td>Find the split with the fewest words (or fewest cuts).</td><td>Track the best length so far and prune any branch where <code>len(parts)</code> already reaches it.</td></tr><tr><td>Each dictionary word may be used at most once.</td><td>Add <code>piece not in parts</code> to <code>piece_ok</code>.</td></tr><tr><td>Only the first valid split is wanted.</td><td>Make <code>go</code> return True when it saves, and return at once when a recursive call returns True.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Forgetting that the pieces must use the whole string and the exact number of parts: without the <code>i == len(s)</code> and <code>len(parts) == 4</code> tests you return addresses such as 1.1.1.1 for 11111. Also, "01" and "00" are not valid IP parts, but "0" is.</p></div></article>
+<h3 id="fam-bt-4">Walk a grid or tree along a path: mark, move, unmark</h3><article class="sq fam" id="q-fam-bt-4"><div class="sq-head"><div class="src">3 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-bt-4"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "find all paths from source to destination", "no cell can be visited more than once", "adjacent cells" or "horizontally or vertically", and "root to leaf paths".</p><p><b>What it is.</b> Here the answer is a path. At each step you move to a neighbour: a cell next to you in a grid, or a child in a tree. Because a path may not revisit a cell, you keep a <code>seen</code> set. You add a cell when you step on it and remove it when you step back. The removal is the key step: a different path may need that cell later.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Pick the nodes: grid cells <code>(r, c)</code>, or tree nodes. Write <code>nbrs(x)</code> to list the next nodes, each with a label (a move letter, or a value).</li><li>Pick the starting nodes: one fixed cell, every cell, or just the root.</li><li>Write <code>can_enter</code>: inside the grid, not blocked, letter matches, and so on. Write <code>is_goal</code>: the destination, the whole word matched, or a leaf.</li><li>On entering a node: mark it seen and add its label to the path (choose).</li><li>If it is a goal, save a copy of the path. If not, try every unseen neighbour (explore).</li><li>On leaving: remove the label and unmark the node (un-choose). For a tree no cycle is possible, so the seen set does no harm and does no work.</li><li>Order the neighbours so the output comes out in the order the statement wants (D, L, R, U gives sorted maze paths).</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def walk(starts, nbrs, can_enter, is_goal):
+    """starts: [(node, label)]   nbrs(x): [(label, next_node)]
+    can_enter(y, k): may y be the (k+1)-th node on the path?
+    is_goal(x, k): does the path ending at x (k nodes) count?"""
+    res, seen, path = [], set(), []
+    def go(x, label):
+        seen.add(x)                        # choose: mark visited
+        path.append(label)
+        if is_goal(x, len(seen)):
+            res.append(list(path))         # save a COPY
+        else:
+            for lab, y in nbrs(x):
+                if y not in seen and can_enter(y, len(seen)):
+                    go(y, lab)             # explore
+        path.pop()                         # un-choose
+        seen.discard(x)                    # unmark: other paths may use x
+    for s, lab in starts:
+        if can_enter(s, 0):
+            go(s, lab)
+    return res
+</script><p>For a grid, make <code>nbrs((r, c))</code> return <code>[(d, (r + dr, c + dc)) for d, (dr, dc) in ...]</code> for the cells inside the grid. For a tree, <code>nbrs(node)</code> returns the children with their values as labels.</p><div class="box ex"><div class="lbl">Worked example</div><p>A 2×2 maze that is all 1s, start (0,0), goal (1,1), neighbour order D, L, R, U. Enter (0,0). Try D: (1,0) is free, enter it. From there D and L leave the grid; R is (1,1), the goal, so save path D, R = "DR". Unmark (1,1) and (1,0). Back at (0,0), D and L are done; R gives (0,1), then D gives (1,1), the goal, so save "RD". Answer: <b>DR, RD</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Rat in Maze</td><td>3</td><td>Nodes are cells, neighbours in the order D, L, R, U, <code>can_enter</code> = cell is 1, goal = cell (n-1, n-1), one start (0,0); print -1 when the list is empty.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def findPath(maze, n):                 # assumed signature
+    if maze[0][0] == 0 or maze[n-1][n-1] == 0:
+        return ["-1"]
+    seen = [[False] * n for _ in range(n)]
+    res = []
+    def go(r, c, path):
+        if r == n - 1 and c == n - 1:  # reached the goal
+            res.append(path)
+            return
+        seen[r][c] = True              # choose
+        for ch, dr, dc in (('D', 1, 0), ('L', 0, -1), ('R', 0, 1), ('U', -1, 0)):
+            nr, nc = r + dr, c + dc
+            if 0 <= nr < n and 0 <= nc < n and maze[nr][nc] == 1 and not seen[nr][nc]:
+                go(nr, nc, path + ch)  # explore
+        seen[r][c] = False             # un-choose
+    go(0, 0, "")
+    return res or ["-1"]
+</script></details></td></tr><tr><td>Word Search</td><td>4</td><td>Start from every cell; <code>can_enter(y, k)</code> = the letter at y equals <code>word[k]</code>; goal = k equals the word length; you only need True or False, so stop at the first hit.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def exist(board, word):
+    m, n = len(board), len(board[0])
+    def dfs(r, c, i):
+        if i == len(word):                 # every letter matched
+            return True
+        if not (0 <= r < m and 0 <= c < n) or board[r][c] != word[i]:
+            return False
+        keep = board[r][c]
+        board[r][c] = '#'                  # choose: mark as used
+        found = (dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or
+                 dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1))
+        board[r][c] = keep                 # un-choose: restore the letter
+        return found
+    return any(dfs(r, c, 0) for r in range(m) for c in range(n))
+</script></details></td></tr><tr><td>Print all root to leaf paths</td><td>3</td><td>Nodes are tree nodes, neighbours are the left and right child with their values as labels, goal = a node with no children.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def rootToLeafPaths(root):                 # node has .val, .left, .right
+    res = []
+    def go(node, path):
+        if node is None:                   # empty child: nothing to do
+            return
+        path.append(node.val)              # choose
+        if node.left is None and node.right is None:
+            res.append(path[:])            # leaf: save a copy
+        else:
+            go(node.left, path)            # explore
+            go(node.right, path)
+        path.pop()                         # un-choose
+    go(root, [])
+    return res
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Count the paths instead of listing them.</td><td>Replace the save with a counter. If only moves D and R are allowed, drop the seen set and count with a table: <code>ways[r][c] = ways[r-1][c] + ways[r][c-1]</code>.</td></tr><tr><td>The rat may only move down and right.</td><td>Remove L and U from <code>nbrs</code>. Without cycles the seen set is not needed, and memoising on <code>(r, c)</code> works.</td></tr><tr><td>Find the shortest path, or the length of the shortest one.</td><td>Use breadth-first search with a queue. If all shortest paths are wanted, keep the best length found so far and prune longer paths in this template.</td></tr><tr><td>Diagonal moves are allowed, or many words must be searched at once (Word Search II).</td><td>Add the four diagonal offsets to <code>nbrs</code>. For many words store them in a trie and stop a branch as soon as no word starts with the letters on the path.</td></tr><tr><td>Root to leaf paths whose values add up to a target.</td><td>Pass a running sum and save only at a leaf where the sum matches. With negative values you cannot prune early on a big sum.</td></tr><tr><td>The tree is general (each node has a list of children) or the rat may jump up to the number written in the cell.</td><td>Change <code>nbrs</code> only: return every child, or every cell within the jump distance. Choose, explore, un-choose stay the same.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Forgetting to unmark the node on the way back (<code>seen.discard</code>): you then find only the first path. Also: saving <code>path</code> without copying it, treating a node with one child as a leaf, and continuing to move after reaching the destination.</p></div></article>
+<h3 id="fam-bt-5">Place pieces one at a time using "already used" sets</h3><article class="sq fam" id="q-fam-bt-5"><div class="sq-head"><div class="src">2 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-bt-5"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "place n queens so that no two attack each other", "fill the empty cells so each row, column and box has each digit exactly once" and "return all distinct solutions".</p><p><b>What it is.</b> A constraint here means "each resource may be used at most once", for example column 3, or the digit 5 in row 2. Each placement uses up some resources. You keep a set <code>used</code> of resources already taken. A placement is legal exactly when none of its resources is in <code>used</code>, so the legality test takes constant time and you never rescan the board.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Choose the slots in the order you will fill them: rows 0 to n-1 for queens, the list of empty cells for Sudoku.</li><li>For each slot list the candidate values: the columns, or the digits 1 to 9.</li><li>For each (slot, value) list the resources it uses up. A queen at (r, c) uses column c, diagonal r−c and anti-diagonal r+c. A digit d at (r, c) uses (row r, d), (column c, d) and (box, d).</li><li>Put the resources of the pieces already on the board into <code>used</code> first (the digits given in Sudoku).</li><li>Skip a value if any of its resources is already used. Otherwise add them (choose), recurse to the next slot (explore), remove them (un-choose).</li><li>Decide how many answers you need. For "all solutions" keep going after a save. For "one solution" return True up the stack so nothing is undone.</li><li>To speed up, fill the slot with the fewest legal values first.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def place(slots, choices, keys, used0=(), find_all=False):
+    """slots: ids in the order we fill them; choices(s): candidate values;
+    keys(s, v): the resources that placing v at s uses up."""
+    used, assign, res = set(used0), {}, []
+    def go(k):
+        if k == len(slots):
+            res.append(dict(assign))       # save a COPY
+            return not find_all            # True means: stop everything
+        s = slots[k]
+        for v in choices(s):
+            ks = keys(s, v)
+            if any(x in used for x in ks): # clashes with an earlier placement
+                continue
+            used.update(ks)                # choose
+            assign[s] = v
+            if go(k + 1):                  # explore
+                return True
+            used.difference_update(ks)     # un-choose
+            del assign[s]
+        return False
+    go(0)
+    return res
+</script><p>The whole problem is in the three arguments: <code>slots</code>, <code>choices</code> and <code>keys</code>. Set <code>find_all=True</code> to collect every solution, or leave it False to stop at the first one.</p><div class="box ex"><div class="lbl">Worked example</div><p>Four queens, rows are slots, <code>keys(r, c)</code> = column c, diagonal r−c, anti-diagonal r+c. Row 0 column 0: row 1 allows only column 2 or 3. Column 2 leaves row 2 with no legal column, column 3 leaves row 3 with no legal column, so both are undone and column 0 fails. Row 0 column 1: row 1 column 3, row 2 column 0, row 3 column 2 all pass, so save columns [1, 3, 0, 2]. Row 0 column 2: row 1 column 0, row 2 column 3, row 3 column 1, save [2, 0, 3, 1]. Row 0 column 3 fails. Answer: <b>2 solutions: [1,3,0,2] and [2,0,3,1]</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>N-Queens</td><td>4</td><td><code>slots</code> = rows, <code>choices</code> = columns, <code>keys</code> = column, diagonal and anti-diagonal, <code>find_all=True</code>; then draw each solution as rows of Q and dots.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def solveNQueens(n):                       # returns list of boards
+    cols, d1, d2, pos, res = set(), set(), set(), [], []
+    def place(r):
+        if r == n:                         # all rows filled
+            res.append(['.' * c + 'Q' + '.' * (n - c - 1) for c in pos])
+            return
+        for c in range(n):
+            if c in cols or (r - c) in d1 or (r + c) in d2:
+                continue                   # attacked: prune
+            cols.add(c); d1.add(r - c); d2.add(r + c); pos.append(c)   # choose
+            place(r + 1)                                               # explore
+            cols.remove(c); d1.remove(r - c); d2.remove(r + c); pos.pop()  # un-choose
+    place(0)
+    return res
+</script></details></td></tr><tr><td>Suduko Solver</td><td>4</td><td><code>slots</code> = the empty cells, <code>choices</code> = digits 1 to 9, <code>keys</code> = row-digit, column-digit and box-digit, <code>used0</code> = the digits already given, stop at the first solution.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def solve_sudoku(board):                   # board: 9 lists of 9 chars, '.' = empty
+    rows = [set() for _ in range(9)]
+    cols = [set() for _ in range(9)]
+    boxes = [set() for _ in range(9)]
+    empty = []
+    for r in range(9):
+        for c in range(9):
+            d = board[r][c]
+            if d == '.':
+                empty.append((r, c))
+            else:
+                rows[r].add(d); cols[c].add(d); boxes[r // 3 * 3 + c // 3].add(d)
+    def go(k):
+        if k == len(empty):
+            return True                    # every cell filled
+        r, c = empty[k]
+        b = r // 3 * 3 + c // 3
+        for d in '123456789':
+            if d in rows[r] or d in cols[c] or d in boxes[b]:
+                continue
+            board[r][c] = d; rows[r].add(d); cols[c].add(d); boxes[b].add(d)  # choose
+            if go(k + 1):                                                     # explore
+                return True
+            board[r][c] = '.'; rows[r].discard(d); cols[c].discard(d); boxes[b].discard(d)  # un-choose
+        return False
+    go(0)
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Only the number of solutions is asked (for example, count the N-Queens solutions).</td><td>Count instead of building boards. For n up to about 14, store the three sets as bit masks so each test is a single AND.</td></tr><tr><td>Some squares are blocked or some queens are already on the board.</td><td>Skip blocked columns in <code>choices</code>. Put the resources of the queens already placed into <code>used0</code> and fill only the remaining rows.</td></tr><tr><td>Other pieces: n rooks, n kings, or n knights.</td><td>Only <code>keys</code> changes. Rooks use just the column (answer n!). Knights and kings need a check against the earlier squares they attack.</td></tr><tr><td>Diagonal Sudoku, 4×4 or 16×16 boards.</td><td>Add the two diagonal resources to <code>keys</code> for the diagonal version. For other sizes change the digit range and the box size in the box formula.</td></tr><tr><td>Just check whether a given Sudoku board is valid.</td><td>Do not search: go over the filled cells once, add each resource to a set, and answer False on the first repeat.</td></tr><tr><td>The board is large and the search is slow.</td><td>Fill the cell with the fewest legal digits first, recomputed at each step. This cuts the search dramatically with the same template.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Not undoing everything on a failed branch (all the resources and the assignment), so later branches see phantom conflicts. In Sudoku, forgetting to load the given digits into <code>used</code> first, or continuing after the solution is found, which erases it.</p></div></article>
+</section>
+<nav class="stop-pager" aria-label="Stop pagination"><a href="ch20.html"><span class="sp-dir">← Previous Stop [20]</span><span class="sp-name">Solved: sorting, trees and heaps</span></a><a href="ch22.html" style="text-align:right"><span class="sp-dir">Next Stop [22] →</span><span class="sp-name">Solved: graphs</span></a></nav>
+</div>
+<div id="adaOffstagePool" hidden style="display:none!important" aria-hidden="true">
+<header class="hero" id="top">
+  <h1>Algorithms from zero: 35 stops, then the Ladder</h1>
+  <p class="lede">Everything in your algorithms course, from reading the code and counting operations to filling a two-dimensional DP table. Each stop teaches one idea, lets you run it step by step, then checks you understood. Follow the line in order; later stops lean on earlier ones. The half stops (0.5, 1.5, …) are short bridges: the background the next stop quietly assumes, taught before you need it. Built from your lecture notes and the CLRS supplement, with the gaps filled in.</p>
+  <figure class="hero-map" aria-label="Route map of all topics">
+    <svg viewBox="0 0 940 200" width="940" height="200" role="img" aria-labelledby="mapT"><title id="mapT">The five lines: Foundations, Sorting and trees, Backtracking, Graphs, Dynamic programming</title>
+      <g stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M30 60 H190" stroke="var(--l-found)"/>
+        <path d="M190 60 H400" stroke="var(--l-trees)"/>
+        <path d="M400 60 C420 60 420 110 440 110 H520" stroke="var(--l-bt)"/>
+        <path d="M520 110 H700" stroke="var(--l-graph)"/>
+        <path d="M700 110 C720 110 720 60 740 60 H910" stroke="var(--l-dp)"/>
+      </g>
+      <path d="M45 148 H675" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>
+      <g font-size="13" font-weight="700">
+        <text x="30" y="30" style="fill:var(--l-found)">Foundations</text>
+        <text x="200" y="30" style="fill:var(--l-trees)">Sorting and trees</text>
+        <text x="425" y="152" style="fill:var(--l-bt)">Backtracking</text>
+        <text x="560" y="152" style="fill:var(--l-graph)">Graphs</text>
+        <text x="760" y="30" style="fill:var(--l-dp)">Dynamic programming</text>
+      </g>
+    </svg>
+  </figure>
+</header>
+
+<section class="box tip" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">What changed</div>
+  <p>The separate Contest line is gone: its templates now sit inside the topic that owns them, under <i>Patterns for contests</i>. New stops: <a href="#ch11">11 Greedy</a>, <a href="#ch12">12 Graphs II</a>, <a href="#ch13">13 Monotonic stacks</a>, <a href="#ch14">14 Contest toolkit</a>. <a href="#ladder">The Ladder</a> holds every practice problem, from warm-ups to the Ego tier, with XP, ranks and a streak.</p>
+  <p><b>Version 4:</b> a rebuilt <a href="#ch12">Graphs II</a> (topological sort, Dijkstra, Bellman–Ford, Floyd–Warshall and spanning trees in full), greedy exchange arguments, memo → table → one-row conversions in <a href="#ch10">stop 10</a>, new stops <a href="#ch15">15 Bridges</a>, <a href="#ch16">16 Contest readiness</a> and <a href="#ch17">17 Appendix</a>, three-problem LeetCode mocks on the Ladder, and new quiz, spot-the-bug, fill-in and ordering items. The exam-prep stops are now labelled X1 to X8.</p>
+  <p><b>Version 6:</b> weighted graphs and monotonic structures, researched from university and textbook sources: a new <a href="#ch7">weights section in stop 7</a>; labs in <a href="#ch12">stop 12</a> for topological sort, 0-1 BFS, Bellman–Ford, Floyd–Warshall, Kruskal and Prim, and union-find, plus diagrams; and stack and deque labs with fuller theory in <a href="#ch13">stop 13</a>.</p>
+</section>
+
+<section class="box idea" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">How every stop is built</div>
+  <p>Each topic follows the same order so you always know where you are:</p>
+  <ul>
+    <li><b>Big idea</b>: the topic in one or two sentences. If you remember nothing else, remember this.</li>
+    <li><b>Teacher's notes</b>: the intuition behind the rules, built up slowly from zero.</li>
+    <li><b>Rules, then code</b>: every structure starts from its definition, then its operations, in Python that reads like pseudocode.</li>
+    <li><b>Worked examples</b>: traced by hand, one row per step, the way the exam wants them.</li>
+    <li><b>Lab</b>: an interactive playground. Predict what the next step will do before you press Next, then try your own arrays, trees and graphs.</li>
+    <li><b>Exam traps</b> and <b>Added: missing from your notes</b>: the mistakes that lose marks, and the gaps and corrections in the lecture notes.</li>
+    <li><b>Check yourself</b>: a short quiz with explanations. Answer before reading on; guessing then correcting is how memory forms.</li>
+  </ul>
+  <p>Between the main stops sit <b>half stops</b> (dashed badges, smaller dots on the map). Each one is a bridge: the theory the next stop takes for granted, with its own lab and quiz.</p>
+  <p>When a stop feels solid, press <b>Mark as understood</b>. Your progress is saved in this browser.</p>
+</section>
+
+<section class="box warnbox" data-group="exam">
+  <div class="lbl" data-ico="⏰">A plan in five sessions</div>
+  <ul class="plan">
+    <li><b>Session 1, 3 h</b> Stops 0 to 2.5: reading and tracing code, growth and induction, complexity and the Master theorem</li>
+    <li><b>Session 2, 3½ h</b> Stops 3 to 5.5: Quick Sort, references and linked lists, BSTs, complete trees, heaps</li>
+    <li><b>Session 3, 3 h</b> Stops 6 to 8.5: counting choices, backtracking, graph notation, graphs, DFS and BFS</li>
+    <li><b>Session 4, 3 h</b> Stops 9 to 10.5: caches and greedy, dynamic programming in one and two dimensions, choosing a technique</li>
+    <li><b>Session 5, 3 h</b> Stops 11 to 14: greedy, Graphs II, monotonic stacks and the toolkit, then your first Ladder problems at the Foundation tier</li>
+    <li><b>Session 6, 3 h</b> Stops 15 to 17: tools combined, contest readiness (type the template sheet from memory), then the three-hour mock contest</li>
+    <li><b>Session 7, 1½ h</b> Take the mock quiz, then the syntax drills, spot the bug and put the lines in order. Every miss is saved to My mistakes automatically.</li>
+    <li><b>Night before</b> Sleep. Sleep is when the day's learning gets stored; an all-nighter costs more marks than it earns.</li>
+    <li><b>Exam morning</b> Clear your My mistakes deck, write out two practice problems by hand, then a last skim in quick review mode.</li>
+  </ul>
+  <p><b>Coding contests and the end-sem?</b> Every topic ends with a <i>Patterns for contests</i> section: the words that give a problem away, tested Python templates, and the twists, with the problems from your own contests marked. Stops 11–17 add greedy, Graphs II, monotonic stacks, the contest toolkit, tools combined, contest readiness and an appendix beyond the outline. <b>The Ladder</b> (last stop before Exam prep) holds the practice problems for every topic, rated on both Codeforces and LeetCode scales.</p>
+  <p>Short on time? The highest-value stops for a written algorithms exam are 2, 3, 4, 5, 8 and 9. For each half stop, take its quiz first: if you get at most one wrong, skim the Remember box and move on.</p>
+</section>
+
+<!-- ===================================================== 0 -->
+
+<section class="topic" id="ch0" data-order="0" data-group="found" data-num="0" data-title="Prerequisites primer"></section>
+<section class="topic half" id="b0" data-order="1" data-group="found" data-num="0.5" data-title="Tracing code by hand"></section>
+<section class="topic" id="ch1" data-order="2" data-group="found" data-num="1" data-title="Problem-solving foundations"></section>
+<section class="topic half" id="b1" data-order="3" data-group="found" data-num="1.5" data-title="Growth, limits and induction"></section>
+<section class="topic" id="ch2" data-order="4" data-group="found" data-num="2" data-title="Complexity analysis"></section>
+<section class="topic half" id="b2" data-order="5" data-group="trees" data-num="2.5" data-title="Swaps, pointers and partitions"></section>
+<section class="topic" id="ch3" data-order="6" data-group="trees" data-num="3" data-title="Quick Sort"></section>
+<section class="topic half" id="b3" data-order="7" data-group="trees" data-num="3.5" data-title="Names, references, linked lists"></section>
+<section class="topic" id="ch4" data-order="8" data-group="trees" data-num="4" data-title="Binary Search Trees"></section>
+<section class="topic half" id="b4" data-order="9" data-group="trees" data-num="4.5" data-title="Complete trees and priority queues"></section>
+<section class="topic" id="ch5" data-order="10" data-group="trees" data-num="5" data-title="Heaps"></section>
+<section class="topic half" id="b5" data-order="11" data-group="bt" data-num="5.5" data-title="Counting choices"></section>
+<section class="topic" id="ch6" data-order="12" data-group="bt" data-num="6" data-title="Backtracking"></section>
+<section class="topic half" id="b6" data-order="13" data-group="graph" data-num="6.5" data-title="Pairs, sets and grids"></section>
+<section class="topic" id="ch7" data-order="14" data-group="graph" data-num="7" data-title="Graphs: concepts and representation"></section>
+<section class="topic half" id="b7" data-order="15" data-group="graph" data-num="7.5" data-title="One loop, two bags"></section>
+<section class="topic" id="ch8" data-order="16" data-group="graph" data-num="8" data-title="DFS and BFS"></section>
+<section class="topic half" id="b8" data-order="17" data-group="dp" data-num="8.5" data-title="Caches and greedy choices"></section>
+<section class="topic" id="ch9" data-order="18" data-group="dp" data-num="9" data-title="Dynamic Programming I"></section>
+<section class="topic half" id="b9" data-order="19" data-group="dp" data-num="9.5" data-title="Prefixes and 2D tables"></section>
+<section class="topic" id="ch10" data-order="20" data-group="dp" data-num="10" data-title="Dynamic Programming II (2D)"></section>
+<section class="topic half" id="b10" data-order="21" data-group="exam" data-num="10.5" data-title="Choosing the technique"></section>
+<section class="topic" id="ch11" data-order="22" data-group="dp" data-num="11" data-title="Greedy algorithms"></section>
+<section class="topic" id="ch12" data-order="23" data-group="graph" data-num="12" data-title="Graphs II: order, cycles, weights"></section>
+<section class="topic" id="ch13" data-order="24" data-group="trees" data-num="13" data-title="Monotonic stacks and queues"></section>
+<section class="topic" id="ch14" data-order="25" data-group="found" data-num="14" data-title="Contest toolkit"></section>
+<section class="topic" id="ch15" data-order="26" data-group="dp" data-num="15" data-title="Bridges: tools you know, combined"></section>
+<section class="topic" id="ch16" data-order="27" data-group="found" data-num="16" data-title="Contest readiness"></section>
+<section class="topic" id="ch17" data-order="28" data-group="found" data-num="17" data-title="Appendix: beyond the outline"></section>
+<section class="topic" id="ch18" data-order="29" data-group="found" data-num="18" data-title="Python toolkit: the standard library"></section>
+<section class="topic" id="ch19" data-order="30" data-group="found" data-num="19" data-title="Exam patterns: what the assignments ask"></section>
+<section class="topic" id="ch20" data-order="31" data-group="trees" data-num="20" data-title="Solved: sorting, trees and heaps"></section>
+<section class="topic" id="ch22" data-order="33" data-group="graph" data-num="22" data-title="Solved: graphs"></section>
+<section class="topic" id="ch23" data-order="34" data-group="dp" data-num="23" data-title="Solved: dynamic programming and leftovers"></section>
+<section class="topic" id="ladder" data-order="35" data-group="ladder" data-num="L" data-title="The Ladder"></section>
+<section class="topic" id="mock" data-order="36" data-group="exam" data-num="X1" data-title="Mock quiz exam"><button class="btn primary" id="mockStart" type="button"></button><span class="qscore" id="mockLive" aria-live="polite"></span><div id="mockBox"></div><div id="mockResult" aria-live="polite"></div></section>
+<section class="topic" id="drills" data-order="37" data-group="exam" data-num="X2" data-title="Syntax recall drills"><span class="qscore" id="blankScore" aria-live="polite"></span><button class="btn" id="blankReset" type="button"></button><div id="blankList"></div></section>
+<section class="topic" id="bugs" data-order="38" data-group="exam" data-num="X3" data-title="Spot the bug"><span class="qscore" id="bugScore" aria-live="polite"></span><button class="btn" id="bugReset" type="button"></button><div id="bugList"></div></section>
+<section class="topic" id="order" data-order="39" data-group="exam" data-num="X4" data-title="Put the lines in order"><span class="qscore" id="parScore" aria-live="polite"></span><button class="btn" id="parReset" type="button"></button><div id="parList"></div></section>
+<section class="topic" id="mistakes" data-order="40" data-group="exam" data-num="X5" data-title="My mistakes"><div id="deckSummary" aria-live="polite"></div><button class="btn primary" id="deckGo" type="button"></button><button class="btn" id="deckClear" type="button"></button><div id="deckBox"></div></section>
+<section class="topic" id="practice" data-order="41" data-group="exam" data-num="X6" data-title="Practice problems"></section>
+<section class="topic" id="cards" data-order="42" data-group="exam" data-num="X7" data-title="Flashcards and glossary"></section>
+<section class="topic" id="cheat" data-order="43" data-group="exam" data-num="X8" data-title="Cheat sheet"></section>
+</div>
+</div>
+</main>
+<div id="rightRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize right sidebar" tabindex="0" title="Drag to resize right pane · Double-click to reset"></div>
+<aside id="onThisStop" aria-label="On this stop">
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>On This Stop</span>
+      <button type="button" id="otsCollapseBtn" class="ots-collapse-btn" title="Collapse Outline (])" aria-label="Collapse Outline sidebar">»</button>
+    </div>
+    <button type="button" id="otsDoneBtn" class="stb-btn" style="width:100%;justify-content:center;margin-bottom:10px;font-weight:600;">○ Mark Stop Understood</button>
+    <ul id="onThisStopList" class="ots-list"></ul>
+  </div>
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>Practice on Ladder</span>
+      <span>Top Picks</span>
+    </div>
+    <div id="otsLadderList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
+    <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--fs-border);padding-top:8px;">
+      <a class="stb-btn" href="../ladder.html">🪜 Open Full Ladder (380)</a>
+      <a class="stb-btn" href="../exam/mock.html">⚡ Take 20-Q Mock Exam</a>
+      <a class="stb-btn" href="../exam/mistakes.html">🎯 Review Mistakes Deck</a>
+      <a class="stb-btn" href="../exam/cheat.html">📋 Final Template Sheet</a>
+    </div>
+  </div>
+</aside>
+
+<aside id="workbenchDock" data-group="found" aria-label="Interactive Workbench Split Pane">
+  <div class="wb-header">
+    <strong style="font-size:13px;white-space:nowrap;">Interactive Workbench</strong>
+    <div class="wb-tabs">
+      <button type="button" class="wb-tab active" data-wb-tab="code">Code</button>
+      <button type="button" class="wb-tab" data-wb-tab="labs">Labs</button>
+      <button type="button" class="wb-tab" data-wb-tab="quiz">Quiz</button>
+      <button type="button" id="wbWidthCycleBtn" class="wb-close-btn" title="Cycle Workbench width (Compact / 50-50 / Wide)" aria-label="Cycle Workbench width">⇔</button>
+      <button type="button" id="workbenchCloseBtn" class="wb-close-btn" title="Close Split Workbench (\)" aria-label="Close Split Workbench">✕</button>
+    </div>
+  </div>
+  <div id="workbenchBody" class="wb-body"></div>
+</aside>
+</div>
+<script defer src="../assets/runtime-1.js"></script>
+<script defer src="../assets/runtime-2.js"></script>
+<script defer src="../assets/runtime-3.js"></script>
+<script defer src="../assets/runtime-4.js"></script>
+<script defer src="../assets/runtime-5.js"></script>
+<script defer src="../assets/runtime-6.js"></script>
+<script defer src="../assets/runtime-7.js"></script>
+<script defer src="../assets/runtime-8.js"></script>
+<script defer src="../assets/runtime-9.js"></script>
+<dialog id="cmdPaletteDialog" closedby="any" class="ada-dialog" aria-labelledby="cmdDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="cmdDlgTitle">Jump to Stop, Algorithm, or Ladder Problem</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Esc</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <input type="search" id="cmdSearchInput" placeholder="Type e.g. Dijkstra, Kahn, Tree DP, Chakravyuh, LC 743…" style="width:100%;padding:9px 12px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);font-size:14px;" />
+    <div id="cmdSearchResults" class="cmd-results"></div>
+  </div>
+  <div class="ada-dlg-foot">
+    <span><kbd>⌘K</kbd> Search</span>
+    <span><kbd>[</kbd> Study Map</span>
+    <span><kbd>]</kbd> Right Pane</span>
+    <span><kbd>\</kbd> Workbench</span>
+    <span><kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Prev/Next Stop</span>
+  </div>
+</dialog>
+
+<dialog id="exportImportDialog" closedby="any" class="ada-dialog" aria-labelledby="expDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="expDlgTitle">Portable Progress — Export / Import JSON (Roadmap P1)</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Close</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <p style="margin:0 0 12px;font-size:13px;color:var(--fs-muted);">Export your understood stops, 380-problem Ladder ticks, and Mistakes Deck to a JSON file, or paste/import an export from another device. Merging never overwrites newer progress.</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button type="button" id="downloadExportBtn" class="stb-btn">⬇ Download Progress (.json)</button>
+      <button type="button" id="applyImportBtn" class="stb-btn">⬆ Merge Imported JSON</button>
+    </div>
+    <textarea id="importJsonTextarea" rows="7" placeholder='{"app":"ada-notebook","schema":1,"data":{...}}' style="width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);"></textarea>
+    <div id="importFeedbackMsg" style="margin-top:8px;font-size:13px;font-weight:500;"></div>
+  </div>
+</dialog>
+
+<button type="button" id="backToTopBtn" class="stb-btn back-to-top-btn" hidden aria-label="Scroll back to top" title="Scroll back to top">↑ Top</button>
+<script async src="../assets/search-text.js"></script>
+<script defer src="../assets/route_init.js"></script>
+<script defer src="../assets/store.js"></script>
+<script defer src="../assets/site_shell.js"></script>
+<script defer src="../assets/focus_mode.js"></script>
+</body>
+</html>

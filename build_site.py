@@ -9,7 +9,7 @@ Builds the multi-page GOD OF ADA site (study atlas, Ladder, exam tools, CSES san
 - Generates multi-page routes:
     dist/hub.html & dist/index.html (Command Hub)
     dist/ladder.html
-    dist/stops/<id>.html  (ch0..ch17, b0..b10)
+    dist/stops/<id>.html  (ch0..ch19, b0..b10)
     dist/exam/<id>.html   (mock, drills, bugs, order, mistakes, practice, cards, cheat)
     dist/sandbox.html     (Monaco + Pyodide practice page for the CSES problems on the Ladder)
 - Generates PWA manifest (dist/manifest.json) and offline service worker (dist/sw.js)
@@ -80,6 +80,11 @@ STOP_ORDER = [
     ('ch16', '16', 'Contest readiness', 'found'),
     ('ch17', '17', 'Appendix: beyond the outline', 'found'),
     ('ch18', '18', 'Python toolkit: the standard library', 'found'),
+    ('ch19', '19', 'Exam patterns: what the assignments ask', 'found'),
+    ('ch20', '20', 'Solved: sorting, trees and heaps', 'trees'),
+    ('ch21', '21', 'Solved: backtracking', 'bt'),
+    ('ch22', '22', 'Solved: graphs', 'graph'),
+    ('ch23', '23', 'Solved: dynamic programming and leftovers', 'dp'),
 ]
 
 EXAM_ORDER = [
@@ -269,7 +274,7 @@ def build_top_bar_html(page_kind, active_num, active_title):
     <span class="stb-breadcrumb">/ [{active_num}] {htmllib.escape(active_title, quote=False)}</span>
   </div>
   <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
-    <span>Search 30 stops, 380 problems &amp; templates…</span>
+    <span>Search 35 stops, 380 problems &amp; templates…</span>
     <span class="stb-kbd">⌘K</span>
   </button>
   <div class="stb-actions">
@@ -392,11 +397,11 @@ def build_stop_pager_html(active_id, page_kind):
 
 def build_command_hub_html():
     groups = [
-        ('Foundations & Contest Readiness', [('ch0', '0'), ('b0', '0.5'), ('ch1', '1'), ('b1', '1.5'), ('ch2', '2'), ('ch14', '14'), ('ch18', '18'), ('ch16', '16'), ('ch17', '17')]),
-        ('Sorting, Trees, Heaps & Monotonic', [('b2', '2.5'), ('ch3', '3'), ('b3', '3.5'), ('ch4', '4'), ('b4', '4.5'), ('ch5', '5'), ('ch13', '13')]),
-        ('Backtracking & Combinatorics', [('b5', '5.5'), ('ch6', '6')]),
-        ('Graphs I & Graphs II (Topo, Shortest Paths, MST)', [('b6', '6.5'), ('ch7', '7'), ('b7', '7.5'), ('ch8', '8'), ('ch12', '12')]),
-        ('Dynamic Programming, Greedy & Combined Bridges', [('b8', '8.5'), ('ch9', '9'), ('b9', '9.5'), ('ch10', '10'), ('ch11', '11'), ('ch15', '15'), ('b10', '10.5')]),
+        ('Foundations & Contest Readiness', [('ch0', '0'), ('b0', '0.5'), ('ch1', '1'), ('b1', '1.5'), ('ch2', '2'), ('ch14', '14'), ('ch18', '18'), ('ch19', '19'), ('ch16', '16'), ('ch17', '17')]),
+        ('Sorting, Trees, Heaps & Monotonic', [('b2', '2.5'), ('ch3', '3'), ('b3', '3.5'), ('ch4', '4'), ('b4', '4.5'), ('ch5', '5'), ('ch13', '13'), ('ch20', '20')]),
+        ('Backtracking & Combinatorics', [('b5', '5.5'), ('ch6', '6'), ('ch21', '21')]),
+        ('Graphs I & Graphs II (Topo, Shortest Paths, MST)', [('b6', '6.5'), ('ch7', '7'), ('b7', '7.5'), ('ch8', '8'), ('ch12', '12'), ('ch22', '22')]),
+        ('Dynamic Programming, Greedy & Combined Bridges', [('b8', '8.5'), ('ch9', '9'), ('b9', '9.5'), ('ch10', '10'), ('ch11', '11'), ('ch15', '15'), ('b10', '10.5'), ('ch23', '23')]),
     ]
     title_map = {s[0]: s[2] for s in ALL_SECTIONS}
     rows_html = []
@@ -881,7 +886,7 @@ def main():
     # 2. Extract all 39 sections into src/stops/<id>.html
     os.makedirs(P('src', 'stops'), exist_ok=True)
     sections_map = extract_sections(base_html)
-    assert len(sections_map) == 39, f'Expected 39 sections, got {len(sections_map)}'
+    assert len(sections_map) == 44, f'Expected 44 sections, got {len(sections_map)}'
     for sid, sec_html in sections_map.items():
         open(P('src', 'stops', f'{sid}.html'), 'w', encoding='utf-8').write(sec_html + '\n')
 
@@ -936,7 +941,7 @@ def main():
     # 8. Write PWA manifest.json and sw.js
     write_pwa_files(static_names)
 
-    print(f'built multi-page site: 39 extracted stops in src/stops/, 30 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/sandbox.html ({n_cses} CSES problems), dist/data/*.json, dist/assets/*')
+    print(f'built multi-page site: 44 extracted stops in src/stops/, 35 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/sandbox.html ({n_cses} CSES problems), dist/data/*.json, dist/assets/*')
 
 
 if __name__ == '__main__':

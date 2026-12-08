@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solved: dynamic programming and leftovers — GOD OF ADA</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("ada-theme2"));if(!t)t=localStorage.getItem("color-scheme");if(t==="dark"||t==="light"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}var lc=localStorage.getItem("ada-left-collapsed");if(lc==="1")r.setAttribute("data-left-collapsed","1");var oc=localStorage.getItem("ada-ots-collapsed");if(oc==="1"||oc==="0")r.setAttribute("data-ots-collapsed",oc);var lw=parseInt(localStorage.getItem("ada-left-rail-w")||"",10);if(lw>=180&&lw<=420)r.style.setProperty("--user-left-rail-w",lw+"px");var ow=parseInt(localStorage.getItem("ada-ots-w")||"",10);if(ow>=200&&ow<=380)r.style.setProperty("--user-ots-w",ow+"px");var ww=localStorage.getItem("ada-wb-w");if(ww&&/^(\d{3,4}px|\d{2}vw)$/.test(ww))r.style.setProperty("--user-wb-w",ww);}catch(_){}</script>
+<script>try{var d=document.documentElement,f=JSON.parse(localStorage.getItem("ada-focus")||"null");if(!f||typeof f!=="object"||Array.isArray(f))f={};if(f.on===true)d.setAttribute("data-focus","1");d.setAttribute("data-focus-accent",f.accent==="calm"?"calm":"vivid");if(f.palette==="site")d.setAttribute("data-focus-palette","site");var fo=f.font;if(fo==="lexend"||fo==="plex"||fo==="system")d.setAttribute("data-read-font",fo);if(f.size==="18"||f.size==="20"||f.size==="22")d.setAttribute("data-read-size",f.size);if(f.spacing==="wide")d.setAttribute("data-read-spacing","wide");if(f.measure==="64")d.setAttribute("data-read-measure","64");if(f.motion==="reduce")d.setAttribute("data-fm-motion","reduce");if(fo==="lexend"||fo==="plex"){var l=document.createElement("link");l.id="fmFontLink";l.rel="stylesheet";l.href=fo==="lexend"?"https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap";document.head.appendChild(l);}}catch(_){try{document.documentElement.setAttribute("data-focus-accent","vivid");}catch(__){}}</script>
+<meta name="description" content="Stop 23, Solved: dynamic programming and leftovers. Dynamic programming is the most asked topic. For each one, say the state, the transition and the base…">
+<meta name="theme-color" content="#1b6c80">
+<meta property="og:site_name" content="GOD OF ADA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solved: dynamic programming and leftovers — GOD OF ADA">
+<meta property="og:description" content="Stop 23, Solved: dynamic programming and leftovers. Dynamic programming is the most asked topic. For each one, say the state, the transition and the base…">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="atlas-shell" data-page-kind="stop" data-active-route="ch23">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="siteTopBar" role="banner">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+    <button type="button" id="leftRailToggleBtn" class="stb-btn stb-icon-btn" aria-controls="rail" aria-expanded="true" title="Toggle Study Map sidebar ([)" aria-label="Toggle Study Map sidebar">◧</button>
+    <a class="stb-brand" href="../hub.html">
+      <span class="stb-mark">ADA</span>
+      <span class="stb-brand-text">GOD OF ADA</span>
+    </a>
+    <span class="stb-breadcrumb">/ [Stop 23] Solved: dynamic programming and leftovers</span>
+  </div>
+  <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
+    <span>Search 35 stops, 380 problems &amp; templates…</span>
+    <span class="stb-kbd">⌘K</span>
+  </button>
+  <div class="stb-actions">
+    <a class="stb-btn" href="../hub.html" title="Command Hub" aria-label="Command Hub"><span aria-hidden="true">🗺️</span> <span class="stb-lbl">Hub</span></a>
+    <a class="stb-btn" href="../ladder.html" title="380-Problem Ladder" aria-label="Ladder (380)"><span aria-hidden="true">🪜</span> <span class="stb-lbl">Ladder (380)</span></a>
+    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" aria-label="Workbench Split" aria-keyshortcuts="\" title="Toggle Split Workbench (\)"><span aria-hidden="true">⧉</span> <span class="stb-lbl-md">Workbench Split</span></button>
+    <button type="button" id="rightRailToggleBtn" class="stb-btn stb-icon-btn" aria-expanded="true" title="Toggle Right Sidebar (])" aria-label="Toggle Right Sidebar">◨</button>
+    <button type="button" id="exportImportBtn" class="stb-btn" aria-label="Backup / Sync" title="Export or Import Progress JSON (Backup / Sync)"><span aria-hidden="true">⇅</span> <span class="stb-lbl-md">Backup / Sync</span></button>
+    <span id="fmStreak" class="fm-streak" hidden aria-live="polite"></span>
+    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" aria-label="Focus mode" aria-keyshortcuts="F" title="Focus mode and reading settings (F)"><span aria-hidden="true">◎</span> <span class="stb-lbl-md">Focus</span></button>
+    <button type="button" id="topThemeBtn" class="stb-btn stb-icon-btn" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button>
+  </div>
+</div>
+
+<div id="readBar" aria-hidden="true"></div>
+<button class="menu-btn" id="menuBtn" aria-controls="rail" aria-expanded="false">☰ Topics</button>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Topics">
+  <div class="rail-head"><strong>Study map</strong><button class="theme-btn" id="themeBtn" aria-label="Switch light or dark theme">◐ Theme</button></div>
+  <div class="progress" id="progTxt">0 of 0 stops understood</div>
+  <div class="pbar" aria-hidden="true"><i id="progBar"></i></div>
+  <label for="searchIn" class="sr">Search the notes</label>
+  <input type="search" id="searchIn" placeholder="Search: heap, O(n log n), BFS…" autocomplete="off">
+  <p class="search-msg" id="searchMsg" aria-live="polite"></p>
+  <button class="theme-btn" id="quickBtn" type="button" aria-pressed="false">⚡ Quick review (20 min)</button>
+  <div id="navLines"></div>
+</nav>
+<div id="leftRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Study Map sidebar" aria-controls="rail" tabindex="0" title="Drag to resize Study Map · Double-click to reset"></div>
+<main class="main" id="main" tabindex="-1">
+<div class="col">
+<div class="box tip" id="quickBanner" data-group="exam" hidden><div class="lbl" data-ico="⚡">Quick review mode is on</div><p>Each stop shows only its big idea, exam traps, the additions to your notes and its Remember summaries, followed by the full cheat sheet. About 20 minutes end to end. Turn it off in the sidebar to get the full notes, labs and drills back.</p></div>
+<div id="activeStopStage">
+<section class="topic" id="ch23" data-order="34" data-group="dp" data-num="23" data-title="Solved: dynamic programming and leftovers">
+<div class="topic-head"><div class="badge">23</div><div><div class="meta">Dynamic programming and greedy line · every DP question from your assignments</div><h2>Solved: dynamic programming and leftovers</h2></div></div>
+
+<div class="box idea"><div class="lbl" data-ico="💡">How to use this stop</div><p>Dynamic programming is the most asked topic. For each one, say the state, the transition and the base case before you code.</p><p>29 questions from your assignments and contests fall into 8 <b>families</b>. A family is a set of questions solved by the same core idea. Learn the method and the template once, check what changes for each known question, then read the variations an examiner could ask next. Every template and solution here was run against a brute-force checker.</p><p class="sq-prog" aria-live="polite"></p></div>
+<h3 id="fam-dp-1">One walker on a grid: grid and triangle paths</h3><article class="sq fam" id="q-fam-dp-1"><div class="sq-head"><div class="src">6 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-dp-1"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> A walker moves only right and down (or down-left, down, down-right) and you must find the "minimum path sum", the "maximum coins" or "the number of unique paths".</p><p><b>What it is.</b> A path DP walks over a table where each cell is reached from a few fixed neighbour cells (its parents). We store, for every cell, the best answer of any path that ends there. Because the allowed moves only go forward, the parents are always filled before the cell itself.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>State: <code>dp[i][j]</code> = the best value (smallest sum, largest sum, or number of ways) over all legal paths that end at cell (i, j).</li><li>Parents: list the cells you may arrive from. Right/down moves give above and left. A falling path gives upper-left, above and upper-right. A triangle gives upper-left and above.</li><li>Base case: a cell with no parent inside the grid is a start cell. Its value is just its own cell value (or 1 way for a counting question).</li><li>Transition: <code>dp[i][j] = cell + best(parent values)</code>. Use <code>min</code> or <code>max</code> for optimising, and the sum of the parents (no cell value added) for counting.</li><li>Loop order: rows top to bottom, columns left to right, so every parent is ready.</li><li>Answer: the bottom-right cell if the walker must end in the corner. If the walker may end anywhere in the last row, take <code>min</code> or <code>max</code> of the whole last row.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def grid_dp(grid, join, moves=((-1, 0), (0, -1)), end=None):
+    # dp[i][j] = best value of a path that ends at cell (i, j)
+    # join(cell, prev): combine a cell with the dp values of its parents
+    #   (prev is empty at a start cell)
+    n = len(grid)
+    dp = [[None] * len(row) for row in grid]
+    for i in range(n):                          # top -> bottom
+        for j in range(len(grid[i])):           # left -> right
+            prev = [dp[i + di][j + dj] for di, dj in moves
+                    if 0 <= i + di and 0 <= j + dj < len(grid[i + di])]
+            dp[i][j] = join(grid[i][j], prev)
+    return dp[-1][-1] if end is None else end(dp[-1])
+
+# Minimum path sum (right/down, end in the corner)
+min_path = lambda g: grid_dp(g, lambda c, p: c + (min(p) if p else 0))
+</script><p><code>moves</code> lists the parent offsets, <code>join</code> says how a cell combines its parents' values, and <code>end</code> says where the answer sits (<code>None</code> means the bottom-right corner). A new member usually changes only <code>join</code>, <code>moves</code> or <code>end</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>Grid [[1,3,1],[1,5,1],[4,2,1]], minimum path sum, right/down. Row 0 has only a left parent: 1, 4, 5. Row 1: first cell 1+1 = 2; then 5+min(4,2) = 7; then 1+min(5,7) = 6. Row 2: first cell 4+2 = 6; then 2+min(7,6) = 8; then 1+min(6,8) = 7. The path ends in the corner. Answer: <b>7</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Minimum Path Sum</td><td>3</td><td>Use <code>join = c + min(parents)</code> with the default right/down moves and the corner as the end.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def grid_best(grid, pick):
+    # assumed signature: grid is an n x m list of lists
+    n, m = len(grid), len(grid[0])
+    dp = [[0] * m for _ in range(n)]
+    for i in range(n):                # top -> bottom
+        for j in range(m):            # left -> right
+            if i == 0 and j == 0:
+                dp[i][j] = grid[0][0]
+            elif i == 0:
+                dp[i][j] = dp[i][j - 1] + grid[i][j]
+            elif j == 0:
+                dp[i][j] = dp[i - 1][j] + grid[i][j]
+            else:
+                dp[i][j] = grid[i][j] + pick(dp[i - 1][j], dp[i][j - 1])
+    return dp[-1][-1]
+
+def min_path_sum(grid):
+    return grid_best(grid, min)
+
+def max_coins(grid):
+    return grid_best(grid, max)
+</script></details></td></tr><tr><td>Maximum Collection</td><td>3</td><td>Same template with <code>max</code> instead of <code>min</code>; coins are never negative, so <code>max</code> is safe.<details><summary>Full solution</summary><p class="also">Solved together with <b>Minimum Path Sum</b>.</p><script type="text/plain" class="code">
+def grid_best(grid, pick):
+    # assumed signature: grid is an n x m list of lists
+    n, m = len(grid), len(grid[0])
+    dp = [[0] * m for _ in range(n)]
+    for i in range(n):                # top -> bottom
+        for j in range(m):            # left -> right
+            if i == 0 and j == 0:
+                dp[i][j] = grid[0][0]
+            elif i == 0:
+                dp[i][j] = dp[i][j - 1] + grid[i][j]
+            elif j == 0:
+                dp[i][j] = dp[i - 1][j] + grid[i][j]
+            else:
+                dp[i][j] = grid[i][j] + pick(dp[i - 1][j], dp[i][j - 1])
+    return dp[-1][-1]
+
+def min_path_sum(grid):
+    return grid_best(grid, min)
+
+def max_coins(grid):
+    return grid_best(grid, max)
+</script></details></td></tr><tr><td>Unique Paths</td><td>3</td><td>Count instead of optimise: <code>join = sum(parents)</code> (1 at the start) on a grid of zeros; no cell value is added.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def unique_paths(m, n):
+    # assumed signature: m rows, n columns, no obstacles
+    dp = [1] * n                      # first row: one way each
+    for _ in range(1, m):
+        for j in range(1, n):
+            dp[j] += dp[j - 1]        # above (old dp[j]) + left
+    return dp[-1]
+
+def maze_obstacles(m, n, g):
+    # assumed signature: g is an m x n grid of 0 (free) / 1 (blocked)
+    MOD = 10**9 + 7
+    dp = [0] * n
+    dp[0] = 1 if g[0][0] == 0 else 0
+    for i in range(m):
+        for j in range(n):
+            if g[i][j] == 1:
+                dp[j] = 0             # blocked: no way through here
+            elif j > 0:
+                dp[j] = (dp[j] + dp[j - 1]) % MOD
+    return dp[-1]
+</script></details></td></tr><tr><td>Unique Paths with obstacles</td><td>3</td><td>Same counting join, but a blocked cell (value 1) gives 0, and take the result modulo 10⁹ + 7.<details><summary>Full solution</summary><p class="also">Solved together with <b>Unique Paths</b>.</p><script type="text/plain" class="code">
+def unique_paths(m, n):
+    # assumed signature: m rows, n columns, no obstacles
+    dp = [1] * n                      # first row: one way each
+    for _ in range(1, m):
+        for j in range(1, n):
+            dp[j] += dp[j - 1]        # above (old dp[j]) + left
+    return dp[-1]
+
+def maze_obstacles(m, n, g):
+    # assumed signature: g is an m x n grid of 0 (free) / 1 (blocked)
+    MOD = 10**9 + 7
+    dp = [0] * n
+    dp[0] = 1 if g[0][0] == 0 else 0
+    for i in range(m):
+        for j in range(n):
+            if g[i][j] == 1:
+                dp[j] = 0             # blocked: no way through here
+            elif j > 0:
+                dp[j] = (dp[j] + dp[j - 1]) % MOD
+    return dp[-1]
+</script></details></td></tr><tr><td>Minimum Falling Path Sum</td><td>3</td><td>Set <code>moves</code> to upper-left, above, upper-right, use <code>min</code>, and set <code>end=min</code> because the path may finish in any column.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def min_fall_path_sum(grid):
+    # assumed signature: grid is an n x n list of lists
+    n = len(grid)
+    prev = grid[0][:]                 # base: row 0
+    for i in range(1, n):             # top -> bottom
+        cur = []
+        for j in range(n):
+            best = prev[j]            # directly above
+            if j > 0:
+                best = min(best, prev[j - 1])   # from upper-left
+            if j < n - 1:
+                best = min(best, prev[j + 1])   # from upper-right
+            cur.append(grid[i][j] + best)
+        prev = cur
+    return min(prev)                  # may end in any column
+</script></details></td></tr><tr><td>Triangle Path Sum</td><td>3</td><td>Set <code>moves</code> to upper-left and above (rows have different lengths, which the bounds check handles), use <code>min</code>, and set <code>end=min</code> over the last row.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def minimum_total(tri):
+    # assumed signature: tri is a list of rows, row i has i+1 numbers
+    dp = tri[-1][:]                   # base: bottom row
+    for i in range(len(tri) - 2, -1, -1):   # bottom -> top
+        for j in range(i + 1):
+            dp[j] = tri[i][j] + min(dp[j], dp[j + 1])
+    return dp[0]
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>The question asks for the best path but also wants the path printed</td><td>Store a second table <code>par[i][j]</code> holding which parent won, then walk back from the end cell and reverse.</td></tr><tr><td>Diagonal moves are added (right, down and down-right)</td><td>Add <code>(-1, -1)</code> to <code>moves</code>. Nothing else changes.</td></tr><tr><td>Cells can be negative and you want the maximum (or minimum)</td><td>The template is unchanged. Just never assume 0 is a floor: use only real parent values or the cell alone.</td></tr><tr><td>The grid is huge and memory is tight</td><td>Keep only the previous row. For right/down moves, update one row in place: <code>dp[j] = cell + best(dp[j], dp[j-1])</code>.</td></tr><tr><td>The walker may start at any cell of the top row and move down, down-left or down-right</td><td>Every top-row cell has no parent, so it is already a start cell; use the three falling moves and <code>end=min</code> or <code>end=max</code>.</td></tr><tr><td>Count the paths that also hit a required cell</td><td>Run the counting DP twice (start to the cell, cell to the end) and multiply the two counts.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Forgetting that the first row and first column have only one parent. Do not feed a missing neighbour into <code>min</code> or <code>max</code>; skip it. And if the walker may end anywhere, do not return the corner.</p></div></article>
+<h3 id="fam-dp-2">Two strings, one table: LCS and its cousins</h3><article class="sq fam" id="q-fam-dp-2"><div class="sq-head"><div class="src">4 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-dp-2"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Two strings and the words "longest common subsequence", "longest common substring", or "delete characters from both strings to make them equal".</p><p><b>What it is.</b> A subsequence keeps the order of letters but may skip some. A substring is a block of letters side by side. For two strings we build a table where cell (i, j) answers the same question for the first i letters of <code>a</code> and the first j letters of <code>b</code>. Looking at the last letters of the two prefixes tells us what to do.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>State: <code>dp[i][j]</code> = answer for the prefixes <code>a[:i]</code> and <code>b[:j]</code>. The table has size (n+1) x (m+1), shifted by one against the strings.</li><li>Base case: an empty prefix shares nothing, so row 0 and column 0 are all 0.</li><li>Transition: if <code>a[i-1] == b[j-1]</code>, take the diagonal plus 1. If they differ, subsequence version: <code>max(up, left)</code>. Substring version: reset to 0.</li><li>Loop order: <code>i</code> from 1 to n, <code>j</code> from 1 to m, so up, left and diagonal are ready.</li><li>Answer: <code>dp[n][m]</code> for the subsequence version; the largest cell anywhere for the substring version.</li><li>To print a string, walk back from the corner: on a match take the letter and go diagonal, otherwise go to the larger neighbour. Reverse at the end.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def lcs(a, b, substring=False):
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: empty prefix -> 0
+    best, end = 0, 0
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            elif substring:
+                dp[i][j] = 0                      # the block is broken
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+            if dp[i][j] > best:
+                best, end = dp[i][j], i
+    if substring:
+        return best, a[end - best:end]
+    i, j, out = n, m, []                          # walk back to print one LCS
+    while i and j:
+        if a[i - 1] == b[j - 1]:
+            out.append(a[i - 1]); i -= 1; j -= 1
+        elif dp[i - 1][j] >= dp[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    return dp[n][m], "".join(reversed(out))
+</script><p>It returns a pair: the length and one example string. The only line that separates the subsequence and substring versions is the mismatch line (<code>max(up, left)</code> versus <code>0</code>). Derived answers such as deletions are a formula on the returned length.</p><div class="box ex"><div class="lbl">Worked example</div><p>a = "abcde", b = "ace". Prefix table, columns are "", a, ac, ace. Row "": 0 0 0 0. Row a: 0 1 1 1. Row ab: 0 1 1 1. Row abc: 0 1 2 2. Row abcd: 0 1 2 2. Row abcde: 0 1 2 3. Walking back from the corner picks e, c, a, so the string is "ace". Answer: <b>3 ("ace")</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Longest Common Subsequences</td><td>3</td><td>Use the template as it is and read the length from the first part of the result.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def lcs_table(a, b):
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: zeros
+    for i in range(1, n + 1):         # top -> bottom
+        for j in range(1, m + 1):     # left -> right
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp
+
+def longest_common_subsequence(a, b):
+    return lcs_table(a, b)[len(a)][len(b)]
+
+def print_lcs(a, b):
+    dp = lcs_table(a, b)
+    i, j, out = len(a), len(b), []
+    while i > 0 and j > 0:            # walk back from the corner
+        if a[i - 1] == b[j - 1]:
+            out.append(a[i - 1])
+            i -= 1
+            j -= 1
+        elif dp[i - 1][j] >= dp[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    return "".join(reversed(out))
+</script></details></td></tr><tr><td>Print Longest Common Subsequences</td><td>3</td><td>Use the second part of the result, which comes from the walk back through the table.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Common Subsequences</b>.</p><script type="text/plain" class="code">
+def lcs_table(a, b):
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: zeros
+    for i in range(1, n + 1):         # top -> bottom
+        for j in range(1, m + 1):     # left -> right
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp
+
+def longest_common_subsequence(a, b):
+    return lcs_table(a, b)[len(a)][len(b)]
+
+def print_lcs(a, b):
+    dp = lcs_table(a, b)
+    i, j, out = len(a), len(b), []
+    while i > 0 and j > 0:            # walk back from the corner
+        if a[i - 1] == b[j - 1]:
+            out.append(a[i - 1])
+            i -= 1
+            j -= 1
+        elif dp[i - 1][j] >= dp[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    return "".join(reversed(out))
+</script></details></td></tr><tr><td>Find Longest common substring</td><td>3</td><td>Call with <code>substring=True</code>: a mismatch resets the cell to 0 and the answer is the largest cell.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def longest_common_substring(a, b):
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: zeros
+    best = 0
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1  # extend the block
+                best = max(best, dp[i][j])
+            else:
+                dp[i][j] = 0                     # block broken
+    return best
+</script></details></td></tr><tr><td>Delete Operation for Two Strings</td><td>3</td><td>Keep the LCS and delete the rest from both: answer is <code>len(a) + len(b) - 2 * length</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def min_distance(a, b):
+    m = len(b)
+    prev = [0] * (m + 1)              # LCS row for the empty prefix of a
+    for i in range(1, len(a) + 1):
+        cur = [0] * (m + 1)
+        for j in range(1, m + 1):
+            if a[i - 1] == b[j - 1]:
+                cur[j] = prev[j - 1] + 1
+            else:
+                cur[j] = max(prev[j], cur[j - 1])
+        prev = cur
+    return len(a) + len(b) - 2 * prev[m]
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Print all LCS strings instead of one</td><td>In the walk back, when <code>up == left</code> branch into both directions and collect the results in a set.</td></tr><tr><td>Shortest common supersequence (shortest string with both as subsequences)</td><td>Length is <code>len(a) + len(b) - LCS</code>. To print it, walk back and also output the letters you skip.</td></tr><tr><td>Minimum insertions and deletions to turn <code>a</code> into <code>b</code></td><td>Delete <code>len(a) - LCS</code> letters and insert <code>len(b) - LCS</code> letters.</td></tr><tr><td>LCS of three strings</td><td>Add a third index: <code>dp[i][j][k]</code>, with <code>+1</code> on a triple match and <code>max</code> of the three one-step-back cells otherwise.</td></tr><tr><td>Longest common substring must also be printed, or count how many substrings tie</td><td>Keep <code>end</code> (done in the template) for printing; for counting, count each cell that equals the maximum.</td></tr><tr><td>Memory is limited (only the length is needed)</td><td>Keep two rows. Row <code>i</code> needs only row <code>i-1</code>, so the length version fits in O(m) space.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Using the subsequence rule (<code>max</code>) for the substring question, or the other way round. A mismatch must reset to 0 only for substrings. For deletions, remember both strings lose letters, so both lengths enter the formula.</p></div></article>
+<h3 id="fam-dp-3">Two strings, a cost or a count: edit distance and friends</h3><article class="sq fam" id="q-fam-dp-3"><div class="sq-head"><div class="src">3 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-dp-3"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Two strings and "minimum number of operations", "minimum ASCII sum of deleted characters" or "count the number of distinct subsequences".</p><p><b>What it is.</b> This is the LCS table again, but the cells hold a cost (a price you minimise) or a count (the number of ways) rather than a length. The base row and column are no longer zeros: turning a prefix into the empty string, or building from nothing, has its own price or count. The loop and the table are the same as before; only the two rules change.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>State: <code>dp[i][j]</code> = cheapest cost (or number of ways) to relate <code>a[:i]</code> to <code>b[:j]</code>.</li><li>Base case: fill row 0 and column 0 carefully. Edit distance: <code>dp[i][0] = i</code>, <code>dp[0][j] = j</code>. ASCII deletes: running sums of <code>ord</code>. Distinct subsequences: <code>dp[i][0] = 1</code>, <code>dp[0][j] = 0</code>.</li><li>Match rule (last letters equal): cost versions copy the diagonal; the counting version adds the diagonal on top of the skip.</li><li>Mismatch rule: cost versions take the cheapest allowed move plus its price (delete, insert, replace); the counting version just skips the letter.</li><li>Loop order: <code>i</code> then <code>j</code>, both increasing.</li><li>Answer: <code>dp[n][m]</code>.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def two_string(a, b, col0, row0, match, miss):
+    # col0(i), row0(j): base values; match/miss(dp, i, j): value of cell (i, j)
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = col0(i)                       # a[:i] against the empty string
+    for j in range(1, m + 1):
+        dp[0][j] = row0(j)                       # empty string against b[:j]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            rule = match if a[i - 1] == b[j - 1] else miss
+            dp[i][j] = rule(dp, i, j)
+    return dp[n][m]
+
+def edit_distance(a, b):                         # a worked instance
+    return two_string(a, b, lambda i: i, lambda j: j,
+                      lambda d, i, j: d[i - 1][j - 1],
+                      lambda d, i, j: 1 + min(d[i - 1][j], d[i][j - 1], d[i - 1][j - 1]))
+</script><p>The four function arguments are the whole family: base column, base row, match rule, mismatch rule. <code>edit_distance</code> shows one choice. Another member swaps in its own four lambdas (for ASCII deletes the base values are prefix sums of <code>ord</code>, and a mismatch pays <code>ord</code> of the deleted letter).</p><div class="box ex"><div class="lbl">Worked example</div><p>Edit distance from "ab" to "b". Base: column 0, 1, 2 for prefixes "", a, ab; row 0, 1 for "", b. Cell (a, b) is a mismatch: 1 + min(up 1, left 1, diagonal 0) = 1. Cell (ab, b) is a match: copy the diagonal, which is cell (a, "") = 1. Answer: <b>1 (delete the a)</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Edit Distance</td><td>4</td><td>Base column <code>i</code>, base row <code>j</code>; match copies the diagonal; mismatch is <code>1 + min(up, left, diagonal)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def min_distance_edit(a, b):
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = i                  # delete everything
+    for j in range(m + 1):
+        dp[0][j] = j                  # insert everything
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = 1 + min(dp[i - 1][j],      # delete a[i-1]
+                                   dp[i][j - 1],      # insert b[j-1]
+                                   dp[i - 1][j - 1])  # replace
+    return dp[n][m]
+</script></details></td></tr><tr><td>Minimum ASCII Delete Sum for Two Strings</td><td>4</td><td>Base values are prefix sums of <code>ord</code>; a match copies the diagonal; a mismatch is <code>min(up + ord(a[i-1]), left + ord(b[j-1]))</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def minimum_delete_sum(a, b):
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):         # base column: delete all of a[:i]
+        dp[i][0] = dp[i - 1][0] + ord(a[i - 1])
+    for j in range(1, m + 1):         # base row: delete all of b[:j]
+        dp[0][j] = dp[0][j - 1] + ord(b[j - 1])
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if a[i - 1] == b[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = min(dp[i - 1][j] + ord(a[i - 1]),
+                               dp[i][j - 1] + ord(b[j - 1]))
+    return dp[n][m]
+</script></details></td></tr><tr><td>Distinct Subsequences</td><td>4</td><td>Count with <code>a</code> as the big string and <code>b</code> as the target: base column 1, base row 0; every cell starts at <code>up</code> (skip), and a match adds the diagonal; there is no 'mismatch' penalty.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def num_distinct(s, t):
+    n, m = len(s), len(t)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = 1                  # base: empty t, one way
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            dp[i][j] = dp[i - 1][j]               # skip s[i-1]
+            if s[i - 1] == t[j - 1]:
+                dp[i][j] += dp[i - 1][j - 1]      # use s[i-1]
+    return dp[n][m]
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Different prices for insert, delete and replace</td><td>Replace the three <code>1</code>s in the mismatch rule by the three prices; the base column and row become multiples of the delete price and insert price.</td></tr><tr><td>Only insertions and deletions are allowed (no replace)</td><td>Drop the diagonal term on a mismatch, so the rule is <code>1 + min(up, left)</code>. The answer equals <code>len(a) + len(b) - 2 * LCS</code>.</td></tr><tr><td>Print the sequence of operations</td><td>Keep the table, then walk back from the corner choosing the neighbour that explains the value; record delete, insert, replace or keep.</td></tr><tr><td>Count the number of ways with a modulus</td><td>Take every addition modulo 10⁹ + 7; counts grow fast.</td></tr><tr><td>Is <code>a</code> a subsequence of <code>b</code>, or are the strings at distance at most k</td><td>Check <code>dp[n][m] &lt;= k</code>; or, for a pure subsequence test, advance one pointer through <code>b</code> and no table is needed.</td></tr><tr><td>Memory is limited</td><td>Row <code>i</code> uses row <code>i-1</code> only, so keep two rows (three cells of context for the diagonal).</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>A wrong base row or column. Edit distance has <code>i</code> and <code>j</code>, ASCII deletes have sums, distinct subsequences has <code>dp[i][0] = 1</code>. Also, on a mismatch in edit distance you must add the <code>+1</code>.</p></div></article>
+<h3 id="fam-dp-4">One string, a range table: palindromic subsequence</h3><article class="sq fam" id="q-fam-dp-4"><div class="sq-head"><div class="src">2 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-dp-4"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> One string and "longest palindromic subsequence", or "minimum insertions (or deletions) to make the string a palindrome".</p><p><b>What it is.</b> A palindrome reads the same forwards and backwards. Here one string needs a table over its ranges: cell (i, j) holds the answer for the piece <code>s[i..j]</code>. We look at the two end letters of the piece. If they match, they wrap a smaller piece. If not, we drop one of them.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>State: <code>dp[i][j]</code> = length of the longest palindromic subsequence inside <code>s[i..j]</code> (both ends included).</li><li>Base case: <code>dp[i][i] = 1</code> because one letter is a palindrome. An empty range counts as 0.</li><li>Transition: if <code>s[i] == s[j]</code> then <code>dp[i][j] = dp[i+1][j-1] + 2</code>; else <code>dp[i][j] = max(dp[i+1][j], dp[i][j-1])</code>.</li><li>Loop order: <code>i</code> from the last index down to 0 and <code>j</code> from <code>i+1</code> up to the end, so the inner piece and the two shorter pieces are ready.</li><li>Answer: <code>dp[0][n-1]</code>. For "make it a palindrome" questions the answer is <code>n - dp[0][n-1]</code>: every letter outside the kept palindrome needs one action.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def lps(s):
+    n = len(s)
+    if n == 0:
+        return 0
+    dp = [[0] * n for _ in range(n)]
+    for i in range(n - 1, -1, -1):            # i goes down
+        dp[i][i] = 1                          # base: one letter
+        for j in range(i + 1, n):             # j goes up
+            if s[i] == s[j]:
+                inner = dp[i + 1][j - 1] if i + 1 <= j - 1 else 0
+                dp[i][j] = inner + 2
+            else:
+                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
+    return dp[0][n - 1]
+
+def min_insertions(s):
+    return len(s) - lps(s)                    # each leftover letter needs a mirror
+</script><p><code>lps</code> is the whole family; the second function is one line of arithmetic on top. The only fiddly line is <code>inner</code>, which guards the empty range when <code>j = i + 1</code>. The same length comes from the LCS of <code>s</code> and its reverse.</p><div class="box ex"><div class="lbl">Worked example</div><p>s = "bbab". Singles are 1. Pairs: (b,b) = 2; (b,a) = 1; (a,b) = 1. Triples: (bba) ends differ, so max(1, 2) = 2; (bab) ends match, so inner (a) 1 + 2 = 3. Whole string: ends match, inner (ba) = 1, so 1 + 2 = 3. The palindrome is "bbb", so the insertions needed are 4 - 3. Answer: <b>LPS = 3, insertions = 1</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Longest Palindromic Subsequence</td><td>3</td><td>Return <code>dp[0][n-1]</code> from the template unchanged.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def longest_palindrome_subseq(s):
+    n = len(s)
+    dp = [[0] * n for _ in range(n)]
+    for i in range(n - 1, -1, -1):    # bottom -> top
+        dp[i][i] = 1                  # base: single letter
+        for j in range(i + 1, n):     # left -> right
+            if s[i] == s[j]:
+                inner = dp[i + 1][j - 1] if i + 1 <= j - 1 else 0
+                dp[i][j] = inner + 2
+            else:
+                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
+    return dp[0][n - 1] if n else 0
+
+def min_insertions(s):
+    return len(s) - longest_palindrome_subseq(s)
+</script></details></td></tr><tr><td>Minimum Insertion Steps to Make a String Palindrome</td><td>3</td><td>Return <code>len(s) - lps(s)</code>; the kept letters are the palindrome, the rest need a mirror letter.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Palindromic Subsequence</b>.</p><script type="text/plain" class="code">
+def longest_palindrome_subseq(s):
+    n = len(s)
+    dp = [[0] * n for _ in range(n)]
+    for i in range(n - 1, -1, -1):    # bottom -> top
+        dp[i][i] = 1                  # base: single letter
+        for j in range(i + 1, n):     # left -> right
+            if s[i] == s[j]:
+                inner = dp[i + 1][j - 1] if i + 1 <= j - 1 else 0
+                dp[i][j] = inner + 2
+            else:
+                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
+    return dp[0][n - 1] if n else 0
+
+def min_insertions(s):
+    return len(s) - longest_palindrome_subseq(s)
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Minimum deletions to make the string a palindrome</td><td>The same number: <code>n - LPS</code>.</td></tr><tr><td>Longest palindromic substring (letters side by side)</td><td>Use a boolean table <code>pal[i][j]</code> that is true when ends match and the inside is a palindrome, or expand around every centre. Keep the longest.</td></tr><tr><td>Print the palindrome</td><td>Walk back from (0, n-1): on a match store the letter pair and move inward, otherwise move to the larger neighbour.</td></tr><tr><td>Count palindromic subsequences</td><td>On a match add both shorter ranges plus 1 (the pair itself); on a mismatch use inclusion-exclusion with the overlap.</td></tr><tr><td>Minimum cuts to split into palindromic pieces</td><td>Use the palindrome table plus a 1D <code>cut[i]</code> = best cuts for the prefix; try every earlier palindromic piece.</td></tr><tr><td>k insertions allowed: can the string be fixed?</td><td>Check <code>n - LPS &lt;= k</code>.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Reading the empty inner range when <code>j = i + 1</code>: <code>dp[i+1][j-1]</code> is below the diagonal and means 0, not a stored value. And do not mix up subsequence and substring.</p></div></article>
+<h3 id="fam-dp-5">Chains in a list: LIS and its cousins</h3><article class="sq fam" id="q-fam-dp-5"><div class="sq-head"><div class="src">6 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-dp-5"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> A list of numbers (or pairs) and "longest increasing subsequence", "number of longest", "largest divisible subset", "bitonic" or "nested envelopes".</p><p><b>What it is.</b> A chain is a subsequence where every neighbouring pair obeys a rule, for example "the next number is bigger" or "the next divides evenly". We find the longest chain by asking, for every element, how long the best chain that ends right there is. The rule is a yes or no question on two numbers, so changing the rule gives a new problem with the same code.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>State: <code>length[i]</code> = length of the longest valid chain that ends at index <code>i</code>. Optionally <code>count[i]</code> (number of such chains) and <code>par[i]</code> (the previous index, to print).</li><li>Base case: every element alone is a chain of length 1 with count 1 and no parent.</li><li>Transition: for every earlier <code>j</code> where the rule <code>ok(nums[j], nums[i])</code> holds, try <code>length[j] + 1</code>. If it beats <code>length[i]</code>, take it and copy <code>count[j]</code>. If it ties, add <code>count[j]</code>.</li><li>Loop order: <code>i</code> from left to right, <code>j</code> from 0 to <code>i-1</code>. That is O(n²).</li><li>Answer: the maximum of <code>length</code>, never the last cell. The count is the sum of <code>count[i]</code> over all <code>i</code> that reach the maximum. To print, follow <code>par</code> from the best index and reverse.</li><li>If the question needs a pre-step (sort the numbers, or turn two columns into one), do it before the loops.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def chain_dp(nums, ok=lambda x, y: x < y):
+    # ok(x, y): may y come right after x in the chain?
+    n = len(nums)
+    if n == 0:
+        return 0, 0, [], []
+    length = [1] * n                 # best chain ending at i
+    count = [1] * n                  # how many chains of that length end at i
+    par = [-1] * n                   # previous index in one best chain
+    for i in range(n):               # left -> right
+        for j in range(i):
+            if ok(nums[j], nums[i]):
+                if length[j] + 1 > length[i]:
+                    length[i], count[i], par[i] = length[j] + 1, count[j], j
+                elif length[j] + 1 == length[i]:
+                    count[i] += count[j]
+    best = max(length)               # the chain may end anywhere
+    ways = sum(c for l, c in zip(length, count) if l == best)
+    i, chain = length.index(best), []
+    while i != -1:                   # follow parents back
+        chain.append(nums[i])
+        i = par[i]
+    return best, ways, chain[::-1], length
+</script><p>It returns <code>(best length, number of best chains, one best chain, length table)</code>. The rule <code>ok</code> is the line that changes. The length table is returned because the bitonic question needs it from both directions.</p><div class="box ex"><div class="lbl">Worked example</div><p>nums = [1, 3, 5, 4, 7] with the rule "strictly bigger". Lengths: 1 gives 1; 3 gives 2; 5 gives 3; 4 gives 3 (after 1, 3); 7 gives 4. Counts: 7 can follow 5 or 4, both of length 3 with one chain each, so its count is 1 + 1 = 2. Only 7 reaches 4, so the number of longest chains is 2 (they are 1,3,5,7 and 1,3,4,7). Answer: <b>length 4, count 2</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Longest Increasing Subsequence</td><td>3</td><td>Use the default rule and read the best length.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def lis(nums):
+    # returns one longest strictly increasing subsequence as a list
+    n = len(nums)
+    if n == 0:
+        return []
+    dp = [1] * n                      # base: each element alone
+    par = [-1] * n                    # who came before i in the best chain
+    for i in range(n):                # left -> right
+        for j in range(i):
+            if nums[j] < nums[i] and dp[j] + 1 > dp[i]:
+                dp[i] = dp[j] + 1
+                par[i] = j
+    i = dp.index(max(dp))             # best chain ends here
+    out = []
+    while i != -1:                    # walk the parents back
+        out.append(nums[i])
+        i = par[i]
+    return out[::-1]
+
+def length_of_lis(nums):
+    return len(lis(nums))
+</script></details></td></tr><tr><td>Print Longest Increasing Subsequence</td><td>3</td><td>Read the third value of the result; it comes from following <code>par</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Increasing Subsequence</b>.</p><script type="text/plain" class="code">
+def lis(nums):
+    # returns one longest strictly increasing subsequence as a list
+    n = len(nums)
+    if n == 0:
+        return []
+    dp = [1] * n                      # base: each element alone
+    par = [-1] * n                    # who came before i in the best chain
+    for i in range(n):                # left -> right
+        for j in range(i):
+            if nums[j] < nums[i] and dp[j] + 1 > dp[i]:
+                dp[i] = dp[j] + 1
+                par[i] = j
+    i = dp.index(max(dp))             # best chain ends here
+    out = []
+    while i != -1:                    # walk the parents back
+        out.append(nums[i])
+        i = par[i]
+    return out[::-1]
+
+def length_of_lis(nums):
+    return len(lis(nums))
+</script></details></td></tr><tr><td>Number Of Longest Increasing Subsequence</td><td>3</td><td>Read the second value, the sum of counts over all indices that reach the best length.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def find_number_of_lis(nums):
+    n = len(nums)
+    if n == 0:
+        return 0
+    length = [1] * n                  # base: one chain (the element alone)
+    count = [1] * n
+    for i in range(n):                # left -> right
+        for j in range(i):
+            if nums[j] < nums[i]:
+                if length[j] + 1 > length[i]:
+                    length[i] = length[j] + 1   # strictly better: restart count
+                    count[i] = count[j]
+                elif length[j] + 1 == length[i]:
+                    count[i] += count[j]        # another way to tie
+    best = max(length)
+    return sum(c for l, c in zip(length, count) if l == best)
+</script></details></td></tr><tr><td>Largest Divisible Subset</td><td>3</td><td>Sort first, use the rule <code>y % x == 0</code>, and print the chain; transitivity means only the last element needs checking.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def largest_divisible_subset(nums):
+    nums = sorted(nums)               # sorting makes the chain idea work
+    n = len(nums)
+    if n == 0:
+        return []
+    dp = [1] * n                      # base: each number alone
+    par = [-1] * n
+    for i in range(n):                # left -> right
+        for j in range(i):
+            if nums[i] % nums[j] == 0 and dp[j] + 1 > dp[i]:
+                dp[i] = dp[j] + 1
+                par[i] = j
+    i = dp.index(max(dp))
+    out = []
+    while i != -1:
+        out.append(nums[i])
+        i = par[i]
+    return out[::-1]
+</script></details></td></tr><tr><td>Longest Bitonic Subsequence</td><td>3</td><td>Run the template left to right for <code>inc</code>, run it on the reversed list for <code>dec</code>, and take the best <code>inc[i] + dec[i] - 1</code> where both exceed 1.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def lbs(nums):
+    n = len(nums)
+    inc = [1] * n                     # best rising chain ending at i
+    dec = [1] * n                     # best falling chain starting at i
+    for i in range(n):                # left -> right
+        for j in range(i):
+            if nums[j] < nums[i]:
+                inc[i] = max(inc[i], inc[j] + 1)
+    for i in range(n - 1, -1, -1):    # right -> left
+        for j in range(n - 1, i, -1):
+            if nums[j] < nums[i]:
+                dec[i] = max(dec[i], dec[j] + 1)
+    best = 0
+    for i in range(n):
+        if inc[i] > 1 and dec[i] > 1:     # a real up part and a real down part
+            best = max(best, inc[i] + dec[i] - 1)
+    return best
+</script></details></td></tr><tr><td>Russian Doll Envelopes</td><td>4</td><td>Sort by width up and height down on ties, then take the longest strictly increasing chain of heights; use binary search with a <code>tails</code> list when n is large.<details><summary>Full solution</summary><script type="text/plain" class="code">
+from bisect import bisect_left
+
+def max_envelopes(envelopes):
+    # assumed signature: list of [w, h] pairs
+    env = sorted(envelopes, key=lambda e: (e[0], -e[1]))  # w up, h DOWN on ties
+    tails = []                        # tails[k] = smallest end of a chain of length k+1
+    for _, h in env:
+        pos = bisect_left(tails, h)   # first tail >= h (strict increase)
+        if pos == len(tails):
+            tails.append(h)
+        else:
+            tails[pos] = h
+    return len(tails)
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Non-decreasing instead of strictly increasing</td><td>Change the rule to <code>x &lt;= y</code>.</td></tr><tr><td>Longest decreasing, or longest increasing then decreasing</td><td>Decreasing: rule <code>x &gt; y</code>. Increasing then decreasing is the bitonic recipe.</td></tr><tr><td>Maximise the SUM of the chain instead of its length</td><td>Make the table <code>best[i] = nums[i] + max(best[j])</code> over valid <code>j</code>; start from <code>nums[i]</code> and answer with the maximum.</td></tr><tr><td>n is large (10⁵ and more)</td><td>Switch to the <code>tails</code> list: <code>tails[k]</code> is the smallest ending of a chain of length k+1; use <code>bisect_left</code> for strict, <code>bisect_right</code> for non-decreasing. It is O(n log n) but does not count or print easily.</td></tr><tr><td>Minimum deletions to make the list sorted</td><td>Answer is <code>n - LIS</code> (non-decreasing rule if equal values are allowed).</td></tr><tr><td>Longest chain of pairs, intervals or boxes</td><td>Sort by the first key (with the tie rule that stops equal keys chaining), then run the template on the second key.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Using the wrong comparison: strictly increasing needs <code>&lt;</code>. Also return the maximum of the table (not the last cell), and when counting reset the count on a strictly longer chain instead of adding.</p></div></article>
+<h3 id="fam-dp-6">Buy and sell stock: a small state machine</h3><article class="sq fam" id="q-fam-dp-6"><div class="sq-head"><div class="src">4 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-dp-6"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> A list of daily prices and "at most k transactions", "a transaction fee" or "a cooldown day after selling".</p><p><b>What it is.</b> Each day you are in one of a few situations: holding a share, or not holding one. A DP keeps the best money you can have in each situation, and each new price moves money between the situations. A transaction is one buy plus the matching sell. Limits like k, a fee, or a rest day change which moves are allowed.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>State: <code>hold[t]</code> = best money while holding the t-th share, and <code>free[t]</code> = best money while not holding, after t sales.</li><li>Base case: <code>free[t] = 0</code> (do nothing is always possible) and <code>hold[t] = -infinity</code> (you cannot hold something you have not bought).</li><li>Buy move: <code>hold[t] = max(hold[t], free[t-1] - price)</code>. Sell move: <code>free[t] = max(free[t], hold[t] + price - fee)</code>.</li><li>A cooldown means the money for a buy must come from the <code>free</code> values of one day further back, so keep a short history.</li><li>Loop order: days left to right in the outer loop, <code>t</code> inside.</li><li>Answer: <code>free[k]</code>, never <code>hold</code>, because you should not end holding a share. With no limit on transactions, the index <code>t</code> can be dropped (one pair of states).</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def stock(prices, k=1, fee=0, cool=0):
+    # k=None means unlimited transactions; cool = days of rest after a sale
+    NEG = float('-inf')
+    unl = k is None
+    K = 1 if unl else k
+    hold = [NEG] * (K + 1)                       # holding the t-th share
+    free = [0] * (K + 1)                         # not holding, t sales done
+    hist = [free[:] for _ in range(cool + 1)]    # free values of recent days
+    for p in prices:                             # day by day
+        base = hist[0]                           # money allowed to buy with
+        for t in range(1, K + 1):
+            src = t if unl else t - 1
+            hold[t] = max(hold[t], base[src] - p)        # buy
+            free[t] = max(free[t], hold[t] + p - fee)    # sell (fee once)
+        hist.append(free[:])
+        hist.pop(0)
+    return free[K]
+</script><p><code>k</code>, <code>fee</code> and <code>cool</code> are the three knobs; the buy line and the sell line are the whole transition. <code>base</code> is yesterday's <code>free</code> normally, and an older day's <code>free</code> when a cooldown exists. For an unlimited number of transactions pass <code>k=None</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>prices [1, 3, 2, 8], fee 2, unlimited transactions. Start hold = -inf, free = 0. Day 1 (price 1): hold = -1, free = max(0, -1+1-2) = 0. Day 3: hold stays -1, free = max(0, -1+3-2) = 0. Day 2: hold stays -1, free = 0. Day 8: free = max(0, -1+8-2) = 5. The best is to buy at 1 and sell at 8, paying one fee of 2. Answer: <b>5</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Best Time to Buy and Sell Stock III</td><td>4</td><td>Call with <code>k=2</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def max_profit_k(k, prices):
+    NEG = float('-inf')
+    buy = [NEG] * (k + 1)             # buy[t]: money while holding for the t-th time
+    sell = [0] * (k + 1)              # sell[t]: money after the t-th sale
+    for p in prices:                  # day by day
+        for t in range(1, k + 1):
+            buy[t] = max(buy[t], sell[t - 1] - p)
+            sell[t] = max(sell[t], buy[t] + p)
+    return sell[k]
+
+def max_profit_iii(prices):
+    return max_profit_k(2, prices)
+</script></details></td></tr><tr><td>Best Time to Buy and Sell Stock IV</td><td>4</td><td>Call with the given <code>k</code>; if <code>k &gt;= n/2</code> it is the same as unlimited, so use <code>k=None</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Best Time to Buy and Sell Stock III</b>.</p><script type="text/plain" class="code">
+def max_profit_k(k, prices):
+    NEG = float('-inf')
+    buy = [NEG] * (k + 1)             # buy[t]: money while holding for the t-th time
+    sell = [0] * (k + 1)              # sell[t]: money after the t-th sale
+    for p in prices:                  # day by day
+        for t in range(1, k + 1):
+            buy[t] = max(buy[t], sell[t - 1] - p)
+            sell[t] = max(sell[t], buy[t] + p)
+    return sell[k]
+
+def max_profit_iii(prices):
+    return max_profit_k(2, prices)
+</script></details></td></tr><tr><td>Best Time to Buy and Sell Stock VI</td><td>4</td><td>Call with <code>k=None</code> and the given <code>fee</code>; the fee is charged on the sale only.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def max_profit_fee(prices, fee):
+    cash = 0                          # base: not holding, no profit yet
+    hold = -prices[0]                 # base: bought on day 0
+    for p in prices[1:]:              # day by day
+        cash = max(cash, hold + p - fee)   # sell today (pay fee once)
+        hold = max(hold, cash - p)         # or buy today
+    return cash
+</script></details></td></tr><tr><td>Best Time to Buy and Sell Stock with Cooldown</td><td>4</td><td>Call with <code>k=None</code> and <code>cool=1</code> so a buy can only use money that was free before the previous day.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def max_profit_cooldown(prices):
+    hold = float('-inf')              # holding a share
+    sold = 0                          # sold today (must rest tomorrow)
+    rest = 0                          # idle, free to buy
+    for p in prices:                  # day by day
+        prev_sold = sold
+        sold = hold + p               # sell what we held yesterday
+        hold = max(hold, rest - p)    # keep holding, or buy from rest
+        rest = max(rest, prev_sold)   # a sale yesterday becomes rest today
+    return max(sold, rest)
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Only one transaction allowed (the classic version)</td><td>Call with <code>k=1</code>; or keep the lowest price so far and the best <code>price - lowest</code>.</td></tr><tr><td>Unlimited transactions, no fee, no cooldown</td><td><code>k=None</code>, <code>fee=0</code>, <code>cool=0</code>. This equals the sum of every positive day-to-day rise.</td></tr><tr><td>The fee is charged on the buy instead of the sell</td><td>Subtract the fee in the buy line instead: <code>base[src] - p - fee</code>. The answer is the same.</td></tr><tr><td>Cooldown of two days after a sale</td><td>Pass <code>cool=2</code>; the history list then keeps three snapshots.</td></tr><tr><td>Print the days of the buys and sells</td><td>Store the day of the choice with each state (or keep parent pointers), then walk back from <code>free[k]</code>.</td></tr><tr><td>At most k transactions AND a fee</td><td>Both knobs at once: pass <code>k</code> and <code>fee</code> together.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Starting <code>hold</code> at 0 (pretending to own a free share) instead of minus infinity, charging the fee twice, or returning <code>hold</code>. With a cooldown, buying straight after a sale is the classic wrong answer.</p></div></article>
+<h3 id="fam-dp-7">A value carried down a tree: root-to-leaf conditions</h3><article class="sq fam" id="q-fam-dp-7"><div class="sq-head"><div class="src">1 question in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-dp-7"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> A tree rooted at node 1 and a rule about the path from the root, for example "never more than M consecutive hazardous towers" or "count the good leaves".</p><p><b>What it is.</b> A tree has no cycles, so there is exactly one path from the root to any node. A leaf is a node with no children. In this top-down DP, each node stores a small state describing its root path so far (here, the current run of hazardous nodes). A child computes its state from its parent's, and a branch whose state breaks the rule is cut off.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>State: for each node, a small summary of the root path ending there, for example <code>run</code> = consecutive hazardous nodes so far.</li><li>Base case: the root's state comes from the root alone (run 1 if hazardous, else 0). If it already breaks the rule, the answer is 0.</li><li>Transition: child state = a function of the parent state and the child (a hazardous child extends the run, a safe child resets it to 0).</li><li>Prune: if the child's state breaks the limit, do not visit its subtree.</li><li>Loop order: go top-down with an explicit stack (not recursion), because N can reach 10⁵ and Python's recursion limit is small.</li><li>Answer: count the leaves reached alive. Build the tree with undirected adjacency lists and skip the parent when finding children.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def tree_down(n, edges, root_state, step):
+    # root_state: state at node 1 (None if the root already fails)
+    # step(state, v): state of child v, or None if the branch dies
+    adj = [[] for _ in range(n + 1)]
+    for a, b in edges:
+        adj[a].append(b)
+        adj[b].append(a)
+    if root_state is None:
+        return 0
+    stack, leaves = [(1, 0, root_state)], 0      # (node, parent, state)
+    while stack:
+        v, par, state = stack.pop()
+        kids = [u for u in adj[v] if u != par]
+        if not kids:
+            leaves += 1                          # an alive leaf
+        for u in kids:
+            s = step(state, u)
+            if s is not None:
+                stack.append((u, v, s))
+    return leaves
+
+# Hazard-run version: safe[v] is 1 for safe, 0 for hazardous (tower v)
+def inspectable(n, m, safe, edges):
+    r0 = 0 if safe[1] else 1
+    step = lambda run, v: (0 if safe[v] else run + 1) if safe[v] or run + 1 <= m else None
+    return tree_down(n, edges, r0 if r0 <= m else None, step)
+</script><p><code>tree_down</code> is the family; <code>step</code> is the line that changes. In <code>inspectable</code> the state is the current run of hazards; a safe node resets it and a hazardous one adds 1, and <code>None</code> means the branch is dead. Here <code>safe</code> is indexed by tower number (index 0 is unused).</p><div class="box ex"><div class="lbl">Worked example</div><p>Sample: M = 1, towers 1 to 4 have flags 0 0 1 1 (0 means hazardous), edges 1-2, 1-3, 1-4. The root, tower 1, is hazardous, so run = 1, which is within M. Child 2 is hazardous: run 2 &gt; 1, so the branch is cut. Child 3 is safe: run 0, an alive leaf. Child 4 is safe: run 0, an alive leaf. Answer: <b>2</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Network Technician's Mission</td><td>3</td><td>The state is the current hazard run; reset it at a safe tower, add 1 at a hazardous one, prune when it exceeds M, count the alive leaves.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def inspectable_leaves(n, m, safe, edges):
+    # assumed: safe[i-1] is 1/0 for tower i; edges is a list of (a, b)
+    adj = [[] for _ in range(n + 1)]
+    for a, b in edges:
+        adj[a].append(b)
+        adj[b].append(a)
+    run0 = 0 if safe[0] == 1 else 1   # base: root's hazard run
+    if run0 > m:
+        return 0
+    stack = [(1, 0, run0)]            # (node, parent, hazard run so far)
+    count = 0
+    while stack:                      # top -> down
+        v, par, run = stack.pop()
+        kids = [u for u in adj[v] if u != par]
+        if not kids:
+            count += 1                # alive leaf
+            continue
+        for u in kids:
+            r = run + 1 if safe[u - 1] == 0 else 0
+            if r <= m:                # prune dead branches
+                stack.append((u, v, r))
+    return count
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Count all reachable nodes, not just leaves</td><td>Increase the counter for every popped node instead of only for leaves.</td></tr><tr><td>The limit is on the TOTAL number of hazardous towers on the path</td><td>Make the state a running total: <code>total + 1</code> if hazardous else <code>total</code>; prune above the limit.</td></tr><tr><td>Find the maximum number of consecutive hazards over all valid paths</td><td>Carry <code>(run, best_so_far)</code> as the state and take the maximum over leaves.</td></tr><tr><td>The tree is not rooted at 1, or the root is given</td><td>Pass the other root to the stack's first entry; the parent check handles the rest.</td></tr><tr><td>Need information from the subtree (size, sum, height of each node)</td><td>Go bottom-up: record nodes in DFS order, then process that order in reverse so every child is ready before its parent.</td></tr><tr><td>Print the valid leaves in sorted order</td><td>Append the leaf's id to a list instead of counting, then sort it.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Resetting the run only at safe towers is right; the limit is on consecutive hazards, not the total. Also count the root's own hazard, and use a stack: recursion fails on a 10⁵-deep chain.</p></div></article>
+<h3 id="fam-dp-8">Sort, then take the best few: greedy picking</h3><article class="sq fam" id="q-fam-dp-8"><div class="sq-head"><div class="src">3 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-dp-8"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> "Sort the rows by the second value", "the maximum total from at most two coins", or "choose exactly k baskets and take everything".</p><p><b>What it is.</b> A greedy method makes the best-looking choice at each step and never changes its mind. When every item has a single score and choices do not interact, you sort by that score and take items from the best end. There is no table: the key (the thing you sort by) is the whole idea.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Decide the score of one item: a column, a coin value, or the sum of a row.</li><li>Sort all items by that score. Python's <code>sorted</code> is stable, so ties keep their original order.</li><li>Sort from the largest down if you want the largest total, or from the smallest up if the question wants ascending order.</li><li>Take the first k items (or all of them for a pure sorting question).</li><li>Combine the taken items as the question says, usually a sum.</li><li>Check that taking more never hurts (values are not negative); if values can be negative, a plain 'top k' may be wrong and you must stop early.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def sort_then_pick(items, key=lambda x: x, k=None, largest=True):
+    # sort by `key`; return all items or the first k of them
+    ranked = sorted(items, key=key, reverse=largest)
+    return ranked if k is None else ranked[:k]
+
+# Examples:
+# sort rows by their second value
+by_weight = lambda rows: sort_then_pick(rows, key=lambda r: r[1], largest=False)
+# best two coins (or the only coin)
+two_coins = lambda coins: sum(sort_then_pick(coins, k=2))
+# best k baskets by total
+best_baskets = lambda rows, k: sum(sum(r) for r in sort_then_pick(rows, key=sum, k=k))
+</script><p>The whole family is one call: choose the <code>key</code>, the direction (<code>largest</code>) and how many to take (<code>k</code>). The three lambdas are the three known members.</p><div class="box ex"><div class="lbl">Worked example</div><p>Apple baskets [[3,9,1],[4,4,8],[7,2,6]] with k = 2. The key is the row sum, so totals are 13, 16, 15. Sorted from largest: 16, 15, 13. Take the first two: 16 + 15. Answer: <b>31</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>The Cargo Weight Registry</td><td>2</td><td>Sort ascending with the key <code>row[1]</code> and return every row.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def cargo_weight_registry(n, shipments):
+    # assumed signature: shipments is a list of [arrival, weight]
+    return sorted(shipments, key=lambda s: s[1])   # by weight
+</script></details></td></tr><tr><td>Bag of Coins (Partial)</td><td>2</td><td>Sort the values from largest, take <code>k = 2</code> (or fewer if there is only one coin), and add them.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def bag_of_coins(c):
+    return sum(sorted(c)[-2:])        # two largest, or the only coin
+</script></details></td></tr><tr><td>Apple Baskets (Partial)</td><td>2</td><td>The key is the basket's total; sort from largest, take <code>k</code> baskets, and add the totals.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def max_apples(n, m, k, apples):
+    # assumed signature: apples is an n x m list of lists
+    totals = sorted((sum(row) for row in apples), reverse=True)
+    return sum(totals[:k])            # the k heaviest baskets
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Sort by one column, then by another on ties</td><td>Use a tuple key such as <code>(row[1], row[0])</code>.</td></tr><tr><td>Pick at most k items, but some values are negative</td><td>After sorting from largest, stop as soon as the next value is not positive.</td></tr><tr><td>Pick the k smallest instead of the k largest</td><td>Use <code>largest=False</code>.</td></tr><tr><td>A pair of values must be at most X (two pointers)</td><td>Sort, then keep one pointer at each end: if the pair fits, count it and move both; otherwise move the right pointer in.</td></tr><tr><td>Very large n and only the top k are needed</td><td>Use <code>heapq.nlargest(k, items, key=...)</code>, which is O(n log k).</td></tr><tr><td>Pick items under a weight limit to maximise value</td><td>Sorting by value per weight is only right if items are divisible (fractional knapsack); for whole items it needs the DP knapsack.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Choosing the wrong key, for example sorting rows by the first element when the question says second, or comparing single bags when the whole basket must be taken. Also keep duplicate values: two coins of 15 are two coins.</p></div></article>
+</section>
+<nav class="stop-pager" aria-label="Stop pagination"><a href="ch22.html"><span class="sp-dir">← Previous Stop [22]</span><span class="sp-name">Solved: graphs</span></a><a href="../ladder.html" style="text-align:right"><span class="sp-dir">Up Next →</span><span class="sp-name">The Ladder (380 Problems)</span></a></nav>
+</div>
+<div id="adaOffstagePool" hidden style="display:none!important" aria-hidden="true">
+<header class="hero" id="top">
+  <h1>Algorithms from zero: 35 stops, then the Ladder</h1>
+  <p class="lede">Everything in your algorithms course, from reading the code and counting operations to filling a two-dimensional DP table. Each stop teaches one idea, lets you run it step by step, then checks you understood. Follow the line in order; later stops lean on earlier ones. The half stops (0.5, 1.5, …) are short bridges: the background the next stop quietly assumes, taught before you need it. Built from your lecture notes and the CLRS supplement, with the gaps filled in.</p>
+  <figure class="hero-map" aria-label="Route map of all topics">
+    <svg viewBox="0 0 940 200" width="940" height="200" role="img" aria-labelledby="mapT"><title id="mapT">The five lines: Foundations, Sorting and trees, Backtracking, Graphs, Dynamic programming</title>
+      <g stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M30 60 H190" stroke="var(--l-found)"/>
+        <path d="M190 60 H400" stroke="var(--l-trees)"/>
+        <path d="M400 60 C420 60 420 110 440 110 H520" stroke="var(--l-bt)"/>
+        <path d="M520 110 H700" stroke="var(--l-graph)"/>
+        <path d="M700 110 C720 110 720 60 740 60 H910" stroke="var(--l-dp)"/>
+      </g>
+      <path d="M45 148 H675" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>
+      <g font-size="13" font-weight="700">
+        <text x="30" y="30" style="fill:var(--l-found)">Foundations</text>
+        <text x="200" y="30" style="fill:var(--l-trees)">Sorting and trees</text>
+        <text x="425" y="152" style="fill:var(--l-bt)">Backtracking</text>
+        <text x="560" y="152" style="fill:var(--l-graph)">Graphs</text>
+        <text x="760" y="30" style="fill:var(--l-dp)">Dynamic programming</text>
+      </g>
+    </svg>
+  </figure>
+</header>
+
+<section class="box tip" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">What changed</div>
+  <p>The separate Contest line is gone: its templates now sit inside the topic that owns them, under <i>Patterns for contests</i>. New stops: <a href="#ch11">11 Greedy</a>, <a href="#ch12">12 Graphs II</a>, <a href="#ch13">13 Monotonic stacks</a>, <a href="#ch14">14 Contest toolkit</a>. <a href="#ladder">The Ladder</a> holds every practice problem, from warm-ups to the Ego tier, with XP, ranks and a streak.</p>
+  <p><b>Version 4:</b> a rebuilt <a href="#ch12">Graphs II</a> (topological sort, Dijkstra, Bellman–Ford, Floyd–Warshall and spanning trees in full), greedy exchange arguments, memo → table → one-row conversions in <a href="#ch10">stop 10</a>, new stops <a href="#ch15">15 Bridges</a>, <a href="#ch16">16 Contest readiness</a> and <a href="#ch17">17 Appendix</a>, three-problem LeetCode mocks on the Ladder, and new quiz, spot-the-bug, fill-in and ordering items. The exam-prep stops are now labelled X1 to X8.</p>
+  <p><b>Version 6:</b> weighted graphs and monotonic structures, researched from university and textbook sources: a new <a href="#ch7">weights section in stop 7</a>; labs in <a href="#ch12">stop 12</a> for topological sort, 0-1 BFS, Bellman–Ford, Floyd–Warshall, Kruskal and Prim, and union-find, plus diagrams; and stack and deque labs with fuller theory in <a href="#ch13">stop 13</a>.</p>
+</section>
+
+<section class="box idea" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">How every stop is built</div>
+  <p>Each topic follows the same order so you always know where you are:</p>
+  <ul>
+    <li><b>Big idea</b>: the topic in one or two sentences. If you remember nothing else, remember this.</li>
+    <li><b>Teacher's notes</b>: the intuition behind the rules, built up slowly from zero.</li>
+    <li><b>Rules, then code</b>: every structure starts from its definition, then its operations, in Python that reads like pseudocode.</li>
+    <li><b>Worked examples</b>: traced by hand, one row per step, the way the exam wants them.</li>
+    <li><b>Lab</b>: an interactive playground. Predict what the next step will do before you press Next, then try your own arrays, trees and graphs.</li>
+    <li><b>Exam traps</b> and <b>Added: missing from your notes</b>: the mistakes that lose marks, and the gaps and corrections in the lecture notes.</li>
+    <li><b>Check yourself</b>: a short quiz with explanations. Answer before reading on; guessing then correcting is how memory forms.</li>
+  </ul>
+  <p>Between the main stops sit <b>half stops</b> (dashed badges, smaller dots on the map). Each one is a bridge: the theory the next stop takes for granted, with its own lab and quiz.</p>
+  <p>When a stop feels solid, press <b>Mark as understood</b>. Your progress is saved in this browser.</p>
+</section>
+
+<section class="box warnbox" data-group="exam">
+  <div class="lbl" data-ico="⏰">A plan in five sessions</div>
+  <ul class="plan">
+    <li><b>Session 1, 3 h</b> Stops 0 to 2.5: reading and tracing code, growth and induction, complexity and the Master theorem</li>
+    <li><b>Session 2, 3½ h</b> Stops 3 to 5.5: Quick Sort, references and linked lists, BSTs, complete trees, heaps</li>
+    <li><b>Session 3, 3 h</b> Stops 6 to 8.5: counting choices, backtracking, graph notation, graphs, DFS and BFS</li>
+    <li><b>Session 4, 3 h</b> Stops 9 to 10.5: caches and greedy, dynamic programming in one and two dimensions, choosing a technique</li>
+    <li><b>Session 5, 3 h</b> Stops 11 to 14: greedy, Graphs II, monotonic stacks and the toolkit, then your first Ladder problems at the Foundation tier</li>
+    <li><b>Session 6, 3 h</b> Stops 15 to 17: tools combined, contest readiness (type the template sheet from memory), then the three-hour mock contest</li>
+    <li><b>Session 7, 1½ h</b> Take the mock quiz, then the syntax drills, spot the bug and put the lines in order. Every miss is saved to My mistakes automatically.</li>
+    <li><b>Night before</b> Sleep. Sleep is when the day's learning gets stored; an all-nighter costs more marks than it earns.</li>
+    <li><b>Exam morning</b> Clear your My mistakes deck, write out two practice problems by hand, then a last skim in quick review mode.</li>
+  </ul>
+  <p><b>Coding contests and the end-sem?</b> Every topic ends with a <i>Patterns for contests</i> section: the words that give a problem away, tested Python templates, and the twists, with the problems from your own contests marked. Stops 11–17 add greedy, Graphs II, monotonic stacks, the contest toolkit, tools combined, contest readiness and an appendix beyond the outline. <b>The Ladder</b> (last stop before Exam prep) holds the practice problems for every topic, rated on both Codeforces and LeetCode scales.</p>
+  <p>Short on time? The highest-value stops for a written algorithms exam are 2, 3, 4, 5, 8 and 9. For each half stop, take its quiz first: if you get at most one wrong, skim the Remember box and move on.</p>
+</section>
+
+<!-- ===================================================== 0 -->
+
+<section class="topic" id="ch0" data-order="0" data-group="found" data-num="0" data-title="Prerequisites primer"></section>
+<section class="topic half" id="b0" data-order="1" data-group="found" data-num="0.5" data-title="Tracing code by hand"></section>
+<section class="topic" id="ch1" data-order="2" data-group="found" data-num="1" data-title="Problem-solving foundations"></section>
+<section class="topic half" id="b1" data-order="3" data-group="found" data-num="1.5" data-title="Growth, limits and induction"></section>
+<section class="topic" id="ch2" data-order="4" data-group="found" data-num="2" data-title="Complexity analysis"></section>
+<section class="topic half" id="b2" data-order="5" data-group="trees" data-num="2.5" data-title="Swaps, pointers and partitions"></section>
+<section class="topic" id="ch3" data-order="6" data-group="trees" data-num="3" data-title="Quick Sort"></section>
+<section class="topic half" id="b3" data-order="7" data-group="trees" data-num="3.5" data-title="Names, references, linked lists"></section>
+<section class="topic" id="ch4" data-order="8" data-group="trees" data-num="4" data-title="Binary Search Trees"></section>
+<section class="topic half" id="b4" data-order="9" data-group="trees" data-num="4.5" data-title="Complete trees and priority queues"></section>
+<section class="topic" id="ch5" data-order="10" data-group="trees" data-num="5" data-title="Heaps"></section>
+<section class="topic half" id="b5" data-order="11" data-group="bt" data-num="5.5" data-title="Counting choices"></section>
+<section class="topic" id="ch6" data-order="12" data-group="bt" data-num="6" data-title="Backtracking"></section>
+<section class="topic half" id="b6" data-order="13" data-group="graph" data-num="6.5" data-title="Pairs, sets and grids"></section>
+<section class="topic" id="ch7" data-order="14" data-group="graph" data-num="7" data-title="Graphs: concepts and representation"></section>
+<section class="topic half" id="b7" data-order="15" data-group="graph" data-num="7.5" data-title="One loop, two bags"></section>
+<section class="topic" id="ch8" data-order="16" data-group="graph" data-num="8" data-title="DFS and BFS"></section>
+<section class="topic half" id="b8" data-order="17" data-group="dp" data-num="8.5" data-title="Caches and greedy choices"></section>
+<section class="topic" id="ch9" data-order="18" data-group="dp" data-num="9" data-title="Dynamic Programming I"></section>
+<section class="topic half" id="b9" data-order="19" data-group="dp" data-num="9.5" data-title="Prefixes and 2D tables"></section>
+<section class="topic" id="ch10" data-order="20" data-group="dp" data-num="10" data-title="Dynamic Programming II (2D)"></section>
+<section class="topic half" id="b10" data-order="21" data-group="exam" data-num="10.5" data-title="Choosing the technique"></section>
+<section class="topic" id="ch11" data-order="22" data-group="dp" data-num="11" data-title="Greedy algorithms"></section>
+<section class="topic" id="ch12" data-order="23" data-group="graph" data-num="12" data-title="Graphs II: order, cycles, weights"></section>
+<section class="topic" id="ch13" data-order="24" data-group="trees" data-num="13" data-title="Monotonic stacks and queues"></section>
+<section class="topic" id="ch14" data-order="25" data-group="found" data-num="14" data-title="Contest toolkit"></section>
+<section class="topic" id="ch15" data-order="26" data-group="dp" data-num="15" data-title="Bridges: tools you know, combined"></section>
+<section class="topic" id="ch16" data-order="27" data-group="found" data-num="16" data-title="Contest readiness"></section>
+<section class="topic" id="ch17" data-order="28" data-group="found" data-num="17" data-title="Appendix: beyond the outline"></section>
+<section class="topic" id="ch18" data-order="29" data-group="found" data-num="18" data-title="Python toolkit: the standard library"></section>
+<section class="topic" id="ch19" data-order="30" data-group="found" data-num="19" data-title="Exam patterns: what the assignments ask"></section>
+<section class="topic" id="ch20" data-order="31" data-group="trees" data-num="20" data-title="Solved: sorting, trees and heaps"></section>
+<section class="topic" id="ch21" data-order="32" data-group="bt" data-num="21" data-title="Solved: backtracking"></section>
+<section class="topic" id="ch22" data-order="33" data-group="graph" data-num="22" data-title="Solved: graphs"></section>
+<section class="topic" id="ladder" data-order="35" data-group="ladder" data-num="L" data-title="The Ladder"></section>
+<section class="topic" id="mock" data-order="36" data-group="exam" data-num="X1" data-title="Mock quiz exam"><button class="btn primary" id="mockStart" type="button"></button><span class="qscore" id="mockLive" aria-live="polite"></span><div id="mockBox"></div><div id="mockResult" aria-live="polite"></div></section>
+<section class="topic" id="drills" data-order="37" data-group="exam" data-num="X2" data-title="Syntax recall drills"><span class="qscore" id="blankScore" aria-live="polite"></span><button class="btn" id="blankReset" type="button"></button><div id="blankList"></div></section>
+<section class="topic" id="bugs" data-order="38" data-group="exam" data-num="X3" data-title="Spot the bug"><span class="qscore" id="bugScore" aria-live="polite"></span><button class="btn" id="bugReset" type="button"></button><div id="bugList"></div></section>
+<section class="topic" id="order" data-order="39" data-group="exam" data-num="X4" data-title="Put the lines in order"><span class="qscore" id="parScore" aria-live="polite"></span><button class="btn" id="parReset" type="button"></button><div id="parList"></div></section>
+<section class="topic" id="mistakes" data-order="40" data-group="exam" data-num="X5" data-title="My mistakes"><div id="deckSummary" aria-live="polite"></div><button class="btn primary" id="deckGo" type="button"></button><button class="btn" id="deckClear" type="button"></button><div id="deckBox"></div></section>
+<section class="topic" id="practice" data-order="41" data-group="exam" data-num="X6" data-title="Practice problems"></section>
+<section class="topic" id="cards" data-order="42" data-group="exam" data-num="X7" data-title="Flashcards and glossary"></section>
+<section class="topic" id="cheat" data-order="43" data-group="exam" data-num="X8" data-title="Cheat sheet"></section>
+</div>
+</div>
+</main>
+<div id="rightRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize right sidebar" tabindex="0" title="Drag to resize right pane · Double-click to reset"></div>
+<aside id="onThisStop" aria-label="On this stop">
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>On This Stop</span>
+      <button type="button" id="otsCollapseBtn" class="ots-collapse-btn" title="Collapse Outline (])" aria-label="Collapse Outline sidebar">»</button>
+    </div>
+    <button type="button" id="otsDoneBtn" class="stb-btn" style="width:100%;justify-content:center;margin-bottom:10px;font-weight:600;">○ Mark Stop Understood</button>
+    <ul id="onThisStopList" class="ots-list"></ul>
+  </div>
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>Practice on Ladder</span>
+      <span>Top Picks</span>
+    </div>
+    <div id="otsLadderList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
+    <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--fs-border);padding-top:8px;">
+      <a class="stb-btn" href="../ladder.html">🪜 Open Full Ladder (380)</a>
+      <a class="stb-btn" href="../exam/mock.html">⚡ Take 20-Q Mock Exam</a>
+      <a class="stb-btn" href="../exam/mistakes.html">🎯 Review Mistakes Deck</a>
+      <a class="stb-btn" href="../exam/cheat.html">📋 Final Template Sheet</a>
+    </div>
+  </div>
+</aside>
+
+<aside id="workbenchDock" data-group="found" aria-label="Interactive Workbench Split Pane">
+  <div class="wb-header">
+    <strong style="font-size:13px;white-space:nowrap;">Interactive Workbench</strong>
+    <div class="wb-tabs">
+      <button type="button" class="wb-tab active" data-wb-tab="code">Code</button>
+      <button type="button" class="wb-tab" data-wb-tab="labs">Labs</button>
+      <button type="button" class="wb-tab" data-wb-tab="quiz">Quiz</button>
+      <button type="button" id="wbWidthCycleBtn" class="wb-close-btn" title="Cycle Workbench width (Compact / 50-50 / Wide)" aria-label="Cycle Workbench width">⇔</button>
+      <button type="button" id="workbenchCloseBtn" class="wb-close-btn" title="Close Split Workbench (\)" aria-label="Close Split Workbench">✕</button>
+    </div>
+  </div>
+  <div id="workbenchBody" class="wb-body"></div>
+</aside>
+</div>
+<script defer src="../assets/runtime-1.js"></script>
+<script defer src="../assets/runtime-2.js"></script>
+<script defer src="../assets/runtime-3.js"></script>
+<script defer src="../assets/runtime-4.js"></script>
+<script defer src="../assets/runtime-5.js"></script>
+<script defer src="../assets/runtime-6.js"></script>
+<script defer src="../assets/runtime-7.js"></script>
+<script defer src="../assets/runtime-8.js"></script>
+<script defer src="../assets/runtime-9.js"></script>
+<dialog id="cmdPaletteDialog" closedby="any" class="ada-dialog" aria-labelledby="cmdDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="cmdDlgTitle">Jump to Stop, Algorithm, or Ladder Problem</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Esc</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <input type="search" id="cmdSearchInput" placeholder="Type e.g. Dijkstra, Kahn, Tree DP, Chakravyuh, LC 743…" style="width:100%;padding:9px 12px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);font-size:14px;" />
+    <div id="cmdSearchResults" class="cmd-results"></div>
+  </div>
+  <div class="ada-dlg-foot">
+    <span><kbd>⌘K</kbd> Search</span>
+    <span><kbd>[</kbd> Study Map</span>
+    <span><kbd>]</kbd> Right Pane</span>
+    <span><kbd>\</kbd> Workbench</span>
+    <span><kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Prev/Next Stop</span>
+  </div>
+</dialog>
+
+<dialog id="exportImportDialog" closedby="any" class="ada-dialog" aria-labelledby="expDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="expDlgTitle">Portable Progress — Export / Import JSON (Roadmap P1)</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Close</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <p style="margin:0 0 12px;font-size:13px;color:var(--fs-muted);">Export your understood stops, 380-problem Ladder ticks, and Mistakes Deck to a JSON file, or paste/import an export from another device. Merging never overwrites newer progress.</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button type="button" id="downloadExportBtn" class="stb-btn">⬇ Download Progress (.json)</button>
+      <button type="button" id="applyImportBtn" class="stb-btn">⬆ Merge Imported JSON</button>
+    </div>
+    <textarea id="importJsonTextarea" rows="7" placeholder='{"app":"ada-notebook","schema":1,"data":{...}}' style="width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);"></textarea>
+    <div id="importFeedbackMsg" style="margin-top:8px;font-size:13px;font-weight:500;"></div>
+  </div>
+</dialog>
+
+<button type="button" id="backToTopBtn" class="stb-btn back-to-top-btn" hidden aria-label="Scroll back to top" title="Scroll back to top">↑ Top</button>
+<script async src="../assets/search-text.js"></script>
+<script defer src="../assets/route_init.js"></script>
+<script defer src="../assets/store.js"></script>
+<script defer src="../assets/site_shell.js"></script>
+<script defer src="../assets/focus_mode.js"></script>
+</body>
+</html>

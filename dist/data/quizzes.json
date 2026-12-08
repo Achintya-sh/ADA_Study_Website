@@ -2776,5 +2776,73 @@
       "a": 0,
       "why": "Floats keep about 16 significant digits, so large square roots can round to the wrong integer."
     }
+  ],
+  "x19": [
+    {
+      "q": "Which two topics account for the most questions across the ADA assignments and contests?",
+      "o": [
+        "Sorting and heaps",
+        "Dynamic programming and graphs",
+        "BST and backtracking",
+        "Greedy and quick sort"
+      ],
+      "a": 1,
+      "why": "DP (53) and graphs (44) together are over 45% of the 206 questions."
+    },
+    {
+      "q": "“Insertion in Min Heap” appeared in Contest 1. How should you prepare for a question like it?",
+      "o": [
+        "Know insertion into a max-heap and flip the comparison",
+        "Memorise that exact problem",
+        "Skip it: it is too easy to be asked",
+        "Learn a different data structure"
+      ],
+      "a": 0,
+      "why": "Graded questions were mostly variants of class problems: one change to a rule, a direction or a count."
+    },
+    {
+      "q": "Which topics had not yet appeared in a graded paper at the time of this analysis?",
+      "o": [
+        "BST and heaps",
+        "Backtracking and quick sort",
+        "Connected components",
+        "Dijkstra, topological sort, LCS and LIS, interval greedy, grid graphs"
+      ],
+      "a": 3,
+      "why": "They were taught after the Mid Sem. A taught but untested topic is a likely source of the next hard question."
+    },
+    {
+      "q": "In the main ADA - E papers, what did the level 4–5 questions have in common?",
+      "o": [
+        "They used algorithms never taught",
+        "They were all dynamic programming",
+        "They combined known tools in a new way (multi-source BFS, two heaps)",
+        "They were copied from class"
+      ],
+      "a": 2,
+      "why": "Signal Propagation, Chakravyuh and Strange Prefix Median were not exotic algorithms. They needed the basic graph and heap tools used in a new setting."
+    },
+    {
+      "q": "You have two hours before a lab contest. Where do the numbers say to spend time first?",
+      "o": [
+        "Read the hardest problem of each topic",
+        "Write each class problem of the recent topics from a blank page",
+        "Revise only Tier 3 topics",
+        "Learn new libraries"
+      ],
+      "a": 1,
+      "why": "Lab and practice contests repeated class problems almost unchanged, so fluency on the assigned problems pays directly."
+    },
+    {
+      "q": "Why is a one-or-two-question difference in the “graded” column weak evidence?",
+      "o": [
+        "There are only 27 graded questions, so small gaps are noise",
+        "Graded papers are not real",
+        "Easy questions do not count",
+        "Hard questions are excluded"
+      ],
+      "a": 0,
+      "why": "Read the shape instead: DP, graphs, backtracking, BST and heaps each appeared, so none can be skipped."
+    }
   ]
 }
