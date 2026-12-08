@@ -2406,3 +2406,11 @@ html[data-focus="1"] .hub-today-opts .stb-btn.ok, html[data-focus="1"] .hub-toda
 .sol-guide a{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--lc);border-radius:14px;padding:10px 14px}
 .sol-guide a:hover{background:var(--surface-2)}
 .sol-guide b{display:block;color:var(--lc);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
+.topic[data-group=solved] table.must{font-size:14.5px}
+.topic[data-group=solved] table.must td{vertical-align:top}
+.topic[data-group=solved] table.must td:first-child{width:44px;text-align:center}
+.topic[data-group=solved] table.must td .also{font-size:12.5px;color:var(--muted)}
+.topic[data-group=solved] tr:target{outline:2px solid var(--lc);outline-offset:-2px;background:var(--surface-2)}
+.topic[data-group=solved] table.must{min-width:820px}
+.topic[data-group=solved] table.must td:nth-child(3){min-width:170px}
+.topic[data-group=solved] table.must td:nth-child(4){min-width:260px}

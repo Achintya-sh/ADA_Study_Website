@@ -18,7 +18,7 @@ def grid_dp(grid, join, moves=((-1, 0), (0, -1)), end=None):
 
 # Minimum path sum (right/down, end in the corner)
 min_path = lambda g: grid_dp(g, lambda c, p: c + (min(p) if p else 0))
-</script><p><code>moves</code> lists the parent offsets, <code>join</code> says how a cell combines its parents' values, and <code>end</code> says where the answer sits (<code>None</code> means the bottom-right corner). A new member usually changes only <code>join</code>, <code>moves</code> or <code>end</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>Grid [[1,3,1],[1,5,1],[4,2,1]], minimum path sum, right/down. Row 0 has only a left parent: 1, 4, 5. Row 1: first cell 1+1 = 2; then 5+min(4,2) = 7; then 1+min(5,7) = 6. Row 2: first cell 4+2 = 6; then 2+min(7,6) = 8; then 1+min(6,8) = 7. The path ends in the corner. Answer: <b>7</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Minimum Path Sum</td><td>3</td><td>Use <code>join = c + min(parents)</code> with the default right/down moves and the corner as the end.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>moves</code> lists the parent offsets, <code>join</code> says how a cell combines its parents' values, and <code>end</code> says where the answer sits (<code>None</code> means the bottom-right corner). A new member usually changes only <code>join</code>, <code>moves</code> or <code>end</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>Grid [[1,3,1],[1,5,1],[4,2,1]], minimum path sum, right/down. Row 0 has only a left parent: 1, 4, 5. Row 1: first cell 1+1 = 2; then 5+min(4,2) = 7; then 1+min(5,7) = 6. Row 2: first cell 4+2 = 6; then 2+min(7,6) = 8; then 1+min(6,8) = 7. The path ends in the corner. Answer: <b>7</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-minimum-path-sum"><td>Minimum Path Sum</td><td>3</td><td>Use <code>join = c + min(parents)</code> with the default right/down moves and the corner as the end.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def grid_best(grid, pick):
     # assumed signature: grid is an n x m list of lists
     n, m = len(grid), len(grid[0])
@@ -40,7 +40,7 @@ def min_path_sum(grid):
 
 def max_coins(grid):
     return grid_best(grid, max)
-</script></details></td></tr><tr><td>Maximum Collection</td><td>3</td><td>Same template with <code>max</code> instead of <code>min</code>; coins are never negative, so <code>max</code> is safe.<details><summary>Full solution</summary><p class="also">Solved together with <b>Minimum Path Sum</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-maximum-collection"><td>Maximum Collection</td><td>3</td><td>Same template with <code>max</code> instead of <code>min</code>; coins are never negative, so <code>max</code> is safe.<details><summary>Full solution</summary><p class="also">Solved together with <b>Minimum Path Sum</b>.</p><script type="text/plain" class="code">
 def grid_best(grid, pick):
     # assumed signature: grid is an n x m list of lists
     n, m = len(grid), len(grid[0])
@@ -62,7 +62,7 @@ def min_path_sum(grid):
 
 def max_coins(grid):
     return grid_best(grid, max)
-</script></details></td></tr><tr><td>Unique Paths</td><td>3</td><td>Count instead of optimise: <code>join = sum(parents)</code> (1 at the start) on a grid of zeros; no cell value is added.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-unique-paths"><td>Unique Paths</td><td>3</td><td>Count instead of optimise: <code>join = sum(parents)</code> (1 at the start) on a grid of zeros; no cell value is added.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def unique_paths(m, n):
     # assumed signature: m rows, n columns, no obstacles
     dp = [1] * n                      # first row: one way each
@@ -83,7 +83,7 @@ def maze_obstacles(m, n, g):
             elif j > 0:
                 dp[j] = (dp[j] + dp[j - 1]) % MOD
     return dp[-1]
-</script></details></td></tr><tr><td>Unique Paths with obstacles</td><td>3</td><td>Same counting join, but a blocked cell (value 1) gives 0, and take the result modulo 10⁹ + 7.<details><summary>Full solution</summary><p class="also">Solved together with <b>Unique Paths</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-unique-paths-with-obstacles"><td>Unique Paths with obstacles</td><td>3</td><td>Same counting join, but a blocked cell (value 1) gives 0, and take the result modulo 10⁹ + 7.<details><summary>Full solution</summary><p class="also">Solved together with <b>Unique Paths</b>.</p><script type="text/plain" class="code">
 def unique_paths(m, n):
     # assumed signature: m rows, n columns, no obstacles
     dp = [1] * n                      # first row: one way each
@@ -104,7 +104,7 @@ def maze_obstacles(m, n, g):
             elif j > 0:
                 dp[j] = (dp[j] + dp[j - 1]) % MOD
     return dp[-1]
-</script></details></td></tr><tr><td>Minimum Falling Path Sum</td><td>3</td><td>Set <code>moves</code> to upper-left, above, upper-right, use <code>min</code>, and set <code>end=min</code> because the path may finish in any column.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-minimum-falling-path-sum"><td>Minimum Falling Path Sum</td><td>3</td><td>Set <code>moves</code> to upper-left, above, upper-right, use <code>min</code>, and set <code>end=min</code> because the path may finish in any column.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def min_fall_path_sum(grid):
     # assumed signature: grid is an n x n list of lists
     n = len(grid)
@@ -120,7 +120,7 @@ def min_fall_path_sum(grid):
             cur.append(grid[i][j] + best)
         prev = cur
     return min(prev)                  # may end in any column
-</script></details></td></tr><tr><td>Triangle Path Sum</td><td>3</td><td>Set <code>moves</code> to upper-left and above (rows have different lengths, which the bounds check handles), use <code>min</code>, and set <code>end=min</code> over the last row.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-triangle-path-sum"><td>Triangle Path Sum</td><td>3</td><td>Set <code>moves</code> to upper-left and above (rows have different lengths, which the bounds check handles), use <code>min</code>, and set <code>end=min</code> over the last row.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def minimum_total(tri):
     # assumed signature: tri is a list of rows, row i has i+1 numbers
     dp = tri[-1][:]                   # base: bottom row
@@ -155,7 +155,7 @@ def lcs(a, b, substring=False):
         else:
             j -= 1
     return dp[n][m], "".join(reversed(out))
-</script><p>It returns a pair: the length and one example string. The only line that separates the subsequence and substring versions is the mismatch line (<code>max(up, left)</code> versus <code>0</code>). Derived answers such as deletions are a formula on the returned length.</p><div class="box ex"><div class="lbl">Worked example</div><p>a = "abcde", b = "ace". Prefix table, columns are "", a, ac, ace. Row "": 0 0 0 0. Row a: 0 1 1 1. Row ab: 0 1 1 1. Row abc: 0 1 2 2. Row abcd: 0 1 2 2. Row abcde: 0 1 2 3. Walking back from the corner picks e, c, a, so the string is "ace". Answer: <b>3 ("ace")</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Longest Common Subsequences</td><td>3</td><td>Use the template as it is and read the length from the first part of the result.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>It returns a pair: the length and one example string. The only line that separates the subsequence and substring versions is the mismatch line (<code>max(up, left)</code> versus <code>0</code>). Derived answers such as deletions are a formula on the returned length.</p><div class="box ex"><div class="lbl">Worked example</div><p>a = "abcde", b = "ace". Prefix table, columns are "", a, ac, ace. Row "": 0 0 0 0. Row a: 0 1 1 1. Row ab: 0 1 1 1. Row abc: 0 1 2 2. Row abcd: 0 1 2 2. Row abcde: 0 1 2 3. Walking back from the corner picks e, c, a, so the string is "ace". Answer: <b>3 ("ace")</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-longest-common-subsequences"><td>Longest Common Subsequences</td><td>3</td><td>Use the template as it is and read the length from the first part of the result.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def lcs_table(a, b):
     n, m = len(a), len(b)
     dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: zeros
@@ -183,7 +183,7 @@ def print_lcs(a, b):
         else:
             j -= 1
     return "".join(reversed(out))
-</script></details></td></tr><tr><td>Print Longest Common Subsequences</td><td>3</td><td>Use the second part of the result, which comes from the walk back through the table.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Common Subsequences</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-print-longest-common-subsequences"><td>Print Longest Common Subsequences</td><td>3</td><td>Use the second part of the result, which comes from the walk back through the table.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Common Subsequences</b>.</p><script type="text/plain" class="code">
 def lcs_table(a, b):
     n, m = len(a), len(b)
     dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: zeros
@@ -211,7 +211,7 @@ def print_lcs(a, b):
         else:
             j -= 1
     return "".join(reversed(out))
-</script></details></td></tr><tr><td>Find Longest common substring</td><td>3</td><td>Call with <code>substring=True</code>: a mismatch resets the cell to 0 and the answer is the largest cell.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-find-longest-common-substring"><td>Find Longest common substring</td><td>3</td><td>Call with <code>substring=True</code>: a mismatch resets the cell to 0 and the answer is the largest cell.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def longest_common_substring(a, b):
     n, m = len(a), len(b)
     dp = [[0] * (m + 1) for _ in range(n + 1)]   # base: zeros
@@ -224,7 +224,7 @@ def longest_common_substring(a, b):
             else:
                 dp[i][j] = 0                     # block broken
     return best
-</script></details></td></tr><tr><td>Delete Operation for Two Strings</td><td>3</td><td>Keep the LCS and delete the rest from both: answer is <code>len(a) + len(b) - 2 * length</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-delete-operation-for-two-strings"><td>Delete Operation for Two Strings</td><td>3</td><td>Keep the LCS and delete the rest from both: answer is <code>len(a) + len(b) - 2 * length</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def min_distance(a, b):
     m = len(b)
     prev = [0] * (m + 1)              # LCS row for the empty prefix of a
@@ -257,7 +257,7 @@ def edit_distance(a, b):                         # a worked instance
     return two_string(a, b, lambda i: i, lambda j: j,
                       lambda d, i, j: d[i - 1][j - 1],
                       lambda d, i, j: 1 + min(d[i - 1][j], d[i][j - 1], d[i - 1][j - 1]))
-</script><p>The four function arguments are the whole family: base column, base row, match rule, mismatch rule. <code>edit_distance</code> shows one choice. Another member swaps in its own four lambdas (for ASCII deletes the base values are prefix sums of <code>ord</code>, and a mismatch pays <code>ord</code> of the deleted letter).</p><div class="box ex"><div class="lbl">Worked example</div><p>Edit distance from "ab" to "b". Base: column 0, 1, 2 for prefixes "", a, ab; row 0, 1 for "", b. Cell (a, b) is a mismatch: 1 + min(up 1, left 1, diagonal 0) = 1. Cell (ab, b) is a match: copy the diagonal, which is cell (a, "") = 1. Answer: <b>1 (delete the a)</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Edit Distance</td><td>4</td><td>Base column <code>i</code>, base row <code>j</code>; match copies the diagonal; mismatch is <code>1 + min(up, left, diagonal)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>The four function arguments are the whole family: base column, base row, match rule, mismatch rule. <code>edit_distance</code> shows one choice. Another member swaps in its own four lambdas (for ASCII deletes the base values are prefix sums of <code>ord</code>, and a mismatch pays <code>ord</code> of the deleted letter).</p><div class="box ex"><div class="lbl">Worked example</div><p>Edit distance from "ab" to "b". Base: column 0, 1, 2 for prefixes "", a, ab; row 0, 1 for "", b. Cell (a, b) is a mismatch: 1 + min(up 1, left 1, diagonal 0) = 1. Cell (ab, b) is a match: copy the diagonal, which is cell (a, "") = 1. Answer: <b>1 (delete the a)</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-edit-distance"><td>Edit Distance</td><td>4</td><td>Base column <code>i</code>, base row <code>j</code>; match copies the diagonal; mismatch is <code>1 + min(up, left, diagonal)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def min_distance_edit(a, b):
     n, m = len(a), len(b)
     dp = [[0] * (m + 1) for _ in range(n + 1)]
@@ -274,7 +274,7 @@ def min_distance_edit(a, b):
                                    dp[i][j - 1],      # insert b[j-1]
                                    dp[i - 1][j - 1])  # replace
     return dp[n][m]
-</script></details></td></tr><tr><td>Minimum ASCII Delete Sum for Two Strings</td><td>4</td><td>Base values are prefix sums of <code>ord</code>; a match copies the diagonal; a mismatch is <code>min(up + ord(a[i-1]), left + ord(b[j-1]))</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-minimum-ascii-delete-sum-for-two-strings"><td>Minimum ASCII Delete Sum for Two Strings</td><td>4</td><td>Base values are prefix sums of <code>ord</code>; a match copies the diagonal; a mismatch is <code>min(up + ord(a[i-1]), left + ord(b[j-1]))</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def minimum_delete_sum(a, b):
     n, m = len(a), len(b)
     dp = [[0] * (m + 1) for _ in range(n + 1)]
@@ -290,7 +290,7 @@ def minimum_delete_sum(a, b):
                 dp[i][j] = min(dp[i - 1][j] + ord(a[i - 1]),
                                dp[i][j - 1] + ord(b[j - 1]))
     return dp[n][m]
-</script></details></td></tr><tr><td>Distinct Subsequences</td><td>4</td><td>Count with <code>a</code> as the big string and <code>b</code> as the target: base column 1, base row 0; every cell starts at <code>up</code> (skip), and a match adds the diagonal; there is no 'mismatch' penalty.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-distinct-subsequences"><td>Distinct Subsequences</td><td>4</td><td>Count with <code>a</code> as the big string and <code>b</code> as the target: base column 1, base row 0; every cell starts at <code>up</code> (skip), and a match adds the diagonal; there is no 'mismatch' penalty.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def num_distinct(s, t):
     n, m = len(s), len(t)
     dp = [[0] * (m + 1) for _ in range(n + 1)]
@@ -321,7 +321,7 @@ def lps(s):
 
 def min_insertions(s):
     return len(s) - lps(s)                    # each leftover letter needs a mirror
-</script><p><code>lps</code> is the whole family; the second function is one line of arithmetic on top. The only fiddly line is <code>inner</code>, which guards the empty range when <code>j = i + 1</code>. The same length comes from the LCS of <code>s</code> and its reverse.</p><div class="box ex"><div class="lbl">Worked example</div><p>s = "bbab". Singles are 1. Pairs: (b,b) = 2; (b,a) = 1; (a,b) = 1. Triples: (bba) ends differ, so max(1, 2) = 2; (bab) ends match, so inner (a) 1 + 2 = 3. Whole string: ends match, inner (ba) = 1, so 1 + 2 = 3. The palindrome is "bbb", so the insertions needed are 4 - 3. Answer: <b>LPS = 3, insertions = 1</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Longest Palindromic Subsequence</td><td>3</td><td>Return <code>dp[0][n-1]</code> from the template unchanged.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>lps</code> is the whole family; the second function is one line of arithmetic on top. The only fiddly line is <code>inner</code>, which guards the empty range when <code>j = i + 1</code>. The same length comes from the LCS of <code>s</code> and its reverse.</p><div class="box ex"><div class="lbl">Worked example</div><p>s = "bbab". Singles are 1. Pairs: (b,b) = 2; (b,a) = 1; (a,b) = 1. Triples: (bba) ends differ, so max(1, 2) = 2; (bab) ends match, so inner (a) 1 + 2 = 3. Whole string: ends match, inner (ba) = 1, so 1 + 2 = 3. The palindrome is "bbb", so the insertions needed are 4 - 3. Answer: <b>LPS = 3, insertions = 1</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-longest-palindromic-subsequence"><td>Longest Palindromic Subsequence</td><td>3</td><td>Return <code>dp[0][n-1]</code> from the template unchanged.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def longest_palindrome_subseq(s):
     n = len(s)
     dp = [[0] * n for _ in range(n)]
@@ -337,7 +337,7 @@ def longest_palindrome_subseq(s):
 
 def min_insertions(s):
     return len(s) - longest_palindrome_subseq(s)
-</script></details></td></tr><tr><td>Minimum Insertion Steps to Make a String Palindrome</td><td>3</td><td>Return <code>len(s) - lps(s)</code>; the kept letters are the palindrome, the rest need a mirror letter.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Palindromic Subsequence</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-minimum-insertion-steps-to-make-a-string-palindrome"><td>Minimum Insertion Steps to Make a String Palindrome</td><td>3</td><td>Return <code>len(s) - lps(s)</code>; the kept letters are the palindrome, the rest need a mirror letter.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Palindromic Subsequence</b>.</p><script type="text/plain" class="code">
 def longest_palindrome_subseq(s):
     n = len(s)
     dp = [[0] * n for _ in range(n)]
@@ -377,7 +377,7 @@ def chain_dp(nums, ok=lambda x, y: x < y):
         chain.append(nums[i])
         i = par[i]
     return best, ways, chain[::-1], length
-</script><p>It returns <code>(best length, number of best chains, one best chain, length table)</code>. The rule <code>ok</code> is the line that changes. The length table is returned because the bitonic question needs it from both directions.</p><div class="box ex"><div class="lbl">Worked example</div><p>nums = [1, 3, 5, 4, 7] with the rule "strictly bigger". Lengths: 1 gives 1; 3 gives 2; 5 gives 3; 4 gives 3 (after 1, 3); 7 gives 4. Counts: 7 can follow 5 or 4, both of length 3 with one chain each, so its count is 1 + 1 = 2. Only 7 reaches 4, so the number of longest chains is 2 (they are 1,3,5,7 and 1,3,4,7). Answer: <b>length 4, count 2</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Longest Increasing Subsequence</td><td>3</td><td>Use the default rule and read the best length.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>It returns <code>(best length, number of best chains, one best chain, length table)</code>. The rule <code>ok</code> is the line that changes. The length table is returned because the bitonic question needs it from both directions.</p><div class="box ex"><div class="lbl">Worked example</div><p>nums = [1, 3, 5, 4, 7] with the rule "strictly bigger". Lengths: 1 gives 1; 3 gives 2; 5 gives 3; 4 gives 3 (after 1, 3); 7 gives 4. Counts: 7 can follow 5 or 4, both of length 3 with one chain each, so its count is 1 + 1 = 2. Only 7 reaches 4, so the number of longest chains is 2 (they are 1,3,5,7 and 1,3,4,7). Answer: <b>length 4, count 2</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-longest-increasing-subsequence"><td>Longest Increasing Subsequence</td><td>3</td><td>Use the default rule and read the best length.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def lis(nums):
     # returns one longest strictly increasing subsequence as a list
     n = len(nums)
@@ -399,7 +399,7 @@ def lis(nums):
 
 def length_of_lis(nums):
     return len(lis(nums))
-</script></details></td></tr><tr><td>Print Longest Increasing Subsequence</td><td>3</td><td>Read the third value of the result; it comes from following <code>par</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Increasing Subsequence</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-print-longest-increasing-subsequence"><td>Print Longest Increasing Subsequence</td><td>3</td><td>Read the third value of the result; it comes from following <code>par</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Longest Increasing Subsequence</b>.</p><script type="text/plain" class="code">
 def lis(nums):
     # returns one longest strictly increasing subsequence as a list
     n = len(nums)
@@ -421,7 +421,7 @@ def lis(nums):
 
 def length_of_lis(nums):
     return len(lis(nums))
-</script></details></td></tr><tr><td>Number Of Longest Increasing Subsequence</td><td>3</td><td>Read the second value, the sum of counts over all indices that reach the best length.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-number-of-longest-increasing-subsequence"><td>Number Of Longest Increasing Subsequence</td><td>3</td><td>Read the second value, the sum of counts over all indices that reach the best length.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def find_number_of_lis(nums):
     n = len(nums)
     if n == 0:
@@ -438,7 +438,7 @@ def find_number_of_lis(nums):
                     count[i] += count[j]        # another way to tie
     best = max(length)
     return sum(c for l, c in zip(length, count) if l == best)
-</script></details></td></tr><tr><td>Largest Divisible Subset</td><td>3</td><td>Sort first, use the rule <code>y % x == 0</code>, and print the chain; transitivity means only the last element needs checking.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-largest-divisible-subset"><td>Largest Divisible Subset</td><td>3</td><td>Sort first, use the rule <code>y % x == 0</code>, and print the chain; transitivity means only the last element needs checking.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def largest_divisible_subset(nums):
     nums = sorted(nums)               # sorting makes the chain idea work
     n = len(nums)
@@ -457,7 +457,7 @@ def largest_divisible_subset(nums):
         out.append(nums[i])
         i = par[i]
     return out[::-1]
-</script></details></td></tr><tr><td>Longest Bitonic Subsequence</td><td>3</td><td>Run the template left to right for <code>inc</code>, run it on the reversed list for <code>dec</code>, and take the best <code>inc[i] + dec[i] - 1</code> where both exceed 1.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-longest-bitonic-subsequence"><td>Longest Bitonic Subsequence</td><td>3</td><td>Run the template left to right for <code>inc</code>, run it on the reversed list for <code>dec</code>, and take the best <code>inc[i] + dec[i] - 1</code> where both exceed 1.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def lbs(nums):
     n = len(nums)
     inc = [1] * n                     # best rising chain ending at i
@@ -475,7 +475,7 @@ def lbs(nums):
         if inc[i] > 1 and dec[i] > 1:     # a real up part and a real down part
             best = max(best, inc[i] + dec[i] - 1)
     return best
-</script></details></td></tr><tr><td>Russian Doll Envelopes</td><td>4</td><td>Sort by width up and height down on ties, then take the longest strictly increasing chain of heights; use binary search with a <code>tails</code> list when n is large.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-russian-doll-envelopes"><td>Russian Doll Envelopes</td><td>4</td><td>Sort by width up and height down on ties, then take the longest strictly increasing chain of heights; use binary search with a <code>tails</code> list when n is large.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from bisect import bisect_left
 
 def max_envelopes(envelopes):
@@ -508,7 +508,7 @@ def stock(prices, k=1, fee=0, cool=0):
         hist.append(free[:])
         hist.pop(0)
     return free[K]
-</script><p><code>k</code>, <code>fee</code> and <code>cool</code> are the three knobs; the buy line and the sell line are the whole transition. <code>base</code> is yesterday's <code>free</code> normally, and an older day's <code>free</code> when a cooldown exists. For an unlimited number of transactions pass <code>k=None</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>prices [1, 3, 2, 8], fee 2, unlimited transactions. Start hold = -inf, free = 0. Day 1 (price 1): hold = -1, free = max(0, -1+1-2) = 0. Day 3: hold stays -1, free = max(0, -1+3-2) = 0. Day 2: hold stays -1, free = 0. Day 8: free = max(0, -1+8-2) = 5. The best is to buy at 1 and sell at 8, paying one fee of 2. Answer: <b>5</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Best Time to Buy and Sell Stock III</td><td>4</td><td>Call with <code>k=2</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>k</code>, <code>fee</code> and <code>cool</code> are the three knobs; the buy line and the sell line are the whole transition. <code>base</code> is yesterday's <code>free</code> normally, and an older day's <code>free</code> when a cooldown exists. For an unlimited number of transactions pass <code>k=None</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>prices [1, 3, 2, 8], fee 2, unlimited transactions. Start hold = -inf, free = 0. Day 1 (price 1): hold = -1, free = max(0, -1+1-2) = 0. Day 3: hold stays -1, free = max(0, -1+3-2) = 0. Day 2: hold stays -1, free = 0. Day 8: free = max(0, -1+8-2) = 5. The best is to buy at 1 and sell at 8, paying one fee of 2. Answer: <b>5</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-best-time-to-buy-and-sell-stock-iii"><td>Best Time to Buy and Sell Stock III</td><td>4</td><td>Call with <code>k=2</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def max_profit_k(k, prices):
     NEG = float('-inf')
     buy = [NEG] * (k + 1)             # buy[t]: money while holding for the t-th time
@@ -521,7 +521,7 @@ def max_profit_k(k, prices):
 
 def max_profit_iii(prices):
     return max_profit_k(2, prices)
-</script></details></td></tr><tr><td>Best Time to Buy and Sell Stock IV</td><td>4</td><td>Call with the given <code>k</code>; if <code>k &gt;= n/2</code> it is the same as unlimited, so use <code>k=None</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Best Time to Buy and Sell Stock III</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-best-time-to-buy-and-sell-stock-iv"><td>Best Time to Buy and Sell Stock IV</td><td>4</td><td>Call with the given <code>k</code>; if <code>k &gt;= n/2</code> it is the same as unlimited, so use <code>k=None</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Best Time to Buy and Sell Stock III</b>.</p><script type="text/plain" class="code">
 def max_profit_k(k, prices):
     NEG = float('-inf')
     buy = [NEG] * (k + 1)             # buy[t]: money while holding for the t-th time
@@ -534,7 +534,7 @@ def max_profit_k(k, prices):
 
 def max_profit_iii(prices):
     return max_profit_k(2, prices)
-</script></details></td></tr><tr><td>Best Time to Buy and Sell Stock VI</td><td>4</td><td>Call with <code>k=None</code> and the given <code>fee</code>; the fee is charged on the sale only.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-best-time-to-buy-and-sell-stock-vi"><td>Best Time to Buy and Sell Stock VI</td><td>4</td><td>Call with <code>k=None</code> and the given <code>fee</code>; the fee is charged on the sale only.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def max_profit_fee(prices, fee):
     cash = 0                          # base: not holding, no profit yet
     hold = -prices[0]                 # base: bought on day 0
@@ -542,7 +542,7 @@ def max_profit_fee(prices, fee):
         cash = max(cash, hold + p - fee)   # sell today (pay fee once)
         hold = max(hold, cash - p)         # or buy today
     return cash
-</script></details></td></tr><tr><td>Best Time to Buy and Sell Stock with Cooldown</td><td>4</td><td>Call with <code>k=None</code> and <code>cool=1</code> so a buy can only use money that was free before the previous day.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-best-time-to-buy-and-sell-stock-with-cooldown"><td>Best Time to Buy and Sell Stock with Cooldown</td><td>4</td><td>Call with <code>k=None</code> and <code>cool=1</code> so a buy can only use money that was free before the previous day.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def max_profit_cooldown(prices):
     hold = float('-inf')              # holding a share
     sold = 0                          # sold today (must rest tomorrow)
@@ -581,7 +581,7 @@ def inspectable(n, m, safe, edges):
     r0 = 0 if safe[1] else 1
     step = lambda run, v: (0 if safe[v] else run + 1) if safe[v] or run + 1 <= m else None
     return tree_down(n, edges, r0 if r0 <= m else None, step)
-</script><p><code>tree_down</code> is the family; <code>step</code> is the line that changes. In <code>inspectable</code> the state is the current run of hazards; a safe node resets it and a hazardous one adds 1, and <code>None</code> means the branch is dead. Here <code>safe</code> is indexed by tower number (index 0 is unused).</p><div class="box ex"><div class="lbl">Worked example</div><p>Sample: M = 1, towers 1 to 4 have flags 0 0 1 1 (0 means hazardous), edges 1-2, 1-3, 1-4. The root, tower 1, is hazardous, so run = 1, which is within M. Child 2 is hazardous: run 2 &gt; 1, so the branch is cut. Child 3 is safe: run 0, an alive leaf. Child 4 is safe: run 0, an alive leaf. Answer: <b>2</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Network Technician's Mission</td><td>3</td><td>The state is the current hazard run; reset it at a safe tower, add 1 at a hazardous one, prune when it exceeds M, count the alive leaves.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>tree_down</code> is the family; <code>step</code> is the line that changes. In <code>inspectable</code> the state is the current run of hazards; a safe node resets it and a hazardous one adds 1, and <code>None</code> means the branch is dead. Here <code>safe</code> is indexed by tower number (index 0 is unused).</p><div class="box ex"><div class="lbl">Worked example</div><p>Sample: M = 1, towers 1 to 4 have flags 0 0 1 1 (0 means hazardous), edges 1-2, 1-3, 1-4. The root, tower 1, is hazardous, so run = 1, which is within M. Child 2 is hazardous: run 2 &gt; 1, so the branch is cut. Child 3 is safe: run 0, an alive leaf. Child 4 is safe: run 0, an alive leaf. Answer: <b>2</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-network-technician-s-mission"><td>Network Technician's Mission</td><td>3</td><td>The state is the current hazard run; reset it at a safe tower, add 1 at a hazardous one, prune when it exceeds M, count the alive leaves.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def inspectable_leaves(n, m, safe, edges):
     # assumed: safe[i-1] is 1/0 for tower i; edges is a list of (a, b)
     adj = [[] for _ in range(n + 1)]
@@ -618,14 +618,14 @@ by_weight = lambda rows: sort_then_pick(rows, key=lambda r: r[1], largest=False)
 two_coins = lambda coins: sum(sort_then_pick(coins, k=2))
 # best k baskets by total
 best_baskets = lambda rows, k: sum(sum(r) for r in sort_then_pick(rows, key=sum, k=k))
-</script><p>The whole family is one call: choose the <code>key</code>, the direction (<code>largest</code>) and how many to take (<code>k</code>). The three lambdas are the three known members.</p><div class="box ex"><div class="lbl">Worked example</div><p>Apple baskets [[3,9,1],[4,4,8],[7,2,6]] with k = 2. The key is the row sum, so totals are 13, 16, 15. Sorted from largest: 16, 15, 13. Take the first two: 16 + 15. Answer: <b>31</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>The Cargo Weight Registry</td><td>2</td><td>Sort ascending with the key <code>row[1]</code> and return every row.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>The whole family is one call: choose the <code>key</code>, the direction (<code>largest</code>) and how many to take (<code>k</code>). The three lambdas are the three known members.</p><div class="box ex"><div class="lbl">Worked example</div><p>Apple baskets [[3,9,1],[4,4,8],[7,2,6]] with k = 2. The key is the row sum, so totals are 13, 16, 15. Sorted from largest: 16, 15, 13. Take the first two: 16 + 15. Answer: <b>31</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-the-cargo-weight-registry"><td>The Cargo Weight Registry</td><td>2</td><td>Sort ascending with the key <code>row[1]</code> and return every row.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def cargo_weight_registry(n, shipments):
     # assumed signature: shipments is a list of [arrival, weight]
     return sorted(shipments, key=lambda s: s[1])   # by weight
-</script></details></td></tr><tr><td>Bag of Coins (Partial)</td><td>2</td><td>Sort the values from largest, take <code>k = 2</code> (or fewer if there is only one coin), and add them.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-bag-of-coins-partial"><td>Bag of Coins (Partial)</td><td>2</td><td>Sort the values from largest, take <code>k = 2</code> (or fewer if there is only one coin), and add them.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def bag_of_coins(c):
     return sum(sorted(c)[-2:])        # two largest, or the only coin
-</script></details></td></tr><tr><td>Apple Baskets (Partial)</td><td>2</td><td>The key is the basket's total; sort from largest, take <code>k</code> baskets, and add the totals.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-apple-baskets-partial"><td>Apple Baskets (Partial)</td><td>2</td><td>The key is the basket's total; sort from largest, take <code>k</code> baskets, and add the totals.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def max_apples(n, m, k, apples):
     # assumed signature: apples is an n x m list of lists
     totals = sorted((sum(row) for row in apples), reverse=True)

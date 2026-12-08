@@ -1,0 +1,419 @@
+{
+ "families": [
+  {
+   "id": "fam-greedy-1",
+   "title": "Intervals: sort by end, keep what fits",
+   "spot": "Look for \"maximum number of meetings\", \"minimum number to remove so the rest do not overlap\" or \"fewest arrows to burst all balloons\". You are given start-end pairs and want the biggest clash-free set, or its complement.",
+   "definition": "A greedy algorithm builds the answer one choice at a time and never undoes a choice. Here the choice is: among the intervals that still fit, take the one that finishes earliest. Exchange argument: in any best answer, swap its first interval for the earliest-finishing one; nothing breaks because that one leaves the most room, so some best answer contains our choice, and we repeat for the rest.",
+   "approach": [
+    "Write every item as a pair (start, end).",
+    "Sort the pairs by END time, smallest first. Not by start, not by length.",
+    "Keep `last_end`, the end of the last interval you kept. Start it at minus infinity.",
+    "Walk through the sorted list. If the pair starts at or after `last_end`, keep it and set `last_end` to its end. Use strictly after when the statement says touching is a clash.",
+    "Count the kept ones. Removals are `n - kept`; arrows are counted the same way, one per kept pair."
+   ],
+   "code": "def max_compatible(items, touching_ok):\n    # items: list of (start, end). Returns how many can be kept with no clash.\n    items = sorted(items, key=lambda x: x[1])   # earliest finish first\n    count, last_end = 0, None\n    for s, e in items:\n        if last_end is None:\n            fits = True\n        elif touching_ok:\n            fits = s >= last_end                # sharing an end point is fine\n        else:\n            fits = s > last_end                 # sharing a point is a clash\n        if fits:\n            count += 1\n            last_end = e\n    return count",
+   "code_note": "`touching_ok` picks between `s >= last_end` and `s > last_end`. That one comparison is the line that changes between members.",
+   "example": "Intervals (1,2), (2,4), (1,4), touching allowed. Sorted by end: (1,2), (2,4), (1,4). Keep (1,2), so last_end = 2. Next (2,4): 2 >= 2, keep it, last_end = 4. Next (1,4): 1 < 4, skip. Kept 2 out of 3, so the removals are 3 - 2 = **1**.",
+   "members": [
+    {
+     "title": "Non-Overlapping Intervals",
+     "level": 3,
+     "change": "Touching is allowed, so the test is `start >= last_end`; the answer is the number NOT kept.",
+     "approach": "Sort by end, keep every interval that starts at or after the last kept end, and answer n minus kept.",
+     "code": "def remove_overlapping(intervals):\n    # assumed signature: remove_overlapping(intervals) -> int\n    intervals = sorted(intervals, key=lambda x: x[1])\n    kept, last_end = 0, float('-inf')\n    for s, e in intervals:\n        if s >= last_end:\n            kept += 1\n            last_end = e\n    return len(intervals) - kept"
+    },
+    {
+     "title": "N meetings in one room",
+     "level": 3,
+     "change": "Input comes as two arrays (start, end), and a meeting may not start at the previous end, so the test is strict: `start > last_end`.",
+     "approach": "Pair up start and end, sort by end, and take a meeting only if it starts strictly after the last taken one ends.",
+     "code": "def max_meetings(start, end):\n    # assumed signature: max_meetings(start, end) -> int\n    meetings = sorted(zip(start, end), key=lambda x: x[1])\n    count, last_end = 0, float('-inf')\n    for s, e in meetings:\n        if s > last_end:\n            count += 1\n            last_end = e\n    return count"
+    },
+    {
+     "title": "Minimum Number of Arrows required to Burst Balloons",
+     "level": 3,
+     "change": "Balloons are intervals; one arrow at an interval's end kills every balloon that contains that point, so you count arrows instead of kept intervals.",
+     "approach": "Sort by right end, shoot at the first balloon's end, and shoot again only when a balloon starts after the last arrow.",
+     "code": "def find_min_arrow_shots(points):\n    # assumed signature: find_min_arrow_shots(points) -> int\n    arrows, last_arrow = 0, float('-inf')\n    for s, e in sorted(points, key=lambda p: p[1]):\n        if s > last_arrow:          # this balloon is not hit by the last arrow\n            arrows += 1\n            last_arrow = e          # shoot at its right end\n    return arrows"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Every meeting has a profit and you want the maximum total profit, not the maximum count.",
+     "then": "Greedy by end now fails. It becomes weighted interval scheduling, a DP: sort by end, then `dp[i] = max(dp[i-1], profit[i] + dp[p])` where p is the last meeting that ends before meeting i starts."
+    },
+    {
+     "if": "There are two rooms instead of one.",
+     "then": "Keep two `last_end` values. Sort by end as before and give each meeting to the room that became free latest but still before its start. If neither room fits, skip the meeting."
+    },
+    {
+     "if": "Print which meetings are chosen, not just how many.",
+     "then": "Store the original index with each pair before sorting, and append that index to a list every time you keep a pair."
+    },
+    {
+     "if": "Closed versus half-open: [1,2] and [2,3] now count as a clash (or stop counting as one).",
+     "then": "Only the comparison changes: `>=` becomes `>` (or the reverse). Re-check your sample against the new rule."
+    },
+    {
+     "if": "Find the minimum number of rooms needed to hold ALL meetings.",
+     "then": "That is a different question (a sweep with a counter or a heap), not interval scheduling. See the sweep family."
+    },
+    {
+     "if": "Arrows: a balloon is burst only if the arrow is strictly inside it (start < x < end).",
+     "then": "Shooting exactly at an end no longer works, but shooting just before it does. Keep the same sort and start a new arrow when `s >= last_end` (touching balloons now need separate arrows)."
+    }
+   ],
+   "trap": "Sorting by start time or by shortest length. Both feel natural and both fail on small counter-examples. Sort by end. Also read the touching rule in the statement before picking `>=` or `>`."
+  },
+  {
+   "id": "fam-greedy-2",
+   "title": "Sweep in time order with one running state",
+   "spot": "Look for \"merge all overlapping intervals\", \"insert a new interval\", \"minimum number of platforms (or rooms) so no one waits\", or \"attend the most events when each can be attended on any day in its range\".",
+   "definition": "Process time from left to right and keep a small piece of state that says what is 'open right now'. The state is the end of the current merged block, a counter of trains present, or a min-heap (a structure that always gives you the smallest value first) of event deadlines. Exchange argument for events: if several events are available today, attending the one that expires first can never hurt, because the others stay available longer.",
+   "approach": [
+    "Decide what to sort: intervals by start; for platforms, arrivals and departures as two separate sorted lists.",
+    "Decide the state: the end of the current block, a count of live items, or a heap of deadlines.",
+    "Walk left to right. At each new item, first throw away what has expired, then add the new item.",
+    "If the new item overlaps the state (start <= current end; use `<` if touching does not count), extend the state. Otherwise close it and open a new one.",
+    "Record the answer at the right moment: when a block closes, or whenever the counter reaches a new maximum."
+   ],
+   "code": "def sweep_merge(intervals, touching_merges=True):\n    # Sort by start, then keep one \"open block\" (the last item of out).\n    out = []\n    for s, e in sorted(intervals):\n        if touching_merges:\n            overlaps = bool(out) and s <= out[-1][1]\n        else:\n            overlaps = bool(out) and s < out[-1][1]\n        if overlaps:\n            out[-1][1] = max(out[-1][1], e)   # stretch the open block\n        else:\n            out.append([s, e])                # gap: open a new block\n    return out",
+   "code_note": "`out[-1]` is the open block. Platforms swap it for a counter, Events swap it for a heap, and Insert Interval does the same job in three phases because its input is already sorted.",
+   "example": "Intervals [1,3], [2,6], [8,10]. Already sorted. Open block [1,3]. Next [2,6]: 2 <= 3, so the block grows to [1,6] (max of 3 and 6). Next [8,10]: 8 > 6, a gap, so a new block. Result **[[1,6], [8,10]]**.",
+   "members": [
+    {
+     "title": "Merging Intervals",
+     "level": 3,
+     "change": "This is the template itself: touching counts as overlapping, so the test is `s <= last_end`.",
+     "approach": "Sort by start; if the next start is at most the open block's end, stretch the block with max, else open a new block.",
+     "code": "def merge_intervals(intervals):\n    # assumed signature: merge_intervals(intervals) -> list of [start, end]\n    out = []\n    for s, e in sorted(intervals):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out"
+    },
+    {
+     "title": "Insert Interval",
+     "level": 3,
+     "change": "The list is already sorted, so you do not re-sort: copy what ends before the new interval, merge what touches it, copy the rest.",
+     "approach": "Copy intervals ending before the new start, absorb every interval starting at or before the new end, then copy the tail.",
+     "code": "def insert_interval(intervals, new_interval):\n    # assumed signature: insert_interval(intervals, new_interval) -> list\n    out, i, n = [], 0, len(intervals)\n    s, e = new_interval\n    while i < n and intervals[i][1] < s:          # entirely before the new one\n        out.append(list(intervals[i]))\n        i += 1\n    while i < n and intervals[i][0] <= e:         # overlaps the new one: absorb\n        s = min(s, intervals[i][0])\n        e = max(e, intervals[i][1])\n        i += 1\n    out.append([s, e])\n    out.extend(list(x) for x in intervals[i:])    # entirely after\n    return out"
+    },
+    {
+     "title": "Minimum Platforms Required",
+     "level": 3,
+     "change": "The open block becomes a counter of trains present. Sort arrivals and departures separately; an arrival at the same time as a departure still needs a new platform.",
+     "approach": "Sort both lists, walk through arrivals; if the next arrival is at or before the earliest departure add a platform, else a train leaves.",
+     "code": "def min_platforms(arrival, departure):\n    # assumed signature: min_platforms(arrival, departure) -> int\n    arr, dep = sorted(arrival), sorted(departure)\n    i = j = 0\n    present = best = 0\n    while i < len(arr):\n        if arr[i] <= dep[j]:     # arrives before (or when) the earliest one leaves\n            present += 1\n            i += 1\n            best = max(best, present)\n        else:\n            present -= 1\n            j += 1\n    return best"
+    },
+    {
+     "title": "Maximum Number of Events That Can Be Attended",
+     "level": 3,
+     "change": "The open block becomes a min-heap of end days of the events available today. Each day, attend the one that expires soonest.",
+     "approach": "Go day by day: push events that start today, drop expired ones, attend the event with the earliest end, move on.",
+     "code": "import heapq\n\ndef max_events(events):\n    # assumed signature: max_events(events) -> int\n    events = sorted(events)\n    heap, i, n = [], 0, len(events)\n    day = attended = 0\n    while i < n or heap:\n        if not heap:\n            day = events[i][0]                    # jump over empty days\n        while i < n and events[i][0] <= day:\n            heapq.heappush(heap, events[i][1])    # starts today: now available\n            i += 1\n        while heap and heap[0] < day:\n            heapq.heappop(heap)                   # expired, can never be attended\n        if heap:\n            heapq.heappop(heap)                   # attend the most urgent one\n            attended += 1\n        day += 1\n    return attended"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Merge two intervals only when the gap between them is at most k.",
+     "then": "Change the test to `s <= last_end + k`. Everything else stays the same."
+    },
+    {
+     "if": "Return the total length covered by the intervals (their union).",
+     "then": "Merge first, then add `e - s` over the merged blocks. Do not add the raw lengths, they double count."
+    },
+    {
+     "if": "Find the free gaps between meetings.",
+     "then": "Merge, then the free time is between `out[i][1]` and `out[i+1][0]` for every neighbouring pair of blocks."
+    },
+    {
+     "if": "Insert Interval, but the list is not sorted.",
+     "then": "Append the new interval and call the merge template. The three-phase trick needs sorted input."
+    },
+    {
+     "if": "Platforms: a train may arrive at the exact minute another leaves, and they may share a platform.",
+     "then": "Change `arr[i] <= dep[j]` to `arr[i] < dep[j]`. Also be ready to print the busiest minute: remember the time when `best` last increased."
+    },
+    {
+     "if": "Events: you must attend an event for its whole duration, not just one day of it.",
+     "then": "That is no longer a day-by-day problem. It becomes the interval-scheduling family: sort by end and keep what fits."
+    }
+   ],
+   "trap": "Forgetting `max()` when extending a block. After [1,10] comes [2,3]; the block must stay [1,10], not shrink to [1,3]. For platforms, use `<=` so a same-minute arrival still gets its own platform."
+  },
+  {
+   "id": "fam-greedy-3",
+   "title": "Sort, then match the two ends (two pointers)",
+   "spot": "Look for \"each boat carries at most two people\", \"play tokens face-up or face-down\", or \"permute so that as many positions as possible are greater\". You are matching items from the two ends of a sorted list.",
+   "definition": "After sorting, the two ends tell you where the decision is: the largest item is the hardest to place, the smallest is the easiest to satisfy. Two pointers (one index at each end, moving inward) walk through the list. Exchange argument: if the heaviest person can share a boat with anybody, they can share with the lightest, so pairing those two never loses anything.",
+   "approach": [
+    "Sort the array.",
+    "Name the two ends: which one is the hard item to place and which one is the cheap helper.",
+    "Put `i` at the left end and `j` at the right end.",
+    "Ask one question about the pair `a[i]`, `a[j]`: does it work? (sum <= limit, power >= token, candidate > target).",
+    "If yes, use both and move both pointers. If no, deal with the hard item alone (a solo boat, or sell a token for power) and move only `j`.",
+    "Count every decision. Stop when the pointers cross."
+   ],
+   "code": "def pairs_two_pointers(a, can_pair):\n    # Sort, then compare the smallest with the largest.\n    a = sorted(a)\n    i, j = 0, len(a) - 1          # i = easiest item, j = hardest item\n    groups = 0\n    while i <= j:\n        if i < j and can_pair(a[i], a[j]):\n            i += 1                # the easy one rides along with the hard one\n        j -= 1                    # the hard one is now placed\n        groups += 1\n    return groups",
+   "code_note": "`can_pair(small, large)` is the only problem-specific part. For tokens and greatness the two pointers do different jobs, so those members rewrite the loop body but keep the same shape.",
+   "example": "People [3, 2, 2, 1], limit 3. Sorted: [1, 2, 2, 3]. 1 + 3 = 4 > 3, so the 3 goes alone (boat 1). Now 1 + 2 = 3, fits: both go (boat 2). One 2 is left alone (boat 3). Answer **3**.",
+   "members": [
+    {
+     "title": "Save People",
+     "level": 3,
+     "change": "`can_pair` is `sum <= limit`; each group is a boat, so the template's count is the answer.",
+     "approach": "Sort, then the heaviest person always takes a boat; the lightest joins if the sum fits the limit.",
+     "code": "def num_rescue_boats(people, limit):\n    # assumed signature: num_rescue_boats(people, limit) -> int\n    people = sorted(people)\n    i, j, boats = 0, len(people) - 1, 0\n    while i <= j:\n        if people[i] + people[j] <= limit:\n            i += 1\n        j -= 1\n        boats += 1\n    return boats"
+    },
+    {
+     "title": "Bag of Tokens",
+     "level": 3,
+     "change": "The pair test is about power and score, and the two ends play different roles: spend the cheapest token for score, sell the dearest for power.",
+     "approach": "Sort; play the cheapest token face-up while you can afford it, otherwise sell the dearest face-down for power, and track the best score.",
+     "code": "def bag_of_tokens_score(tokens, power):\n    # assumed signature: bag_of_tokens_score(tokens, power) -> int\n    tokens = sorted(tokens)\n    i, j = 0, len(tokens) - 1\n    score = best = 0\n    while i <= j:\n        if power >= tokens[i]:\n            power -= tokens[i]          # buy score with the cheapest token\n            i += 1\n            score += 1\n            best = max(best, score)\n        elif score >= 1:\n            power += tokens[j]          # sell the dearest token for power\n            j -= 1\n            score -= 1\n        else:\n            break\n    return best"
+    },
+    {
+     "title": "Maximize Greatness of an Array",
+     "level": 3,
+     "change": "Here both pointers walk the same sorted array: one over the targets, one over the candidates. A candidate must be strictly larger than the target.",
+     "approach": "Sort; scan candidates from smallest, and each time a candidate beats the current smallest unbeaten target, count it and move to the next target.",
+     "code": "def maximize_greatness(nums):\n    # assumed signature: maximize_greatness(nums) -> int\n    nums = sorted(nums)\n    i = 0                      # next target that still needs to be beaten\n    for x in nums:             # x is the candidate value, smallest first\n        if x > nums[i]:\n            i += 1\n    return i"
+    }
+   ],
+   "variations": [
+    {
+     "if": "A boat may carry any number of people up to the limit.",
+     "then": "This is bin packing, which has no simple greedy. An exam would only ask it for tiny inputs (try all groupings) or for the at-most-two version."
+    },
+    {
+     "if": "Return the actual pairs, not just the count.",
+     "then": "Append `(a[i], a[j])` (or the solo `a[j]`) to a list inside the loop."
+    },
+    {
+     "if": "Greatness: count positions where perm[i] > nums[i] + k.",
+     "then": "Change the test to `x > nums[i] + k`. Shifting every target by the same k keeps the sorted order."
+    },
+    {
+     "if": "Assign cookies to children: child g needs a cookie of size at least g; maximize happy children.",
+     "then": "Sort both lists. Walk the cookies from smallest; give a cookie to the current smallest unhappy child if it is big enough."
+    },
+    {
+     "if": "Tokens: you must end with the score and also report the final power.",
+     "then": "Track the power at the moment `best` is updated, not the power at the end of the loop."
+    }
+   ],
+   "trap": "Moving the wrong pointer. If the pair does not fit, the large item leaves alone: do not drop the small one. Also loop while `i <= j` so the last single item still gets counted."
+  },
+  {
+   "id": "fam-greedy-4",
+   "title": "Rank by value per unit, spend on the best first",
+   "spot": "Look for \"minimum number of coins/notes\", \"maximum total value, items may be broken into fractions\", or \"minimum number of pushes after remapping the keys\". Every unit has a price and you want the cheapest (or richest) total.",
+   "definition": "Rank the choices by how good one unit of each is, then spend your budget on the best ones first. Exchange argument: if an answer uses a worse unit while a better one is still free, swap them; the total does not get worse, so we may always take the best first. For coins this only works because the denominations are a 'canonical' set, where the biggest coin never causes trouble later.",
+   "approach": [
+    "Decide what 'best' means: highest value per weight, biggest coin, most frequent letter.",
+    "Sort the candidates best first.",
+    "Walk down the list. Take as much of each as the remaining room allows.",
+    "Reduce the room by what you took and add the benefit to the total.",
+    "Stop when the room is 0 or the list is finished.",
+    "Check that greedy is allowed: if items cannot be split, or the coin set changes, test a tiny counter-example before trusting it."
+   ],
+   "code": "def fill_best_first(pieces, room):\n    # pieces: list of (benefit_per_unit, size). Spend `room` on the best first.\n    total = 0.0\n    for per_unit, size in sorted(pieces, reverse=True):   # best unit first\n        if room <= 0:\n            break\n        take = min(size, room)        # as much as the room allows\n        total += per_unit * take\n        room -= take\n    return total",
+   "code_note": "Each piece is (benefit per unit, size). Coins use size = how many fit, keypads use slots as pieces; only the sort key and the amount taken change.",
+   "example": "Capacity 50, items (value, weight): (60,10), (100,20), (120,30). Value per weight: 6, 5, 4. Take item 1 whole (room 40, total 60). Take item 2 whole (room 20, total 160). Item 3 has weight 30 but room is 20, so take 20/30 of it: 120 x 20/30 = 80. Total **240**.",
+   "members": [
+    {
+     "title": "Minimum Number of Pushes to Type Word II",
+     "level": 3,
+     "change": "A letter's 'benefit' is its frequency and slot position is the cost: the most frequent letters get the cheapest slots (1 push), 8 letters per push level.",
+     "approach": "Count letters, sort the counts from most to least frequent, and charge the i-th letter `i // 8 + 1` pushes per use.",
+     "code": "from collections import Counter\n\ndef min_pushes(word, keys=8):\n    # assumed signature: min_pushes(word, keys=8) -> int\n    freq = sorted(Counter(word).values(), reverse=True)\n    return sum(f * (i // keys + 1) for i, f in enumerate(freq))"
+    },
+    {
+     "title": "Coin Change (Greedy)",
+     "level": 2,
+     "change": "Every denomination is worth `d` per coin, so 'best first' means the biggest coin first, taken as many times as fits.",
+     "approach": "Go through the denominations from largest to smallest, add `amount // d` coins, and keep the remainder.",
+     "code": "def min_coins(amount):\n    # assumed signature: min_coins(amount) -> int\n    notes = [2000, 500, 200, 100, 50, 20, 10, 5, 2, 1]\n    count = 0\n    for d in notes:\n        count += amount // d      # as many of this note as fit\n        amount %= d               # what is left for smaller notes\n    return count"
+    },
+    {
+     "title": "Fractional Knapsack",
+     "level": 3,
+     "change": "Best first means highest value per weight; the last item may be taken partly, which is what makes greedy correct here.",
+     "approach": "Sort items by value divided by weight, take whole items while they fit, then a fraction of the next one.",
+     "code": "def fractional_knapsack(val, wt, capacity):\n    # assumed signature: fractional_knapsack(val, wt, capacity) -> str with 6 decimals\n    items = sorted(zip(val, wt), key=lambda p: p[0] / p[1], reverse=True)\n    total = 0.0\n    for v, w in items:\n        if capacity <= 0:\n            break\n        take = min(w, capacity)\n        total += v * take / w        # a fraction take/w of the item's value\n        capacity -= take\n    return format(total, \".6f\")"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Items cannot be broken (0/1 knapsack).",
+     "then": "Greedy fails. Use DP: `dp[w] = max(dp[w], dp[w - wt[i]] + val[i])`, looping w downward."
+    },
+    {
+     "if": "The coin set is {1, 3, 4} and the amount is 6.",
+     "then": "Greedy gives 4+1+1 = 3 coins but 3+3 = 2 is better. For arbitrary coin sets use DP: `dp[a] = 1 + min(dp[a - c])`."
+    },
+    {
+     "if": "Each note has a limited supply.",
+     "then": "Take `min(amount // d, supply[d])` of each note. But greedy can now fail (5 x1, 2 x3, amount 6), so verify with DP when the set is limited."
+    },
+    {
+     "if": "Keypad: each key holds at most m letters, or there are k keys.",
+     "then": "Only the divisor changes: the i-th most frequent letter costs `i // keys + 1` pushes. In the code that is the `keys` argument."
+    },
+    {
+     "if": "Print which coins are used, or the fraction taken of each item.",
+     "then": "Record `(d, amount // d)` or `take / w` inside the loop instead of only adding to a total."
+    },
+    {
+     "if": "Sort the knapsack items by value alone, or by weight alone.",
+     "then": "Both are wrong. The ratio value / weight is the only key that is safe; show a counter-example like (10,10) vs (6,1) with capacity 10."
+    }
+   ],
+   "trap": "Using greedy where it is not valid. Greedy coin change is safe only for canonical sets like this one, and greedy knapsack only when items can be split. Sort knapsack by value ÷ weight, never by value."
+  },
+  {
+   "id": "fam-greedy-5",
+   "title": "Compare each element with its neighbour",
+   "spot": "Look for \"minimum number of operations to build the target\", \"maximum profit with as many transactions as you like\", or \"children with a higher rating than a neighbour get more candies\". Each operation acts on a whole range, so only the differences between neighbours matter.",
+   "definition": "Stop thinking about the whole array and look at one step at a time: the difference between an element and the one before it. A range operation only changes the differences at its two ends, so the answer is the sum of the steps that have to be paid for. Exchange argument: every upward step needs a new operation starting there, while operations that are already running cover the flat parts for free.",
+   "approach": [
+    "Put a sentinel before the array: 0 for a numeric target, '0' for a flip string.",
+    "For each position look only at `a[i]` and `a[i-1]`.",
+    "Decide what a 'step' is: a rise (increments, profit) or any change (flips).",
+    "Add the size of the step, or 1 if every step costs one operation.",
+    "If neighbours on BOTH sides matter (candies), do two passes, left to right and right to left, and keep the larger requirement."
+   ],
+   "code": "def count_rises(a, start=0):\n    # Only the step from the previous element to this one matters.\n    total, prev = 0, start        # `start` is the sentinel before the array\n    for x in a:\n        if x > prev:\n            total += x - prev     # pay for the climb\n        prev = x\n    return total",
+   "code_note": "`start` is the sentinel. Flips count changes instead of rises (add 1, not the size), and candies need the same idea in both directions.",
+   "example": "Target [3, 1, 1, 2], sentinel 0. 0 → 3 rises by 3. 3 → 1 falls: 0. 1 → 1 flat: 0. 1 → 2 rises by 1. Total 3 + 1 = **4**, matching the statement.",
+   "members": [
+    {
+     "title": "Optimal Candy Allocation for Children",
+     "level": 4,
+     "change": "A rise in rating must be a rise in candies, and this holds on both sides of a child, so you run the neighbour rule twice: left to right, then right to left.",
+     "approach": "Give everyone one candy, fix rises left to right, fix rises right to left keeping the larger value, then sum.",
+     "code": "def candy(ratings):\n    # assumed signature: candy(ratings) -> int\n    n = len(ratings)\n    c = [1] * n\n    for i in range(1, n):                 # compare with the left neighbour\n        if ratings[i] > ratings[i - 1]:\n            c[i] = c[i - 1] + 1\n    for i in range(n - 2, -1, -1):        # compare with the right neighbour\n        if ratings[i] > ratings[i + 1]:\n            c[i] = max(c[i], c[i + 1] + 1)\n    return sum(c)"
+    },
+    {
+     "title": "Minimum Number of Increments on Subarrays to Form a Target Array",
+     "level": 4,
+     "change": "This is the template exactly: each rise above the previous element needs that many new operations, and the sentinel is 0.",
+     "approach": "Add up every positive step `target[i] - target[i-1]`, starting from a 0 before the array.",
+     "code": "def min_number_operations(target):\n    # assumed signature: min_number_operations(target) -> int\n    prev = total = 0\n    for x in target:\n        if x > prev:\n            total += x - prev\n        prev = x\n    return total"
+    },
+    {
+     "title": "Minimum Suffix Flips",
+     "level": 3,
+     "change": "A step is any CHANGE between neighbouring bits, each costs exactly 1, and the sentinel is '0' because the start string is all zeros.",
+     "approach": "Count how many times the bit differs from the one before it, starting with a previous bit of '0'.",
+     "code": "def min_flips(target):\n    # assumed signature: min_flips(target: str) -> int\n    prev, flips = '0', 0\n    for ch in target:\n        if ch != prev:\n            flips += 1\n            prev = ch\n    return flips"
+    },
+    {
+     "title": "Best Time to Buy and Sell Stock II",
+     "level": 3,
+     "change": "A rise in price is a profit you can pocket; with unlimited trades you collect every rise.",
+     "approach": "Add `prices[i] - prices[i-1]` whenever it is positive.",
+     "code": "def max_profit_ii(prices):\n    # assumed signature: max_profit_ii(prices) -> int\n    profit = 0\n    for i in range(1, len(prices)):\n        if prices[i] > prices[i - 1]:\n            profit += prices[i] - prices[i - 1]\n    return profit"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Stock with a transaction fee, or with at most k transactions.",
+     "then": "The simple 'collect every rise' rule breaks. Use a DP with states hold / not-hold (and a counter for k)."
+    },
+    {
+     "if": "Flip a PREFIX [0..i] instead of a suffix.",
+     "then": "Reverse the string and apply the same rule, or scan from the right with the sentinel at the far end."
+    },
+    {
+     "if": "Candies: the children stand in a circle.",
+     "then": "Rotate the line so it starts at a child with the minimum rating (that child can safely get 1), then run the same two passes."
+    },
+    {
+     "if": "Candies: print the number each child receives.",
+     "then": "Return the list `c` itself instead of `sum(c)`."
+    },
+    {
+     "if": "Flip problem, but the start string is all '1' instead of all '0'.",
+     "then": "Only the sentinel changes: `prev = '1'`."
+    },
+    {
+     "if": "The target may contain negative numbers, and an operation adds or subtracts 1 on a subarray.",
+     "then": "Pad zeros on both sides and take the differences. They add up to 0, and each operation fixes one positive unit and one negative unit, so the answer is the sum of the positive differences."
+    }
+   ],
+   "trap": "Using the wrong sentinel. The flip string starts as all '0', so a leading '1' already costs one flip. For candies, a single pass fixes one side and silently breaks the other, so you need both passes."
+  },
+  {
+   "id": "fam-greedy-6",
+   "title": "One pass, keep one running summary",
+   "spot": "Look for \"maximum profit from one buy and one sell\", \"starting station so that you can complete the circuit\", \"weak if another character is strictly greater in both\", or \"can the letters form k palindromes\". One scan (or one count) gives a summary that decides the answer.",
+   "definition": "Do not try every pair. Scan once and keep only the one fact the future needs: the lowest price so far, the tank balance, the best defence seen, the number of odd letter counts. The greedy step is that this single fact is enough, because any earlier choice that is worse on that fact can be forgotten. The exchange argument is: if you pick a worse summary, swap in the better one and nothing later gets worse.",
+   "approach": [
+    "Ask: what does the future need to know about the past? (smallest so far, a running balance, a maximum, a parity count).",
+    "If two properties interact (attack and defence), sort by one so that property is settled, then scan the other.",
+    "Walk once. Update the summary, then update the best answer using it.",
+    "If the summary goes bad (tank below zero), add a reset rule and move the candidate start forward.",
+    "Finish with a simple global check (total gas >= total cost, odd count <= k <= length)."
+   ],
+   "code": "def best_gap(a):\n    # One pass; the only memory is the smallest value seen so far.\n    lowest, best = float('inf'), 0\n    for x in a:\n        lowest = min(lowest, x)        # update the summary first\n        best = max(best, x - lowest)   # then use it\n    return best",
+   "code_note": "`lowest` is the running summary and `best` is the answer. Gas Stations swaps `lowest` for a tank, Weak Characters for a maximum defence, Palindromes for a parity count.",
+   "example": "Prices 7, 1, 5, 3, 6, 4. After each day (lowest, best): 7 → (7, 0); 1 → (1, 0); 5 → (1, 4); 3 → (1, 4); 6 → (1, 5); 4 → (1, 5). Answer **5**.",
+   "members": [
+    {
+     "title": "Best Time to Buy and Sell Stock",
+     "level": 2,
+     "change": "This is the template: the summary is the lowest price so far, and the answer is the largest `price - lowest`.",
+     "approach": "Track the lowest price seen so far and the best gap between today's price and that lowest price.",
+     "code": "def max_profit(prices):\n    # assumed signature: max_profit(prices) -> int\n    lowest, best = float('inf'), 0\n    for p in prices:\n        lowest = min(lowest, p)\n        best = max(best, p - lowest)\n    return best"
+    },
+    {
+     "title": "The Number of Weak Characters in the Game",
+     "level": 3,
+     "change": "Sort by attack descending (ties by defence ascending) so attack is settled; the running summary is the best defence seen so far.",
+     "approach": "Sort by attack high to low, equal attacks low defence first; a character is weak if some earlier one has bigger defence.",
+     "code": "def number_of_weak_characters(properties):\n    # assumed signature: number_of_weak_characters(properties) -> int\n    props = sorted(properties, key=lambda p: (-p[0], p[1]))\n    max_def = weak = 0\n    for a, d in props:\n        if d < max_def:        # someone with higher attack also has higher defence\n            weak += 1\n        else:\n            max_def = d\n    return weak"
+    },
+    {
+     "title": "Gas Stations",
+     "level": 3,
+     "change": "The summary is the tank balance; when it drops below zero no start in the stretch so far works, so restart from the next station.",
+     "approach": "Return -1 if total gas is below total cost; else keep a tank, and when it goes negative reset it and start next station.",
+     "code": "def can_complete_circuit(gas, cost):\n    # assumed signature: can_complete_circuit(gas, cost) -> int (start index or -1)\n    if sum(gas) < sum(cost):\n        return -1\n    tank, start = 0, 0\n    for i in range(len(gas)):\n        tank += gas[i] - cost[i]\n        if tank < 0:              # cannot reach i + 1 from this start\n            start, tank = i + 1, 0\n    return start"
+    },
+    {
+     "title": "Construct K Palindrome Strings",
+     "level": 3,
+     "change": "The summary is the number of letters with an odd count, because each palindrome can hold at most one such letter in its middle.",
+     "approach": "Count letters with an odd frequency; the answer is true exactly when that count is at most k and k is at most the length.",
+     "code": "from collections import Counter\n\ndef can_construct(s, k):\n    # assumed signature: can_construct(s, k) -> bool\n    odd = sum(1 for v in Counter(s).values() if v % 2 == 1)\n    return odd <= k <= len(s)"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Stock: also print the buy day and the sell day.",
+     "then": "Remember the index of `lowest` whenever it changes, and copy it with the sell index whenever `best` improves."
+    },
+    {
+     "if": "Gas: report the minimum gas the tank needs at the start so that a fixed start 0 can finish.",
+     "then": "Compute the running sum of `gas[i] - cost[i]`; the answer is `max(0, -(smallest running sum))`."
+    },
+    {
+     "if": "Weak characters: count the characters that are NOT weak.",
+     "then": "Return `n - weak`. The scan is unchanged."
+    },
+    {
+     "if": "Palindromes: what is the minimum number of palindromes needed to use every letter?",
+     "then": "It is `max(1, odd)`, since each odd-count letter needs its own palindrome middle."
+    },
+    {
+     "if": "Palindromes: can the string be rearranged into exactly one palindrome?",
+     "then": "Set k = 1 in the same check: true exactly when `odd <= 1`."
+    },
+    {
+     "if": "Stock: after selling you must wait one day (cooldown).",
+     "then": "One running minimum is not enough any more. Use a small DP with states hold, sold and rest."
+    }
+   ],
+   "trap": "Updating things in the wrong order, such as selling before you have bought. Update `lowest` first, then compute the gap. For Gas Stations, always check `sum(gas) < sum(cost)` first: if it fails, the answer is -1 whatever the start."
+  }
+ ]
+}

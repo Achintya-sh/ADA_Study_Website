@@ -52,9 +52,67 @@ def _fmt(t):
     t = re.sub(r'`([^`]+)`', r'<code>\1</code>', t)
     return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', t)
 
+def _slug(t):
+    return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+
+def must_stop(id_, num, title, meta, group, stops):
+    """stops: list of (key, stop_id) whose fam_<key>.json hold the families."""
+    where = {}
+    for key, sid in stops:
+        fam = json.load(open(P('src', 'data', 'solved', 'fam_' + key + '.json'), encoding='utf-8'))['families']
+        try:
+            raw = json.load(open(P('src', 'data', 'solved', key + '.json'), encoding='utf-8'))
+        except FileNotFoundError:
+            raw = {'sections': []}
+        idea = {}
+        for sec in raw['sections']:
+            for q in sec['questions']:
+                first = re.split(r'(?<=[.!?])\s', q['idea'].strip())[0]
+                for c in q['covers']:
+                    idea[c] = first
+        for f in fam:
+            for m in f['members']:
+                where[m['title']] = (sid, f['id'], f['title'], m.get('approach') or idea.get(m['title']) or m['change'])
+    links = json.load(open(P('src', 'data', 'solved', 'newton_links.json'), encoding='utf-8'))
+    must = json.load(open(P('src', 'data', 'solved', 'must.json'), encoding='utf-8'))
+    levels = {}
+    for key, sid in stops:
+        for f in json.load(open(P('src', 'data', 'solved', 'fam_' + key + '.json'), encoding='utf-8'))['families']:
+            for m in f['members']:
+                levels[m['title']] = m['level']
+    total = sum(len(g['titles']) for g in must)
+    tier_name = {1: 'Tier 1: the biggest share of marks', 2: 'Tier 2: likely hard questions and quick mechanics', 3: 'Tier 3: reliable marks, learn once'}
+    out = [head(id_, num, title, meta, group),
+           '<div class="box idea"><div class="lbl" data-ico="💡">How to use this list</div>'
+           '<p>These %d questions come straight from the priority tiers in <a href="#ch19">stop 19</a>. If you can solve all of them without looking, you have covered most of what your own assignments and contests asked. '
+           'For each one you get the exact Newton title, a link, the family it belongs to, the approach in simple words, and a link to the full solution.</p>'
+           '<p>Work in order: do Tier 1 first. Try the question, then open its solution only if you are stuck. Tick it when you can write it again from a blank page.</p>'
+           '<p class="sq-prog" aria-live="polite"></p></div>'
+           '<div class="box tip"><div class="lbl" data-ico="➕">About the Newton links</div><p>Every question below was an assignment or contest question on Newton School. The link opens the assignment that contains it; Newton has no direct per-question link, so the title is given exactly as it appears there, and you can search for it.</p></div>' % total]
+    for tier in (1, 2, 3):
+        out.append('<h3 id="must-tier-%d">%s</h3>' % (tier, tier_name[tier]))
+        for g in [g for g in must if g['tier'] == tier]:
+            rows = []
+            for t in g['titles']:
+                sid, fid, ftitle, appr = where[t]
+                lk = links[t]
+                qid = 'must-' + _slug(t)
+                rows.append(
+                    '<tr><td><label class="sq-done"><input type="checkbox" data-sq="%s" aria-label="Got it: %s"></label></td>'
+                    '<td><b>%s</b><br><span class="also">Level %s · <a href="%s" target="_blank" rel="noopener">Open on Newton</a> · %s</span></td>'
+                    '<td><a href="#%s!%s">%s</a></td><td>%s</td><td><a href="#%s!sol-%s">Solution →</a></td></tr>' % (
+                        qid, _html.escape(t), _fmt(t), levels.get(t, '?'), _html.escape(lk['url']), _fmt(lk['title']),
+                        sid, fid, _fmt(ftitle), _fmt(appr), sid, _slug(t)))
+            out.append('<h4>%s</h4><div class="tbl-wrap"><table class="must"><tr><th>Done</th><th>Newton question (exact title)</th><th>Family</th><th>Approach in simple words</th><th>Solved</th></tr>%s</table></div>' % (_fmt(g['group']), ''.join(rows)))
+    out.append('</section>')
+    return '\n'.join(out)
+
 def solved_stop(key, id_, num, title, meta, group, lead):
     fam = json.load(open(P('src', 'data', 'solved', 'fam_' + key + '.json'), encoding='utf-8'))['families']
-    raw = json.load(open(P('src', 'data', 'solved', key + '.json'), encoding='utf-8'))
+    try:
+        raw = json.load(open(P('src', 'data', 'solved', key + '.json'), encoding='utf-8'))
+    except FileNotFoundError:
+        raw = {'sections': []}
     sol = {}
     for sec in raw['sections']:
         for q in sec['questions']:
@@ -72,12 +130,12 @@ def solved_stop(key, id_, num, title, meta, group, lead):
         assert '</script>' not in code, f['id']
         rows = []
         for m in f['members']:
-            t, c = sol[m['title']]
+            t, c = (m['title'], m['code']) if m.get('code') else sol[m['title']]
             c = c.strip('\n')
             assert '</script>' not in c, m['title']
             same = '' if t == m['title'] else '<p class="also">Solved together with <b>%s</b>.</p>' % _fmt(t)
-            rows.append('<tr><td>%s</td><td>%s</td><td>%s<details><summary>Full solution</summary>%s<script type="text/plain" class="code">\n%s\n</script></details></td></tr>' % (
-                _fmt(m['title']), m['level'], _fmt(m['change']), same, c))
+            rows.append('<tr id="sol-%s"><td>%s</td><td>%s</td><td>%s<details><summary>Full solution</summary>%s<script type="text/plain" class="code">\n%s\n</script></details></td></tr>' % (
+                _slug(m['title']), _fmt(m['title']), m['level'], _fmt(m['change']), same, c))
         var = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (_fmt(v['if']), _fmt(v['then'])) for v in f['variations'])
         out.append(
             '<div class="kicker">Family %d of %d</div><h3 id="%s">%s</h3>' % (n + 1, len(fam), f['id'], _fmt(f['title'])) +
@@ -112,6 +170,9 @@ ch20 = solved_stop('trees', 'ch20', '20', 'Solved: sorting, trees and heaps', 'C
 ch21 = solved_stop('bt', 'ch21', '21', 'Solved: backtracking', 'Contest patterns line · every backtracking question from your assignments', 'solved', 'Backtracking was graded in the Mid Sem and in a Lab contest. All of these are the same choose, explore, un-choose loop.')
 ch22 = solved_stop('graph', 'ch22', '22', 'Solved: graphs', 'Contest patterns line · every graph question from your assignments', 'solved', 'Graphs are the second most asked topic. These cover representation, traversal, shortest paths and ordering.')
 ch23 = solved_stop('dp', 'ch23', '23', 'Solved: dynamic programming and leftovers', 'Contest patterns line · every DP question from your assignments', 'solved', 'Dynamic programming is the most asked topic. For each one, say the state, the transition and the base case before you code.')
+ch24 = solved_stop('greedy', 'ch24', '24', 'Solved: greedy', 'Contest patterns line · every greedy question from your assignments', 'solved', 'Greedy questions are one sort plus one pass, but the sort key and the tie rule change between questions. Learn which key goes with which family.')
+ch25 = solved_stop('dp2', 'ch25', '25', 'Solved: 1D DP, knapsack and the rest', 'Contest patterns line · 1D DP, knapsack, coin change and the leftover questions', 'solved', 'These are the DP questions you meet first and the other questions the earlier stops did not cover. Say the state, the transition and the base case before you code.')
+ch26 = must_stop('ch26', '26', 'Must-do: questions you should be able to solve', 'Contest patterns line · the checklist from the priority tiers, with links and solutions', 'solved', [('trees', 'ch20'), ('bt', 'ch21'), ('graph', 'ch22'), ('dp', 'ch23'), ('greedy', 'ch24'), ('dp2', 'ch25')])
 ch19 = head('ch19', '19', 'Exam patterns: what the assignments ask', 'Contest patterns line · topic frequency, graded papers, priority tiers', 'solved') + T['ch19'] + '\n</section>'
 ladder = head('ladder', 'L', 'The Ladder', 'Practise at the edge of your ability', 'ladder') + T['ladder'] + '\n</section>'
 new_block = '\n\n'.join([
@@ -128,6 +189,9 @@ new_block = '\n\n'.join([
     '<!-- ===================================================== 21 -->', ch21,
     '<!-- ===================================================== 22 -->', ch22,
     '<!-- ===================================================== 23 -->', ch23,
+    '<!-- ===================================================== 24 -->', ch24,
+    '<!-- ===================================================== 25 -->', ch25,
+    '<!-- ===================================================== 26 -->', ch26,
     '<!-- ===================================================== LADDER -->', ladder]) + '\n\n'
 
 # ---------- cut the old contest line (c1..c5) and drop in the new stops
@@ -159,7 +223,7 @@ if _dead:
 H = replace_once(H, '<a href="#ch9">stop 9</a></td></tr>\n<tr><td>Signal Propagation', '<a href="#ch10">stop 10</a></td></tr>\n<tr><td>Signal Propagation', 'signal-propagation-link')
 
 # ---------- intro, title, plan
-H = replace_once(H, '<h1>Algorithms from zero: 22 stops to exam day</h1>', '<h1>Algorithms from zero: 35 stops, then the Ladder</h1>', 'intro-h1')
+H = replace_once(H, '<h1>Algorithms from zero: 22 stops to exam day</h1>', '<h1>Algorithms from zero: 38 stops, then the Ladder</h1>', 'intro-h1')
 H = replace_once(H, '<title>ADA exam notes: complexity, sorting, trees, graphs, DP</title>', '<title>GOD OF ADA (single-page classic): complexity, sorting, trees, graphs, DP</title>', 'classic-title')
 _m = re.search(r'<p><b>Coding contest coming up\?</b>.*?</p>', H, re.S)
 if not _m: raise SystemExit('patch "intro-contest-paragraph": the "Coding contest coming up?" paragraph is gone from nb.html')
@@ -187,9 +251,9 @@ for k, (id_, old) in enumerate([('mock', 11), ('drills', 12), ('bugs', 13), ('or
 assert H.count('viewBox="0 0 940 170" width="940" height="170"') == 1
 H = H.replace('viewBox="0 0 940 170" width="940" height="170"', 'viewBox="0 0 940 200" width="940" height="200"')
 assert H.count('<g id="mapDots"></g>') == 1
-H = H.replace('<g id="mapDots"></g>', '<path d="M45 148 H675" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>')
+H = H.replace('<g id="mapDots"></g>', '<path d="M45 148 H825" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>')
 assert H.count('ch10:[870,60]};') == 1
-H = H.replace('ch10:[870,60]};', 'ch10:[870,60],ch11:[60,148],ch12:[110,148],ch13:[160,148],ch14:[210,148],ch15:[260,148],ch16:[310,148],ch17:[360,148],ch18:[410,148],ch19:[460,148],ch20:[510,148],ch21:[560,148],ch22:[610,148],ch23:[660,148]};')
+H = H.replace('ch10:[870,60]};', 'ch10:[870,60],ch11:[60,148],ch12:[110,148],ch13:[160,148],ch14:[210,148],ch15:[260,148],ch16:[310,148],ch17:[360,148],ch18:[410,148],ch19:[460,148],ch20:[510,148],ch21:[560,148],ch22:[610,148],ch23:[660,148],ch24:[710,148],ch25:[760,148],ch26:[810,148]};')
 
 # ---------- CSS
 css = '''

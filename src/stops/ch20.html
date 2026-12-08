@@ -29,7 +29,7 @@ def build_pre_in(pre, ino):               # preorder + inorder (distinct values)
         right = build(m + 1, hi)
         return Node(v, left, right)
     return build(0, len(ino) - 1)
-</script><p>Both functions have the same shape: choose a root, split the range, recurse left then right. For balanced BST questions only the line that picks <code>mid</code> matters; for traversal questions the split point comes from the <code>where</code> dictionary.</p><div class="box ex"><div class="lbl">Worked example</div><p>nums = [1, 2, 3, 4, 5]. <code>build(0, 4)</code>: mid = 2, root 3. Left call <code>build(0, 1)</code>: mid = 0, root 1, no left child, right child <code>build(1, 1)</code> = 2. Right call <code>build(3, 4)</code>: mid = 3, root 4, right child 5. Reading the tree as root, left, right gives preorder <b>3 1 2 4 5</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Convert Sorted Array to Balanced BST</td><td>3</td><td>Call <code>build_bst(nums)</code> unchanged; any valid balanced tree is accepted.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>Both functions have the same shape: choose a root, split the range, recurse left then right. For balanced BST questions only the line that picks <code>mid</code> matters; for traversal questions the split point comes from the <code>where</code> dictionary.</p><div class="box ex"><div class="lbl">Worked example</div><p>nums = [1, 2, 3, 4, 5]. <code>build(0, 4)</code>: mid = 2, root 3. Left call <code>build(0, 1)</code>: mid = 0, root 1, no left child, right child <code>build(1, 1)</code> = 2. Right call <code>build(3, 4)</code>: mid = 3, root 4, right child 5. Reading the tree as root, left, right gives preorder <b>3 1 2 4 5</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-convert-sorted-array-to-balanced-bst"><td>Convert Sorted Array to Balanced BST</td><td>3</td><td>Call <code>build_bst(nums)</code> unchanged; any valid balanced tree is accepted.<details><summary>Full solution</summary><script type="text/plain" class="code">
 class Node:                              # assumed node: .val .left .right
     def __init__(self, val, left=None, right=None):
         self.val, self.left, self.right = val, left, right
@@ -41,7 +41,7 @@ def sortedArrayToBST(nums):              # also used for buildCBST(arr)
         mid = (lo + hi) // 2             # middle value becomes the root
         return Node(nums[mid], build(lo, mid - 1), build(mid + 1, hi))
     return build(0, len(nums) - 1)
-</script></details></td></tr><tr><td>Create a Balanced BST from a Binary Tree (Partial)</td><td>3</td><td>The input tree is not a BST, so first collect all its values with a stack, sort them, then call <code>build_bst</code> on the sorted list.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-create-a-balanced-bst-from-a-binary-tree-partial"><td>Create a Balanced BST from a Binary Tree (Partial)</td><td>3</td><td>The input tree is not a BST, so first collect all its values with a stack, sort them, then call <code>build_bst</code> on the sorted list.<details><summary>Full solution</summary><script type="text/plain" class="code">
 class Node:                              # assumed node: .val .left .right
     def __init__(self, val, left=None, right=None):
         self.val, self.left, self.right = val, left, right
@@ -61,7 +61,7 @@ def balanceBST(root):
         mid = (lo + hi) // 2
         return Node(vals[mid], build(lo, mid - 1), build(mid + 1, hi))
     return build(0, len(vals) - 1)
-</script></details></td></tr><tr><td>Complete Binary search tree</td><td>3</td><td>Same build with the lower middle <code>(lo + hi) // 2</code>, which matches the samples (for 5 6 the root is 5 with right child 6).<details><summary>Full solution</summary><p class="also">Solved together with <b>Convert Sorted Array to Balanced BST</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-complete-binary-search-tree"><td>Complete Binary search tree</td><td>3</td><td>Same build with the lower middle <code>(lo + hi) // 2</code>, which matches the samples (for 5 6 the root is 5 with right child 6).<details><summary>Full solution</summary><p class="also">Solved together with <b>Convert Sorted Array to Balanced BST</b>.</p><script type="text/plain" class="code">
 class Node:                              # assumed node: .val .left .right
     def __init__(self, val, left=None, right=None):
         self.val, self.left, self.right = val, left, right
@@ -73,7 +73,7 @@ def sortedArrayToBST(nums):              # also used for buildCBST(arr)
         mid = (lo + hi) // 2             # middle value becomes the root
         return Node(nums[mid], build(lo, mid - 1), build(mid + 1, hi))
     return build(0, len(nums) - 1)
-</script></details></td></tr><tr><td>Construct a Binary Tree from Preorder and Inorder</td><td>4</td><td>Use <code>build_pre_in</code>: the root comes from <code>pre[pos]</code>, its position in inorder splits the range, and the left subtree must be built before the right.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-construct-a-binary-tree-from-preorder-and-inorder"><td>Construct a Binary Tree from Preorder and Inorder</td><td>4</td><td>Use <code>build_pre_in</code>: the root comes from <code>pre[pos]</code>, its position in inorder splits the range, and the left subtree must be built before the right.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)
 
@@ -124,7 +124,7 @@ def trim(root, low, high):
     root.left = trim(root.left, low, high)
     root.right = trim(root.right, low, high)
     return root
-</script><p><code>delete</code> has three outcomes at the found node (no left, no right, two children). To switch from predecessor to successor you change only the three lines that find and copy the replacement. <code>trim</code> is the same recursive style with a range test instead of a key test.</p><div class="box ex"><div class="lbl">Worked example</div><p>BST: 5 with left child 3 (children 2 and 4) and right child 6 (right child 7). Delete 3. 3 &lt; 5, so go left. Node 3 has two children. Predecessor: go left to 2, it has no right child, so the predecessor is 2. Copy 2 into the node, then delete 2 from the left subtree: that node is a leaf, so it becomes empty. Node 2 now has right child 4. Reading the tree in sorted order gives <b>2 4 5 6 7</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Deleting a node with 1 or 0 child in BST</td><td>2</td><td>Use <code>delete</code>; only the two early-return branches (no left, no right) are ever taken.<details><summary>Full solution</summary><p class="also">Solved together with <b>Delete Node in a BST</b>.</p><script type="text/plain" class="code">
+</script><p><code>delete</code> has three outcomes at the found node (no left, no right, two children). To switch from predecessor to successor you change only the three lines that find and copy the replacement. <code>trim</code> is the same recursive style with a range test instead of a key test.</p><div class="box ex"><div class="lbl">Worked example</div><p>BST: 5 with left child 3 (children 2 and 4) and right child 6 (right child 7). Delete 3. 3 &lt; 5, so go left. Node 3 has two children. Predecessor: go left to 2, it has no right child, so the predecessor is 2. Copy 2 into the node, then delete 2 from the left subtree: that node is a leaf, so it becomes empty. Node 2 now has right child 4. Reading the tree in sorted order gives <b>2 4 5 6 7</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-deleting-a-node-with-1-or-0-child-in-bst"><td>Deleting a node with 1 or 0 child in BST</td><td>2</td><td>Use <code>delete</code>; only the two early-return branches (no left, no right) are ever taken.<details><summary>Full solution</summary><p class="also">Solved together with <b>Delete Node in a BST</b>.</p><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)            # trees can be as tall as N
 
@@ -151,7 +151,7 @@ def deleteKvalues(root, values):
     for v in values:                     # a missing value is simply ignored
         root = deleteNode(root, v)
     return root
-</script></details></td></tr><tr><td>BST Deletion Using Inorder Predecessor</td><td>3</td><td>Use <code>delete</code> exactly as written: the two-children branch is the predecessor rule the question asks for.<details><summary>Full solution</summary><p class="also">Solved together with <b>Delete Node in a BST</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-bst-deletion-using-inorder-predecessor"><td>BST Deletion Using Inorder Predecessor</td><td>3</td><td>Use <code>delete</code> exactly as written: the two-children branch is the predecessor rule the question asks for.<details><summary>Full solution</summary><p class="also">Solved together with <b>Delete Node in a BST</b>.</p><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)            # trees can be as tall as N
 
@@ -178,7 +178,7 @@ def deleteKvalues(root, values):
     for v in values:                     # a missing value is simply ignored
         root = deleteNode(root, v)
     return root
-</script></details></td></tr><tr><td>Delete Node in a BST</td><td>3</td><td>Use <code>delete</code> unchanged and return the new root.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-delete-node-in-a-bst"><td>Delete Node in a BST</td><td>3</td><td>Use <code>delete</code> unchanged and return the new root.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)            # trees can be as tall as N
 
@@ -205,7 +205,7 @@ def deleteKvalues(root, values):
     for v in values:                     # a missing value is simply ignored
         root = deleteNode(root, v)
     return root
-</script></details></td></tr><tr><td>Delete K times in a BST</td><td>3</td><td>Loop over the list of keys: <code>for x in keys: root = delete(root, x)</code>; keys that are absent are simply skipped.<details><summary>Full solution</summary><p class="also">Solved together with <b>Delete Node in a BST</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-delete-k-times-in-a-bst"><td>Delete K times in a BST</td><td>3</td><td>Loop over the list of keys: <code>for x in keys: root = delete(root, x)</code>; keys that are absent are simply skipped.<details><summary>Full solution</summary><p class="also">Solved together with <b>Delete Node in a BST</b>.</p><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)            # trees can be as tall as N
 
@@ -232,7 +232,7 @@ def deleteKvalues(root, values):
     for v in values:                     # a missing value is simply ignored
         root = deleteNode(root, v)
     return root
-</script></details></td></tr><tr><td>Trim a Binary Search Tree</td><td>3</td><td>Use <code>trim(root, low, high)</code>; an out-of-range node returns the trimmed OTHER side, not <code>None</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-trim-a-binary-search-tree"><td>Trim a Binary Search Tree</td><td>3</td><td>Use <code>trim(root, low, high)</code>; an out-of-range node returns the trimmed OTHER side, not <code>None</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)
 
@@ -282,7 +282,7 @@ def greater_sum_tree(root):               # each key += sum of greater keys
         n.val = total[0]
     inorder(root, visit, reverse=True)
     return root
-</script><p><code>inorder</code> never changes; each question is a different <code>visit</code>. Only the line inside <code>visit</code> and the <code>reverse</code> flag differ between members. The relinking question needs one extra variable <code>prev</code> inside <code>visit</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>BST: 5 with left child 3 (children 2 and 4) and right child 6 (right child 7). Inorder order: 2, 3, 4, 5, 6, 7. For k = 3 the counter goes 3 → 2 → 1 → 0 at the values 2, 3, 4, and stops at 4. The 3rd smallest is <b>4</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Convert BST to a sorted linked list</td><td>1</td><td>In <code>visit</code>, set <code>prev.right = node</code> and <code>node.left = None</code> (the first visited node is the head); <code>prev</code> starts as a dummy node.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>inorder</code> never changes; each question is a different <code>visit</code>. Only the line inside <code>visit</code> and the <code>reverse</code> flag differ between members. The relinking question needs one extra variable <code>prev</code> inside <code>visit</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>BST: 5 with left child 3 (children 2 and 4) and right child 6 (right child 7). Inorder order: 2, 3, 4, 5, 6, 7. For k = 3 the counter goes 3 → 2 → 1 → 0 at the values 2, 3, 4, and stops at 4. The 3rd smallest is <b>4</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-convert-bst-to-a-sorted-linked-list"><td>Convert BST to a sorted linked list</td><td>1</td><td>In <code>visit</code>, set <code>prev.right = node</code> and <code>node.left = None</code> (the first visited node is the head); <code>prev</code> starts as a dummy node.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def bst_to_sorted_list(root):            # nodes: .val .left .right
     head = prev = None
     stack, cur = [], root
@@ -299,7 +299,7 @@ def bst_to_sorted_list(root):            # nodes: .val .left .right
         prev = cur
         cur = cur.right
     return head
-</script></details></td></tr><tr><td>Find the k'th smallest element in BST</td><td>2</td><td>Use <code>kth_smallest</code>: count down in <code>visit</code> and stop when the counter reaches 0.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-find-the-k-th-smallest-element-in-bst"><td>Find the k'th smallest element in BST</td><td>2</td><td>Use <code>kth_smallest</code>: count down in <code>visit</code> and stop when the counter reaches 0.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def kth_smallest(root, k):               # 1-indexed
     stack, cur = [], root
     while stack or cur:
@@ -311,7 +311,7 @@ def kth_smallest(root, k):               # 1-indexed
         if k == 0:
             return cur.val               # k-th visited node
         cur = cur.right
-</script></details></td></tr><tr><td>Print BST in sorted order</td><td>3</td><td>Use <code>to_list</code>: just append each visited value; equal keys still come out in non-decreasing order.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-print-bst-in-sorted-order"><td>Print BST in sorted order</td><td>3</td><td>Use <code>to_list</code>: just append each visited value; equal keys still come out in non-decreasing order.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def sorted_order(root):
     out, stack, cur = [], [], root
     while stack or cur:
@@ -322,7 +322,7 @@ def sorted_order(root):
         out.append(cur.val)              # visit the node
         cur = cur.right                  # then its right subtree
     return out
-</script></details></td></tr><tr><td>Update keys in a BST</td><td>3</td><td>Use <code>greater_sum_tree</code>: reverse inorder, add the node's value to a running total, store the total back into the node.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-update-keys-in-a-bst"><td>Update keys in a BST</td><td>3</td><td>Use <code>greater_sum_tree</code>: reverse inorder, add the node's value to a running total, store the total back into the node.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def updateBST(root):
     total = 0                            # sum of everything visited so far
     stack, cur = [], root
@@ -356,7 +356,7 @@ def range_sum(root, low, high):           # sum of keys in [low, high]
         return range_sum(root.left, low, high)
     return (root.val + range_sum(root.left, low, high) +
             range_sum(root.right, low, high))
-</script><p>The two functions share one idea: the comparison with <code>lo</code>/<code>hi</code> decides what to do, and the limits are tightened as you go down. Validation tests the node itself; range sum uses the test to skip subtrees.</p><div class="box ex"><div class="lbl">Worked example</div><p>Tree: 5 with left child 1 and right child 4 (children 3 and 6). Call <code>is_bst(5, -inf, inf)</code>: fine. Left child 1 in (-inf, 5): fine. Right child 4 must lie in (5, inf), but 4 is not greater than 5, so it returns False. (Even if 4 were allowed, its left child 3 would break the limit 5 later.) The tree is not a BST: <b>False</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Check for BST</td><td>3</td><td>Use <code>is_bst</code> as written (strict limits: no duplicates).<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>The two functions share one idea: the comparison with <code>lo</code>/<code>hi</code> decides what to do, and the limits are tightened as you go down. Validation tests the node itself; range sum uses the test to skip subtrees.</p><div class="box ex"><div class="lbl">Worked example</div><p>Tree: 5 with left child 1 and right child 4 (children 3 and 6). Call <code>is_bst(5, -inf, inf)</code>: fine. Left child 1 in (-inf, 5): fine. Right child 4 must lie in (5, inf), but 4 is not greater than 5, so it returns False. (Even if 4 were allowed, its left child 3 would break the limit 5 later.) The tree is not a BST: <b>False</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-check-for-bst"><td>Check for BST</td><td>3</td><td>Use <code>is_bst</code> as written (strict limits: no duplicates).<details><summary>Full solution</summary><script type="text/plain" class="code">
 def isBST(root):
     stack = [(root, float('-inf'), float('inf'))]
     while stack:
@@ -368,7 +368,7 @@ def isBST(root):
         stack.append((node.left, lo, node.val))    # left < this node
         stack.append((node.right, node.val, hi))   # right > this node
     return True
-</script></details></td></tr><tr><td>Validate BST (NOT Partial)</td><td>3</td><td>Use <code>is_bst</code> as written and return a bool/printed True or False as the statement requires.<details><summary>Full solution</summary><p class="also">Solved together with <b>Check for BST</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-validate-bst-not-partial"><td>Validate BST (NOT Partial)</td><td>3</td><td>Use <code>is_bst</code> as written and return a bool/printed True or False as the statement requires.<details><summary>Full solution</summary><p class="also">Solved together with <b>Check for BST</b>.</p><script type="text/plain" class="code">
 def isBST(root):
     stack = [(root, float('-inf'), float('inf'))]
     while stack:
@@ -380,7 +380,7 @@ def isBST(root):
         stack.append((node.left, lo, node.val))    # left < this node
         stack.append((node.right, node.val, hi))   # right > this node
     return True
-</script></details></td></tr><tr><td>Range Sum of BST</td><td>3</td><td>Use <code>range_sum</code>; both ends are inclusive, so skip only when <code>&lt; low</code> or <code>&gt; high</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-range-sum-of-bst"><td>Range Sum of BST</td><td>3</td><td>Use <code>range_sum</code>; both ends are inclusive, so skip only when <code>&lt; low</code> or <code>&gt; high</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)
 
@@ -428,7 +428,7 @@ def lca(root, a, b):                      # a and b both exist in the BST
             root = root.right
         else:
             return root                   # split point (or equals one of them)
-</script><p>Every function is one walk. <code>search</code> and <code>lca</code> return a node, <code>floor_ceil</code> returns remembered candidates, and <code>insert</code> attaches a leaf. Min is <code>while root.left: root = root.left</code> and max is the mirror image.</p><div class="box ex"><div class="lbl">Worked example</div><p>BST: 8 with left child 4 (children 2 and 6) and right child 12 (children 10 and 14). floor and ceil of x = 7. At 8: 8 &gt; 7, so ceil candidate 8, go left. At 4: 4 &lt; 7, so floor candidate 4, go right. At 6: 6 &lt; 7, floor candidate 6, go right. Reached <code>None</code>. The answer is <b>floor 6, ceil 8</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Inorder Predecessor and Successor in BST</td><td>2</td><td>Run two loops with strict tests. Predecessor: if <code>val &lt; x</code> remember it and go right, else go left. Successor: if <code>val &gt; x</code> remember it and go left, else go right.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>Every function is one walk. <code>search</code> and <code>lca</code> return a node, <code>floor_ceil</code> returns remembered candidates, and <code>insert</code> attaches a leaf. Min is <code>while root.left: root = root.left</code> and max is the mirror image.</p><div class="box ex"><div class="lbl">Worked example</div><p>BST: 8 with left child 4 (children 2 and 6) and right child 12 (children 10 and 14). floor and ceil of x = 7. At 8: 8 &gt; 7, so ceil candidate 8, go left. At 4: 4 &lt; 7, so floor candidate 4, go right. At 6: 6 &lt; 7, floor candidate 6, go right. Reached <code>None</code>. The answer is <b>floor 6, ceil 8</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-inorder-predecessor-and-successor-in-bst"><td>Inorder Predecessor and Successor in BST</td><td>2</td><td>Run two loops with strict tests. Predecessor: if <code>val &lt; x</code> remember it and go right, else go left. Successor: if <code>val &gt; x</code> remember it and go left, else go right.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def find_pre_suc(root, key):             # returns [predecessor, successor]
     pre = suc = -1
     cur = root
@@ -452,7 +452,7 @@ def find_pre_suc(root, key):             # returns [predecessor, successor]
                 suc = t.val
             break
     return [pre, suc]
-</script></details></td></tr><tr><td>Find Floor and Ceil in a BST</td><td>2</td><td>Use <code>floor_ceil</code>; an exact match returns x for both; start with -1.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-find-floor-and-ceil-in-a-bst"><td>Find Floor and Ceil in a BST</td><td>2</td><td>Use <code>floor_ceil</code>; an exact match returns x for both; start with -1.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def find_floor_ceil(root, x):            # returns [floor, ceiling]
     floor = ceil = -1
     cur = root
@@ -466,7 +466,7 @@ def find_floor_ceil(root, x):            # returns [floor, ceiling]
             ceil = cur.val               # best "≥ x" so far
             cur = cur.left
     return [floor, ceil]
-</script></details></td></tr><tr><td>Insertion into BST</td><td>2</td><td>Use <code>insert</code> and return the root; an empty tree gives the new node as root.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-insertion-into-bst"><td>Insertion into BST</td><td>2</td><td>Use <code>insert</code> and return the root; an empty tree gives the new node as root.<details><summary>Full solution</summary><script type="text/plain" class="code">
 class Node:                              # assumed node: .val .left .right
     def __init__(self, val, left=None, right=None):
         self.val, self.left, self.right = val, left, right
@@ -487,14 +487,14 @@ def insertIntoBST(root, val):
                 break
             cur = cur.right
     return root
-</script></details></td></tr><tr><td>Minimum in BST (Partial)</td><td>2</td><td>Walk left until <code>left</code> is <code>None</code>; return -1 for an empty tree.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-minimum-in-bst-partial"><td>Minimum in BST (Partial)</td><td>2</td><td>Walk left until <code>left</code> is <code>None</code>; return -1 for an empty tree.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def minValue(root):
     if root is None:
         return -1                        # no such value
     while root.left:                     # keep going left
         root = root.left
     return root.val
-</script></details></td></tr><tr><td>Book Searching</td><td>2</td><td>Use <code>search</code> and return <code>True</code> if a node came back, else <code>False</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Searching a key in a Binary Search Tree</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-book-searching"><td>Book Searching</td><td>2</td><td>Use <code>search</code> and return <code>True</code> if a node came back, else <code>False</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Searching a key in a Binary Search Tree</b>.</p><script type="text/plain" class="code">
 def findBook(root, key):                 # returns True / False
     cur = root
     while cur:
@@ -505,7 +505,7 @@ def findBook(root, key):                 # returns True / False
 
 def search_in_bst(root, key):            # same walk, returns 1 / 0
     return 1 if findBook(root, key) else 0
-</script></details></td></tr><tr><td>Searching a key in a Binary Search Tree</td><td>3</td><td>Use <code>search</code>; print or return True/False (or 1/0) as the statement asks.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-searching-a-key-in-a-binary-search-tree"><td>Searching a key in a Binary Search Tree</td><td>3</td><td>Use <code>search</code>; print or return True/False (or 1/0) as the statement asks.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def findBook(root, key):                 # returns True / False
     cur = root
     while cur:
@@ -516,7 +516,7 @@ def findBook(root, key):                 # returns True / False
 
 def search_in_bst(root, key):            # same walk, returns 1 / 0
     return 1 if findBook(root, key) else 0
-</script></details></td></tr><tr><td>Lowest Common Ancestor in a BST</td><td>3</td><td>First check both values exist with <code>search</code>; if either is missing return -1, otherwise use <code>lca</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-lowest-common-ancestor-in-a-bst"><td>Lowest Common Ancestor in a BST</td><td>3</td><td>First check both values exist with <code>search</code>; if either is missing return -1, otherwise use <code>lca</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def LCA(root, n1, n2):                   # returns the node, or None
     def has(v):                          # plain BST search
         cur = root
@@ -535,7 +535,7 @@ def LCA(root, n1, n2):                   # returns the node, or None
             cur = cur.right              # both on the right
         else:
             return cur                   # they split here (or one equals cur)
-</script></details></td></tr><tr><td>Difference in operations</td><td>2</td><td>Min by walking left, max by walking right, then answer <code>mn * mx - (mn + mx)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-difference-in-operations"><td>Difference in operations</td><td>2</td><td>Min by walking left, max by walking right, then answer <code>mn * mx - (mn + mx)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def calculateDifference(root):
     lo = root
     while lo.left:                       # leftmost node = minimum
@@ -567,7 +567,7 @@ def has_path_sum(root, target):           # root-to-leaf path adding to target
 def max_root_leaf(root):                  # largest root-to-leaf sum (root not None)
     kids = [max_root_leaf(c) for c in (root.left, root.right) if c]
     return root.val + (max(kids) if kids else 0)   # leaf: just its own value
-</script><p>Each function follows: base case, call both children, combine. The combine line is the only thing that changes (<code>max</code>, <code>or</code>, an imbalance test). In <code>max_root_leaf</code> the <code>if c</code> filter makes sure a missing child is never treated as a path of sum 0.</p><div class="box ex"><div class="lbl">Worked example</div><p>Tree: 1 with left child 2 (children 4 and 5) and right child 3. <code>max_root_leaf</code> at leaf 4 gives 4, at leaf 5 gives 5, so node 2 gives 2 + 5 = 7. Leaf 3 gives 3. The root gives 1 + max(7, 3) = 8. The best root-to-leaf sum is <b>8</b> (path 1 → 2 → 5).</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Is Height Balanced Binary Tree?</td><td>3</td><td>Use <code>balanced</code>; the -1 signal stops the work early and keeps it O(n).<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>Each function follows: base case, call both children, combine. The combine line is the only thing that changes (<code>max</code>, <code>or</code>, an imbalance test). In <code>max_root_leaf</code> the <code>if c</code> filter makes sure a missing child is never treated as a path of sum 0.</p><div class="box ex"><div class="lbl">Worked example</div><p>Tree: 1 with left child 2 (children 4 and 5) and right child 3. <code>max_root_leaf</code> at leaf 4 gives 4, at leaf 5 gives 5, so node 2 gives 2 + 5 = 7. Leaf 3 gives 3. The root gives 1 + max(7, 3) = 8. The best root-to-leaf sum is <b>8</b> (path 1 → 2 → 5).</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-is-height-balanced-binary-tree"><td>Is Height Balanced Binary Tree?</td><td>3</td><td>Use <code>balanced</code>; the -1 signal stops the work early and keeps it O(n).<details><summary>Full solution</summary><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)
 
@@ -583,7 +583,7 @@ def is_height_balanced(root):
             return -1
         return 1 + max(l, r)
     return h(root) >= 0
-</script></details></td></tr><tr><td>Target Sum In BT</td><td>3</td><td>Use <code>has_path_sum</code>; the leaf test decides the answer, <code>or</code> joins the children.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-target-sum-in-bt"><td>Target Sum In BT</td><td>3</td><td>Use <code>has_path_sum</code>; the leaf test decides the answer, <code>or</code> joins the children.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)
 
@@ -594,7 +594,7 @@ def has_path_sum(root, targetSum):
         return root.val == targetSum     # leaf: the path must end exactly here
     rest = targetSum - root.val          # what the rest of the path must add up to
     return has_path_sum(root.left, rest) or has_path_sum(root.right, rest)
-</script></details></td></tr><tr><td>Maximum Path Sum from Root to Leaf</td><td>4</td><td>Use <code>max_root_leaf</code>; with one child only that child is used, with none it is a leaf.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-maximum-path-sum-from-root-to-leaf"><td>Maximum Path Sum from Root to Leaf</td><td>4</td><td>Use <code>max_root_leaf</code>; with one child only that child is used, with none it is a leaf.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import sys
 sys.setrecursionlimit(100000)
 
@@ -620,7 +620,7 @@ def right_view(root):
 
 def left_view(root):
     return [lv[0].val for lv in levels(root)]    # first node of each level
-</script><p><code>levels</code> is the engine. Each question is a one-line summary of the levels: their count, their last node, their first node. Any per-level statistic (sum, max, average) fits the same shape.</p><div class="box ex"><div class="lbl">Worked example</div><p>Tree: 1 with left child 2 (which has left child 4) and right child 3. Level 1 is [1]. Level 2 is [2, 3]. Level 3 is [4]. The last node of each level is 1, 3, 4. Note 4 is a LEFT child, yet it is visible from the right. The right view is <b>[1, 3, 4]</b> and the depth is 3.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Maximum Depth of BT</td><td>3</td><td>Return <code>len(levels(root))</code>: one level, one more depth; an empty tree gives 0.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>levels</code> is the engine. Each question is a one-line summary of the levels: their count, their last node, their first node. Any per-level statistic (sum, max, average) fits the same shape.</p><div class="box ex"><div class="lbl">Worked example</div><p>Tree: 1 with left child 2 (which has left child 4) and right child 3. Level 1 is [1]. Level 2 is [2, 3]. Level 3 is [4]. The last node of each level is 1, 3, 4. Note 4 is a LEFT child, yet it is visible from the right. The right view is <b>[1, 3, 4]</b> and the depth is 3.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-maximum-depth-of-bt"><td>Maximum Depth of BT</td><td>3</td><td>Return <code>len(levels(root))</code>: one level, one more depth; an empty tree gives 0.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def max_depth(root):
     depth = 0
     level = [root] if root else []       # nodes of the current level
@@ -628,7 +628,7 @@ def max_depth(root):
         depth += 1                       # one more level exists
         level = [c for n in level for c in (n.left, n.right) if c]
     return depth
-</script></details></td></tr><tr><td>Right Side View of tree</td><td>4</td><td>Return the last node of each level; the judge's function may be named <code>left_view</code> even though it asks for the right view, so match the required name.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-right-side-view-of-tree"><td>Right Side View of tree</td><td>4</td><td>Return the last node of each level; the judge's function may be named <code>left_view</code> even though it asks for the right view, so match the required name.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def left_view(root):                     # judge's name; returns the RIGHT view
     out = []
     level = [root] if root else []       # nodes of one level, left to right
@@ -673,7 +673,7 @@ class Heap:
     def valid(self):                      # no child may beat its parent
         a = self.a
         return all(not self.before(a[i], a[(i - 1) // 2]) for i in range(1, len(a)))
-</script><p><code>is_min</code> is the only switch between min and max versions. <code>push</code> is the sift-up question, <code>pop</code> plus <code>_down</code> is the delete question, <code>build</code> is the bottom-up question, <code>valid</code> is the check question. For up-heapify building, call <code>push</code> for each element instead of <code>build</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>Min-heap [2, 5, 3, 9, 6]. Insert 1: append, array is [2, 5, 3, 9, 6, 1], index 5. Parent index 2 holds 3 and 1 &lt; 3, swap: [2, 5, 1, 9, 6, 3], index 2. Parent index 0 holds 2 and 1 &lt; 2, swap: [1, 5, 2, 9, 6, 3], index 0 has no parent. Result <b>[1, 5, 2, 9, 6, 3]</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Insertion in Min Heap (Partial)</td><td>2</td><td>Call <code>push</code> on a min-heap (<code>is_min=True</code>).<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>is_min</code> is the only switch between min and max versions. <code>push</code> is the sift-up question, <code>pop</code> plus <code>_down</code> is the delete question, <code>build</code> is the bottom-up question, <code>valid</code> is the check question. For up-heapify building, call <code>push</code> for each element instead of <code>build</code>.</p><div class="box ex"><div class="lbl">Worked example</div><p>Min-heap [2, 5, 3, 9, 6]. Insert 1: append, array is [2, 5, 3, 9, 6, 1], index 5. Parent index 2 holds 3 and 1 &lt; 3, swap: [2, 5, 1, 9, 6, 3], index 2. Parent index 0 holds 2 and 1 &lt; 2, swap: [1, 5, 2, 9, 6, 3], index 0 has no parent. Result <b>[1, 5, 2, 9, 6, 3]</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-insertion-in-min-heap-partial"><td>Insertion in Min Heap (Partial)</td><td>2</td><td>Call <code>push</code> on a min-heap (<code>is_min=True</code>).<details><summary>Full solution</summary><script type="text/plain" class="code">
 def insert(heap, x, is_max=False):       # in place; also returns the heap
     better = (lambda a, b: a > b) if is_max else (lambda a, b: a < b)
     heap.append(x)                       # keep the tree complete
@@ -685,7 +685,7 @@ def insert(heap, x, is_max=False):       # in place; also returns the heap
         heap[i], heap[p] = heap[p], heap[i]
         i = p                            # continue from the parent's slot
     return heap
-</script></details></td></tr><tr><td>Insert into Max-Heap</td><td>3</td><td>Same <code>push</code> with <code>is_min=False</code>, so the comparison is flipped.<details><summary>Full solution</summary><p class="also">Solved together with <b>Insertion in Min Heap (Partial)</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-insert-into-max-heap"><td>Insert into Max-Heap</td><td>3</td><td>Same <code>push</code> with <code>is_min=False</code>, so the comparison is flipped.<details><summary>Full solution</summary><p class="also">Solved together with <b>Insertion in Min Heap (Partial)</b>.</p><script type="text/plain" class="code">
 def insert(heap, x, is_max=False):       # in place; also returns the heap
     better = (lambda a, b: a > b) if is_max else (lambda a, b: a < b)
     heap.append(x)                       # keep the tree complete
@@ -697,7 +697,7 @@ def insert(heap, x, is_max=False):       # in place; also returns the heap
         heap[i], heap[p] = heap[p], heap[i]
         i = p                            # continue from the parent's slot
     return heap
-</script></details></td></tr><tr><td>Delete from Min-Heap</td><td>2</td><td>Call <code>pop</code> on a min-heap: it returns the old root and sifts the moved last element down.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-delete-from-min-heap"><td>Delete from Min-Heap</td><td>2</td><td>Call <code>pop</code> on a min-heap: it returns the old root and sifts the moved last element down.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def delete_from_heap(heap, is_max=False):    # returns the old root
     before = (lambda a, b: a > b) if is_max else (lambda a, b: a < b)
     top, last = heap[0], heap.pop()      # last leaf is removed
@@ -713,7 +713,7 @@ def delete_from_heap(heap, is_max=False):    # returns the old root
             heap[i], heap[c] = heap[c], heap[i]
             i = c
     return top
-</script></details></td></tr><tr><td>Delete from Max-Heap</td><td>3</td><td>Same <code>pop</code> with <code>is_min=False</code>; pick the larger child while sifting down.<details><summary>Full solution</summary><p class="also">Solved together with <b>Delete from Min-Heap</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-delete-from-max-heap"><td>Delete from Max-Heap</td><td>3</td><td>Same <code>pop</code> with <code>is_min=False</code>; pick the larger child while sifting down.<details><summary>Full solution</summary><p class="also">Solved together with <b>Delete from Min-Heap</b>.</p><script type="text/plain" class="code">
 def delete_from_heap(heap, is_max=False):    # returns the old root
     before = (lambda a, b: a > b) if is_max else (lambda a, b: a < b)
     top, last = heap[0], heap.pop()      # last leaf is removed
@@ -729,7 +729,7 @@ def delete_from_heap(heap, is_max=False):    # returns the old root
             heap[i], heap[c] = heap[c], heap[i]
             i = c
     return top
-</script></details></td></tr><tr><td>Implementation of Priority Queue</td><td>3</td><td>Wrap the class: <code>push</code>, <code>pop</code>, <code>getMin</code> returns <code>a[0]</code>, <code>empty</code> and <code>size</code> use the list length.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-implementation-of-priority-queue"><td>Implementation of Priority Queue</td><td>3</td><td>Wrap the class: <code>push</code>, <code>pop</code>, <code>getMin</code> returns <code>a[0]</code>, <code>empty</code> and <code>size</code> use the list length.<details><summary>Full solution</summary><script type="text/plain" class="code">
 class PriorityQueue:
     def __init__(self, is_max=False):
         self.h, self.mx = [], is_max
@@ -760,7 +760,7 @@ class PriorityQueue:
                 h[i], h[c] = h[c], h[i]
                 i = c
         return top
-</script></details></td></tr><tr><td>Implementation of MAX Priority Queue</td><td>3</td><td>Same class with <code>is_min=False</code>; <code>getMax</code> returns <code>a[0]</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Implementation of Priority Queue</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-implementation-of-max-priority-queue"><td>Implementation of MAX Priority Queue</td><td>3</td><td>Same class with <code>is_min=False</code>; <code>getMax</code> returns <code>a[0]</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Implementation of Priority Queue</b>.</p><script type="text/plain" class="code">
 class PriorityQueue:
     def __init__(self, is_max=False):
         self.h, self.mx = [], is_max
@@ -791,7 +791,7 @@ class PriorityQueue:
                 h[i], h[c] = h[c], h[i]
                 i = c
         return top
-</script></details></td></tr><tr><td>Heap from Array</td><td>3</td><td>Statement wants up-heapify: start with an empty max-heap and <code>push</code> the values one by one in order (sample: 10 2 15 7 12 90 gives 90 12 15 2 7 10).<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-heap-from-array"><td>Heap from Array</td><td>3</td><td>Statement wants up-heapify: start with an empty max-heap and <code>push</code> the values one by one in order (sample: 10 2 15 7 12 90 gives 90 12 15 2 7 10).<details><summary>Full solution</summary><script type="text/plain" class="code">
 def build_heap(values):                  # MAX-heap by repeated up-heapify
     heap = []
     for x in values:
@@ -816,7 +816,7 @@ def build_minheap(a):                    # MIN-heap, bottom-up, in place
                 break
             a[i], a[c] = a[c], a[i]
             i = c
-</script></details></td></tr><tr><td>Build Min Heap</td><td>3</td><td>Use <code>build</code> with <code>is_min=True</code> (sift down from index <code>n // 2 - 1</code> to 0) unless the statement names insertion.<details><summary>Full solution</summary><p class="also">Solved together with <b>Heap from Array</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-build-min-heap"><td>Build Min Heap</td><td>3</td><td>Use <code>build</code> with <code>is_min=True</code> (sift down from index <code>n // 2 - 1</code> to 0) unless the statement names insertion.<details><summary>Full solution</summary><p class="also">Solved together with <b>Heap from Array</b>.</p><script type="text/plain" class="code">
 def build_heap(values):                  # MAX-heap by repeated up-heapify
     heap = []
     for x in values:
@@ -841,13 +841,13 @@ def build_minheap(a):                    # MIN-heap, bottom-up, in place
                 break
             a[i], a[c] = a[c], a[i]
             i = c
-</script></details></td></tr><tr><td>Check MAX Heap</td><td>3</td><td>Use <code>valid</code> with <code>is_min=False</code>: only the parent ≥ child rule, equal is fine.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-check-max-heap"><td>Check MAX Heap</td><td>3</td><td>Use <code>valid</code> with <code>is_min=False</code>: only the parent ≥ child rule, equal is fine.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def is_max_heap(arr):
     for i in range(1, len(arr)):         # every non-root node
         if arr[(i - 1) // 2] < arr[i]:   # parent smaller than child
             return False
     return True
-</script></details></td></tr><tr><td>Second Minimum in a Heap</td><td>2</td><td>No loops: it is <code>min(a[1], a[2])</code>, or <code>a[1]</code> when the heap has only two items.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-second-minimum-in-a-heap"><td>Second Minimum in a Heap</td><td>2</td><td>No loops: it is <code>min(a[1], a[2])</code>, or <code>a[1]</code> when the heap has only two items.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def findMinimum(heap):                   # heap: valid min-heap list, n >= 2
     if len(heap) == 2:
         return heap[1]                   # only one child exists
@@ -888,7 +888,7 @@ def merge_k(arrays):                      # K sorted lists -> one sorted list
         if j + 1 < len(arrays[i]):
             heapq.heappush(h, (arrays[i][j + 1], i, j + 1))
     return out
-</script><p>Read each function as: build the heap, loop "pop, compute, push". The negation trick appears wherever a max-heap is needed. <code>min_ops_non_increasing</code> uses a min-heap of earlier values and a second push of <code>v</code>, which is the only non-obvious line.</p><div class="box ex"><div class="lbl">Worked example</div><p>stones = [2, 7, 4, 1, 8, 1]. Smash 8 and 7: left 1, stones 2, 4, 1, 1, 1. Smash 4 and 2: left 2, stones 2, 1, 1, 1. Smash 2 and 1: left 1, stones 1, 1, 1. Smash 1 and 1: both vanish, stones 1. One stone left, weight <b>1</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Add to Maximum</td><td>1</td><td>Use <code>add_to_maximum</code>: pop the max, add <code>x</code>, push back; answer is the top at the end.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>Read each function as: build the heap, loop "pop, compute, push". The negation trick appears wherever a max-heap is needed. <code>min_ops_non_increasing</code> uses a min-heap of earlier values and a second push of <code>v</code>, which is the only non-obvious line.</p><div class="box ex"><div class="lbl">Worked example</div><p>stones = [2, 7, 4, 1, 8, 1]. Smash 8 and 7: left 1, stones 2, 4, 1, 1, 1. Smash 4 and 2: left 2, stones 2, 1, 1, 1. Smash 2 and 1: left 1, stones 1, 1, 1. Smash 1 and 1: both vanish, stones 1. One stone left, weight <b>1</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-add-to-maximum"><td>Add to Maximum</td><td>1</td><td>Use <code>add_to_maximum</code>: pop the max, add <code>x</code>, push back; answer is the top at the end.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def add_to_maximum(nums, ops):
@@ -898,7 +898,7 @@ def add_to_maximum(nums, ops):
         top = -heapq.heappop(heap)       # current maximum
         heapq.heappush(heap, -(top + x)) # put the changed value back
     return -heap[0]                      # final maximum
-</script></details></td></tr><tr><td>Last Stone Weight</td><td>2</td><td>Use <code>last_stone</code>: pop two, push the difference when it is not zero, return 0 if nothing is left.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-last-stone-weight"><td>Last Stone Weight</td><td>2</td><td>Use <code>last_stone</code>: pop two, push the difference when it is not zero, return 0 if nothing is left.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def lastStoneWeight(stones):
@@ -910,7 +910,7 @@ def lastStoneWeight(stones):
         if y != x:
             heapq.heappush(h, -(y - x))  # what is left of the heavier stone
     return -h[0] if h else 0
-</script></details></td></tr><tr><td>Minimum operations to make array non-Increasing</td><td>3</td><td>Use <code>min_ops_non_increasing</code>: pay <code>v - smallest earlier value</code> whenever the sequence would rise, and push <code>v</code> again.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-minimum-operations-to-make-array-non-increasing"><td>Minimum operations to make array non-Increasing</td><td>3</td><td>Use <code>min_ops_non_increasing</code>: pay <code>v - smallest earlier value</code> whenever the sequence would rise, and push <code>v</code> again.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def minOperations(n, a):
@@ -921,7 +921,7 @@ def minOperations(n, a):
             ans += v - heapq.heappop(h)  # pay to lift it up to v
             heapq.heappush(h, v)
     return ans
-</script></details></td></tr><tr><td>Merge K sorted array</td><td>3</td><td>Use <code>merge_k</code> on the rows of the matrix; print each merged row in the required format.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-merge-k-sorted-array"><td>Merge K sorted array</td><td>3</td><td>Use <code>merge_k</code> on the rows of the matrix; print each merged row in the required format.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def merge_k(arrays):
@@ -966,7 +966,7 @@ def min_cost_hire(quality, wage, k):      # pay all at the group's top rate
         if len(h) > k: tot += heapq.heappop(h)    # drop the biggest quality
         if len(h) == k: best = min(best, rate * tot)
     return best
-</script><p><code>keep</code> is the whole size-k idea; the first two functions are keep, then read the top. <code>prefix_medians</code> uses two heaps whose sizes differ by at most one. <code>min_cost_hire</code> sorts first so that the current rate is the group's maximum rate, then keeps the k smallest qualities in a heap.</p><div class="box ex"><div class="lbl">Worked example</div><p>Stream 4, 5, 8, 2 with k = 3. Push 4: heap [4], fewer than 3 items, answer -1. Push 5: [4, 5], answer -1. Push 8: [4, 5, 8], top 4 is the 3rd largest, answer 4. Push 2: heap [2, 4, 5, 8] has 4 items, pop 2, heap [4, 5, 8], top 4. The answers are <b>[-1, -1, 4, 4]</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Kth largest element in a stream</td><td>3</td><td>Use <code>kth_largest_stream</code>; output -1 until k items have arrived.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>keep</code> is the whole size-k idea; the first two functions are keep, then read the top. <code>prefix_medians</code> uses two heaps whose sizes differ by at most one. <code>min_cost_hire</code> sorts first so that the current rate is the group's maximum rate, then keeps the k smallest qualities in a heap.</p><div class="box ex"><div class="lbl">Worked example</div><p>Stream 4, 5, 8, 2 with k = 3. Push 4: heap [4], fewer than 3 items, answer -1. Push 5: [4, 5], answer -1. Push 8: [4, 5, 8], top 4 is the 3rd largest, answer 4. Push 2: heap [2, 4, 5, 8] has 4 items, pop 2, heap [4, 5, 8], top 4. The answers are <b>[-1, -1, 4, 4]</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-kth-largest-element-in-a-stream"><td>Kth largest element in a stream</td><td>3</td><td>Use <code>kth_largest_stream</code>; output -1 until k items have arrived.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def kth_in_stream(stream, k):
@@ -977,7 +977,7 @@ def kth_in_stream(stream, k):
             heapq.heappop(heap)          # drop the smallest of k+1
         out.append(heap[0] if len(heap) == k else -1)
     return out
-</script></details></td></tr><tr><td>Sum of Kth Largest and Smallest in a Stream</td><td>3</td><td>Use <code>kth_pair_sums</code>: feed the initial array first without output, then output after each query (assumes at least k numbers exist).<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-sum-of-kth-largest-and-smallest-in-a-stream"><td>Sum of Kth Largest and Smallest in a Stream</td><td>3</td><td>Use <code>kth_pair_sums</code>: feed the initial array first without output, then output after each query (assumes at least k numbers exist).<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def kthLargestSmallest(nums, queries, K):
@@ -996,7 +996,7 @@ def kthLargestSmallest(nums, queries, K):
         add(q)
         out.append(-small[0] + large[0]) # Kth smallest + Kth largest
     return out
-</script></details></td></tr><tr><td>Strange Prefix Median</td><td>4</td><td>Use <code>prefix_medians</code>; report only at odd prefix lengths (even index <code>i</code>).<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-strange-prefix-median"><td>Strange Prefix Median</td><td>4</td><td>Use <code>prefix_medians</code>; report only at odd prefix lengths (even index <code>i</code>).<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def odd_prefix_medians(a):
@@ -1009,7 +1009,7 @@ def odd_prefix_medians(a):
         if i % 2 == 0:                   # prefix length i+1 is odd
             out.append(-lo[0])           # median = top of lo
     return out
-</script></details></td></tr><tr><td>Minimum Cost to Hire K Workers</td><td>4</td><td>Use <code>min_cost_hire</code>; rate is wage divided by quality and the current rate is the group's highest.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-minimum-cost-to-hire-k-workers"><td>Minimum Cost to Hire K Workers</td><td>4</td><td>Use <code>min_cost_hire</code>; rate is wage divided by quality and the current rate is the group's highest.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def mincostToHireWorkers(quality, wage, k):
@@ -1058,7 +1058,7 @@ def count_pivots(a):                      # no partition: prefix max, suffix min
         cnt += left < a[i] < right[i + 1]         # max before < a[i] < min after
         left = max(left, a[i])
     return cnt
-</script><p><code>partition</code> is the core and is reused by the sort and the select. The <code>before</code> function is the only place where ascending, descending and student ordering differ. <code>count_pivots</code> is a separate counting idea (prefix maximum and suffix minimum), not a partition.</p><div class="box ex"><div class="lbl">Worked example</div><p>Partition [4, 2, 7, 1, 5] with the last element 5 as pivot. j = 0: 4 ≤ 5, boundary i = 0 (swap with itself). j = 1: 2 ≤ 5, i = 1. j = 2: 7 is bigger, skip. j = 3: 1 ≤ 5, i = 2, swap a[2] and a[3]: [4, 2, 1, 7, 5]. Swap the pivot into slot i + 1 = 3: [4, 2, 1, 5, 7]. The result is <b>index 3, array [4, 2, 1, 5, 7]</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Partition the Array Using First Element as Pivot</td><td>2</td><td>Pivot is <code>a[lo]</code>: scan <code>j</code> from <code>lo + 1</code> with <code>&lt;</code>, boundary <code>i</code> starts at <code>lo</code>, and finally swap <code>a[lo]</code> with <code>a[i]</code>; return <code>i</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>partition</code> is the core and is reused by the sort and the select. The <code>before</code> function is the only place where ascending, descending and student ordering differ. <code>count_pivots</code> is a separate counting idea (prefix maximum and suffix minimum), not a partition.</p><div class="box ex"><div class="lbl">Worked example</div><p>Partition [4, 2, 7, 1, 5] with the last element 5 as pivot. j = 0: 4 ≤ 5, boundary i = 0 (swap with itself). j = 1: 2 ≤ 5, i = 1. j = 2: 7 is bigger, skip. j = 3: 1 ≤ 5, i = 2, swap a[2] and a[3]: [4, 2, 1, 7, 5]. Swap the pivot into slot i + 1 = 3: [4, 2, 1, 5, 7]. The result is <b>index 3, array [4, 2, 1, 5, 7]</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-partition-the-array-using-first-element-as-pivot"><td>Partition the Array Using First Element as Pivot</td><td>2</td><td>Pivot is <code>a[lo]</code>: scan <code>j</code> from <code>lo + 1</code> with <code>&lt;</code>, boundary <code>i</code> starts at <code>lo</code>, and finally swap <code>a[lo]</code> with <code>a[i]</code>; return <code>i</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def partition_first(arr, lo, hi):        # pivot = arr[lo]; judge: partition_array
     pivot, i = arr[lo], lo               # arr[lo+1..i] are smaller than pivot
     for j in range(lo + 1, hi + 1):
@@ -1076,7 +1076,7 @@ def partition_last(arr, lo, hi):         # pivot = arr[hi]; "<=" goes left
             arr[i], arr[j] = arr[j], arr[i]
     arr[i + 1], arr[hi] = arr[hi], arr[i + 1]
     return i + 1
-</script></details></td></tr><tr><td>Partition the Array Using Last Element as Pivot</td><td>2</td><td>Use <code>partition</code> exactly (pivot <code>a[hi]</code>, values <code>&lt;=</code> pivot go left) and return its result.<details><summary>Full solution</summary><p class="also">Solved together with <b>Partition the Array Using First Element as Pivot</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-partition-the-array-using-last-element-as-pivot"><td>Partition the Array Using Last Element as Pivot</td><td>2</td><td>Use <code>partition</code> exactly (pivot <code>a[hi]</code>, values <code>&lt;=</code> pivot go left) and return its result.<details><summary>Full solution</summary><p class="also">Solved together with <b>Partition the Array Using First Element as Pivot</b>.</p><script type="text/plain" class="code">
 def partition_first(arr, lo, hi):        # pivot = arr[lo]; judge: partition_array
     pivot, i = arr[lo], lo               # arr[lo+1..i] are smaller than pivot
     for j in range(lo + 1, hi + 1):
@@ -1094,7 +1094,7 @@ def partition_last(arr, lo, hi):         # pivot = arr[hi]; "<=" goes left
             arr[i], arr[j] = arr[j], arr[i]
     arr[i + 1], arr[hi] = arr[hi], arr[i + 1]
     return i + 1
-</script></details></td></tr><tr><td>Implementing Quick Sort</td><td>3</td><td>Call <code>quick_sort(nums, 0, len(nums) - 1)</code> for ascending order.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-implementing-quick-sort"><td>Implementing Quick Sort</td><td>3</td><td>Call <code>quick_sort(nums, 0, len(nums) - 1)</code> for ascending order.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import random
 
 def quick_sort(a, lo, hi, before=lambda x, y: x < y):
@@ -1121,7 +1121,7 @@ def quick_sort(a, lo, hi, before=lambda x, y: x < y):
 # ascending: quick_sort(nums, 0, len(nums) - 1)
 # descending: quick_sort(nums, 0, len(nums) - 1, lambda x, y: x > y)
 # students [name, marks]: before = lambda x, y: (x[1], x[0]) < (y[1], y[0])
-</script></details></td></tr><tr><td>Sort Students by Marks</td><td>3</td><td>Use <code>before = lambda x, y: (x[1], x[0]) &lt; (y[1], y[0])</code> on <code>[name, marks]</code> rows so ties break by name.<details><summary>Full solution</summary><p class="also">Solved together with <b>Implementing Quick Sort</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-sort-students-by-marks"><td>Sort Students by Marks</td><td>3</td><td>Use <code>before = lambda x, y: (x[1], x[0]) &lt; (y[1], y[0])</code> on <code>[name, marks]</code> rows so ties break by name.<details><summary>Full solution</summary><p class="also">Solved together with <b>Implementing Quick Sort</b>.</p><script type="text/plain" class="code">
 import random
 
 def quick_sort(a, lo, hi, before=lambda x, y: x < y):
@@ -1148,7 +1148,7 @@ def quick_sort(a, lo, hi, before=lambda x, y: x < y):
 # ascending: quick_sort(nums, 0, len(nums) - 1)
 # descending: quick_sort(nums, 0, len(nums) - 1, lambda x, y: x > y)
 # students [name, marks]: before = lambda x, y: (x[1], x[0]) < (y[1], y[0])
-</script></details></td></tr><tr><td>Implementing Quick Sort - Reverse Sorted (Partial)</td><td>3</td><td>Use <code>before = lambda x, y: x &gt; y</code> to sort in descending order.<details><summary>Full solution</summary><p class="also">Solved together with <b>Implementing Quick Sort</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-implementing-quick-sort-reverse-sorted-partial"><td>Implementing Quick Sort - Reverse Sorted (Partial)</td><td>3</td><td>Use <code>before = lambda x, y: x &gt; y</code> to sort in descending order.<details><summary>Full solution</summary><p class="also">Solved together with <b>Implementing Quick Sort</b>.</p><script type="text/plain" class="code">
 import random
 
 def quick_sort(a, lo, hi, before=lambda x, y: x < y):
@@ -1175,7 +1175,7 @@ def quick_sort(a, lo, hi, before=lambda x, y: x < y):
 # ascending: quick_sort(nums, 0, len(nums) - 1)
 # descending: quick_sort(nums, 0, len(nums) - 1, lambda x, y: x > y)
 # students [name, marks]: before = lambda x, y: (x[1], x[0]) < (y[1], y[0])
-</script></details></td></tr><tr><td>Quick Select (Kth Smallest)</td><td>3</td><td>Call <code>quick_select(a, 0, n - 1, k - 1)</code> on a copy of the array.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-quick-select-kth-smallest"><td>Quick Select (Kth Smallest)</td><td>3</td><td>Call <code>quick_select(a, 0, n - 1, k - 1)</code> on a copy of the array.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import random
 
 def kth_smallest(arr, k):                # k is 1-indexed
@@ -1196,7 +1196,7 @@ def kth_smallest(arr, k):                # k is 1-indexed
             lo = i + 1                   # answer is to the right
         else:
             hi = i - 1                   # answer is to the left
-</script></details></td></tr><tr><td>Count the Number of Potential Pivots</td><td>3</td><td>Use <code>count_pivots</code>: the element must beat every value before it and lose to every value after it.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-count-the-number-of-potential-pivots"><td>Count the Number of Potential Pivots</td><td>3</td><td>Use <code>count_pivots</code>: the element must beat every value before it and lose to every value after it.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def count_pivots(arr, n):
     right_min = [0] * n                  # right_min[i] = min of arr[i+1:]
     m = float('inf')

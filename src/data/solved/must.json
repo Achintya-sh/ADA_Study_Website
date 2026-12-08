@@ -1,0 +1,207 @@
+[
+ {
+  "tier": 1,
+  "group": "Dynamic programming: knapsack, subset sum, coin change",
+  "titles": [
+   "0/1 Knapsack",
+   "Unbounded Knapsack Problem",
+   "Equal Sum Partition",
+   "Count Subsets with Sum K (DP)",
+   "Partitions with Given Difference",
+   "Coin Change Problem II",
+   "Minimum Number of Coins - Coin Change"
+  ]
+ },
+ {
+  "tier": 1,
+  "group": "Dynamic programming: 1D (stairs, frog, robber)",
+  "titles": [
+   "Frog Jump (DP)",
+   "Frog Jump with k Distances (DP)",
+   "Min Cost Climbing Stairs (DP)",
+   "Tribonacci Series",
+   "House Robber (DP)",
+   "House Robber: Circular Street"
+  ]
+ },
+ {
+  "tier": 1,
+  "group": "Dynamic programming: two strings",
+  "titles": [
+   "Longest Common Subsequences",
+   "Print Longest Common Subsequences",
+   "Edit Distance",
+   "Longest Palindromic Subsequence",
+   "Delete Operation for Two Strings",
+   "Distinct Subsequences"
+  ]
+ },
+ {
+  "tier": 1,
+  "group": "Dynamic programming: increasing subsequences",
+  "titles": [
+   "Longest Increasing Subsequence",
+   "Print Longest Increasing Subsequence",
+   "Number Of Longest Increasing Subsequence",
+   "Largest Divisible Subset",
+   "Longest Bitonic Subsequence",
+   "Russian Doll Envelopes"
+  ]
+ },
+ {
+  "tier": 1,
+  "group": "Dynamic programming: grid paths and stock states",
+  "titles": [
+   "Unique Paths",
+   "Unique Paths with obstacles",
+   "Minimum Path Sum",
+   "Triangle Path Sum",
+   "Minimum Falling Path Sum",
+   "Best Time to Buy and Sell Stock",
+   "Best Time to Buy and Sell Stock II",
+   "Best Time to Buy and Sell Stock III",
+   "Best Time to Buy and Sell Stock IV",
+   "Best Time to Buy and Sell Stock with Cooldown"
+  ]
+ },
+ {
+  "tier": 1,
+  "group": "Graphs: components, BFS distances, cycles",
+  "titles": [
+   "Count connected components",
+   "Largest Size of Connected Component",
+   "All connected components",
+   "Count Connected Groups",
+   "Shortest Path in Unweighted Graph",
+   "Node at Distance K",
+   "Spread of Infection",
+   "Rotting Oranges",
+   "Signal Propagation at Time K",
+   "Detect cycle in an undirected graph",
+   "Detect cycle in a directed graph"
+  ]
+ },
+ {
+  "tier": 1,
+  "group": "Greedy: sort, then pick; intervals",
+  "titles": [
+   "Fractional Knapsack",
+   "Save People",
+   "Bag of Tokens",
+   "Maximize Greatness of an Array",
+   "The Number of Weak Characters in the Game",
+   "Non-Overlapping Intervals",
+   "N meetings in one room",
+   "Merging Intervals",
+   "Insert Interval",
+   "Minimum Platforms Required",
+   "Minimum Number of Arrows required to Burst Balloons"
+  ]
+ },
+ {
+  "tier": 2,
+  "group": "Graphs: shortest paths, ordering, grids",
+  "titles": [
+   "Dijkstra's Algorithm",
+   "Path with Least Effort",
+   "Min Cost Path",
+   "Print Unique Shortest Path Grid",
+   "Course Schedule II",
+   "Find Eventual Safe States",
+   "Alien Dictionary",
+   "Shortest path in Directed Acyclic Graph",
+   "Number of Islands (DFS)",
+   "Number of Enclaves",
+   "Surrounded Regions",
+   "Region Fill"
+  ]
+ },
+ {
+  "tier": 2,
+  "group": "Backtracking",
+  "titles": [
+   "Subsets (II)",
+   "Combination Sum III",
+   "Combination sums",
+   "Generate Parentheses",
+   "Password Generation",
+   "Possible Case Combinations of a String",
+   "Palindrome Partitioning",
+   "Restore IP Address",
+   "Word Break II",
+   "Generate All Permutations",
+   "N-Queens",
+   "Rat in Maze",
+   "Word Search",
+   "Suduko Solver",
+   "Print all root to leaf paths"
+  ]
+ },
+ {
+  "tier": 2,
+  "group": "Heaps",
+  "titles": [
+   "Insert into Max-Heap",
+   "Delete from Max-Heap",
+   "Heap from Array",
+   "Check MAX Heap",
+   "Implementation of Priority Queue",
+   "Second Minimum in a Heap",
+   "Kth largest element in a stream",
+   "Merge K sorted array",
+   "Last Stone Weight",
+   "Strange Prefix Median",
+   "Minimum Cost to Hire K Workers"
+  ]
+ },
+ {
+  "tier": 3,
+  "group": "BST and binary trees",
+  "titles": [
+   "Validate BST (NOT Partial)",
+   "Find the k'th smallest element in BST",
+   "Range Sum of BST",
+   "Print BST in sorted order",
+   "Convert BST to a sorted linked list",
+   "Searching a key in a Binary Search Tree",
+   "Insertion into BST",
+   "Find Floor and Ceil in a BST",
+   "Inorder Predecessor and Successor in BST",
+   "Minimum in BST (Partial)",
+   "Lowest Common Ancestor in a BST",
+   "Delete Node in a BST",
+   "Trim a Binary Search Tree",
+   "Convert Sorted Array to Balanced BST",
+   "Maximum Depth of BT",
+   "Is Height Balanced Binary Tree?",
+   "Right Side View of tree",
+   "Target Sum In BT",
+   "Construct a Binary Tree from Preorder and Inorder"
+  ]
+ },
+ {
+  "tier": 3,
+  "group": "Quick Sort and graph representation",
+  "titles": [
+   "Partition the Array Using First Element as Pivot",
+   "Implementing Quick Sort",
+   "Implementing Quick Sort - Reverse Sorted (Partial)",
+   "Quick Select (Kth Smallest)",
+   "Count the Number of Potential Pivots",
+   "Adjacency list from graph",
+   "Adjacency matrix from graph",
+   "Edge List to Adjacency List",
+   "Absolute degree max"
+  ]
+ },
+ {
+  "tier": 3,
+  "group": "Greedy: one or two passes",
+  "titles": [
+   "Gas Stations",
+   "Optimal Candy Allocation for Children",
+   "Minimum Suffix Flips",
+   "Minimum Number of Increments on Subarrays to Form a Target Array"
+  ]
+ }
+]

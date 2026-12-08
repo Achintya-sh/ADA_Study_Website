@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solved: greedy — GOD OF ADA</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var r=document.documentElement,t=JSON.parse(localStorage.getItem("ada-theme2"));if(!t)t=localStorage.getItem("color-scheme");if(t==="dark"||t==="light"){r.setAttribute("data-theme",t);document.querySelector('meta[name="color-scheme"]').content=t;}var lc=localStorage.getItem("ada-left-collapsed");if(lc==="1")r.setAttribute("data-left-collapsed","1");var oc=localStorage.getItem("ada-ots-collapsed");if(oc==="1"||oc==="0")r.setAttribute("data-ots-collapsed",oc);var lw=parseInt(localStorage.getItem("ada-left-rail-w")||"",10);if(lw>=180&&lw<=420)r.style.setProperty("--user-left-rail-w",lw+"px");var ow=parseInt(localStorage.getItem("ada-ots-w")||"",10);if(ow>=200&&ow<=380)r.style.setProperty("--user-ots-w",ow+"px");var ww=localStorage.getItem("ada-wb-w");if(ww&&/^(\d{3,4}px|\d{2}vw)$/.test(ww))r.style.setProperty("--user-wb-w",ww);}catch(_){}</script>
+<script>try{var d=document.documentElement,f=JSON.parse(localStorage.getItem("ada-focus")||"null");if(!f||typeof f!=="object"||Array.isArray(f))f={};if(f.on===true)d.setAttribute("data-focus","1");d.setAttribute("data-focus-accent",f.accent==="calm"?"calm":"vivid");if(f.palette==="site")d.setAttribute("data-focus-palette","site");var fo=f.font;if(fo==="lexend"||fo==="plex"||fo==="system")d.setAttribute("data-read-font",fo);if(f.size==="18"||f.size==="20"||f.size==="22")d.setAttribute("data-read-size",f.size);if(f.spacing==="wide")d.setAttribute("data-read-spacing","wide");if(f.measure==="64")d.setAttribute("data-read-measure","64");if(f.motion==="reduce")d.setAttribute("data-fm-motion","reduce");if(fo==="lexend"||fo==="plex"){var l=document.createElement("link");l.id="fmFontLink";l.rel="stylesheet";l.href=fo==="lexend"?"https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap":"https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap";document.head.appendChild(l);}}catch(_){try{document.documentElement.setAttribute("data-focus-accent","vivid");}catch(__){}}</script>
+<meta name="description" content="Stop 24, Solved: greedy. Greedy questions are one sort plus one pass, but the sort key and the tie rule change between questions. Learn which key goes with…">
+<meta name="theme-color" content="#1b6c80">
+<meta property="og:site_name" content="GOD OF ADA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Solved: greedy — GOD OF ADA">
+<meta property="og:description" content="Stop 24, Solved: greedy. Greedy questions are one sort plus one pass, but the sort key and the tie rule change between questions. Learn which key goes with…">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.json">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body class="atlas-shell" data-page-kind="stop" data-active-route="ch24">
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="siteTopBar" role="banner">
+  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+    <button type="button" id="leftRailToggleBtn" class="stb-btn stb-icon-btn" aria-controls="rail" aria-expanded="true" title="Toggle Study Map sidebar ([)" aria-label="Toggle Study Map sidebar">◧</button>
+    <a class="stb-brand" href="../hub.html">
+      <span class="stb-mark">ADA</span>
+      <span class="stb-brand-text">GOD OF ADA</span>
+    </a>
+    <span class="stb-breadcrumb">/ [Stop 24] Solved: greedy</span>
+  </div>
+  <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
+    <span>Search 38 stops, 380 problems &amp; templates…</span>
+    <span class="stb-kbd">⌘K</span>
+  </button>
+  <div class="stb-actions">
+    <a class="stb-btn" href="../hub.html" title="Command Hub" aria-label="Command Hub"><span aria-hidden="true">🗺️</span> <span class="stb-lbl">Hub</span></a>
+    <a class="stb-btn" href="../ladder.html" title="380-Problem Ladder" aria-label="Ladder (380)"><span aria-hidden="true">🪜</span> <span class="stb-lbl">Ladder (380)</span></a>
+    <button type="button" id="workbenchBtn" class="stb-btn" aria-pressed="false" aria-label="Workbench Split" aria-keyshortcuts="\" title="Toggle Split Workbench (\)"><span aria-hidden="true">⧉</span> <span class="stb-lbl-md">Workbench Split</span></button>
+    <button type="button" id="rightRailToggleBtn" class="stb-btn stb-icon-btn" aria-expanded="true" title="Toggle Right Sidebar (])" aria-label="Toggle Right Sidebar">◨</button>
+    <button type="button" id="exportImportBtn" class="stb-btn" aria-label="Backup / Sync" title="Export or Import Progress JSON (Backup / Sync)"><span aria-hidden="true">⇅</span> <span class="stb-lbl-md">Backup / Sync</span></button>
+    <span id="fmStreak" class="fm-streak" hidden aria-live="polite"></span>
+    <button type="button" id="focusBtn" class="stb-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="fmPanel" aria-label="Focus mode" aria-keyshortcuts="F" title="Focus mode and reading settings (F)"><span aria-hidden="true">◎</span> <span class="stb-lbl-md">Focus</span></button>
+    <button type="button" id="topThemeBtn" class="stb-btn stb-icon-btn" title="Switch light or dark theme" aria-label="Switch light or dark theme">◐</button>
+  </div>
+</div>
+
+<div id="readBar" aria-hidden="true"></div>
+<button class="menu-btn" id="menuBtn" aria-controls="rail" aria-expanded="false">☰ Topics</button>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Topics">
+  <div class="rail-head"><strong>Study map</strong><button class="theme-btn" id="themeBtn" aria-label="Switch light or dark theme">◐ Theme</button></div>
+  <div class="progress" id="progTxt">0 of 0 stops understood</div>
+  <div class="pbar" aria-hidden="true"><i id="progBar"></i></div>
+  <label for="searchIn" class="sr">Search the notes</label>
+  <input type="search" id="searchIn" placeholder="Search: heap, O(n log n), BFS…" autocomplete="off">
+  <p class="search-msg" id="searchMsg" aria-live="polite"></p>
+  <button class="theme-btn" id="quickBtn" type="button" aria-pressed="false">⚡ Quick review (20 min)</button>
+  <div id="navLines"></div>
+</nav>
+<div id="leftRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize Study Map sidebar" aria-controls="rail" tabindex="0" title="Drag to resize Study Map · Double-click to reset"></div>
+<main class="main" id="main" tabindex="-1">
+<div class="col">
+<div class="box tip" id="quickBanner" data-group="exam" hidden><div class="lbl" data-ico="⚡">Quick review mode is on</div><p>Each stop shows only its big idea, exam traps, the additions to your notes and its Remember summaries, followed by the full cheat sheet. About 20 minutes end to end. Turn it off in the sidebar to get the full notes, labs and drills back.</p></div>
+<div id="activeStopStage">
+<section class="topic" id="ch24" data-order="35" data-group="solved" data-num="24" data-title="Solved: greedy">
+<div class="topic-head"><div class="badge">24</div><div><div class="meta">Contest patterns line · every greedy question from your assignments</div><h2>Solved: greedy</h2></div></div>
+
+<div class="box idea"><div class="lbl" data-ico="💡">How to use this stop</div><p>Greedy questions are one sort plus one pass, but the sort key and the tie rule change between questions. Learn which key goes with which family.</p><p>21 questions from your assignments and contests fall into 6 <b>families</b>. A family is a set of questions solved by the same core idea. Learn the method and the template once, check what changes for each known question, then read the variations an examiner could ask next. Every template and solution here was run against a brute-force checker.</p><p class="sq-prog" aria-live="polite"></p></div>
+<div class="kicker">Family 1 of 6</div><h3 id="fam-greedy-1">Intervals: sort by end, keep what fits</h3><article class="sq fam" id="q-fam-greedy-1"><div class="sq-head"><div class="src">3 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-greedy-1"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "maximum number of meetings", "minimum number to remove so the rest do not overlap" or "fewest arrows to burst all balloons". You are given start-end pairs and want the biggest clash-free set, or its complement.</p><p><b>What it is.</b> A greedy algorithm builds the answer one choice at a time and never undoes a choice. Here the choice is: among the intervals that still fit, take the one that finishes earliest. Exchange argument: in any best answer, swap its first interval for the earliest-finishing one; nothing breaks because that one leaves the most room, so some best answer contains our choice, and we repeat for the rest.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Write every item as a pair (start, end).</li><li>Sort the pairs by END time, smallest first. Not by start, not by length.</li><li>Keep <code>last_end</code>, the end of the last interval you kept. Start it at minus infinity.</li><li>Walk through the sorted list. If the pair starts at or after <code>last_end</code>, keep it and set <code>last_end</code> to its end. Use strictly after when the statement says touching is a clash.</li><li>Count the kept ones. Removals are <code>n - kept</code>; arrows are counted the same way, one per kept pair.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def max_compatible(items, touching_ok):
+    # items: list of (start, end). Returns how many can be kept with no clash.
+    items = sorted(items, key=lambda x: x[1])   # earliest finish first
+    count, last_end = 0, None
+    for s, e in items:
+        if last_end is None:
+            fits = True
+        elif touching_ok:
+            fits = s >= last_end                # sharing an end point is fine
+        else:
+            fits = s > last_end                 # sharing a point is a clash
+        if fits:
+            count += 1
+            last_end = e
+    return count
+</script><p><code>touching_ok</code> picks between <code>s &gt;= last_end</code> and <code>s &gt; last_end</code>. That one comparison is the line that changes between members.</p><div class="box ex"><div class="lbl">Worked example</div><p>Intervals (1,2), (2,4), (1,4), touching allowed. Sorted by end: (1,2), (2,4), (1,4). Keep (1,2), so last_end = 2. Next (2,4): 2 &gt;= 2, keep it, last_end = 4. Next (1,4): 1 &lt; 4, skip. Kept 2 out of 3, so the removals are 3 - 2 = <b>1</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-non-overlapping-intervals"><td>Non-Overlapping Intervals</td><td>3</td><td>Touching is allowed, so the test is <code>start &gt;= last_end</code>; the answer is the number NOT kept.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def remove_overlapping(intervals):
+    # assumed signature: remove_overlapping(intervals) -> int
+    intervals = sorted(intervals, key=lambda x: x[1])
+    kept, last_end = 0, float('-inf')
+    for s, e in intervals:
+        if s >= last_end:
+            kept += 1
+            last_end = e
+    return len(intervals) - kept
+</script></details></td></tr><tr id="sol-n-meetings-in-one-room"><td>N meetings in one room</td><td>3</td><td>Input comes as two arrays (start, end), and a meeting may not start at the previous end, so the test is strict: <code>start &gt; last_end</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def max_meetings(start, end):
+    # assumed signature: max_meetings(start, end) -> int
+    meetings = sorted(zip(start, end), key=lambda x: x[1])
+    count, last_end = 0, float('-inf')
+    for s, e in meetings:
+        if s > last_end:
+            count += 1
+            last_end = e
+    return count
+</script></details></td></tr><tr id="sol-minimum-number-of-arrows-required-to-burst-balloons"><td>Minimum Number of Arrows required to Burst Balloons</td><td>3</td><td>Balloons are intervals; one arrow at an interval's end kills every balloon that contains that point, so you count arrows instead of kept intervals.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def find_min_arrow_shots(points):
+    # assumed signature: find_min_arrow_shots(points) -> int
+    arrows, last_arrow = 0, float('-inf')
+    for s, e in sorted(points, key=lambda p: p[1]):
+        if s > last_arrow:          # this balloon is not hit by the last arrow
+            arrows += 1
+            last_arrow = e          # shoot at its right end
+    return arrows
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Every meeting has a profit and you want the maximum total profit, not the maximum count.</td><td>Greedy by end now fails. It becomes weighted interval scheduling, a DP: sort by end, then <code>dp[i] = max(dp[i-1], profit[i] + dp[p])</code> where p is the last meeting that ends before meeting i starts.</td></tr><tr><td>There are two rooms instead of one.</td><td>Keep two <code>last_end</code> values. Sort by end as before and give each meeting to the room that became free latest but still before its start. If neither room fits, skip the meeting.</td></tr><tr><td>Print which meetings are chosen, not just how many.</td><td>Store the original index with each pair before sorting, and append that index to a list every time you keep a pair.</td></tr><tr><td>Closed versus half-open: [1,2] and [2,3] now count as a clash (or stop counting as one).</td><td>Only the comparison changes: <code>&gt;=</code> becomes <code>&gt;</code> (or the reverse). Re-check your sample against the new rule.</td></tr><tr><td>Find the minimum number of rooms needed to hold ALL meetings.</td><td>That is a different question (a sweep with a counter or a heap), not interval scheduling. See the sweep family.</td></tr><tr><td>Arrows: a balloon is burst only if the arrow is strictly inside it (start &lt; x &lt; end).</td><td>Shooting exactly at an end no longer works, but shooting just before it does. Keep the same sort and start a new arrow when <code>s &gt;= last_end</code> (touching balloons now need separate arrows).</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Sorting by start time or by shortest length. Both feel natural and both fail on small counter-examples. Sort by end. Also read the touching rule in the statement before picking <code>&gt;=</code> or <code>&gt;</code>.</p></div></article>
+<div class="kicker">Family 2 of 6</div><h3 id="fam-greedy-2">Sweep in time order with one running state</h3><article class="sq fam" id="q-fam-greedy-2"><div class="sq-head"><div class="src">4 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-greedy-2"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "merge all overlapping intervals", "insert a new interval", "minimum number of platforms (or rooms) so no one waits", or "attend the most events when each can be attended on any day in its range".</p><p><b>What it is.</b> Process time from left to right and keep a small piece of state that says what is 'open right now'. The state is the end of the current merged block, a counter of trains present, or a min-heap (a structure that always gives you the smallest value first) of event deadlines. Exchange argument for events: if several events are available today, attending the one that expires first can never hurt, because the others stay available longer.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Decide what to sort: intervals by start; for platforms, arrivals and departures as two separate sorted lists.</li><li>Decide the state: the end of the current block, a count of live items, or a heap of deadlines.</li><li>Walk left to right. At each new item, first throw away what has expired, then add the new item.</li><li>If the new item overlaps the state (start &lt;= current end; use <code>&lt;</code> if touching does not count), extend the state. Otherwise close it and open a new one.</li><li>Record the answer at the right moment: when a block closes, or whenever the counter reaches a new maximum.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def sweep_merge(intervals, touching_merges=True):
+    # Sort by start, then keep one "open block" (the last item of out).
+    out = []
+    for s, e in sorted(intervals):
+        if touching_merges:
+            overlaps = bool(out) and s <= out[-1][1]
+        else:
+            overlaps = bool(out) and s < out[-1][1]
+        if overlaps:
+            out[-1][1] = max(out[-1][1], e)   # stretch the open block
+        else:
+            out.append([s, e])                # gap: open a new block
+    return out
+</script><p><code>out[-1]</code> is the open block. Platforms swap it for a counter, Events swap it for a heap, and Insert Interval does the same job in three phases because its input is already sorted.</p><div class="box ex"><div class="lbl">Worked example</div><p>Intervals [1,3], [2,6], [8,10]. Already sorted. Open block [1,3]. Next [2,6]: 2 &lt;= 3, so the block grows to [1,6] (max of 3 and 6). Next [8,10]: 8 &gt; 6, a gap, so a new block. Result <b>[[1,6], [8,10]]</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-merging-intervals"><td>Merging Intervals</td><td>3</td><td>This is the template itself: touching counts as overlapping, so the test is <code>s &lt;= last_end</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def merge_intervals(intervals):
+    # assumed signature: merge_intervals(intervals) -> list of [start, end]
+    out = []
+    for s, e in sorted(intervals):
+        if out and s <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], e)
+        else:
+            out.append([s, e])
+    return out
+</script></details></td></tr><tr id="sol-insert-interval"><td>Insert Interval</td><td>3</td><td>The list is already sorted, so you do not re-sort: copy what ends before the new interval, merge what touches it, copy the rest.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def insert_interval(intervals, new_interval):
+    # assumed signature: insert_interval(intervals, new_interval) -> list
+    out, i, n = [], 0, len(intervals)
+    s, e = new_interval
+    while i < n and intervals[i][1] < s:          # entirely before the new one
+        out.append(list(intervals[i]))
+        i += 1
+    while i < n and intervals[i][0] <= e:         # overlaps the new one: absorb
+        s = min(s, intervals[i][0])
+        e = max(e, intervals[i][1])
+        i += 1
+    out.append([s, e])
+    out.extend(list(x) for x in intervals[i:])    # entirely after
+    return out
+</script></details></td></tr><tr id="sol-minimum-platforms-required"><td>Minimum Platforms Required</td><td>3</td><td>The open block becomes a counter of trains present. Sort arrivals and departures separately; an arrival at the same time as a departure still needs a new platform.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def min_platforms(arrival, departure):
+    # assumed signature: min_platforms(arrival, departure) -> int
+    arr, dep = sorted(arrival), sorted(departure)
+    i = j = 0
+    present = best = 0
+    while i < len(arr):
+        if arr[i] <= dep[j]:     # arrives before (or when) the earliest one leaves
+            present += 1
+            i += 1
+            best = max(best, present)
+        else:
+            present -= 1
+            j += 1
+    return best
+</script></details></td></tr><tr id="sol-maximum-number-of-events-that-can-be-attended"><td>Maximum Number of Events That Can Be Attended</td><td>3</td><td>The open block becomes a min-heap of end days of the events available today. Each day, attend the one that expires soonest.<details><summary>Full solution</summary><script type="text/plain" class="code">
+import heapq
+
+def max_events(events):
+    # assumed signature: max_events(events) -> int
+    events = sorted(events)
+    heap, i, n = [], 0, len(events)
+    day = attended = 0
+    while i < n or heap:
+        if not heap:
+            day = events[i][0]                    # jump over empty days
+        while i < n and events[i][0] <= day:
+            heapq.heappush(heap, events[i][1])    # starts today: now available
+            i += 1
+        while heap and heap[0] < day:
+            heapq.heappop(heap)                   # expired, can never be attended
+        if heap:
+            heapq.heappop(heap)                   # attend the most urgent one
+            attended += 1
+        day += 1
+    return attended
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Merge two intervals only when the gap between them is at most k.</td><td>Change the test to <code>s &lt;= last_end + k</code>. Everything else stays the same.</td></tr><tr><td>Return the total length covered by the intervals (their union).</td><td>Merge first, then add <code>e - s</code> over the merged blocks. Do not add the raw lengths, they double count.</td></tr><tr><td>Find the free gaps between meetings.</td><td>Merge, then the free time is between <code>out[i][1]</code> and <code>out[i+1][0]</code> for every neighbouring pair of blocks.</td></tr><tr><td>Insert Interval, but the list is not sorted.</td><td>Append the new interval and call the merge template. The three-phase trick needs sorted input.</td></tr><tr><td>Platforms: a train may arrive at the exact minute another leaves, and they may share a platform.</td><td>Change <code>arr[i] &lt;= dep[j]</code> to <code>arr[i] &lt; dep[j]</code>. Also be ready to print the busiest minute: remember the time when <code>best</code> last increased.</td></tr><tr><td>Events: you must attend an event for its whole duration, not just one day of it.</td><td>That is no longer a day-by-day problem. It becomes the interval-scheduling family: sort by end and keep what fits.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Forgetting <code>max()</code> when extending a block. After [1,10] comes [2,3]; the block must stay [1,10], not shrink to [1,3]. For platforms, use <code>&lt;=</code> so a same-minute arrival still gets its own platform.</p></div></article>
+<div class="kicker">Family 3 of 6</div><h3 id="fam-greedy-3">Sort, then match the two ends (two pointers)</h3><article class="sq fam" id="q-fam-greedy-3"><div class="sq-head"><div class="src">3 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-greedy-3"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "each boat carries at most two people", "play tokens face-up or face-down", or "permute so that as many positions as possible are greater". You are matching items from the two ends of a sorted list.</p><p><b>What it is.</b> After sorting, the two ends tell you where the decision is: the largest item is the hardest to place, the smallest is the easiest to satisfy. Two pointers (one index at each end, moving inward) walk through the list. Exchange argument: if the heaviest person can share a boat with anybody, they can share with the lightest, so pairing those two never loses anything.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Sort the array.</li><li>Name the two ends: which one is the hard item to place and which one is the cheap helper.</li><li>Put <code>i</code> at the left end and <code>j</code> at the right end.</li><li>Ask one question about the pair <code>a[i]</code>, <code>a[j]</code>: does it work? (sum &lt;= limit, power &gt;= token, candidate &gt; target).</li><li>If yes, use both and move both pointers. If no, deal with the hard item alone (a solo boat, or sell a token for power) and move only <code>j</code>.</li><li>Count every decision. Stop when the pointers cross.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def pairs_two_pointers(a, can_pair):
+    # Sort, then compare the smallest with the largest.
+    a = sorted(a)
+    i, j = 0, len(a) - 1          # i = easiest item, j = hardest item
+    groups = 0
+    while i <= j:
+        if i < j and can_pair(a[i], a[j]):
+            i += 1                # the easy one rides along with the hard one
+        j -= 1                    # the hard one is now placed
+        groups += 1
+    return groups
+</script><p><code>can_pair(small, large)</code> is the only problem-specific part. For tokens and greatness the two pointers do different jobs, so those members rewrite the loop body but keep the same shape.</p><div class="box ex"><div class="lbl">Worked example</div><p>People [3, 2, 2, 1], limit 3. Sorted: [1, 2, 2, 3]. 1 + 3 = 4 &gt; 3, so the 3 goes alone (boat 1). Now 1 + 2 = 3, fits: both go (boat 2). One 2 is left alone (boat 3). Answer <b>3</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-save-people"><td>Save People</td><td>3</td><td><code>can_pair</code> is <code>sum &lt;= limit</code>; each group is a boat, so the template's count is the answer.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def num_rescue_boats(people, limit):
+    # assumed signature: num_rescue_boats(people, limit) -> int
+    people = sorted(people)
+    i, j, boats = 0, len(people) - 1, 0
+    while i <= j:
+        if people[i] + people[j] <= limit:
+            i += 1
+        j -= 1
+        boats += 1
+    return boats
+</script></details></td></tr><tr id="sol-bag-of-tokens"><td>Bag of Tokens</td><td>3</td><td>The pair test is about power and score, and the two ends play different roles: spend the cheapest token for score, sell the dearest for power.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def bag_of_tokens_score(tokens, power):
+    # assumed signature: bag_of_tokens_score(tokens, power) -> int
+    tokens = sorted(tokens)
+    i, j = 0, len(tokens) - 1
+    score = best = 0
+    while i <= j:
+        if power >= tokens[i]:
+            power -= tokens[i]          # buy score with the cheapest token
+            i += 1
+            score += 1
+            best = max(best, score)
+        elif score >= 1:
+            power += tokens[j]          # sell the dearest token for power
+            j -= 1
+            score -= 1
+        else:
+            break
+    return best
+</script></details></td></tr><tr id="sol-maximize-greatness-of-an-array"><td>Maximize Greatness of an Array</td><td>3</td><td>Here both pointers walk the same sorted array: one over the targets, one over the candidates. A candidate must be strictly larger than the target.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def maximize_greatness(nums):
+    # assumed signature: maximize_greatness(nums) -> int
+    nums = sorted(nums)
+    i = 0                      # next target that still needs to be beaten
+    for x in nums:             # x is the candidate value, smallest first
+        if x > nums[i]:
+            i += 1
+    return i
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>A boat may carry any number of people up to the limit.</td><td>This is bin packing, which has no simple greedy. An exam would only ask it for tiny inputs (try all groupings) or for the at-most-two version.</td></tr><tr><td>Return the actual pairs, not just the count.</td><td>Append <code>(a[i], a[j])</code> (or the solo <code>a[j]</code>) to a list inside the loop.</td></tr><tr><td>Greatness: count positions where perm[i] &gt; nums[i] + k.</td><td>Change the test to <code>x &gt; nums[i] + k</code>. Shifting every target by the same k keeps the sorted order.</td></tr><tr><td>Assign cookies to children: child g needs a cookie of size at least g; maximize happy children.</td><td>Sort both lists. Walk the cookies from smallest; give a cookie to the current smallest unhappy child if it is big enough.</td></tr><tr><td>Tokens: you must end with the score and also report the final power.</td><td>Track the power at the moment <code>best</code> is updated, not the power at the end of the loop.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Moving the wrong pointer. If the pair does not fit, the large item leaves alone: do not drop the small one. Also loop while <code>i &lt;= j</code> so the last single item still gets counted.</p></div></article>
+<div class="kicker">Family 4 of 6</div><h3 id="fam-greedy-4">Rank by value per unit, spend on the best first</h3><article class="sq fam" id="q-fam-greedy-4"><div class="sq-head"><div class="src">3 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-greedy-4"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "minimum number of coins/notes", "maximum total value, items may be broken into fractions", or "minimum number of pushes after remapping the keys". Every unit has a price and you want the cheapest (or richest) total.</p><p><b>What it is.</b> Rank the choices by how good one unit of each is, then spend your budget on the best ones first. Exchange argument: if an answer uses a worse unit while a better one is still free, swap them; the total does not get worse, so we may always take the best first. For coins this only works because the denominations are a 'canonical' set, where the biggest coin never causes trouble later.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Decide what 'best' means: highest value per weight, biggest coin, most frequent letter.</li><li>Sort the candidates best first.</li><li>Walk down the list. Take as much of each as the remaining room allows.</li><li>Reduce the room by what you took and add the benefit to the total.</li><li>Stop when the room is 0 or the list is finished.</li><li>Check that greedy is allowed: if items cannot be split, or the coin set changes, test a tiny counter-example before trusting it.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def fill_best_first(pieces, room):
+    # pieces: list of (benefit_per_unit, size). Spend `room` on the best first.
+    total = 0.0
+    for per_unit, size in sorted(pieces, reverse=True):   # best unit first
+        if room <= 0:
+            break
+        take = min(size, room)        # as much as the room allows
+        total += per_unit * take
+        room -= take
+    return total
+</script><p>Each piece is (benefit per unit, size). Coins use size = how many fit, keypads use slots as pieces; only the sort key and the amount taken change.</p><div class="box ex"><div class="lbl">Worked example</div><p>Capacity 50, items (value, weight): (60,10), (100,20), (120,30). Value per weight: 6, 5, 4. Take item 1 whole (room 40, total 60). Take item 2 whole (room 20, total 160). Item 3 has weight 30 but room is 20, so take 20/30 of it: 120 x 20/30 = 80. Total <b>240</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-minimum-number-of-pushes-to-type-word-ii"><td>Minimum Number of Pushes to Type Word II</td><td>3</td><td>A letter's 'benefit' is its frequency and slot position is the cost: the most frequent letters get the cheapest slots (1 push), 8 letters per push level.<details><summary>Full solution</summary><script type="text/plain" class="code">
+from collections import Counter
+
+def min_pushes(word, keys=8):
+    # assumed signature: min_pushes(word, keys=8) -> int
+    freq = sorted(Counter(word).values(), reverse=True)
+    return sum(f * (i // keys + 1) for i, f in enumerate(freq))
+</script></details></td></tr><tr id="sol-coin-change-greedy"><td>Coin Change (Greedy)</td><td>2</td><td>Every denomination is worth <code>d</code> per coin, so 'best first' means the biggest coin first, taken as many times as fits.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def min_coins(amount):
+    # assumed signature: min_coins(amount) -> int
+    notes = [2000, 500, 200, 100, 50, 20, 10, 5, 2, 1]
+    count = 0
+    for d in notes:
+        count += amount // d      # as many of this note as fit
+        amount %= d               # what is left for smaller notes
+    return count
+</script></details></td></tr><tr id="sol-fractional-knapsack"><td>Fractional Knapsack</td><td>3</td><td>Best first means highest value per weight; the last item may be taken partly, which is what makes greedy correct here.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def fractional_knapsack(val, wt, capacity):
+    # assumed signature: fractional_knapsack(val, wt, capacity) -> str with 6 decimals
+    items = sorted(zip(val, wt), key=lambda p: p[0] / p[1], reverse=True)
+    total = 0.0
+    for v, w in items:
+        if capacity <= 0:
+            break
+        take = min(w, capacity)
+        total += v * take / w        # a fraction take/w of the item's value
+        capacity -= take
+    return format(total, ".6f")
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Items cannot be broken (0/1 knapsack).</td><td>Greedy fails. Use DP: <code>dp[w] = max(dp[w], dp[w - wt[i]] + val[i])</code>, looping w downward.</td></tr><tr><td>The coin set is {1, 3, 4} and the amount is 6.</td><td>Greedy gives 4+1+1 = 3 coins but 3+3 = 2 is better. For arbitrary coin sets use DP: <code>dp[a] = 1 + min(dp[a - c])</code>.</td></tr><tr><td>Each note has a limited supply.</td><td>Take <code>min(amount // d, supply[d])</code> of each note. But greedy can now fail (5 x1, 2 x3, amount 6), so verify with DP when the set is limited.</td></tr><tr><td>Keypad: each key holds at most m letters, or there are k keys.</td><td>Only the divisor changes: the i-th most frequent letter costs <code>i // keys + 1</code> pushes. In the code that is the <code>keys</code> argument.</td></tr><tr><td>Print which coins are used, or the fraction taken of each item.</td><td>Record <code>(d, amount // d)</code> or <code>take / w</code> inside the loop instead of only adding to a total.</td></tr><tr><td>Sort the knapsack items by value alone, or by weight alone.</td><td>Both are wrong. The ratio value / weight is the only key that is safe; show a counter-example like (10,10) vs (6,1) with capacity 10.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Using greedy where it is not valid. Greedy coin change is safe only for canonical sets like this one, and greedy knapsack only when items can be split. Sort knapsack by value ÷ weight, never by value.</p></div></article>
+<div class="kicker">Family 5 of 6</div><h3 id="fam-greedy-5">Compare each element with its neighbour</h3><article class="sq fam" id="q-fam-greedy-5"><div class="sq-head"><div class="src">4 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-greedy-5"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "minimum number of operations to build the target", "maximum profit with as many transactions as you like", or "children with a higher rating than a neighbour get more candies". Each operation acts on a whole range, so only the differences between neighbours matter.</p><p><b>What it is.</b> Stop thinking about the whole array and look at one step at a time: the difference between an element and the one before it. A range operation only changes the differences at its two ends, so the answer is the sum of the steps that have to be paid for. Exchange argument: every upward step needs a new operation starting there, while operations that are already running cover the flat parts for free.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Put a sentinel before the array: 0 for a numeric target, '0' for a flip string.</li><li>For each position look only at <code>a[i]</code> and <code>a[i-1]</code>.</li><li>Decide what a 'step' is: a rise (increments, profit) or any change (flips).</li><li>Add the size of the step, or 1 if every step costs one operation.</li><li>If neighbours on BOTH sides matter (candies), do two passes, left to right and right to left, and keep the larger requirement.</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def count_rises(a, start=0):
+    # Only the step from the previous element to this one matters.
+    total, prev = 0, start        # `start` is the sentinel before the array
+    for x in a:
+        if x > prev:
+            total += x - prev     # pay for the climb
+        prev = x
+    return total
+</script><p><code>start</code> is the sentinel. Flips count changes instead of rises (add 1, not the size), and candies need the same idea in both directions.</p><div class="box ex"><div class="lbl">Worked example</div><p>Target [3, 1, 1, 2], sentinel 0. 0 → 3 rises by 3. 3 → 1 falls: 0. 1 → 1 flat: 0. 1 → 2 rises by 1. Total 3 + 1 = <b>4</b>, matching the statement.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-optimal-candy-allocation-for-children"><td>Optimal Candy Allocation for Children</td><td>4</td><td>A rise in rating must be a rise in candies, and this holds on both sides of a child, so you run the neighbour rule twice: left to right, then right to left.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def candy(ratings):
+    # assumed signature: candy(ratings) -> int
+    n = len(ratings)
+    c = [1] * n
+    for i in range(1, n):                 # compare with the left neighbour
+        if ratings[i] > ratings[i - 1]:
+            c[i] = c[i - 1] + 1
+    for i in range(n - 2, -1, -1):        # compare with the right neighbour
+        if ratings[i] > ratings[i + 1]:
+            c[i] = max(c[i], c[i + 1] + 1)
+    return sum(c)
+</script></details></td></tr><tr id="sol-minimum-number-of-increments-on-subarrays-to-form-a-target-array"><td>Minimum Number of Increments on Subarrays to Form a Target Array</td><td>4</td><td>This is the template exactly: each rise above the previous element needs that many new operations, and the sentinel is 0.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def min_number_operations(target):
+    # assumed signature: min_number_operations(target) -> int
+    prev = total = 0
+    for x in target:
+        if x > prev:
+            total += x - prev
+        prev = x
+    return total
+</script></details></td></tr><tr id="sol-minimum-suffix-flips"><td>Minimum Suffix Flips</td><td>3</td><td>A step is any CHANGE between neighbouring bits, each costs exactly 1, and the sentinel is '0' because the start string is all zeros.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def min_flips(target):
+    # assumed signature: min_flips(target: str) -> int
+    prev, flips = '0', 0
+    for ch in target:
+        if ch != prev:
+            flips += 1
+            prev = ch
+    return flips
+</script></details></td></tr><tr id="sol-best-time-to-buy-and-sell-stock-ii"><td>Best Time to Buy and Sell Stock II</td><td>3</td><td>A rise in price is a profit you can pocket; with unlimited trades you collect every rise.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def max_profit_ii(prices):
+    # assumed signature: max_profit_ii(prices) -> int
+    profit = 0
+    for i in range(1, len(prices)):
+        if prices[i] > prices[i - 1]:
+            profit += prices[i] - prices[i - 1]
+    return profit
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Stock with a transaction fee, or with at most k transactions.</td><td>The simple 'collect every rise' rule breaks. Use a DP with states hold / not-hold (and a counter for k).</td></tr><tr><td>Flip a PREFIX [0..i] instead of a suffix.</td><td>Reverse the string and apply the same rule, or scan from the right with the sentinel at the far end.</td></tr><tr><td>Candies: the children stand in a circle.</td><td>Rotate the line so it starts at a child with the minimum rating (that child can safely get 1), then run the same two passes.</td></tr><tr><td>Candies: print the number each child receives.</td><td>Return the list <code>c</code> itself instead of <code>sum(c)</code>.</td></tr><tr><td>Flip problem, but the start string is all '1' instead of all '0'.</td><td>Only the sentinel changes: <code>prev = '1'</code>.</td></tr><tr><td>The target may contain negative numbers, and an operation adds or subtracts 1 on a subarray.</td><td>Pad zeros on both sides and take the differences. They add up to 0, and each operation fixes one positive unit and one negative unit, so the answer is the sum of the positive differences.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Using the wrong sentinel. The flip string starts as all '0', so a leading '1' already costs one flip. For candies, a single pass fixes one side and silently breaks the other, so you need both passes.</p></div></article>
+<div class="kicker">Family 6 of 6</div><h3 id="fam-greedy-6">One pass, keep one running summary</h3><article class="sq fam" id="q-fam-greedy-6"><div class="sq-head"><div class="src">4 questions in this family</div><label class="sq-done"><input type="checkbox" data-sq="fam-greedy-6"><span>Got it</span></label></div><p class="spot"><b>Spot it:</b> Look for "maximum profit from one buy and one sell", "starting station so that you can complete the circuit", "weak if another character is strictly greater in both", or "can the letters form k palindromes". One scan (or one count) gives a summary that decides the answer.</p><p><b>What it is.</b> Do not try every pair. Scan once and keep only the one fact the future needs: the lowest price so far, the tank balance, the best defence seen, the number of odd letter counts. The greedy step is that this single fact is enough, because any earlier choice that is worse on that fact can be forgotten. The exchange argument is: if you pick a worse summary, swap in the better one and nothing later gets worse.</p><div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol><li>Ask: what does the future need to know about the past? (smallest so far, a running balance, a maximum, a parity count).</li><li>If two properties interact (attack and defence), sort by one so that property is settled, then scan the other.</li><li>Walk once. Update the summary, then update the best answer using it.</li><li>If the summary goes bad (tank below zero), add a reset rule and move the candidate start forward.</li><li>Finish with a simple global check (total gas &gt;= total cost, odd count &lt;= k &lt;= length).</li></ol></div><p><b>Template.</b></p><script type="text/plain" class="code">
+def best_gap(a):
+    # One pass; the only memory is the smallest value seen so far.
+    lowest, best = float('inf'), 0
+    for x in a:
+        lowest = min(lowest, x)        # update the summary first
+        best = max(best, x - lowest)   # then use it
+    return best
+</script><p><code>lowest</code> is the running summary and <code>best</code> is the answer. Gas Stations swaps <code>lowest</code> for a tank, Weak Characters for a maximum defence, Palindromes for a parity count.</p><div class="box ex"><div class="lbl">Worked example</div><p>Prices 7, 1, 5, 3, 6, 4. After each day (lowest, best): 7 → (7, 0); 1 → (1, 0); 5 → (1, 4); 3 → (1, 4); 6 → (1, 5); 4 → (1, 5). Answer <b>5</b>.</p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-best-time-to-buy-and-sell-stock"><td>Best Time to Buy and Sell Stock</td><td>2</td><td>This is the template: the summary is the lowest price so far, and the answer is the largest <code>price - lowest</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def max_profit(prices):
+    # assumed signature: max_profit(prices) -> int
+    lowest, best = float('inf'), 0
+    for p in prices:
+        lowest = min(lowest, p)
+        best = max(best, p - lowest)
+    return best
+</script></details></td></tr><tr id="sol-the-number-of-weak-characters-in-the-game"><td>The Number of Weak Characters in the Game</td><td>3</td><td>Sort by attack descending (ties by defence ascending) so attack is settled; the running summary is the best defence seen so far.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def number_of_weak_characters(properties):
+    # assumed signature: number_of_weak_characters(properties) -> int
+    props = sorted(properties, key=lambda p: (-p[0], p[1]))
+    max_def = weak = 0
+    for a, d in props:
+        if d < max_def:        # someone with higher attack also has higher defence
+            weak += 1
+        else:
+            max_def = d
+    return weak
+</script></details></td></tr><tr id="sol-gas-stations"><td>Gas Stations</td><td>3</td><td>The summary is the tank balance; when it drops below zero no start in the stretch so far works, so restart from the next station.<details><summary>Full solution</summary><script type="text/plain" class="code">
+def can_complete_circuit(gas, cost):
+    # assumed signature: can_complete_circuit(gas, cost) -> int (start index or -1)
+    if sum(gas) < sum(cost):
+        return -1
+    tank, start = 0, 0
+    for i in range(len(gas)):
+        tank += gas[i] - cost[i]
+        if tank < 0:              # cannot reach i + 1 from this start
+            start, tank = i + 1, 0
+    return start
+</script></details></td></tr><tr id="sol-construct-k-palindrome-strings"><td>Construct K Palindrome Strings</td><td>3</td><td>The summary is the number of letters with an odd count, because each palindrome can hold at most one such letter in its middle.<details><summary>Full solution</summary><script type="text/plain" class="code">
+from collections import Counter
+
+def can_construct(s, k):
+    # assumed signature: can_construct(s, k) -> bool
+    odd = sum(1 for v in Counter(s).values() if v % 2 == 1)
+    return odd <= k <= len(s)
+</script></details></td></tr></table></div><h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr><tr><td>Stock: also print the buy day and the sell day.</td><td>Remember the index of <code>lowest</code> whenever it changes, and copy it with the sell index whenever <code>best</code> improves.</td></tr><tr><td>Gas: report the minimum gas the tank needs at the start so that a fixed start 0 can finish.</td><td>Compute the running sum of <code>gas[i] - cost[i]</code>; the answer is <code>max(0, -(smallest running sum))</code>.</td></tr><tr><td>Weak characters: count the characters that are NOT weak.</td><td>Return <code>n - weak</code>. The scan is unchanged.</td></tr><tr><td>Palindromes: what is the minimum number of palindromes needed to use every letter?</td><td>It is <code>max(1, odd)</code>, since each odd-count letter needs its own palindrome middle.</td></tr><tr><td>Palindromes: can the string be rearranged into exactly one palindrome?</td><td>Set k = 1 in the same check: true exactly when <code>odd &lt;= 1</code>.</td></tr><tr><td>Stock: after selling you must wait one day (cooldown).</td><td>One running minimum is not enough any more. Use a small DP with states hold, sold and rest.</td></tr></table></div><div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>Updating things in the wrong order, such as selling before you have bought. Update <code>lowest</code> first, then compute the gap. For Gas Stations, always check <code>sum(gas) &lt; sum(cost)</code> first: if it fails, the answer is -1 whatever the start.</p></div></article>
+</section>
+<nav class="stop-pager" aria-label="Stop pagination"><a href="ch23.html"><span class="sp-dir">← Previous Stop [23]</span><span class="sp-name">Solved: dynamic programming and leftovers</span></a><a href="ch25.html" style="text-align:right"><span class="sp-dir">Next Stop [25] →</span><span class="sp-name">Solved: 1D DP, knapsack and the rest</span></a></nav>
+</div>
+<div id="adaOffstagePool" hidden style="display:none!important" aria-hidden="true">
+<header class="hero" id="top">
+  <h1>Algorithms from zero: 38 stops, then the Ladder</h1>
+  <p class="lede">Everything in your algorithms course, from reading the code and counting operations to filling a two-dimensional DP table. Each stop teaches one idea, lets you run it step by step, then checks you understood. Follow the line in order; later stops lean on earlier ones. The half stops (0.5, 1.5, …) are short bridges: the background the next stop quietly assumes, taught before you need it. Built from your lecture notes and the CLRS supplement, with the gaps filled in.</p>
+  <figure class="hero-map" aria-label="Route map of all topics">
+    <svg viewBox="0 0 940 200" width="940" height="200" role="img" aria-labelledby="mapT"><title id="mapT">The five lines: Foundations, Sorting and trees, Backtracking, Graphs, Dynamic programming</title>
+      <g stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M30 60 H190" stroke="var(--l-found)"/>
+        <path d="M190 60 H400" stroke="var(--l-trees)"/>
+        <path d="M400 60 C420 60 420 110 440 110 H520" stroke="var(--l-bt)"/>
+        <path d="M520 110 H700" stroke="var(--l-graph)"/>
+        <path d="M700 110 C720 110 720 60 740 60 H910" stroke="var(--l-dp)"/>
+      </g>
+      <path d="M45 148 H825" stroke="var(--line)" stroke-width="4" stroke-linecap="round"/><text x="30" y="122" font-size="12" font-weight="700" style="fill:var(--muted)">Added stops</text><g id="mapDots"></g>
+      <g font-size="13" font-weight="700">
+        <text x="30" y="30" style="fill:var(--l-found)">Foundations</text>
+        <text x="200" y="30" style="fill:var(--l-trees)">Sorting and trees</text>
+        <text x="425" y="152" style="fill:var(--l-bt)">Backtracking</text>
+        <text x="560" y="152" style="fill:var(--l-graph)">Graphs</text>
+        <text x="760" y="30" style="fill:var(--l-dp)">Dynamic programming</text>
+      </g>
+    </svg>
+  </figure>
+</header>
+
+<section class="box tip" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">What changed</div>
+  <p>The separate Contest line is gone: its templates now sit inside the topic that owns them, under <i>Patterns for contests</i>. New stops: <a href="#ch11">11 Greedy</a>, <a href="#ch12">12 Graphs II</a>, <a href="#ch13">13 Monotonic stacks</a>, <a href="#ch14">14 Contest toolkit</a>. <a href="#ladder">The Ladder</a> holds every practice problem, from warm-ups to the Ego tier, with XP, ranks and a streak.</p>
+  <p><b>Version 4:</b> a rebuilt <a href="#ch12">Graphs II</a> (topological sort, Dijkstra, Bellman–Ford, Floyd–Warshall and spanning trees in full), greedy exchange arguments, memo → table → one-row conversions in <a href="#ch10">stop 10</a>, new stops <a href="#ch15">15 Bridges</a>, <a href="#ch16">16 Contest readiness</a> and <a href="#ch17">17 Appendix</a>, three-problem LeetCode mocks on the Ladder, and new quiz, spot-the-bug, fill-in and ordering items. The exam-prep stops are now labelled X1 to X8.</p>
+  <p><b>Version 6:</b> weighted graphs and monotonic structures, researched from university and textbook sources: a new <a href="#ch7">weights section in stop 7</a>; labs in <a href="#ch12">stop 12</a> for topological sort, 0-1 BFS, Bellman–Ford, Floyd–Warshall, Kruskal and Prim, and union-find, plus diagrams; and stack and deque labs with fuller theory in <a href="#ch13">stop 13</a>.</p>
+</section>
+
+<section class="box idea" style="margin-top:28px">
+  <div class="lbl" data-ico="🧭">How every stop is built</div>
+  <p>Each topic follows the same order so you always know where you are:</p>
+  <ul>
+    <li><b>Big idea</b>: the topic in one or two sentences. If you remember nothing else, remember this.</li>
+    <li><b>Teacher's notes</b>: the intuition behind the rules, built up slowly from zero.</li>
+    <li><b>Rules, then code</b>: every structure starts from its definition, then its operations, in Python that reads like pseudocode.</li>
+    <li><b>Worked examples</b>: traced by hand, one row per step, the way the exam wants them.</li>
+    <li><b>Lab</b>: an interactive playground. Predict what the next step will do before you press Next, then try your own arrays, trees and graphs.</li>
+    <li><b>Exam traps</b> and <b>Added: missing from your notes</b>: the mistakes that lose marks, and the gaps and corrections in the lecture notes.</li>
+    <li><b>Check yourself</b>: a short quiz with explanations. Answer before reading on; guessing then correcting is how memory forms.</li>
+  </ul>
+  <p>Between the main stops sit <b>half stops</b> (dashed badges, smaller dots on the map). Each one is a bridge: the theory the next stop takes for granted, with its own lab and quiz.</p>
+  <p>When a stop feels solid, press <b>Mark as understood</b>. Your progress is saved in this browser.</p>
+</section>
+
+<section class="box warnbox" data-group="exam">
+  <div class="lbl" data-ico="⏰">A plan in five sessions</div>
+  <ul class="plan">
+    <li><b>Session 1, 3 h</b> Stops 0 to 2.5: reading and tracing code, growth and induction, complexity and the Master theorem</li>
+    <li><b>Session 2, 3½ h</b> Stops 3 to 5.5: Quick Sort, references and linked lists, BSTs, complete trees, heaps</li>
+    <li><b>Session 3, 3 h</b> Stops 6 to 8.5: counting choices, backtracking, graph notation, graphs, DFS and BFS</li>
+    <li><b>Session 4, 3 h</b> Stops 9 to 10.5: caches and greedy, dynamic programming in one and two dimensions, choosing a technique</li>
+    <li><b>Session 5, 3 h</b> Stops 11 to 14: greedy, Graphs II, monotonic stacks and the toolkit, then your first Ladder problems at the Foundation tier</li>
+    <li><b>Session 6, 3 h</b> Stops 15 to 17: tools combined, contest readiness (type the template sheet from memory), then the three-hour mock contest</li>
+    <li><b>Session 7, 1½ h</b> Take the mock quiz, then the syntax drills, spot the bug and put the lines in order. Every miss is saved to My mistakes automatically.</li>
+    <li><b>Night before</b> Sleep. Sleep is when the day's learning gets stored; an all-nighter costs more marks than it earns.</li>
+    <li><b>Exam morning</b> Clear your My mistakes deck, write out two practice problems by hand, then a last skim in quick review mode.</li>
+  </ul>
+  <p><b>Coding contests and the end-sem?</b> Every topic ends with a <i>Patterns for contests</i> section: the words that give a problem away, tested Python templates, and the twists, with the problems from your own contests marked. Stops 11–17 add greedy, Graphs II, monotonic stacks, the contest toolkit, tools combined, contest readiness and an appendix beyond the outline. <b>The Ladder</b> (last stop before Exam prep) holds the practice problems for every topic, rated on both Codeforces and LeetCode scales.</p>
+  <p>Short on time? The highest-value stops for a written algorithms exam are 2, 3, 4, 5, 8 and 9. For each half stop, take its quiz first: if you get at most one wrong, skim the Remember box and move on.</p>
+</section>
+
+<!-- ===================================================== 0 -->
+
+<section class="topic" id="ch0" data-order="0" data-group="found" data-num="0" data-title="Prerequisites primer"></section>
+<section class="topic half" id="b0" data-order="1" data-group="found" data-num="0.5" data-title="Tracing code by hand"></section>
+<section class="topic" id="ch1" data-order="2" data-group="found" data-num="1" data-title="Problem-solving foundations"></section>
+<section class="topic half" id="b1" data-order="3" data-group="found" data-num="1.5" data-title="Growth, limits and induction"></section>
+<section class="topic" id="ch2" data-order="4" data-group="found" data-num="2" data-title="Complexity analysis"></section>
+<section class="topic half" id="b2" data-order="5" data-group="trees" data-num="2.5" data-title="Swaps, pointers and partitions"></section>
+<section class="topic" id="ch3" data-order="6" data-group="trees" data-num="3" data-title="Quick Sort"></section>
+<section class="topic half" id="b3" data-order="7" data-group="trees" data-num="3.5" data-title="Names, references, linked lists"></section>
+<section class="topic" id="ch4" data-order="8" data-group="trees" data-num="4" data-title="Binary Search Trees"></section>
+<section class="topic half" id="b4" data-order="9" data-group="trees" data-num="4.5" data-title="Complete trees and priority queues"></section>
+<section class="topic" id="ch5" data-order="10" data-group="trees" data-num="5" data-title="Heaps"></section>
+<section class="topic half" id="b5" data-order="11" data-group="bt" data-num="5.5" data-title="Counting choices"></section>
+<section class="topic" id="ch6" data-order="12" data-group="bt" data-num="6" data-title="Backtracking"></section>
+<section class="topic half" id="b6" data-order="13" data-group="graph" data-num="6.5" data-title="Pairs, sets and grids"></section>
+<section class="topic" id="ch7" data-order="14" data-group="graph" data-num="7" data-title="Graphs: concepts and representation"></section>
+<section class="topic half" id="b7" data-order="15" data-group="graph" data-num="7.5" data-title="One loop, two bags"></section>
+<section class="topic" id="ch8" data-order="16" data-group="graph" data-num="8" data-title="DFS and BFS"></section>
+<section class="topic half" id="b8" data-order="17" data-group="dp" data-num="8.5" data-title="Caches and greedy choices"></section>
+<section class="topic" id="ch9" data-order="18" data-group="dp" data-num="9" data-title="Dynamic Programming I"></section>
+<section class="topic half" id="b9" data-order="19" data-group="dp" data-num="9.5" data-title="Prefixes and 2D tables"></section>
+<section class="topic" id="ch10" data-order="20" data-group="dp" data-num="10" data-title="Dynamic Programming II (2D)"></section>
+<section class="topic half" id="b10" data-order="21" data-group="exam" data-num="10.5" data-title="Choosing the technique"></section>
+<section class="topic" id="ch11" data-order="22" data-group="dp" data-num="11" data-title="Greedy algorithms"></section>
+<section class="topic" id="ch12" data-order="23" data-group="graph" data-num="12" data-title="Graphs II: order, cycles, weights"></section>
+<section class="topic" id="ch13" data-order="24" data-group="trees" data-num="13" data-title="Monotonic stacks and queues"></section>
+<section class="topic" id="ch14" data-order="25" data-group="found" data-num="14" data-title="Contest toolkit"></section>
+<section class="topic" id="ch15" data-order="26" data-group="dp" data-num="15" data-title="Bridges: tools you know, combined"></section>
+<section class="topic" id="ch16" data-order="27" data-group="found" data-num="16" data-title="Contest readiness"></section>
+<section class="topic" id="ch17" data-order="28" data-group="found" data-num="17" data-title="Appendix: beyond the outline"></section>
+<section class="topic" id="ch18" data-order="29" data-group="found" data-num="18" data-title="Python toolkit: the standard library"></section>
+<section class="topic" id="ch19" data-order="30" data-group="solved" data-num="19" data-title="Exam patterns: what the assignments ask"></section>
+<section class="topic" id="ch20" data-order="31" data-group="solved" data-num="20" data-title="Solved: sorting, trees and heaps"></section>
+<section class="topic" id="ch21" data-order="32" data-group="solved" data-num="21" data-title="Solved: backtracking"></section>
+<section class="topic" id="ch22" data-order="33" data-group="solved" data-num="22" data-title="Solved: graphs"></section>
+<section class="topic" id="ch23" data-order="34" data-group="solved" data-num="23" data-title="Solved: dynamic programming and leftovers"></section>
+<section class="topic" id="ch25" data-order="36" data-group="solved" data-num="25" data-title="Solved: 1D DP, knapsack and the rest"></section>
+<section class="topic" id="ch26" data-order="37" data-group="solved" data-num="26" data-title="Must-do: questions you should be able to solve"></section>
+<section class="topic" id="ladder" data-order="38" data-group="ladder" data-num="L" data-title="The Ladder"></section>
+<section class="topic" id="mock" data-order="39" data-group="exam" data-num="X1" data-title="Mock quiz exam"><button class="btn primary" id="mockStart" type="button"></button><span class="qscore" id="mockLive" aria-live="polite"></span><div id="mockBox"></div><div id="mockResult" aria-live="polite"></div></section>
+<section class="topic" id="drills" data-order="40" data-group="exam" data-num="X2" data-title="Syntax recall drills"><span class="qscore" id="blankScore" aria-live="polite"></span><button class="btn" id="blankReset" type="button"></button><div id="blankList"></div></section>
+<section class="topic" id="bugs" data-order="41" data-group="exam" data-num="X3" data-title="Spot the bug"><span class="qscore" id="bugScore" aria-live="polite"></span><button class="btn" id="bugReset" type="button"></button><div id="bugList"></div></section>
+<section class="topic" id="order" data-order="42" data-group="exam" data-num="X4" data-title="Put the lines in order"><span class="qscore" id="parScore" aria-live="polite"></span><button class="btn" id="parReset" type="button"></button><div id="parList"></div></section>
+<section class="topic" id="mistakes" data-order="43" data-group="exam" data-num="X5" data-title="My mistakes"><div id="deckSummary" aria-live="polite"></div><button class="btn primary" id="deckGo" type="button"></button><button class="btn" id="deckClear" type="button"></button><div id="deckBox"></div></section>
+<section class="topic" id="practice" data-order="44" data-group="exam" data-num="X6" data-title="Practice problems"></section>
+<section class="topic" id="cards" data-order="45" data-group="exam" data-num="X7" data-title="Flashcards and glossary"></section>
+<section class="topic" id="cheat" data-order="46" data-group="exam" data-num="X8" data-title="Cheat sheet"></section>
+</div>
+</div>
+</main>
+<div id="rightRailResizer" class="ada-resizer" role="separator" aria-orientation="vertical" aria-label="Resize right sidebar" tabindex="0" title="Drag to resize right pane · Double-click to reset"></div>
+<aside id="onThisStop" aria-label="On this stop">
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>On This Stop</span>
+      <button type="button" id="otsCollapseBtn" class="ots-collapse-btn" title="Collapse Outline (])" aria-label="Collapse Outline sidebar">»</button>
+    </div>
+    <button type="button" id="otsDoneBtn" class="stb-btn" style="width:100%;justify-content:center;margin-bottom:10px;font-weight:600;">○ Mark Stop Understood</button>
+    <ul id="onThisStopList" class="ots-list"></ul>
+  </div>
+  <div class="ots-card">
+    <div class="ots-title">
+      <span>Practice on Ladder</span>
+      <span>Top Picks</span>
+    </div>
+    <div id="otsLadderList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:8px;"></div>
+    <div style="display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--fs-border);padding-top:8px;">
+      <a class="stb-btn" href="../ladder.html">🪜 Open Full Ladder (380)</a>
+      <a class="stb-btn" href="../exam/mock.html">⚡ Take 20-Q Mock Exam</a>
+      <a class="stb-btn" href="../exam/mistakes.html">🎯 Review Mistakes Deck</a>
+      <a class="stb-btn" href="../exam/cheat.html">📋 Final Template Sheet</a>
+    </div>
+  </div>
+</aside>
+
+<aside id="workbenchDock" data-group="found" aria-label="Interactive Workbench Split Pane">
+  <div class="wb-header">
+    <strong style="font-size:13px;white-space:nowrap;">Interactive Workbench</strong>
+    <div class="wb-tabs">
+      <button type="button" class="wb-tab active" data-wb-tab="code">Code</button>
+      <button type="button" class="wb-tab" data-wb-tab="labs">Labs</button>
+      <button type="button" class="wb-tab" data-wb-tab="quiz">Quiz</button>
+      <button type="button" id="wbWidthCycleBtn" class="wb-close-btn" title="Cycle Workbench width (Compact / 50-50 / Wide)" aria-label="Cycle Workbench width">⇔</button>
+      <button type="button" id="workbenchCloseBtn" class="wb-close-btn" title="Close Split Workbench (\)" aria-label="Close Split Workbench">✕</button>
+    </div>
+  </div>
+  <div id="workbenchBody" class="wb-body"></div>
+</aside>
+</div>
+<script defer src="../assets/runtime-1.js"></script>
+<script defer src="../assets/runtime-2.js"></script>
+<script defer src="../assets/runtime-3.js"></script>
+<script defer src="../assets/runtime-4.js"></script>
+<script defer src="../assets/runtime-5.js"></script>
+<script defer src="../assets/runtime-6.js"></script>
+<script defer src="../assets/runtime-7.js"></script>
+<script defer src="../assets/runtime-8.js"></script>
+<script defer src="../assets/runtime-9.js"></script>
+<dialog id="cmdPaletteDialog" closedby="any" class="ada-dialog" aria-labelledby="cmdDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="cmdDlgTitle">Jump to Stop, Algorithm, or Ladder Problem</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Esc</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <input type="search" id="cmdSearchInput" placeholder="Type e.g. Dijkstra, Kahn, Tree DP, Chakravyuh, LC 743…" style="width:100%;padding:9px 12px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);font-size:14px;" />
+    <div id="cmdSearchResults" class="cmd-results"></div>
+  </div>
+  <div class="ada-dlg-foot">
+    <span><kbd>⌘K</kbd> Search</span>
+    <span><kbd>[</kbd> Study Map</span>
+    <span><kbd>]</kbd> Right Pane</span>
+    <span><kbd>\</kbd> Workbench</span>
+    <span><kbd>Alt</kbd>+<kbd>←</kbd>/<kbd>→</kbd> Prev/Next Stop</span>
+  </div>
+</dialog>
+
+<dialog id="exportImportDialog" closedby="any" class="ada-dialog" aria-labelledby="expDlgTitle">
+  <div class="ada-dlg-head">
+    <strong id="expDlgTitle">Portable Progress — Export / Import JSON (Roadmap P1)</strong>
+    <form method="dialog" style="margin:0"><button type="submit" class="stb-btn">Close</button></form>
+  </div>
+  <div class="ada-dlg-body">
+    <p style="margin:0 0 12px;font-size:13px;color:var(--fs-muted);">Export your understood stops, 380-problem Ladder ticks, and Mistakes Deck to a JSON file, or paste/import an export from another device. Merging never overwrites newer progress.</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button type="button" id="downloadExportBtn" class="stb-btn">⬇ Download Progress (.json)</button>
+      <button type="button" id="applyImportBtn" class="stb-btn">⬆ Merge Imported JSON</button>
+    </div>
+    <textarea id="importJsonTextarea" rows="7" placeholder='{"app":"ada-notebook","schema":1,"data":{...}}' style="width:100%;font-family:var(--f-mono);font-size:12px;padding:10px;border-radius:6px;border:1px solid var(--fs-border);background:var(--fs-raised);color:var(--fs-text);"></textarea>
+    <div id="importFeedbackMsg" style="margin-top:8px;font-size:13px;font-weight:500;"></div>
+  </div>
+</dialog>
+
+<button type="button" id="backToTopBtn" class="stb-btn back-to-top-btn" hidden aria-label="Scroll back to top" title="Scroll back to top">↑ Top</button>
+<script async src="../assets/search-text.js"></script>
+<script defer src="../assets/route_init.js"></script>
+<script defer src="../assets/store.js"></script>
+<script defer src="../assets/site_shell.js"></script>
+<script defer src="../assets/focus_mode.js"></script>
+</body>
+</html>

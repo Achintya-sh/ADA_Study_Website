@@ -20,7 +20,7 @@ def build(maxlen, options, allowed, is_done):
                 cur.pop()                  # un-choose
     go()
     return res
-</script><p>Read it as: <code>options</code> says what may go in slot i, <code>allowed</code> says what is legal right now, and <code>is_done</code> says when to save. Only these three small functions (and <code>maxlen</code>) change between members.</p><div class="box ex"><div class="lbl">Worked example</div><p>Take alphabet {a, b}, n = 3, rule: no two equal neighbours, save only at length 3. Start with cur = []. Slot 0: try a, legal, so cur = [a]. Slot 1: a equals the last character, skipped; b is legal, cur = [a, b]. Slot 2: a is legal, cur = [a, b, a], length 3, save aba, then pop. b is skipped (equals the last one). Pop back to [a], nothing left there, pop to []. Slot 0: try b, cur = [b]; then a gives [b, a]; then b gives [b, a, b], save bab. The final pops end the search. Answer: <b>aba, bab</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Generate All Permutations</td><td>3</td><td>options = the numbers 1 to N, allowed = the number is not already in cur, is_done = length N.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>Read it as: <code>options</code> says what may go in slot i, <code>allowed</code> says what is legal right now, and <code>is_done</code> says when to save. Only these three small functions (and <code>maxlen</code>) change between members.</p><div class="box ex"><div class="lbl">Worked example</div><p>Take alphabet {a, b}, n = 3, rule: no two equal neighbours, save only at length 3. Start with cur = []. Slot 0: try a, legal, so cur = [a]. Slot 1: a equals the last character, skipped; b is legal, cur = [a, b]. Slot 2: a is legal, cur = [a, b, a], length 3, save aba, then pop. b is skipped (equals the last one). Pop back to [a], nothing left there, pop to []. Slot 0: try b, cur = [b]; then a gives [b, a]; then b gives [b, a, b], save bab. The final pops end the search. Answer: <b>aba, bab</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-generate-all-permutations"><td>Generate All Permutations</td><td>3</td><td>options = the numbers 1 to N, allowed = the number is not already in cur, is_done = length N.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def print_permutation(n):                  # returns list of permutations
     res, used = [], [False] * (n + 1)
     def go(cur):
@@ -34,7 +34,7 @@ def print_permutation(n):                  # returns list of permutations
                 cur.pop(); used[x] = False         # un-choose
     go([])
     return res
-</script></details></td></tr><tr><td>Password Generation</td><td>3</td><td>options = the 10 characters, allowed is always true, is_done = length n (10^n strings).<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-password-generation"><td>Password Generation</td><td>3</td><td>options = the 10 characters, allowed is always true, is_done = length n (10^n strings).<details><summary>Full solution</summary><script type="text/plain" class="code">
 def passwords(n, level):                   # level = 1, 2 or 3; returns list
     D, V, res = set("1234"), set("aeiou"), []
     def go(pw, digits, ats, vowels):
@@ -53,7 +53,7 @@ def passwords(n, level):                   # level = 1, 2 or 3; returns list
             go(pw + c, digits + (c in D), ats + (c == '@'), vowels + (c in V))
     go("", 0, 0, 0)
     return res                             # driver prints one per line
-</script></details></td></tr><tr><td>Password Generation - 2</td><td>3</td><td>In allowed, reject a character equal to the last one and reject a third digit.<details><summary>Full solution</summary><p class="also">Solved together with <b>Password Generation</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-password-generation-2"><td>Password Generation - 2</td><td>3</td><td>In allowed, reject a character equal to the last one and reject a third digit.<details><summary>Full solution</summary><p class="also">Solved together with <b>Password Generation</b>.</p><script type="text/plain" class="code">
 def passwords(n, level):                   # level = 1, 2 or 3; returns list
     D, V, res = set("1234"), set("aeiou"), []
     def go(pw, digits, ats, vowels):
@@ -72,7 +72,7 @@ def passwords(n, level):                   # level = 1, 2 or 3; returns list
             go(pw + c, digits + (c in D), ats + (c == '@'), vowels + (c in V))
     go("", 0, 0, 0)
     return res                             # driver prints one per line
-</script></details></td></tr><tr><td>Password Generation 3</td><td>4</td><td>Add to allowed: @ not first, not last, not twice, no two digits side by side; add the "at least one vowel" test to is_done.<details><summary>Full solution</summary><p class="also">Solved together with <b>Password Generation</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-password-generation-3"><td>Password Generation 3</td><td>4</td><td>Add to allowed: @ not first, not last, not twice, no two digits side by side; add the "at least one vowel" test to is_done.<details><summary>Full solution</summary><p class="also">Solved together with <b>Password Generation</b>.</p><script type="text/plain" class="code">
 def passwords(n, level):                   # level = 1, 2 or 3; returns list
     D, V, res = set("1234"), set("aeiou"), []
     def go(pw, digits, ats, vowels):
@@ -91,7 +91,7 @@ def passwords(n, level):                   # level = 1, 2 or 3; returns list
             go(pw + c, digits + (c in D), ats + (c == '@'), vowels + (c in V))
     go("", 0, 0, 0)
     return res                             # driver prints one per line
-</script></details></td></tr><tr><td>Possible Case Combinations of a String</td><td>3</td><td>options(i) = lowercase and uppercase of s[i] (only one option for a digit), allowed is always true.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-possible-case-combinations-of-a-string"><td>Possible Case Combinations of a String</td><td>3</td><td>options(i) = lowercase and uppercase of s[i] (only one option for a digit), allowed is always true.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def generatePermutations(s):               # returns list of strings
     res, cur = [], []
     def go(i):
@@ -105,7 +105,7 @@ def generatePermutations(s):               # returns list of strings
             cur.pop()                      # un-choose
     go(0)
     return res
-</script></details></td></tr><tr><td>Longest Subsequence Repeated k Times</td><td>5</td><td>options = letters that occur at least k times, allowed = <code>(cur + ch) * k</code> is still a subsequence of s, is_done is always true; keep the longest result, ties go to the largest string.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-longest-subsequence-repeated-k-times"><td>Longest Subsequence Repeated k Times</td><td>5</td><td>options = letters that occur at least k times, allowed = <code>(cur + ch) * k</code> is still a subsequence of s, is_done is always true; keep the longest result, ties go to the largest string.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import Counter
 
 def longest_subseq_repeated(s, k):         # returns "" if none (print as "")
@@ -146,7 +146,7 @@ def combos(nums, reuse=False, skip_dups=False, k=None, target=None):
             cur.pop()                      # un-choose
     go(0, target or 0)
     return res
-</script><p>The four switches are <code>reuse</code>, <code>skip_dups</code>, <code>k</code> (wanted size) and <code>target</code> (wanted sum). Each member of the family is just a different setting of these switches. <code>reuse=True</code> needs a <code>target</code> or a <code>k</code>, or the search never ends.</p><div class="box ex"><div class="lbl">Worked example</div><p>Subsets with duplicates on [1, 2, 2], with <code>skip_dups=True</code> and no <code>k</code> or <code>target</code>, so every node is an answer. go(0): save []. i = 0: take 1, go(1): save [1]. i = 1: take 2, go(2): save [1, 2]; i = 2 equals start, so take the second 2, go(3): save [1, 2, 2]. Back in go(1), i = 2 is after start and equals nums[1], so it is skipped. Back in go(0), i = 1: take 2, go(2): save [2]; i = 2 equals start, take 2, save [2, 2]. Last, i = 2 in go(0) is skipped as a repeat of nums[1]. Answer: <b>[], [1], [1,2], [1,2,2], [2], [2,2]</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Find Subsets</td><td>3</td><td>No switches: every node of the search is an answer (2^n subsets) and the items are distinct.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>The four switches are <code>reuse</code>, <code>skip_dups</code>, <code>k</code> (wanted size) and <code>target</code> (wanted sum). Each member of the family is just a different setting of these switches. <code>reuse=True</code> needs a <code>target</code> or a <code>k</code>, or the search never ends.</p><div class="box ex"><div class="lbl">Worked example</div><p>Subsets with duplicates on [1, 2, 2], with <code>skip_dups=True</code> and no <code>k</code> or <code>target</code>, so every node is an answer. go(0): save []. i = 0: take 1, go(1): save [1]. i = 1: take 2, go(2): save [1, 2]; i = 2 equals start, so take the second 2, go(3): save [1, 2, 2]. Back in go(1), i = 2 is after start and equals nums[1], so it is skipped. Back in go(0), i = 1: take 2, go(2): save [2]; i = 2 equals start, take 2, save [2, 2]. Last, i = 2 in go(0) is skipped as a repeat of nums[1]. Answer: <b>[], [1], [1,2], [1,2,2], [2], [2,2]</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-find-subsets"><td>Find Subsets</td><td>3</td><td>No switches: every node of the search is an answer (2^n subsets) and the items are distinct.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def findSubsets(nums):                     # returns list of subsets
     res = []
     def go(i, cur):
@@ -159,7 +159,7 @@ def findSubsets(nums):                     # returns list of subsets
         go(i + 1, cur)                     # skip it
     go(0, [])
     return res
-</script></details></td></tr><tr><td>Subsets (II)</td><td>4</td><td>Turn on <code>skip_dups=True</code> so equal values do not create the same subset twice.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-subsets-ii"><td>Subsets (II)</td><td>4</td><td>Turn on <code>skip_dups=True</code> so equal values do not create the same subset twice.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def subsetsWithDup(nums):                  # returns list of subsets
     nums.sort()                            # equal values become neighbours
     res = []
@@ -173,7 +173,7 @@ def subsetsWithDup(nums):                  # returns list of subsets
             cur.pop()                      # un-choose
     go(0, [])
     return res
-</script></details></td></tr><tr><td>Combination sums</td><td>3</td><td>Turn on <code>reuse=True</code> with a <code>target</code>; items are distinct so no duplicate skip is needed.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-combination-sums"><td>Combination sums</td><td>3</td><td>Turn on <code>reuse=True</code> with a <code>target</code>; items are distinct so no duplicate skip is needed.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def combinationSum(nums, target):          # returns list of combinations
     nums.sort()
     res = []
@@ -189,7 +189,7 @@ def combinationSum(nums, target):          # returns list of combinations
             cur.pop()                      # un-choose
     go(0, target, [])
     return res
-</script></details></td></tr><tr><td>Combination Sum III</td><td>3</td><td>Use nums = 1..9, <code>k</code> = the size, <code>target</code> = n, items used once; the search stops growing at size k.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-combination-sum-iii"><td>Combination Sum III</td><td>3</td><td>Use nums = 1..9, <code>k</code> = the size, <code>target</code> = n, items used once; the search stops growing at size k.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def CombinationSumThree(k, n):             # returns list of combinations
     res = []
     def go(start, left, cur):
@@ -224,7 +224,7 @@ def cut(s, max_len, piece_ok, parts_ok):
                 parts.pop()                # un-choose
     go(0)
     return res
-</script><p><code>piece_ok</code> and <code>parts_ok</code> carry the whole meaning of the problem. Joining the pieces with dots or with spaces happens after the template returns.</p><div class="box ex"><div class="lbl">Worked example</div><p>Word break on s = "catsand" with words {cat, cats, and, sand}, so max_len = 4. go(0): pieces c, ca fail; cat is a word, so parts = [cat], go(3). Pieces s, sa, san fail; sand is a word, go(7). i = 7 equals the length, save "cat sand". Pop back to go(0). The next piece cats is a word, go(4). Pieces a and an fail; and is a word, go(7), save "cats and". Answer: <b>cat sand, cats and</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Restore IP Address</td><td>4</td><td><code>max_len</code> = 3; <code>piece_ok</code> = no leading zero (unless the piece is "0"), value at most 255, and fewer than 4 parts so far; <code>parts_ok</code> = exactly 4 parts; join with dots.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>piece_ok</code> and <code>parts_ok</code> carry the whole meaning of the problem. Joining the pieces with dots or with spaces happens after the template returns.</p><div class="box ex"><div class="lbl">Worked example</div><p>Word break on s = "catsand" with words {cat, cats, and, sand}, so max_len = 4. go(0): pieces c, ca fail; cat is a word, so parts = [cat], go(3). Pieces s, sa, san fail; sand is a word, go(7). i = 7 equals the length, save "cat sand". Pop back to go(0). The next piece cats is a word, go(4). Pieces a and an fail; and is a word, go(7), save "cats and". Answer: <b>cat sand, cats and</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-restore-ip-address"><td>Restore IP Address</td><td>4</td><td><code>max_len</code> = 3; <code>piece_ok</code> = no leading zero (unless the piece is "0"), value at most 255, and fewer than 4 parts so far; <code>parts_ok</code> = exactly 4 parts; join with dots.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def restore_ip(s):                         # returns list of valid addresses
     res = []
     def go(i, parts):
@@ -243,7 +243,7 @@ def restore_ip(s):                         # returns list of valid addresses
             parts.pop()                    # un-choose
     go(0, [])
     return res
-</script></details></td></tr><tr><td>Word Break II</td><td>4</td><td><code>max_len</code> = longest dictionary word; <code>piece_ok</code> = piece is in the word set; <code>parts_ok</code> is always true; join with spaces.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-word-break-ii"><td>Word Break II</td><td>4</td><td><code>max_len</code> = longest dictionary word; <code>piece_ok</code> = piece is in the word set; <code>parts_ok</code> is always true; join with spaces.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def word_break(s, wordDict):               # returns list of sentences
     words = set(wordDict)
     maxlen = max(map(len, words), default=0)
@@ -282,7 +282,7 @@ def walk(starts, nbrs, can_enter, is_goal):
         if can_enter(s, 0):
             go(s, lab)
     return res
-</script><p>For a grid, make <code>nbrs((r, c))</code> return <code>[(d, (r + dr, c + dc)) for d, (dr, dc) in ...]</code> for the cells inside the grid. For a tree, <code>nbrs(node)</code> returns the children with their values as labels.</p><div class="box ex"><div class="lbl">Worked example</div><p>A 2×2 maze that is all 1s, start (0,0), goal (1,1), neighbour order D, L, R, U. Enter (0,0). Try D: (1,0) is free, enter it. From there D and L leave the grid; R is (1,1), the goal, so save path D, R = "DR". Unmark (1,1) and (1,0). Back at (0,0), D and L are done; R gives (0,1), then D gives (1,1), the goal, so save "RD". Answer: <b>DR, RD</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Rat in Maze</td><td>3</td><td>Nodes are cells, neighbours in the order D, L, R, U, <code>can_enter</code> = cell is 1, goal = cell (n-1, n-1), one start (0,0); print -1 when the list is empty.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>For a grid, make <code>nbrs((r, c))</code> return <code>[(d, (r + dr, c + dc)) for d, (dr, dc) in ...]</code> for the cells inside the grid. For a tree, <code>nbrs(node)</code> returns the children with their values as labels.</p><div class="box ex"><div class="lbl">Worked example</div><p>A 2×2 maze that is all 1s, start (0,0), goal (1,1), neighbour order D, L, R, U. Enter (0,0). Try D: (1,0) is free, enter it. From there D and L leave the grid; R is (1,1), the goal, so save path D, R = "DR". Unmark (1,1) and (1,0). Back at (0,0), D and L are done; R gives (0,1), then D gives (1,1), the goal, so save "RD". Answer: <b>DR, RD</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-rat-in-maze"><td>Rat in Maze</td><td>3</td><td>Nodes are cells, neighbours in the order D, L, R, U, <code>can_enter</code> = cell is 1, goal = cell (n-1, n-1), one start (0,0); print -1 when the list is empty.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def findPath(maze, n):                 # assumed signature
     if maze[0][0] == 0 or maze[n-1][n-1] == 0:
         return ["-1"]
@@ -300,7 +300,7 @@ def findPath(maze, n):                 # assumed signature
         seen[r][c] = False             # un-choose
     go(0, 0, "")
     return res or ["-1"]
-</script></details></td></tr><tr><td>Word Search</td><td>4</td><td>Start from every cell; <code>can_enter(y, k)</code> = the letter at y equals <code>word[k]</code>; goal = k equals the word length; you only need True or False, so stop at the first hit.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-word-search"><td>Word Search</td><td>4</td><td>Start from every cell; <code>can_enter(y, k)</code> = the letter at y equals <code>word[k]</code>; goal = k equals the word length; you only need True or False, so stop at the first hit.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def exist(board, word):
     m, n = len(board), len(board[0])
     def dfs(r, c, i):
@@ -315,7 +315,7 @@ def exist(board, word):
         board[r][c] = keep                 # un-choose: restore the letter
         return found
     return any(dfs(r, c, 0) for r in range(m) for c in range(n))
-</script></details></td></tr><tr><td>Print all root to leaf paths</td><td>3</td><td>Nodes are tree nodes, neighbours are the left and right child with their values as labels, goal = a node with no children.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-print-all-root-to-leaf-paths"><td>Print all root to leaf paths</td><td>3</td><td>Nodes are tree nodes, neighbours are the left and right child with their values as labels, goal = a node with no children.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def rootToLeafPaths(root):                 # node has .val, .left, .right
     res = []
     def go(node, path):
@@ -354,7 +354,7 @@ def place(slots, choices, keys, used0=(), find_all=False):
         return False
     go(0)
     return res
-</script><p>The whole problem is in the three arguments: <code>slots</code>, <code>choices</code> and <code>keys</code>. Set <code>find_all=True</code> to collect every solution, or leave it False to stop at the first one.</p><div class="box ex"><div class="lbl">Worked example</div><p>Four queens, rows are slots, <code>keys(r, c)</code> = column c, diagonal r−c, anti-diagonal r+c. Row 0 column 0: row 1 allows only column 2 or 3. Column 2 leaves row 2 with no legal column, column 3 leaves row 3 with no legal column, so both are undone and column 0 fails. Row 0 column 1: row 1 column 3, row 2 column 0, row 3 column 2 all pass, so save columns [1, 3, 0, 2]. Row 0 column 2: row 1 column 0, row 2 column 3, row 3 column 1, save [2, 0, 3, 1]. Row 0 column 3 fails. Answer: <b>2 solutions: [1,3,0,2] and [2,0,3,1]</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>N-Queens</td><td>4</td><td><code>slots</code> = rows, <code>choices</code> = columns, <code>keys</code> = column, diagonal and anti-diagonal, <code>find_all=True</code>; then draw each solution as rows of Q and dots.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>The whole problem is in the three arguments: <code>slots</code>, <code>choices</code> and <code>keys</code>. Set <code>find_all=True</code> to collect every solution, or leave it False to stop at the first one.</p><div class="box ex"><div class="lbl">Worked example</div><p>Four queens, rows are slots, <code>keys(r, c)</code> = column c, diagonal r−c, anti-diagonal r+c. Row 0 column 0: row 1 allows only column 2 or 3. Column 2 leaves row 2 with no legal column, column 3 leaves row 3 with no legal column, so both are undone and column 0 fails. Row 0 column 1: row 1 column 3, row 2 column 0, row 3 column 2 all pass, so save columns [1, 3, 0, 2]. Row 0 column 2: row 1 column 0, row 2 column 3, row 3 column 1, save [2, 0, 3, 1]. Row 0 column 3 fails. Answer: <b>2 solutions: [1,3,0,2] and [2,0,3,1]</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-n-queens"><td>N-Queens</td><td>4</td><td><code>slots</code> = rows, <code>choices</code> = columns, <code>keys</code> = column, diagonal and anti-diagonal, <code>find_all=True</code>; then draw each solution as rows of Q and dots.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def solveNQueens(n):                       # returns list of boards
     cols, d1, d2, pos, res = set(), set(), set(), [], []
     def place(r):
@@ -369,7 +369,7 @@ def solveNQueens(n):                       # returns list of boards
             cols.remove(c); d1.remove(r - c); d2.remove(r + c); pos.pop()  # un-choose
     place(0)
     return res
-</script></details></td></tr><tr><td>Suduko Solver</td><td>4</td><td><code>slots</code> = the empty cells, <code>choices</code> = digits 1 to 9, <code>keys</code> = row-digit, column-digit and box-digit, <code>used0</code> = the digits already given, stop at the first solution.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-suduko-solver"><td>Suduko Solver</td><td>4</td><td><code>slots</code> = the empty cells, <code>choices</code> = digits 1 to 9, <code>keys</code> = row-digit, column-digit and box-digit, <code>used0</code> = the digits already given, stop at the first solution.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def solve_sudoku(board):                   # board: 9 lists of 9 chars, '.' = empty
     rows = [set() for _ in range(9)]
     cols = [set() for _ in range(9)]

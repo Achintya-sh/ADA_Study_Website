@@ -24,7 +24,7 @@ def bfs(n, nbrs, sources):
 
 # build adj from edges first:  adj = [[] for _ in range(n)]; adj[u].append(v); adj[v].append(u)
 # call:  dist, order = bfs(n, lambda u: adj[u], [src])
-</script><p>Read <code>bfs</code> as a black box that returns the distance of every vertex from the nearest source and the BFS order. The only things that change between questions are <code>nbrs</code> (graph lists or 8 grid directions), <code>sources</code>, and what you read from <code>dist</code> afterwards.</p><div class="box ex"><div class="lbl">Worked example</div><p>Graph with 5 vertices, edges in input order 0-2, 0-3, 0-1, 2-4, source 2. Adjacency lists: 0:[2,3,1], 1:[0], 2:[0,4], 3:[0], 4:[2]. Queue = [2], dist[2] = 0. Pop 2: neighbours 0 and 4 are new, so dist[0] = dist[4] = 1, queue = [0,4]. Pop 0: neighbours 2 (seen), 3 and 1 are new, dist[3] = dist[1] = 2, queue = [4,3,1]. Pop 4, 3, 1: nothing new. Pop order is 2, 0, 4, 3, 1 and dist = [1,2,0,2,1]. BFS order: <b>2 0 4 3 1</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>BFS (single source)</td><td>2</td><td>Use <code>order</code> as the answer; sources = [src].<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>Read <code>bfs</code> as a black box that returns the distance of every vertex from the nearest source and the BFS order. The only things that change between questions are <code>nbrs</code> (graph lists or 8 grid directions), <code>sources</code>, and what you read from <code>dist</code> afterwards.</p><div class="box ex"><div class="lbl">Worked example</div><p>Graph with 5 vertices, edges in input order 0-2, 0-3, 0-1, 2-4, source 2. Adjacency lists: 0:[2,3,1], 1:[0], 2:[0,4], 3:[0], 4:[2]. Queue = [2], dist[2] = 0. Pop 2: neighbours 0 and 4 are new, so dist[0] = dist[4] = 1, queue = [0,4]. Pop 0: neighbours 2 (seen), 3 and 1 are new, dist[3] = dist[1] = 2, queue = [4,3,1]. Pop 4, 3, 1: nothing new. Pop order is 2, 0, 4, 3, 1 and dist = [1,2,0,2,1]. BFS order: <b>2 0 4 3 1</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-bfs-single-source"><td>BFS (single source)</td><td>2</td><td>Use <code>order</code> as the answer; sources = [src].<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 # assumed signature (judge builds the input): bfsOfGraph(n, edges, src) -> list
@@ -45,7 +45,7 @@ def bfsOfGraph(n, edges, src):
                 seen[v] = True         # mark when PUSHED, not when popped
                 q.append(v)
     return order
-</script></details></td></tr><tr><td>Shortest Path in Unweighted Graph</td><td>3</td><td>Print <code>dist[E]</code> (it is already -1 when E is unreachable); sources = [S].<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-shortest-path-in-unweighted-graph"><td>Shortest Path in Unweighted Graph</td><td>3</td><td>Print <code>dist[E]</code> (it is already -1 when E is unreachable); sources = [S].<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 # one test case; vertices are 1..n
@@ -66,7 +66,7 @@ def shortest_dist(n, edges, S, E):
                 dist[v] = dist[u] + 1
                 q.append(v)
     return dist[E]
-</script></details></td></tr><tr><td>Node at Distance K</td><td>3</td><td>Print the vertices where <code>dist[v] == K</code> in ascending order, or -1 if the list is empty.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-node-at-distance-k"><td>Node at Distance K</td><td>3</td><td>Print the vertices where <code>dist[v] == K</code> in ascending order, or -1 if the list is empty.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 def nodes_at_distance(n, edges, K, S):     # vertices 1..n
@@ -85,7 +85,7 @@ def nodes_at_distance(n, edges, K, S):     # vertices 1..n
                 q.append(v)
     res = [v for v in range(1, n + 1) if dist[v] == K]   # already ascending
     return res if res else [-1]
-</script></details></td></tr><tr><td>Equidistant Nodes in Graph</td><td>3</td><td>Run <code>bfs</code> twice (from A and from B) and keep v where both distances are not -1 and are equal.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-equidistant-nodes-in-graph"><td>Equidistant Nodes in Graph</td><td>3</td><td>Run <code>bfs</code> twice (from A and from B) and keep v where both distances are not -1 and are equal.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 def equidistant(n, edges, A, B):          # vertices 1..n
@@ -109,7 +109,7 @@ def equidistant(n, edges, A, B):          # vertices 1..n
     dA, dB = bfs(A), bfs(B)
     res = [v for v in range(1, n + 1) if dA[v] != -1 and dA[v] == dB[v]]
     return res if res else [-1]
-</script></details></td></tr><tr><td>Shortest Path In Binary Matrix</td><td>3</td><td>Cells are <code>r*n + c</code>, <code>nbrs</code> tries all 8 directions and keeps only cells equal to 0; answer is <code>dist[last] + 1</code> (length counts cells), or -1 if start or end is blocked.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-shortest-path-in-binary-matrix"><td>Shortest Path In Binary Matrix</td><td>3</td><td>Cells are <code>r*n + c</code>, <code>nbrs</code> tries all 8 directions and keeps only cells equal to 0; answer is <code>dist[last] + 1</code> (length counts cells), or -1 if start or end is blocked.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 def shortestPathBinaryMatrix(grid):
@@ -130,7 +130,7 @@ def shortestPathBinaryMatrix(grid):
                     dist[nr][nc] = dist[r][c] + 1
                     q.append((nr, nc))
     return -1
-</script></details></td></tr><tr><td>Spread of Infection</td><td>3</td><td>Pass all K infected cities as <code>sources</code>; answer is <code>max(dist)</code>, or -1 if any entry is -1.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-spread-of-infection"><td>Spread of Infection</td><td>3</td><td>Pass all K infected cities as <code>sources</code>; answer is <code>max(dist)</code>, or -1 if any entry is -1.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 def spread_time(n, edges, sources):       # cities 1..n
@@ -183,7 +183,7 @@ def dfs_order(adj, s):
             if not seen[v]:
                 st.append(v)
     return out
-</script><p><code>components</code> returns the list of groups and the <code>find</code> function; <code>len(groups)</code> is the count and <code>find(a) == find(b)</code> answers reachability. Use <code>dfs_order</code> only when the statement wants the visiting order. For 1-indexed input, subtract 1 from every vertex first.</p><div class="box ex"><div class="lbl">Worked example</div><p>DFS part: adjacency 0:[1,2], 1:[0,3], 2:[0], 3:[1], start 0. Stack [0]. Pop 0, output 0, push 2 then 1, stack [2,1]. Pop 1, output 1, its unseen neighbour is 3, stack [2,3]. Pop 3, output 3. Pop 2, output 2. Order is 0 1 3 2. DSU part: n = 6, edges (0,1), (1,2), (3,4). Edge (0,1) joins {0,1}; edge (1,2) joins {0,1,2}; edge (3,4) joins {3,4}; vertex 5 stays alone. Groups: [0,1,2], [3,4], [5]. Number of components: <b>3</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>DFS of Graph</td><td>2</td><td>Use <code>dfs_order(adj, 0)</code> with <code>adj</code> built in edge-input order.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>components</code> returns the list of groups and the <code>find</code> function; <code>len(groups)</code> is the count and <code>find(a) == find(b)</code> answers reachability. Use <code>dfs_order</code> only when the statement wants the visiting order. For 1-indexed input, subtract 1 from every vertex first.</p><div class="box ex"><div class="lbl">Worked example</div><p>DFS part: adjacency 0:[1,2], 1:[0,3], 2:[0], 3:[1], start 0. Stack [0]. Pop 0, output 0, push 2 then 1, stack [2,1]. Pop 1, output 1, its unseen neighbour is 3, stack [2,3]. Pop 3, output 3. Pop 2, output 2. Order is 0 1 3 2. DSU part: n = 6, edges (0,1), (1,2), (3,4). Edge (0,1) joins {0,1}; edge (1,2) joins {0,1,2}; edge (3,4) joins {3,4}; vertex 5 stays alone. Groups: [0,1,2], [3,4], [5]. Number of components: <b>3</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-dfs-of-graph"><td>DFS of Graph</td><td>2</td><td>Use <code>dfs_order(adj, 0)</code> with <code>adj</code> built in edge-input order.<details><summary>Full solution</summary><script type="text/plain" class="code">
 # assumed signature: dfsOfGraph(n, edges) -> list, starting at vertex 0
 def dfsOfGraph(n, edges):
     adj = [[] for _ in range(n)]
@@ -203,7 +203,7 @@ def dfsOfGraph(n, edges):
             if not visited[v]:
                 stack.append(v)
     return order
-</script></details></td></tr><tr><td>Count connected components</td><td>3</td><td>Print <code>len(groups)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-count-connected-components"><td>Count connected components</td><td>3</td><td>Print <code>len(groups)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def count_components(n, edges, first=0):
     # vertices are first .. first+n-1  (first=1 for the 1-indexed problems)
     parent = list(range(n + first))
@@ -219,7 +219,7 @@ def count_components(n, edges, first=0):
             parent[ru] = rv
             comps -= 1
     return comps
-</script></details></td></tr><tr><td>Count Connected Groups</td><td>3</td><td>Print <code>len(groups)</code>; vertices are 0-indexed.<details><summary>Full solution</summary><p class="also">Solved together with <b>Count connected components</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-count-connected-groups"><td>Count Connected Groups</td><td>3</td><td>Print <code>len(groups)</code>; vertices are 0-indexed.<details><summary>Full solution</summary><p class="also">Solved together with <b>Count connected components</b>.</p><script type="text/plain" class="code">
 def count_components(n, edges, first=0):
     # vertices are first .. first+n-1  (first=1 for the 1-indexed problems)
     parent = list(range(n + first))
@@ -235,7 +235,7 @@ def count_components(n, edges, first=0):
             parent[ru] = rv
             comps -= 1
     return comps
-</script></details></td></tr><tr><td>Count Graph Components (Partial)</td><td>3</td><td>Print <code>len(groups)</code> after shifting vertices to 0-indexed; the DSU keeps it fast for n up to 2·10^5.<details><summary>Full solution</summary><p class="also">Solved together with <b>Count connected components</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-count-graph-components-partial"><td>Count Graph Components (Partial)</td><td>3</td><td>Print <code>len(groups)</code> after shifting vertices to 0-indexed; the DSU keeps it fast for n up to 2·10^5.<details><summary>Full solution</summary><p class="also">Solved together with <b>Count connected components</b>.</p><script type="text/plain" class="code">
 def count_components(n, edges, first=0):
     # vertices are first .. first+n-1  (first=1 for the 1-indexed problems)
     parent = list(range(n + first))
@@ -251,7 +251,7 @@ def count_components(n, edges, first=0):
             parent[ru] = rv
             comps -= 1
     return comps
-</script></details></td></tr><tr><td>All connected components</td><td>3</td><td>Return <code>groups</code> (each list is already sorted).<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-all-connected-components"><td>All connected components</td><td>3</td><td>Return <code>groups</code> (each list is already sorted).<details><summary>Full solution</summary><script type="text/plain" class="code">
 def connectedComponents(n, edges):
     adj = [[] for _ in range(n)]
     for u, v in edges:
@@ -273,7 +273,7 @@ def connectedComponents(n, edges):
                     stack.append(v)
         comps.append(sorted(comp))
     return comps
-</script></details></td></tr><tr><td>Largest Size of Connected Component</td><td>3</td><td>Print <code>max(len(g) for g in groups)</code> after shifting vertices to 0-indexed.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-largest-size-of-connected-component"><td>Largest Size of Connected Component</td><td>3</td><td>Print <code>max(len(g) for g in groups)</code> after shifting vertices to 0-indexed.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def largest_component(n, edges):           # one test case; vertices 1..n
     parent = list(range(n + 1))
     size = [1] * (n + 1)
@@ -290,7 +290,7 @@ def largest_component(n, edges):           # one test case; vertices 1..n
             parent[rv] = ru
             size[ru] += size[rv]
     return max(size[find(v)] for v in range(1, n + 1))
-</script></details></td></tr><tr><td>Mike the Traveller</td><td>3</td><td>Print YES if <code>find(A-1) == find(B-1)</code> else NO; A equal to B is YES.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-mike-the-traveller"><td>Mike the Traveller</td><td>3</td><td>Print YES if <code>find(A-1) == find(B-1)</code> else NO; A equal to B is YES.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def can_reach(n, edges, A, B):            # cities 1..n
     adj = [[] for _ in range(n + 1)]
     for u, v in edges:
@@ -330,7 +330,7 @@ def count_regions(g, ok):
                 count += 1
                 visited |= flood(g, r, c, ok)
     return count
-</script><p><code>flood</code> assumes the start cell already passes <code>ok</code>. <code>count_regions</code> is the island counter; the other members call <code>flood</code> directly. Change the tuple of directions for 8-way movement.</p><div class="box ex"><div class="lbl">Worked example</div><p>Grid (1 = land): row0 = 1 1 0 0, row1 = 0 1 0 1, row2 = 0 0 0 1, row3 = 1 0 0 0. Scan finds (0,0) first: flood collects (0,0), (0,1), (1,1), so count = 1. The scan then reaches (1,3): flood collects (1,3) and (2,3), count = 2. Next unvisited land is (3,0): flood collects just itself, count = 3. Number of islands: <b>3</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Number of Islands (DFS)</td><td>3</td><td>Call <code>count_regions(g, lambda x: x == 1)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>flood</code> assumes the start cell already passes <code>ok</code>. <code>count_regions</code> is the island counter; the other members call <code>flood</code> directly. Change the tuple of directions for 8-way movement.</p><div class="box ex"><div class="lbl">Worked example</div><p>Grid (1 = land): row0 = 1 1 0 0, row1 = 0 1 0 1, row2 = 0 0 0 1, row3 = 1 0 0 0. Scan finds (0,0) first: flood collects (0,0), (0,1), (1,1), so count = 1. The scan then reaches (1,3): flood collects (1,3) and (2,3), count = 2. Next unvisited land is (3,0): flood collects just itself, count = 3. Number of islands: <b>3</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-number-of-islands-dfs"><td>Number of Islands (DFS)</td><td>3</td><td>Call <code>count_regions(g, lambda x: x == 1)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 # assumed signature: numIslands(mat, n, m) -> int   (this version edits mat)
 def numIslands(mat, n, m):
     count = 0
@@ -347,7 +347,7 @@ def numIslands(mat, n, m):
                             mat[nr][nc] = 0
                             stack.append((nr, nc))
     return count
-</script></details></td></tr><tr><td>Region Fill</td><td>3</td><td>Let <code>C = g[sr][sc]</code>; <code>cells = flood(g, sr, sc, lambda x: x == C)</code>; then write <code>color</code> into every cell of <code>cells</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-region-fill"><td>Region Fill</td><td>3</td><td>Let <code>C = g[sr][sc]</code>; <code>cells = flood(g, sr, sc, lambda x: x == C)</code>; then write <code>color</code> into every cell of <code>cells</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 # assumed signature: floodFill(image, sr, sc, color) -> image
 def floodFill(image, sr, sc, color):
     C = image[sr][sc]
@@ -363,7 +363,7 @@ def floodFill(image, sr, sc, color):
                 image[nr][nc] = color      # recolour = mark visited
                 stack.append((nr, nc))
     return image
-</script></details></td></tr><tr><td>Surrounded Regions</td><td>3</td><td>Flood from every border cell holding O into a <code>safe</code> set; every O not in <code>safe</code> becomes X.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-surrounded-regions"><td>Surrounded Regions</td><td>3</td><td>Flood from every border cell holding O into a <code>safe</code> set; every O not in <code>safe</code> becomes X.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def capture(board):                       # board: list of strings
     M, N = len(board), len(board[0])
     g = [list(row) for row in board]
@@ -410,7 +410,7 @@ def cycle_directed(n, edges):
             if indeg[v] == 0:
                 stack.append(v)
     return removed < n                   # some vertices were stuck behind a cycle
-</script><p>Use <code>cycle_undirected</code> for undirected graphs and <code>cycle_directed</code> for directed graphs. In the directed one, a stack or a queue both work because only the count matters.</p><div class="box ex"><div class="lbl">Worked example</div><p>Directed: n = 3, edges 0→1, 1→2, 0→2. In-degrees are [0,1,2]. Remove 0, then in-degree of 1 becomes 0 and of 2 becomes 1. Remove 1, then 2 drops to 0. Remove 2. All 3 are removed, so no cycle: False. Undirected: n = 4, edges 0-1, 1-2, 2-3, 3-0. The first three edges merge everything into one group; edge 3-0 has the same leader on both ends, so it closes a loop. Answers: directed <b>False</b>, undirected <b>True</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Detect cycle in an undirected graph</td><td>3</td><td>Call <code>cycle_undirected(n, edges)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>Use <code>cycle_undirected</code> for undirected graphs and <code>cycle_directed</code> for directed graphs. In the directed one, a stack or a queue both work because only the count matters.</p><div class="box ex"><div class="lbl">Worked example</div><p>Directed: n = 3, edges 0→1, 1→2, 0→2. In-degrees are [0,1,2]. Remove 0, then in-degree of 1 becomes 0 and of 2 becomes 1. Remove 1, then 2 drops to 0. Remove 2. All 3 are removed, so no cycle: False. Undirected: n = 4, edges 0-1, 1-2, 2-3, 3-0. The first three edges merge everything into one group; edge 3-0 has the same leader on both ends, so it closes a loop. Answers: directed <b>False</b>, undirected <b>True</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-detect-cycle-in-an-undirected-graph"><td>Detect cycle in an undirected graph</td><td>3</td><td>Call <code>cycle_undirected(n, edges)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def isCyclic(n, edges):
     parent = list(range(n))
     def find(x):
@@ -424,7 +424,7 @@ def isCyclic(n, edges):
             return True
         parent[ru] = rv              # otherwise merge the two groups
     return False
-</script></details></td></tr><tr><td>Detect cycle in a directed graph</td><td>3</td><td>Call <code>cycle_directed(n, edges)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-detect-cycle-in-a-directed-graph"><td>Detect cycle in a directed graph</td><td>3</td><td>Call <code>cycle_directed(n, edges)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 def isCyclic(n, edges):                  # edges are directed u -> v
@@ -476,7 +476,7 @@ def dag_dist(n, wedges, src):            # wedges (u, v, w); shortest distance f
         for v, w in adj[u]:
             dist[v] = min(dist[v], dist[u] + w)
     return [-1 if d == INF else d for d in dist]
-</script><p><code>topo</code> is the core. <code>dag_dist</code> shows how to reuse the order: walk through it once and relax each vertex's out-edges. Always check <code>len(order) == n</code> before trusting the order. The same walk also carries sets of ancestors forward (see Course Schedule IV).</p><div class="box ex"><div class="lbl">Worked example</div><p>Shortest paths in a DAG: n = 6, edges (u, v, w): 0 1 2, 0 4 1, 4 5 4, 4 2 2, 1 2 3, 2 3 6, 5 3 1. Kahn gives order 0, 1, 4, 5, 2, 3. Start dist = [0, inf, inf, inf, inf, inf]. At 0: dist[1] = 2, dist[4] = 1. At 1: dist[2] = 5. At 4: dist[5] = 5 and dist[2] = min(5, 3) = 3. At 5: dist[3] = 6. At 2: dist[3] = min(6, 9) = 6. Shortest distances from 0: <b>[0, 2, 3, 6, 1, 5]</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Course Schedule II</td><td>3</td><td>Pair <code>[a, b]</code> means b before a, so the edge is <code>(b, a)</code>; return <code>order</code> if its length is n, else an empty list.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>topo</code> is the core. <code>dag_dist</code> shows how to reuse the order: walk through it once and relax each vertex's out-edges. Always check <code>len(order) == n</code> before trusting the order. The same walk also carries sets of ancestors forward (see Course Schedule IV).</p><div class="box ex"><div class="lbl">Worked example</div><p>Shortest paths in a DAG: n = 6, edges (u, v, w): 0 1 2, 0 4 1, 4 5 4, 4 2 2, 1 2 3, 2 3 6, 5 3 1. Kahn gives order 0, 1, 4, 5, 2, 3. Start dist = [0, inf, inf, inf, inf, inf]. At 0: dist[1] = 2, dist[4] = 1. At 1: dist[2] = 5. At 4: dist[5] = 5 and dist[2] = min(5, 3) = 3. At 5: dist[3] = 6. At 2: dist[3] = min(6, 9) = 6. Shortest distances from 0: <b>[0, 2, 3, 6, 1, 5]</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-course-schedule-ii"><td>Course Schedule II</td><td>3</td><td>Pair <code>[a, b]</code> means b before a, so the edge is <code>(b, a)</code>; return <code>order</code> if its length is n, else an empty list.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 def findOrder(n, A):                      # A[i] = [a, b]: take b before a
@@ -495,7 +495,7 @@ def findOrder(n, A):                      # A[i] = [a, b]: take b before a
             if indeg[v] == 0:
                 q.append(v)
     return order if len(order) == n else []
-</script></details></td></tr><tr><td>Find Eventual Safe States</td><td>3</td><td>Reverse every edge <code>(u, v)</code> to <code>(v, u)</code>, run <code>topo</code>, and return <code>sorted(order)</code>; a node stuck behind a cycle never gets freed.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-find-eventual-safe-states"><td>Find Eventual Safe States</td><td>3</td><td>Reverse every edge <code>(u, v)</code> to <code>(v, u)</code>, run <code>topo</code>, and return <code>sorted(order)</code>; a node stuck behind a cycle never gets freed.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 # assumed signature: graph[i] = list of nodes that i points to
@@ -515,7 +515,7 @@ def eventualSafeNodes(n, graph):
             if out[u] == 0:                      # all of u's targets are safe
                 q.append(u)
     return [i for i in range(n) if safe[i]]
-</script></details></td></tr><tr><td>Course Schedule IV</td><td>3</td><td>Keep <code>mask = [0]*n</code> (a bit set of ancestors) and, while walking through the order, do <code>mask[v] |= mask[u] | (1 &lt;&lt; u)</code> for each edge u → v; a query <code>(u, v)</code> is True when <code>mask[v] &gt;&gt; u &amp; 1</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-course-schedule-iv"><td>Course Schedule IV</td><td>3</td><td>Keep <code>mask = [0]*n</code> (a bit set of ancestors) and, while walking through the order, do <code>mask[v] |= mask[u] | (1 &lt;&lt; u)</code> for each edge u → v; a query <code>(u, v)</code> is True when <code>mask[v] &gt;&gt; u &amp; 1</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def checkIfPrerequisite(n, prerequisites, queries):
     reach = [[False] * n for _ in range(n)]
     for a, b in prerequisites:            # a must be taken before b: edge a -> b
@@ -527,7 +527,7 @@ def checkIfPrerequisite(n, prerequisites, queries):
                     if reach[k][j]:
                         reach[i][j] = True
     return [reach[u][v] for u, v in queries]
-</script></details></td></tr><tr><td>Shortest path in Directed Acyclic Graph</td><td>3</td><td>Call <code>dag_dist(n, edges, 0)</code>; unreachable vertices print -1.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-shortest-path-in-directed-acyclic-graph"><td>Shortest path in Directed Acyclic Graph</td><td>3</td><td>Call <code>dag_dist(n, edges, 0)</code>; unreachable vertices print -1.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 def shortestPath(n, m, edges):            # edges: (u, v, w), source is 0
@@ -554,7 +554,7 @@ def shortestPath(n, m, edges):            # edges: (u, v, w), source is 0
         for v, w in adj[u]:
             dist[v] = min(dist[v], dist[u] + w)
     return [-1 if d == INF else d for d in dist]
-</script></details></td></tr><tr><td>Alien Dictionary</td><td>4</td><td>For each pair of adjacent words, the first position where they differ gives an edge letter1 → letter2; run <code>topo</code> on the letters, and return an empty string if a cycle exists or if a longer word comes before its own prefix.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-alien-dictionary"><td>Alien Dictionary</td><td>4</td><td>For each pair of adjacent words, the first position where they differ gives an edge letter1 → letter2; run <code>topo</code> on the letters, and return an empty string if a cycle exists or if a longer word comes before its own prefix.<details><summary>Full solution</summary><script type="text/plain" class="code">
 from collections import deque
 
 def alienOrder(words):
@@ -611,7 +611,7 @@ def path_to(par, t):
 
 # graph: adj[u] = list of (v, w); call dijkstra(n, lambda u: adj[u], src)
 # grid:  vertex r*m + c; nbrs yields (nr*m + nc, A[nr][nc]); call with d0 = A[0][0]
-</script><p><code>nbrs</code> is the only part that knows about graph or grid. For an undirected graph, add each edge to both lists. If a path is asked for, call <code>path_to(par, target)</code>; the first and last vertex are included.</p><div class="box ex"><div class="lbl">Worked example</div><p>Undirected graph n = 5, edges (u, v, w): 0-1 2, 0-2 4, 1-2 1, 1-3 7, 2-4 3, 3-4 1; source 0, target 4. dist[0] = 0. Pop 0: dist[1] = 2, dist[2] = 4. Pop (2,1): dist[2] = 3 (improved, par = 1), dist[3] = 9. Pop (3,2): dist[4] = 6, par = 2. Pop (4,2): stale, skip. Pop (6,4): finished. Pop (9,3): its edge to 4 gives 10, no improvement. Walking back from 4 gives 4, 2, 1, 0. Route (cost 6): <b>0 1 2 4</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Dijkstra's Algorithm</td><td>3</td><td>Print <code>dist</code> with every infinity replaced by -1.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>nbrs</code> is the only part that knows about graph or grid. For an undirected graph, add each edge to both lists. If a path is asked for, call <code>path_to(par, target)</code>; the first and last vertex are included.</p><div class="box ex"><div class="lbl">Worked example</div><p>Undirected graph n = 5, edges (u, v, w): 0-1 2, 0-2 4, 1-2 1, 1-3 7, 2-4 3, 3-4 1; source 0, target 4. dist[0] = 0. Pop 0: dist[1] = 2, dist[2] = 4. Pop (2,1): dist[2] = 3 (improved, par = 1), dist[3] = 9. Pop (3,2): dist[4] = 6, par = 2. Pop (4,2): stale, skip. Pop (6,4): finished. Pop (9,3): its edge to 4 gives 10, no improvement. Walking back from 4 gives 4, 2, 1, 0. Route (cost 6): <b>0 1 2 4</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-dijkstra-s-algorithm"><td>Dijkstra's Algorithm</td><td>3</td><td>Print <code>dist</code> with every infinity replaced by -1.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def shortestPaths(n, src, edges):         # edges: [u, v, w] undirected
@@ -633,7 +633,7 @@ def shortestPaths(n, src, edges):         # edges: [u, v, w] undirected
                 dist[v] = nd
                 heapq.heappush(pq, (nd, v))
     return [-1 if x == INF else x for x in dist]
-</script></details></td></tr><tr><td>Min Cost Path</td><td>4</td><td>Grid cell <code>(r, c)</code> is vertex <code>r*N + c</code>, each step costs the entered cell, start with <code>d0 = A[0][0]</code>, print <code>dist[N*N - 1]</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-min-cost-path"><td>Min Cost Path</td><td>4</td><td>Grid cell <code>(r, c)</code> is vertex <code>r*N + c</code>, each step costs the entered cell, start with <code>d0 = A[0][0]</code>, print <code>dist[N*N - 1]</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def min_cost(A):                          # A is n x n, cost counted for every visited cell
@@ -654,7 +654,7 @@ def min_cost(A):                          # A is n x n, cost counted for every v
                 if nd < dist[nr][nc]:
                     dist[nr][nc] = nd
                     heapq.heappush(pq, (nd, nr, nc))
-</script></details></td></tr><tr><td>Print Unique Shortest Path Grid</td><td>4</td><td>Same grid call; the answer is <code>path_to(par, last)</code> printed as <code>(row, col)</code> pairs, 1-indexed, after the count K.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-print-unique-shortest-path-grid"><td>Print Unique Shortest Path Grid</td><td>4</td><td>Same grid call; the answer is <code>path_to(par, last)</code> printed as <code>(row, col)</code> pairs, 1-indexed, after the count K.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def unique_path(A):                       # returns list of 1-based (row, col)
@@ -684,7 +684,7 @@ def unique_path(A):                       # returns list of 1-based (row, col)
         u = par[u]
     path.reverse()
     return [(u // M + 1, u % M + 1) for u in path]
-</script></details></td></tr><tr><td>Find the Shortest Route</td><td>4</td><td>Call from vertex 0 and print <code>path_to(par, n-1)</code>, or [-1] if <code>dist[n-1]</code> is infinity.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-find-the-shortest-route"><td>Find the Shortest Route</td><td>4</td><td>Call from vertex 0 and print <code>path_to(par, n-1)</code>, or [-1] if <code>dist[n-1]</code> is infinity.<details><summary>Full solution</summary><script type="text/plain" class="code">
 import heapq
 
 def dijkstra(n, edges):                   # returns the path 0 -> n-1, or [-1]
@@ -743,7 +743,7 @@ def degree_diff(n, edges):               # directed edges u -> v
         diff[u] += 1
         diff[v] -= 1
     return diff
-</script><p>Edge list to matrix is <code>list_to_matrix(edges_to_list(n, edges))</code>. For the degree questions, <code>abs(diff[i])</code> is |in-degree − out-degree|, because swapping the two only flips the sign.</p><div class="box ex"><div class="lbl">Worked example</div><p>Undirected graph with n = 4 and edges 0-1, 1-2, 2-0, 2-3. Adjacency list: 0:[1,2], 1:[0,2], 2:[0,1,3], 3:[2]. Matrix rows: 0 1 1 0, then 1 0 1 0, then 1 1 0 1, then 0 0 1 0. For the degree questions use a separate directed graph with edges 0→1, 0→2, 1→2, 2→3: <code>degree_diff</code> gives [2, 0, -1, -1]. Sum of absolute differences: <b>4</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Edge List to Adjacency List</td><td>2</td><td>Call <code>edges_to_list(n, edges)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p>Edge list to matrix is <code>list_to_matrix(edges_to_list(n, edges))</code>. For the degree questions, <code>abs(diff[i])</code> is |in-degree − out-degree|, because swapping the two only flips the sign.</p><div class="box ex"><div class="lbl">Worked example</div><p>Undirected graph with n = 4 and edges 0-1, 1-2, 2-0, 2-3. Adjacency list: 0:[1,2], 1:[0,2], 2:[0,1,3], 3:[2]. Matrix rows: 0 1 1 0, then 1 0 1 0, then 1 1 0 1, then 0 0 1 0. For the degree questions use a separate directed graph with edges 0→1, 0→2, 1→2, 2→3: <code>degree_diff</code> gives [2, 0, -1, -1]. Sum of absolute differences: <b>4</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-edge-list-to-adjacency-list"><td>Edge List to Adjacency List</td><td>2</td><td>Call <code>edges_to_list(n, edges)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 # judge names: convertToAdjList(n, edgeList) and convertToAdjMatrix(n, edgeList)
 def convertToAdjList(n, edgeList):
     adj = [[] for _ in range(n)]
@@ -758,7 +758,7 @@ def convertToAdjMatrix(n, edgeList):
         mat[u][v] = 1
         mat[v][u] = 1                  # symmetric
     return mat
-</script></details></td></tr><tr><td>Edge List to Adjacency Matrix</td><td>1</td><td>Call <code>list_to_matrix(edges_to_list(n, edges))</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Edge List to Adjacency List</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-edge-list-to-adjacency-matrix"><td>Edge List to Adjacency Matrix</td><td>1</td><td>Call <code>list_to_matrix(edges_to_list(n, edges))</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Edge List to Adjacency List</b>.</p><script type="text/plain" class="code">
 # judge names: convertToAdjList(n, edgeList) and convertToAdjMatrix(n, edgeList)
 def convertToAdjList(n, edgeList):
     adj = [[] for _ in range(n)]
@@ -773,7 +773,7 @@ def convertToAdjMatrix(n, edgeList):
         mat[u][v] = 1
         mat[v][u] = 1                  # symmetric
     return mat
-</script></details></td></tr><tr><td>Adjacency List to Adjacency Matrix</td><td>2</td><td>Call <code>list_to_matrix(adj)</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Adjacency Matrix to Adjacency List</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-adjacency-list-to-adjacency-matrix"><td>Adjacency List to Adjacency Matrix</td><td>2</td><td>Call <code>list_to_matrix(adj)</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Adjacency Matrix to Adjacency List</b>.</p><script type="text/plain" class="code">
 # judge names: convertToAdjList(n, adjMat) and convertToAdjMatrix(n, adjList)
 def matrixToList(n, adjMat):
     return [[j for j in range(n) if adjMat[i][j] == 1] for i in range(n)]
@@ -784,7 +784,7 @@ def listToMatrix(n, adjList):
         for j in adjList[i]:
             mat[i][j] = 1                  # both (i,j) and (j,i) are in the lists already
     return mat
-</script></details></td></tr><tr><td>Adjacency Matrix to Adjacency List</td><td>1</td><td>Call <code>matrix_to_list(mat)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-adjacency-matrix-to-adjacency-list"><td>Adjacency Matrix to Adjacency List</td><td>1</td><td>Call <code>matrix_to_list(mat)</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 # judge names: convertToAdjList(n, adjMat) and convertToAdjMatrix(n, adjList)
 def matrixToList(n, adjMat):
     return [[j for j in range(n) if adjMat[i][j] == 1] for i in range(n)]
@@ -795,7 +795,7 @@ def listToMatrix(n, adjList):
         for j in adjList[i]:
             mat[i][j] = 1                  # both (i,j) and (j,i) are in the lists already
     return mat
-</script></details></td></tr><tr><td>Adjacency list from graph</td><td>2</td><td>Read the edges off the picture into pairs, then call <code>edges_to_list</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Edge List to Adjacency List</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-adjacency-list-from-graph"><td>Adjacency list from graph</td><td>2</td><td>Read the edges off the picture into pairs, then call <code>edges_to_list</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Edge List to Adjacency List</b>.</p><script type="text/plain" class="code">
 # judge names: convertToAdjList(n, edgeList) and convertToAdjMatrix(n, edgeList)
 def convertToAdjList(n, edgeList):
     adj = [[] for _ in range(n)]
@@ -810,7 +810,7 @@ def convertToAdjMatrix(n, edgeList):
         mat[u][v] = 1
         mat[v][u] = 1                  # symmetric
     return mat
-</script></details></td></tr><tr><td>Adjacency matrix from graph</td><td>2</td><td>Read the edges off the picture into pairs, then build the list and call <code>list_to_matrix</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Edge List to Adjacency List</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-adjacency-matrix-from-graph"><td>Adjacency matrix from graph</td><td>2</td><td>Read the edges off the picture into pairs, then build the list and call <code>list_to_matrix</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Edge List to Adjacency List</b>.</p><script type="text/plain" class="code">
 # judge names: convertToAdjList(n, edgeList) and convertToAdjMatrix(n, edgeList)
 def convertToAdjList(n, edgeList):
     adj = [[] for _ in range(n)]
@@ -825,7 +825,7 @@ def convertToAdjMatrix(n, edgeList):
         mat[u][v] = 1
         mat[v][u] = 1                  # symmetric
     return mat
-</script></details></td></tr><tr><td>Absolute degree max</td><td>2</td><td>Print <code>max(abs(x) for x in degree_diff(n, edges))</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-absolute-degree-max"><td>Absolute degree max</td><td>2</td><td>Print <code>max(abs(x) for x in degree_diff(n, edges))</code>.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def degree_diffs(n, edgeList):         # out-degree minus in-degree per vertex
     diff = [0] * n
     for u, v in edgeList:
@@ -838,7 +838,7 @@ def maxAbsoluteDegreeDiff(n, edgeList):
 
 def sumOfAbsoluteDegreeDiff(n, edgeList):
     return sum(abs(x) for x in degree_diffs(n, edgeList))
-</script></details></td></tr><tr><td>Absolute degree sum</td><td>2</td><td>Print <code>sum(abs(x) for x in degree_diff(n, edges))</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Absolute degree max</b>.</p><script type="text/plain" class="code">
+</script></details></td></tr><tr id="sol-absolute-degree-sum"><td>Absolute degree sum</td><td>2</td><td>Print <code>sum(abs(x) for x in degree_diff(n, edges))</code>.<details><summary>Full solution</summary><p class="also">Solved together with <b>Absolute degree max</b>.</p><script type="text/plain" class="code">
 def degree_diffs(n, edgeList):         # out-degree minus in-degree per vertex
     diff = [0] * n
     for u, v in edgeList:
@@ -882,7 +882,7 @@ def reach_counts(a):
             ans[x] = base
             state[x] = 2
     return ans
-</script><p><code>ans[i]</code> is the count of distinct nodes reachable from i, i itself included. The <code>path.index(v)</code> search runs only when a cycle is found, so the total work is still linear.</p><div class="box ex"><div class="lbl">Worked example</div><p>a = [1, 4, 5, 0, 3, 4] (n = 6). Start at 0: path 0, 1, 4, 3, then a[3] = 0 is on the current walk, so the cycle is [0, 1, 4, 3] with answer 4 for each; the path left is empty. Start at 2: path [2, 5], next is a[5] = 4, already solved with answer 4. Walking back: node 5 gets 5, node 2 gets 6. Answers for nodes 0 to 5: <b>4 4 6 4 4 5</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr><td>Chakravyuh (Partial)</td><td>5</td><td>Call <code>reach_counts(a)</code> and print the list; this is the O(n) version for the n = 10^5 subtask.<details><summary>Full solution</summary><script type="text/plain" class="code">
+</script><p><code>ans[i]</code> is the count of distinct nodes reachable from i, i itself included. The <code>path.index(v)</code> search runs only when a cycle is found, so the total work is still linear.</p><div class="box ex"><div class="lbl">Worked example</div><p>a = [1, 4, 5, 0, 3, 4] (n = 6). Start at 0: path 0, 1, 4, 3, then a[3] = 0 is on the current walk, so the cycle is [0, 1, 4, 3] with answer 4 for each; the path left is empty. Start at 2: path [2, 5], next is a[5] = 4, already solved with answer 4. Walking back: node 5 gets 5, node 2 gets 6. Answers for nodes 0 to 5: <b>4 4 6 4 4 5</b></p></div><h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr><tr id="sol-chakravyuh-partial"><td>Chakravyuh (Partial)</td><td>5</td><td>Call <code>reach_counts(a)</code> and print the list; this is the O(n) version for the n = 10^5 subtask.<details><summary>Full solution</summary><script type="text/plain" class="code">
 def chakravyuh(a):                        # a[i] = next node or -1
     n = len(a)
     ans = [0] * n

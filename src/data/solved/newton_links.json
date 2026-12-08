@@ -1,0 +1,922 @@
+{
+"Find Eventual Safe States": {
+"title": "Topological Sorting - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/mpmgqcf5m1am",
+"kind": "ada"
+},
+"Alien Dictionary": {
+"title": "Topological Sorting - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/mpmgqcf5m1am",
+"kind": "ada"
+},
+"Course Schedule II": {
+"title": "Topological Sorting - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/q1kee5h67ael",
+"kind": "ada"
+},
+"Path with Least Effort": {
+"title": "Shortest Paths - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ulbmzeujnvax",
+"kind": "ada"
+},
+"Print Unique Shortest Path Grid": {
+"title": "Shortest Paths - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ulbmzeujnvax",
+"kind": "ada"
+},
+"Dijkstra's Algorithm": {
+"title": "Shortest Paths - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/o8n2xyojn3lt",
+"kind": "ada"
+},
+"Number of Enclaves": {
+"title": "Graphs, Graph on Grids - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/q04h10daeavw",
+"kind": "ada"
+},
+"Surrounded Regions": {
+"title": "Graphs, Graph on Grids - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/q04h10daeavw",
+"kind": "ada"
+},
+"Number of Islands (DFS)": {
+"title": "Graphs, Graph on Grids - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/c5w4jpu1n8zw",
+"kind": "ada"
+},
+"Region Fill": {
+"title": "Graphs, Graph on Grids - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/c5w4jpu1n8zw",
+"kind": "ada"
+},
+"Best Time to Buy and Sell Stock": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/co1q300teg7k",
+"kind": "ada"
+},
+"Best Time to Buy and Sell Stock VI": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/co1q300teg7k",
+"kind": "ada"
+},
+"Best Time to Buy and Sell Stock with Cooldown": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/co1q300teg7k",
+"kind": "ada"
+},
+"Best Time to Buy and Sell Stock II": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/j7ad7dnu3h5x",
+"kind": "ada"
+},
+"Best Time to Buy and Sell Stock III": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/j7ad7dnu3h5x",
+"kind": "ada"
+},
+"Russian Doll Envelopes": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/kxmlurcoytig",
+"kind": "ada"
+},
+"Number Of Longest Increasing Subsequence": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/kxmlurcoytig",
+"kind": "ada"
+},
+"Largest Divisible Subset": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/kxmlurcoytig",
+"kind": "ada"
+},
+"Longest Bitonic Subsequence": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/kxmlurcoytig",
+"kind": "ada"
+},
+"Longest Increasing Subsequence": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/hz98cvctcr7q",
+"kind": "ada"
+},
+"Longest Palindromic Subsequence": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/7t9o0zoibs1i",
+"kind": "ada"
+},
+"Delete Operation for Two Strings": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/7t9o0zoibs1i",
+"kind": "ada"
+},
+"Find Longest common substring": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/7t9o0zoibs1i",
+"kind": "ada"
+},
+"Minimum Insertion Steps to Make a String Palindrome": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/7t9o0zoibs1i",
+"kind": "ada"
+},
+"Minimum ASCII Delete Sum for Two Strings": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/7t9o0zoibs1i",
+"kind": "ada"
+},
+"Edit Distance": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/7t9o0zoibs1i",
+"kind": "ada"
+},
+"Distinct Subsequences": {
+"title": "2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/7t9o0zoibs1i",
+"kind": "ada"
+},
+"Longest Common Subsequences": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/omfdtn97n2xh",
+"kind": "ada"
+},
+"Minimum Falling Path Sum": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/fm6hioyflsxu",
+"kind": "ada"
+},
+"Triangle Path Sum": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/fm6hioyflsxu",
+"kind": "ada"
+},
+"Maximum Collection": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/fm6hioyflsxu",
+"kind": "ada"
+},
+"Unique Paths": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/01qquyumtfbs",
+"kind": "ada"
+},
+"N meetings in one room": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/hbkcj9p2u5a4",
+"kind": "ada"
+},
+"Insert Interval": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/hbkcj9p2u5a4",
+"kind": "ada"
+},
+"Merging Intervals": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/hbkcj9p2u5a4",
+"kind": "ada"
+},
+"The Number of Weak Characters in the Game": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/hbkcj9p2u5a4",
+"kind": "ada"
+},
+"Minimum Platforms Required": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/hbkcj9p2u5a4",
+"kind": "ada"
+},
+"The Cargo Weight Registry": {
+"title": "Greedy Algorithms - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/15fqi2xwpbmz",
+"kind": "ada"
+},
+"Non-Overlapping Intervals": {
+"title": "Greedy Algorithms - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/15fqi2xwpbmz",
+"kind": "ada"
+},
+"Save People": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/5z3exne6jdme",
+"kind": "ada"
+},
+"Minimum Number of Pushes to Type Word II": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/5z3exne6jdme",
+"kind": "ada"
+},
+"Minimum Suffix Flips": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/5z3exne6jdme",
+"kind": "ada"
+},
+"Construct K Palindrome Strings": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/5z3exne6jdme",
+"kind": "ada"
+},
+"Maximize Greatness of an Array": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/5z3exne6jdme",
+"kind": "ada"
+},
+"Optimal Candy Allocation for Children": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/5z3exne6jdme",
+"kind": "ada"
+},
+"Minimum Number of Increments on Subarrays to Form a Target Array": {
+"title": "Greedy Algorithms - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/5z3exne6jdme",
+"kind": "ada"
+},
+"Coin Change (Greedy)": {
+"title": "Greedy Algorithms - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/x5detu78ev3b",
+"kind": "ada"
+},
+"Fractional Knapsack": {
+"title": "Greedy Algorithms - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/x5detu78ev3b",
+"kind": "ada"
+},
+"Partitions with Given Difference": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ozqmm9gpayur",
+"kind": "ada"
+},
+"Unbounded Knapsack Problem": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ozqmm9gpayur",
+"kind": "ada"
+},
+"Equal Sum Partition": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ozqmm9gpayur",
+"kind": "ada"
+},
+"Count Subsets with Sum K (DP)": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ozqmm9gpayur",
+"kind": "ada"
+},
+"0/1 Knapsack": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/xvdvejxqg2kb",
+"kind": "ada"
+},
+"Tribonacci Series": {
+"title": "Dynamic Programming, 1D Dynamic Programming (1D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ljz1do49q8t7",
+"kind": "ada"
+},
+"Min Cost Climbing Stairs (DP)": {
+"title": "Dynamic Programming, 1D Dynamic Programming (1D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ljz1do49q8t7",
+"kind": "ada"
+},
+"Frog Jump with k Distances (DP)": {
+"title": "Dynamic Programming, 1D Dynamic Programming (1D DP) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ljz1do49q8t7",
+"kind": "ada"
+},
+"Frog Jump (DP)": {
+"title": "Dynamic Programming, 1D Dynamic Programming (1D DP) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/p2v3wxf35x6r",
+"kind": "ada"
+},
+"Count Connected Groups": {
+"title": "Breadth First Search (BFS) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/wewzzsdn5ibg",
+"kind": "ada"
+},
+"Equidistant Nodes in Graph": {
+"title": "Breadth First Search (BFS) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/wewzzsdn5ibg",
+"kind": "ada"
+},
+"Node at Distance K": {
+"title": "Breadth First Search (BFS) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/wewzzsdn5ibg",
+"kind": "ada"
+},
+"BFS (single source)": {
+"title": "Breadth First Search (BFS) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/gslvk4h7mv7o",
+"kind": "ada"
+},
+"Mike the Traveller": {
+"title": "Depth First Search (DFS) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/8lteolryznki",
+"kind": "ada"
+},
+"Largest Size of Connected Component": {
+"title": "Depth First Search (DFS) - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/8lteolryznki",
+"kind": "ada"
+},
+"DFS of Graph": {
+"title": "Depth First Search (DFS) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/coeu3ki30hn6",
+"kind": "ada"
+},
+"All connected components": {
+"title": "Depth First Search (DFS) - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/coeu3ki30hn6",
+"kind": "ada"
+},
+"Adjacency Matrix to Adjacency List": {
+"title": "Graphs, Graph Representation - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/t7j8apblk3sk",
+"kind": "ada"
+},
+"Adjacency List to Adjacency Matrix": {
+"title": "Graphs, Graph Representation - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/t7j8apblk3sk",
+"kind": "ada"
+},
+"Absolute degree max": {
+"title": "Graphs, Graph Representation - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/t7j8apblk3sk",
+"kind": "ada"
+},
+"Adjacency list from graph": {
+"title": "Graphs, Graph Representation, Graph Representation - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/djaw8qyz2rjz",
+"kind": "ada"
+},
+"Adjacency matrix from graph": {
+"title": "Graphs, Graph Representation, Graph Representation - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/djaw8qyz2rjz",
+"kind": "ada"
+},
+"Rat in Maze": {
+"title": "Backtracking - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/yaekdcz6nj7t",
+"kind": "ada"
+},
+"Word Search": {
+"title": "Backtracking - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/yaekdcz6nj7t",
+"kind": "ada"
+},
+"N-Queens": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/zf9hk3ohdo88",
+"kind": "ada"
+},
+"Combination Sum III": {
+"title": "Backtracking - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ebor593lqtc3",
+"kind": "ada"
+},
+"Palindrome Partitioning": {
+"title": "Backtracking - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ebor593lqtc3",
+"kind": "ada"
+},
+"Restore IP Address": {
+"title": "Backtracking - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ebor593lqtc3",
+"kind": "ada"
+},
+"Generate All Permutations": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/eyi5wvbpszqa",
+"kind": "ada"
+},
+"Print all root to leaf paths": {
+"title": "Backtracking - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/s3ue004skrkr",
+"kind": "ada"
+},
+"Possible Case Combinations of a String": {
+"title": "Backtracking - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/s3ue004skrkr",
+"kind": "ada"
+},
+"Password Generation 3": {
+"title": "Backtracking - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/s3ue004skrkr",
+"kind": "ada"
+},
+"Password Generation": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ugfe1eib50cb",
+"kind": "ada"
+},
+"Password Generation - 2": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ugfe1eib50cb",
+"kind": "ada"
+},
+"Merge K sorted array": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/cpvwt2bk5d0n",
+"kind": "ada"
+},
+"Check MAX Heap": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/cpvwt2bk5d0n",
+"kind": "ada"
+},
+"Heap from Array": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/cpvwt2bk5d0n",
+"kind": "ada"
+},
+"Insert into Max-Heap": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/isbufneh3n1y",
+"kind": "ada"
+},
+"Convert BST to a sorted linked list": {
+"title": "Deletion In BST - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/je1gdkgf26tm",
+"kind": "ada"
+},
+"Print BST in sorted order": {
+"title": "Deletion In BST - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/je1gdkgf26tm",
+"kind": "ada"
+},
+"BST Deletion Using Inorder Predecessor": {
+"title": "Deletion In BST - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/je1gdkgf26tm",
+"kind": "ada"
+},
+"Trim a Binary Search Tree": {
+"title": "Deletion In BST - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/je1gdkgf26tm",
+"kind": "ada"
+},
+"Deleting a node with 1 or 0 child in BST": {
+"title": "Deletion In BST - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/hglw64e18y9q",
+"kind": "ada"
+},
+"Delete Node in a BST": {
+"title": "Deletion In BST - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/hglw64e18y9q",
+"kind": "ada"
+},
+"Difference in operations": {
+"title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/6iuxvci0dkgu",
+"kind": "ada"
+},
+"Inorder Predecessor and Successor in BST": {
+"title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/6iuxvci0dkgu",
+"kind": "ada"
+},
+"Find Floor and Ceil in a BST": {
+"title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/6iuxvci0dkgu",
+"kind": "ada"
+},
+"Update keys in a BST": {
+"title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/6iuxvci0dkgu",
+"kind": "ada"
+},
+"Searching a key in a Binary Search Tree": {
+"title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/vsxb89mimfkv",
+"kind": "ada"
+},
+"Insertion into BST": {
+"title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - In Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/vsxb89mimfkv",
+"kind": "ada"
+},
+"Partition the Array Using First Element as Pivot": {
+"title": "Sorting Algorithms, Quick Sort, Time Complexity Analysis - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/blfvfhpxg10u",
+"kind": "ada"
+},
+"Count the Number of Potential Pivots": {
+"title": "Sorting Algorithms, Quick Sort, Time Complexity Analysis - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/blfvfhpxg10u",
+"kind": "ada"
+},
+"Quick Select (Kth Smallest)": {
+"title": "Sorting Algorithms, Quick Sort, Time Complexity Analysis - Post Class",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/blfvfhpxg10u",
+"kind": "ada"
+},
+"Course Schedule IV": {
+"title": "Topological Sorting - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/23cdmplqjd8i",
+"kind": "lab"
+},
+"Shortest path in Directed Acyclic Graph": {
+"title": "Topological Sorting - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/23cdmplqjd8i",
+"kind": "lab"
+},
+"Min Cost Path": {
+"title": "Graphs, 2D Dynamic Programming (2D DP), Graph on Grids - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/sxnz9tmdupn7",
+"kind": "lab"
+},
+"Find the Shortest Route": {
+"title": "Graphs, 2D Dynamic Programming (2D DP), Graph on Grids - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/sxnz9tmdupn7",
+"kind": "lab"
+},
+"Rotting Oranges": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/tpdf5edb7bd9",
+"kind": "lab"
+},
+"Shortest Path In Binary Matrix": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/tpdf5edb7bd9",
+"kind": "lab"
+},
+"Best Time to Buy and Sell Stock IV": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/ia315nfy5qn5",
+"kind": "lab"
+},
+"Print Longest Increasing Subsequence": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/hkivzmp7gdko",
+"kind": "lab"
+},
+"Print Longest Common Subsequences": {
+"title": "2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/b4tgxuwvsegg",
+"kind": "lab"
+},
+"Unique Paths with obstacles": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/tnpnqm52lqof",
+"kind": "lab"
+},
+"Minimum Path Sum": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/tnpnqm52lqof",
+"kind": "lab"
+},
+"Minimum Number of Arrows required to Burst Balloons": {
+"title": "Greedy Algorithms, Dynamic Programming - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/v4llhdipzfhk",
+"kind": "lab"
+},
+"Maximum Number of Events That Can Be Attended": {
+"title": "Greedy Algorithms, Dynamic Programming - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/v4llhdipzfhk",
+"kind": "lab"
+},
+"Bag of Tokens": {
+"title": "Greedy Algorithms - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/z50ump0ws8u3",
+"kind": "lab"
+},
+"Gas Stations": {
+"title": "Greedy Algorithms - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/z50ump0ws8u3",
+"kind": "lab"
+},
+"Coin Change Problem II": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/1md82u7rmy7d",
+"kind": "lab"
+},
+"Minimum Number of Coins - Coin Change": {
+"title": "Dynamic Programming, 2D Dynamic Programming (2D DP) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/1md82u7rmy7d",
+"kind": "lab"
+},
+"House Robber: Circular Street": {
+"title": "1D Dynamic Programming (1D DP), Dynamic Programming - Post Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/6c5rf3tf3r0u",
+"kind": "lab"
+},
+"House Robber (DP)": {
+"title": "Breadth First Search (BFS) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/nahyetgard5r",
+"kind": "lab"
+},
+"Calculate Fibonacci Number": {
+"title": "Breadth First Search (BFS) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/nahyetgard5r",
+"kind": "lab"
+},
+"Shortest Path in Unweighted Graph": {
+"title": "Breadth First Search (BFS) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/jefgjcr7xwqx",
+"kind": "lab"
+},
+"Spread of Infection": {
+"title": "Breadth First Search (BFS) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/jefgjcr7xwqx",
+"kind": "lab"
+},
+"Absolute degree sum": {
+"title": "Graph 1 Lab - Post Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/6te0cztslaox",
+"kind": "lab"
+},
+"Detect cycle in an undirected graph": {
+"title": "Depth First Search (DFS) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/co3xkq9y00yc",
+"kind": "lab"
+},
+"Detect cycle in a directed graph": {
+"title": "Depth First Search (DFS) - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/co3xkq9y00yc",
+"kind": "lab"
+},
+"Edge List to Adjacency Matrix": {
+"title": "Graphs, Graph Representation, Graph Representation - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/sq6sivrc3ct9",
+"kind": "lab"
+},
+"Edge List to Adjacency List": {
+"title": "Graphs, Graph Representation, Graph Representation - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/sq6sivrc3ct9",
+"kind": "lab"
+},
+"Suduko Solver": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/0u7tyqtvzuaj",
+"kind": "lab"
+},
+"Word Break II": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/duwihbllhcr6",
+"kind": "lab"
+},
+"Combination sums": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/duwihbllhcr6",
+"kind": "lab"
+},
+"Subsets (II)": {
+"title": "Heaps, Backtracking, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/ujmlevr5jxk6",
+"kind": "lab"
+},
+"Find Subsets": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/984g4ney1nub",
+"kind": "lab"
+},
+"Generate Parentheses": {
+"title": "Backtracking - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/984g4ney1nub",
+"kind": "lab"
+},
+"Add to Maximum": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/ckd8oz62tm6k",
+"kind": "lab"
+},
+"Implementation of Priority Queue": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/ckd8oz62tm6k",
+"kind": "lab"
+},
+"Implementation of MAX Priority Queue": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - Post Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/ckd8oz62tm6k",
+"kind": "lab"
+},
+"Delete from Max-Heap": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/izqewwip51pq",
+"kind": "lab"
+},
+"Kth largest element in a stream": {
+"title": "Heaps, Heap, Insertion in Heap, Deletion in Heap - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/izqewwip51pq",
+"kind": "lab"
+},
+"Lowest Common Ancestor in a BST": {
+"title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/9yllhrmeuptv",
+"kind": "lab"
+},
+"Convert Sorted Array to Balanced BST": {
+"title": "Trees, Binary Tree, Binary Search Tree, Searching in BST, Insertion in BST, Inor ... - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/9yllhrmeuptv",
+"kind": "lab"
+},
+"Range Sum of BST": {
+"title": "Sorting Algorithms, Quick Sort, Time Complexity Analysis - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/pam5d86091pg",
+"kind": "lab"
+},
+"Check for BST": {
+"title": "Sorting Algorithms, Quick Sort, Time Complexity Analysis - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/pam5d86091pg",
+"kind": "lab"
+},
+"Partition the Array Using Last Element as Pivot": {
+"title": "Sorting Algorithms, Quick Sort, Sorting Algorithms, Time Complexity Analysis, Tr ... - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/cp53pzi5hfrp",
+"kind": "lab"
+},
+"Implementing Quick Sort": {
+"title": "Sorting Algorithms, Quick Sort, Sorting Algorithms, Time Complexity Analysis, Tr ... - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/cp53pzi5hfrp",
+"kind": "lab"
+},
+"Sort Students by Marks": {
+"title": "Sorting Algorithms, Quick Sort, Sorting Algorithms, Time Complexity Analysis, Tr ... - In Class",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/cp53pzi5hfrp",
+"kind": "lab"
+},
+"Minimum in BST (Partial)": {
+"title": "ADA Contest 1 - Coding (85 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ppsd7cjrs4uu",
+"kind": "contest"
+},
+"Second Minimum in a Heap": {
+"title": "ADA Contest 1 - Coding (85 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ppsd7cjrs4uu",
+"kind": "contest"
+},
+"Insertion in Min Heap (Partial)": {
+"title": "ADA Contest 1 - Coding (85 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ppsd7cjrs4uu",
+"kind": "contest"
+},
+"Validate BST (NOT Partial)": {
+"title": "ADA Contest 1 - Coding (85 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ppsd7cjrs4uu",
+"kind": "contest"
+},
+"Implementing Quick Sort - Reverse Sorted (Partial)": {
+"title": "ADA Contest 1 - Coding (85 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ppsd7cjrs4uu",
+"kind": "contest"
+},
+"Create a Balanced BST from a Binary Tree (Partial)": {
+"title": "ADA Contest 1 - Coding (85 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ppsd7cjrs4uu",
+"kind": "contest"
+},
+"Strange Prefix Median": {
+"title": "(Optional) ADA Contest 1 - Bonus Coding",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/pz8c85lkuqdn",
+"kind": "contest"
+},
+"Delete K times in a BST": {
+"title": "(Optional) ADA Contest 1 - Bonus Coding",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/pz8c85lkuqdn",
+"kind": "contest"
+},
+"Find the k'th smallest element in BST": {
+"title": "ADA Practice Contest 1 -E",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/1yy31nhducba",
+"kind": "contest"
+},
+"Count connected components": {
+"title": "ADA Practice Contest 2 - E",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/tyj1d0nzeur7",
+"kind": "contest"
+},
+"Inorder Traversal of Binary Search Tree": {
+"title": "ADA Mid Sem Contest - Coding (70 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ekhq394lxmru",
+"kind": "contest"
+},
+"Adjacency Matrix to Edge List": {
+"title": "ADA Mid Sem Contest - Coding (70 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ekhq394lxmru",
+"kind": "contest"
+},
+"Convert Array to Min Heap": {
+"title": "ADA Mid Sem Contest - Coding (70 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ekhq394lxmru",
+"kind": "contest"
+},
+"Generate Parentheses - MidSem": {
+"title": "ADA Mid Sem Contest - Coding (70 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ekhq394lxmru",
+"kind": "contest"
+},
+"Min Cost Climbing Stairs - MidSem": {
+"title": "ADA Mid Sem Contest - Coding (70 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ekhq394lxmru",
+"kind": "contest"
+},
+"Signal Propagation at Time K": {
+"title": "ADA Mid Sem Contest - Coding (70 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ekhq394lxmru",
+"kind": "contest"
+},
+"Palindrome Partitioning - MidSem": {
+"title": "ADA Mid Sem Contest - Coding (70 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/ekhq394lxmru",
+"kind": "contest"
+},
+"Longest Subsequence Repeated k Times": {
+"title": "(Optional) ADA MidSem - Bonus Coding",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/p6zlwb3cuygd",
+"kind": "contest"
+},
+"Bag of Coins (Partial)": {
+"title": "ADA Contest 2 - Coding (80 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/pyugtqx5enoo",
+"kind": "contest"
+},
+"Apple Baskets (Partial)": {
+"title": "ADA Contest 2 - Coding (80 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/pyugtqx5enoo",
+"kind": "contest"
+},
+"Count Graph Components (Partial)": {
+"title": "ADA Contest 2 - Coding (80 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/pyugtqx5enoo",
+"kind": "contest"
+},
+"0/1/2 Knapsack (Partial)": {
+"title": "ADA Contest 2 - Coding (80 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/pyugtqx5enoo",
+"kind": "contest"
+},
+"Chakravyuh (Partial)": {
+"title": "ADA Contest 2 - Coding (80 marks)",
+"url": "https://my.newtonschool.co/course/91e1m6g9ixla/assignment/pyugtqx5enoo",
+"kind": "contest"
+},
+"Last Stone Weight": {
+"title": "ADA Lab - 2 Contest | Section E",
+"url": "https://my.newtonschool.co/course/dmp6i4v1o35l/assignment/3qmc5r7ca4oc",
+"kind": "contest"
+},
+"Is Height Balanced Binary Tree?": {
+"title": "ADA Practice Contest I",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/5pwtma1oy2qt",
+"kind": "contest"
+},
+"Complete Binary search tree": {
+"title": "ADA Practice Contest I",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/5pwtma1oy2qt",
+"kind": "contest"
+},
+"Target Sum In BT": {
+"title": "ADA Practice Contest II",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/s0erjzmkhl46",
+"kind": "contest"
+},
+"Right Side View of tree": {
+"title": "ADA Practice Contest II",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/s0erjzmkhl46",
+"kind": "contest"
+},
+"Maximum Path Sum from Root to Leaf": {
+"title": "ADA Practice Contest II",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/s0erjzmkhl46",
+"kind": "contest"
+},
+"Construct a Binary Tree from Preorder and Inorder": {
+"title": "ADA Practice Contest II",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/s0erjzmkhl46",
+"kind": "contest"
+},
+"Book Searching": {
+"title": "ADA Practice Contest II",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/s0erjzmkhl46",
+"kind": "contest"
+},
+"Maximum Depth of BT": {
+"title": "ADA Practice Contest II",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/s0erjzmkhl46",
+"kind": "contest"
+},
+"Network Technician's Mission": {
+"title": "ADA Practice Contest II",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/s0erjzmkhl46",
+"kind": "contest"
+},
+"Minimum operations to make array non-Increasing": {
+"title": "ADA Practice Contest III",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/m1pti6ypc10c",
+"kind": "contest"
+},
+"Sum of Kth Largest and Smallest in a Stream": {
+"title": "ADA Practice Contest III",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/m1pti6ypc10c",
+"kind": "contest"
+},
+"Minimum Cost to Hire K Workers": {
+"title": "ADA Practice Contest III",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/m1pti6ypc10c",
+"kind": "contest"
+},
+"Delete from Min-Heap": {
+"title": "ADA Practice Contest III",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/m1pti6ypc10c",
+"kind": "contest"
+},
+"Build Min Heap": {
+"title": "ADA Practice Contest III",
+"url": "https://my.newtonschool.co/course/5o9kjme8adkt/assignment/m1pti6ypc10c",
+"kind": "contest"
+}
+}

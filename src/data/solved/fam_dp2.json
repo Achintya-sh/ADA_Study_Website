@@ -1,0 +1,653 @@
+{
+ "families": [
+  {
+   "id": "fam-dp2-1",
+   "title": "Cheapest way to the end, jumping 1 or 2 (or k) places",
+   "spot": "Look for \"minimum energy\" or \"minimum cost to reach the last building / the top\", together with a jump rule such as \"can jump to i+1 or i+2\" or \"climb one or two steps\".",
+   "definition": "This is 1D dynamic programming (DP): you solve the problem for every position from left to right and keep the answers in a list. The answer for position i is built from the answers of the few positions you could have come from. Each answer is stored once, so no work is repeated.",
+   "approach": [
+    "State: `dp[i]` = the least total cost to stand on position i.",
+    "Base case: `dp[0] = 0`, because you start there and have paid nothing.",
+    "Transition: `dp[i]` = the minimum, over every position j you can jump from (j = i-1, i-2, ... down to i-k), of `dp[j]` plus the cost of that one jump.",
+    "Loop order: i from left to right, so every `dp[j]` you need is already filled.",
+    "Answer: `dp[n-1]` for frogs (they end ON the last building). For stairs the top is one step past the last index, so it is `dp[n]`.",
+    "If only the last two values are ever used, keep two variables instead of the whole list."
+   ],
+   "code": "def min_cost(h, k=2):\n    n = len(h)\n    dp = [0] + [float(\"inf\")] * (n - 1)      # dp[i] = least energy to stand on i\n    for i in range(1, n):\n        for j in range(max(0, i - k), i):    # the last jump started at j\n            dp[i] = min(dp[i], dp[j] + abs(h[i] - h[j]))\n    return dp[n - 1]\n\nprint(min_cost([10, 20, 30, 10]))            # 20",
+   "code_note": "`k` is how far one jump can reach and the `abs(...)` term is the price of one jump. Between members you change `k`, the base case, or the jump price.",
+   "example": "Heights [10, 20, 30, 10], jumps of 1 or 2. `dp[0] = 0`. `dp[1]` = 0 + |20-10| = 10. `dp[2]` = min(dp[1] + |30-20|, dp[0] + |30-10|) = min(20, 20) = 20. `dp[3]` = min(dp[2] + |10-30|, dp[1] + |10-20|) = min(40, 20) = 20. The frog ends on the last building, so the answer is **20**",
+   "members": [
+    {
+     "title": "Frog Jump (DP)",
+     "level": 3,
+     "change": "k is fixed at 2, so keep only the last two dp values instead of a list.",
+     "approach": "Keep the cost of the last two buildings; each new building takes the cheaper of the two possible jumps into it.",
+     "code": "def frogJump(heights):\n    n = len(heights)\n    if n == 1:\n        return 0\n    prev, cur = 0, abs(heights[1] - heights[0])      # dp[0], dp[1]\n    for i in range(2, n):\n        one = cur + abs(heights[i] - heights[i - 1])\n        two = prev + abs(heights[i] - heights[i - 2])\n        prev, cur = cur, min(one, two)\n    return cur"
+    },
+    {
+     "title": "Frog Jump with k Distances (DP)",
+     "level": 3,
+     "change": "k is now an input, so the inner loop looks back up to k places; this is the bottom-up form of the recursion the statement mentions.",
+     "approach": "For each stair try every starting stair at most K back, and keep the smallest `dp[j]` plus the height difference.",
+     "code": "def frogJump(n, height, K):\n    INF = float(\"inf\")\n    dp = [0] + [INF] * (n - 1)\n    for i in range(1, n):\n        for j in range(max(0, i - K), i):\n            dp[i] = min(dp[i], dp[j] + abs(height[i] - height[j]))\n    return dp[n - 1]"
+    },
+    {
+     "title": "Min Cost Climbing Stairs (DP)",
+     "level": 3,
+     "change": "You pay the step you leave and the goal is index n (past the array), so `dp[0] = dp[1] = 0` and the jump price is `cost[i-1]` or `cost[i-2]`.",
+     "approach": "Start free on step 0 or 1; reaching step i costs the cheaper of one or two steps back. The answer is `dp[n]`.",
+     "code": "def minCost(cost):\n    n = len(cost)\n    a, b = 0, 0                      # dp[0], dp[1]: starting there is free\n    for i in range(2, n + 1):\n        a, b = b, min(b + cost[i - 1], a + cost[i - 2])\n    return b                         # dp[n] = the top"
+    },
+    {
+     "title": "Min Cost Climbing Stairs - MidSem",
+     "level": 3,
+     "change": "Same as the class version; only the constraints change (n at least 2, costs may be 0).",
+     "approach": "Same plan: start free on step 0 or 1, pay each step you leave, and the answer is the position just past the last step.",
+     "code": "def minCost(cost):\n    n = len(cost)\n    a, b = 0, 0                      # dp[0], dp[1]: starting there is free\n    for i in range(2, n + 1):\n        a, b = b, min(b + cost[i - 1], a + cost[i - 2])\n    return b                         # dp[n] = the top"
+    }
+   ],
+   "variations": [
+    {
+     "if": "The frog may jump 1, 2 or 3 places (or any k)",
+     "then": "Set `k = 3` in the template. Only the `range(max(0, i - k), i)` line changes."
+    },
+    {
+     "if": "A jump costs only the height of the landing building, or a fixed fee per jump",
+     "then": "Replace the `abs(h[i] - h[j])` term by `h[i]` or by the fee. The loops stay the same."
+    },
+    {
+     "if": "Print the route, not just the cost",
+     "then": "Store `parent[i] = j` whenever you improve `dp[i]`. Then walk back from `n-1` to 0 following `parent` and reverse the list."
+    },
+    {
+     "if": "Count the number of ways to reach the end (no costs)",
+     "then": "Use `dp[0] = 1` and `dp[i] = sum of dp[j]` over the allowed j. With jumps of 1 or 2 this is exactly Fibonacci (next family)."
+    },
+    {
+     "if": "Minimise the largest single jump instead of the total",
+     "then": "Use `dp[i] = min over j of max(dp[j], abs(h[i] - h[j]))`. Same loops, `max` replaces `+`."
+    },
+    {
+     "if": "The frog may also jump backwards",
+     "then": "Positions can repeat, so left-to-right order no longer works. It becomes a shortest-path problem, solved with Dijkstra (see the grid Dijkstra family)."
+    }
+   ],
+   "trap": "Answering `dp[n-1]` for the stairs (or `dp[n]` for the frog). The frog stands ON the last building (index n-1); the stair climber ends ABOVE the last step (index n). Also do not be greedy: always comparing totals of both jumps beats taking the cheaper next jump."
+  },
+  {
+   "id": "fam-dp2-2",
+   "title": "Next value from the last two or three values (rolling window)",
+   "spot": "Look for \"each term is the sum of the previous two (three) terms\" or \"for each house, rob it or skip it, but not two neighbours\". The answer at position i only needs the last few answers.",
+   "definition": "A recurrence is a rule that builds each answer from earlier answers. Here only the last w answers (w = 2 or 3) matter, so you store just a window of w numbers and slide it forward. It is DP that needs only a handful of variables instead of a table.",
+   "approach": [
+    "State: `dp[i]` = the answer for the first i positions (Fibonacci: the i-th term; robber: best money from the first i houses).",
+    "Base cases: write the first w values by hand, exactly as the statement gives them.",
+    "Transition: Fibonacci-type = add the last w values. Robber-type = `max(skip, take)` = `max(dp[i-1], dp[i-2] + nums[i])`.",
+    "Loop from the first unknown position to the end and slide the window: drop the oldest value, add the new one.",
+    "Answer: the newest value in the window after the loop.",
+    "Test the tiny inputs (n = 0, 1, 2) by hand, because base cases are where this family breaks."
+   ],
+   "code": "def rolling(base, count, rule):\n    # answers 0..count-1; the first len(base) are given, the rest come from rule\n    if count <= len(base):\n        return base[count - 1]\n    win = list(base)                          # the last w answers, oldest first\n    for i in range(len(base), count):\n        win = win[1:] + [rule(i, win)]        # slide: drop oldest, add the new one\n    return win[-1]\n\nn = 7                                         # Fibonacci F(7)\nprint(rolling([0, 1], n + 1, lambda i, w: w[0] + w[1]))   # 13",
+   "code_note": "`base` holds the first w answers and `rule(i, win)` builds answer i from the window. Between members only `base` and `rule` change.",
+   "example": "Fibonacci F(7), window starts as [0, 1]. i=2: [1, 1]. i=3: [1, 2]. i=4: [2, 3]. i=5: [3, 5]. i=6: [5, 8]. i=7: [8, 13]. The newest value is the answer: **13**",
+   "members": [
+    {
+     "title": "Calculate Fibonacci Number",
+     "level": 2,
+     "change": "Window of two, rule = add both, bases F(0) = 0 and F(1) = 1.",
+     "approach": "Keep the last two Fibonacci numbers and replace them by (second, sum) n times, starting from 0 and 1.",
+     "code": "def fib(n):\n    a, b = 0, 1              # F(0), F(1)\n    for _ in range(n):\n        a, b = b, a + b\n    return a"
+    },
+    {
+     "title": "Tribonacci Series",
+     "level": 2,
+     "change": "Window of three, rule = add all three, bases 0, 1, 1.",
+     "approach": "Keep the last three terms and replace them by (second, third, sum of all three) until you reach term n.",
+     "code": "def tri(n):\n    if n < 3:\n        return [0, 1, 1][n]\n    a, b, c = 0, 1, 1                # T(0), T(1), T(2)\n    for _ in range(3, n + 1):\n        a, b, c = b, c, a + b + c\n    return c"
+    },
+    {
+     "title": "House Robber (DP)",
+     "level": 3,
+     "change": "The rule is `max(skip, take)`: skip = best so far, take = this house plus the best from two houses back.",
+     "approach": "For each house choose the larger of skipping it, or robbing it plus the best total from two houses back.",
+     "code": "def rob(nums):\n    two_back, one_back = 0, 0        # best up to i-2 and up to i-1\n    for x in nums:\n        two_back, one_back = one_back, max(one_back, two_back + x)\n    return one_back"
+    },
+    {
+     "title": "House Robber: Circular Street",
+     "level": 3,
+     "change": "Houses 0 and n-1 touch, so run the straight-street solution twice (without the last house, then without the first); n = 1 is special.",
+     "approach": "The first and last houses cannot both be robbed, so take the better of: skip the last house, or skip the first.",
+     "code": "def robCircular(nums):\n    def line(a):\n        two_back, one_back = 0, 0\n        for x in a:\n            two_back, one_back = one_back, max(one_back, two_back + x)\n        return one_back\n    if len(nums) == 1:\n        return nums[0]\n    return max(line(nums[1:]), line(nums[:-1]))"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Four-term (Tetranacci) or other starting values are given",
+     "then": "Use a window of 4 (or w) and the new bases. Only `base` and `rule` change."
+    },
+    {
+     "if": "Count the ways to climb n stairs taking 1, 2 or 3 steps",
+     "then": "Same as Tribonacci with bases ways(0) = 1, ways(1) = 1, ways(2) = 2. The rule adds the last three values."
+    },
+    {
+     "if": "You may not rob two houses within distance 2 of each other",
+     "then": "Use `dp[i] = max(dp[i-1], dp[i-3] + nums[i])`, so the window is 3 wide."
+    },
+    {
+     "if": "The houses form a binary tree (House Robber III)",
+     "then": "Return a pair (best if this node is robbed, best if it is skipped) from each node and combine the children's pairs."
+    },
+    {
+     "if": "Print which houses to rob",
+     "then": "Keep the full dp list. Walk back from the end: if `dp[i] == dp[i-1]` house i was skipped, otherwise it was robbed and you jump to i-2."
+    },
+    {
+     "if": "F(n) for n up to 10^18 modulo 10^9+7",
+     "then": "A loop is too slow. Use fast doubling or 2x2 matrix exponentiation, which takes O(log n) steps."
+    }
+   ],
+   "trap": "Wrong base cases. Here F(0) = 0 (not 1) and Tribonacci starts 0, 1, 1. In the circular robber, forgetting n = 1: both slices are empty, so the answer comes out 0 instead of `nums[0]`."
+  },
+  {
+   "id": "fam-dp2-3",
+   "title": "Subset sum: pick each item at most once to hit a target",
+   "spot": "Look for \"partition the array into two subsets with equal sum\", \"number of subsets with sum K\" or \"subsets with a given difference\". Every element is either in the subset or not.",
+   "definition": "A subset takes some elements and ignores the rest; order does not matter. The table `dp[s]` stores how many ways (or True/False) the items seen so far can add up to exactly s. Each item is processed once, in a loop over sums that runs from large to small.",
+   "approach": [
+    "Turn the question into one target number T. Equal partition: T = total/2. Difference d: T = (total - d)/2, because S1 + S2 = total and S1 - S2 = d.",
+    "State: `dp[s]` = ways to pick items that add to exactly s (use True/False for a yes/no question).",
+    "Base case: `dp[0] = 1` (the empty pick) and every other cell 0.",
+    "For each item x, update sums from T down to x: `dp[s] += dp[s - x]`.",
+    "Going downward stops an item from being used twice, because `dp[s - x]` still holds the values from before this item.",
+    "Answer: `dp[T]` (apply the modulus if asked). If T is negative or not a whole number, answer 0 or False before running any loop."
+   ],
+   "code": "def subset_ways(nums, target, mod=10**9 + 7):\n    dp = [0] * (target + 1)\n    dp[0] = 1                                   # empty pick makes sum 0\n    for x in nums:\n        for s in range(target, x - 1, -1):      # downward: each item used once\n            dp[s] = (dp[s] + dp[s - x]) % mod   # yes/no: dp[s] = dp[s] or dp[s - x]\n    return dp\n\nprint(subset_ways([1, 4, 4, 5], 5)[5])          # 3",
+   "code_note": "The target and the update line change between members (add for counting, `or` for yes/no). The downward `range` is the part you must never touch.",
+   "example": "nums [1, 4, 4, 5], target 5, counting. Start dp = [1,0,0,0,0,0]. Item 1: dp = [1,1,0,0,0,0]. Item 4: dp[5] += dp[1], dp[4] += dp[0], giving [1,1,0,0,1,1]. Second 4: [1,1,0,0,2,2]. Item 5: dp[5] += dp[0], giving 3. The three subsets are [1,4], [1,4] (the other 4) and [5], so the answer is **3**",
+   "members": [
+    {
+     "title": "Equal Sum Partition",
+     "level": 3,
+     "change": "Yes/no question, so use True/False cells; the target is half the total, and an odd total is an instant False.",
+     "approach": "If the total is odd answer False; otherwise check whether some subset reaches exactly half the total.",
+     "code": "def is_partition_possible(arr):\n    total = sum(arr)\n    if total % 2:\n        return False\n    half = total // 2\n    dp = [False] * (half + 1)\n    dp[0] = True\n    for x in arr:\n        for s in range(half, x - 1, -1):\n            dp[s] = dp[s] or dp[s - x]\n    return dp[half]"
+    },
+    {
+     "title": "Count Subsets with Sum K (DP)",
+     "level": 4,
+     "change": "Count instead of True/False and take the modulus; the statement says \"true or false\" but the output line asks for the count, so return the count.",
+     "approach": "Run the downward subset-sum loop adding counts modulo 10^9+7; zeros are fine, each zero doubles the count.",
+     "code": "def findWays(nums, k):\n    MOD = 10**9 + 7\n    dp = [0] * (k + 1)\n    dp[0] = 1\n    for x in nums:\n        for s in range(k, x - 1, -1):\n            dp[s] = (dp[s] + dp[s - x]) % MOD\n    return dp[k]"
+    },
+    {
+     "title": "Partitions with Given Difference",
+     "level": 3,
+     "change": "First turn the difference into a target, (total - d) / 2, then count subsets exactly as in the previous question.",
+     "approach": "Since S1 - S2 = d, count subsets with sum (total - d) / 2; return 0 if that is negative or not whole.",
+     "code": "def countPartitions(nums, d):\n    MOD = 10**9 + 7\n    total = sum(nums)\n    if total < d or (total - d) % 2:\n        return 0\n    t = (total - d) // 2\n    dp = [0] * (t + 1)\n    dp[0] = 1\n    for x in nums:\n        for s in range(t, x - 1, -1):\n            dp[s] = (dp[s] + dp[s - x]) % MOD\n    return dp[t]"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Zeros are allowed in the array",
+     "then": "The loop already works: for x = 0 it includes s = 0, so every zero doubles the count. Make sure the range reaches s = 0."
+    },
+    {
+     "if": "Minimise |S1 - S2| (minimum subset-sum difference)",
+     "then": "Build the yes/no table up to total // 2. Find the largest reachable s; the answer is total - 2 * s."
+    },
+    {
+     "if": "Put a + or - sign before every number to reach a target (Target Sum)",
+     "then": "Same as the given-difference question: count subsets with sum (total + target) / 2 (check it is a whole number)."
+    },
+    {
+     "if": "Print one valid subset",
+     "then": "Keep the full 2D table `dp[i][s]`. Walk back from the last item: if `dp[i][s]` differs from `dp[i-1][s]`, item i was taken, so subtract it."
+    },
+    {
+     "if": "Pick exactly m items",
+     "then": "Add a second dimension: `dp[count][s]`. Update count and sum together, still going downward."
+    },
+    {
+     "if": "Each number may be used any number of times",
+     "then": "Flip the loop to run upward. That is the coin change family."
+    }
+   ],
+   "trap": "Running the sum loop upward. Then one item gets reused and the 0/1 problem silently becomes an unlimited one (nums = [4], target 8 wrongly gives 1 way). For the difference question, forgetting that (total - d) must be even and not negative."
+  },
+  {
+   "id": "fam-dp2-4",
+   "title": "Knapsack: best value under a weight limit, with a limit on copies",
+   "spot": "Look for \"items with a weight and a value\", \"maximum weight capacity\" and \"maximum total value\". Then read how many copies of each item you may take: once, 0/1/2 times, or any number.",
+   "definition": "A knapsack is a bag that can carry at most W units of weight. Each item has a weight and a value, and you want the largest total value that fits. The table `dp[c]` is the best value that fits in capacity c. How many copies are allowed decides the direction of the loop.",
+   "approach": [
+    "State: `dp[c]` = best value using total weight at most c. Start with all zeros (an empty bag is worth 0 at every capacity).",
+    "Transition for an item (w, v): `dp[c] = max(dp[c], dp[c - w] + v)`, which means leave the item, or take it and add the best of the smaller bag.",
+    "Loop order: items in the outer loop, capacities in the inner loop.",
+    "One copy (0/1): capacity runs from W down to w, so the item is counted at most once.",
+    "Unlimited copies: capacity runs from w up to W, so `dp[c - w]` may already contain this item.",
+    "Two copies (0/1/2): run the one-copy pass twice for the same item, as if there were two identical items. Answer: `dp[W]`."
+   ],
+   "code": "def knapsack(weights, values, W, copies=1):\n    \"\"\"copies = how many of each item you may take; None means unlimited.\"\"\"\n    dp = [0] * (W + 1)\n    for w, v in zip(weights, values):\n        if copies is None:\n            for c in range(w, W + 1):               # upward: item may repeat\n                dp[c] = max(dp[c], dp[c - w] + v)\n        else:\n            for _ in range(copies):                 # one 0/1 pass per copy\n                for c in range(W, w - 1, -1):       # downward: one use per pass\n                    dp[c] = max(dp[c], dp[c - w] + v)\n    return dp[W]\n\nws, vs = [2, 3], [40, 50]\nprint(knapsack(ws, vs, 6), knapsack(ws, vs, 6, None), knapsack(ws, vs, 6, 2))",
+   "code_note": "Only the `copies` argument changes between members: 1 for 0/1, 2 for 0/1/2, None for unlimited. The demo prints 90 (one copy), 120 (unlimited) and 100 (two copies).",
+   "example": "Weights [2, 3], values [40, 50], W = 6, one copy each. Start dp = [0,0,0,0,0,0,0]. Item (2, 40), downward from 6 to 2: dp = [0,0,40,40,40,40,40]. Item (3, 50): dp[6] = max(40, dp[3] + 50) = 90, dp[5] = max(40, dp[2] + 50) = 90, dp[4] = max(40, dp[1] + 50) = 50, dp[3] = max(40, dp[0] + 50) = 50. Final dp = [0,0,40,50,50,90,90], so the answer is **90**",
+   "members": [
+    {
+     "title": "0/1 Knapsack",
+     "level": 3,
+     "change": "One copy only (downward loop); the input lists values before weights, but the function takes weights first.",
+     "approach": "Take items one by one; for each capacity from W down to the item's weight keep the better of leaving it or taking it.",
+     "code": "def maxVal(weights, values, W):\n    dp = [0] * (W + 1)\n    for w, v in zip(weights, values):\n        for c in range(W, w - 1, -1):\n            dp[c] = max(dp[c], dp[c - w] + v)\n    return dp[W]"
+    },
+    {
+     "title": "Unbounded Knapsack Problem",
+     "level": 3,
+     "change": "The capacity loop runs upward so an item can be taken again; the function also receives n, which you do not need.",
+     "approach": "Same table, but run capacity upward from the item's weight, so the same item can be added again and again.",
+     "code": "def getMaximumValue(weights, values, n, maxWeight):\n    dp = [0] * (maxWeight + 1)\n    for w, v in zip(weights, values):\n        for c in range(w, maxWeight + 1):\n            dp[c] = max(dp[c], dp[c - w] + v)\n    return dp[maxWeight]"
+    },
+    {
+     "title": "0/1/2 Knapsack (Partial)",
+     "level": 3,
+     "change": "Run the downward 0/1 pass twice for every item type; types heavier than W are skipped automatically by the empty range.",
+     "approach": "Treat each item type as two identical items: do the downward 0/1 pass twice for it, then read `dp[W]`.",
+     "code": "def maxKnapsackValue(n, W, weights, values):\n    dp = [0] * (W + 1)\n    for w, v in zip(weights, values):\n        for _ in range(2):                  # two physical copies\n            for c in range(W, w - 1, -1):\n                dp[c] = max(dp[c], dp[c - w] + v)\n    return dp[W]"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Each item has at most c copies (any c)",
+     "then": "Repeat the 0/1 pass c times. For big c, split c into chunks 1, 2, 4, ... and treat each chunk as one heavier item."
+    },
+    {
+     "if": "The bag must be filled to exactly W",
+     "then": "Start with `dp = [0] + [-inf] * W` so unreachable weights cannot be used. The answer is still `dp[W]`, and -inf means impossible."
+    },
+    {
+     "if": "Print which items are chosen",
+     "then": "Keep the 2D table `dp[i][c]`. Walk back from the last item: if `dp[i][c]` differs from `dp[i-1][c]`, item i was taken and c drops by its weight."
+    },
+    {
+     "if": "There are two limits, such as weight and volume",
+     "then": "The table gets two capacity indices, `dp[c1][c2]`, and the inner loops run over both."
+    },
+    {
+     "if": "Items can be cut into fractions",
+     "then": "Not DP: sort by value per unit weight and take greedily, splitting the last item."
+    },
+    {
+     "if": "Rod cutting: a rod of length L, each piece length has a price",
+     "then": "It is unbounded knapsack with weight = piece length, value = price, capacity = L."
+    }
+   ],
+   "trap": "Picking the wrong loop direction. Downward means each item once (per pass); upward means unlimited. For \"fill exactly W\" the table must start with -infinity, not zeros, or unreachable weights look free."
+  },
+  {
+   "id": "fam-dp2-5",
+   "title": "Coin change: fewest coins, or number of ways (unlimited supply)",
+   "spot": "Look for \"infinite supply of each coin\", \"fewest number of coins\", \"number of distinct combinations\" and \"order does not matter\".",
+   "definition": "Coin change is the knapsack idea with unlimited copies and an exact target amount. `dp[a]` is either the least number of coins that make amount a, or the number of combinations that make a. A combination ignores order, so 1+2 and 2+1 are the same combination.",
+   "approach": [
+    "State: `dp[a]` for every amount a from 0 to the target.",
+    "Base case: min version `dp[0] = 0` and the rest infinity. Count version `dp[0] = 1` (one way to pay nothing) and the rest 0.",
+    "Put the COINS in the outer loop and the amounts in the inner loop, running upward from the coin's value.",
+    "Min: `dp[a] = min(dp[a], dp[a - c] + 1)`. Count: `dp[a] += dp[a - c]`.",
+    "Coins outside means each combination is counted once, in coin order. With amounts outside you would count 1+2 and 2+1 as two ways.",
+    "Answer: `dp[target]`. In the min version, infinity means impossible, so return -1. In the count version an impossible amount is simply 0."
+   ],
+   "code": "def coin_change(coins, amount, mode=\"min\"):\n    INF = float(\"inf\")\n    if mode == \"min\":\n        dp = [0] + [INF] * amount          # dp[a] = fewest coins for amount a\n    else:\n        dp = [1] + [0] * amount            # dp[a] = number of combinations for a\n    for c in coins:                        # coins outside: combinations, not orders\n        for a in range(c, amount + 1):     # upward: a coin may repeat\n            if mode == \"min\":\n                dp[a] = min(dp[a], dp[a - c] + 1)\n            else:\n                dp[a] += dp[a - c]\n    return dp[amount]\n\nprint(coin_change([1, 3, 4], 6), coin_change([1, 3, 4], 6, \"count\"))   # 2 4",
+   "code_note": "The `mode` switch picks between the two members: the base row and the update line change, the loops stay the same.",
+   "example": "Coins [1, 3, 4], amount 6, fewest coins. Start dp = [0,inf,inf,inf,inf,inf,inf]. Coin 1: dp = [0,1,2,3,4,5,6]. Coin 3: dp[3] = 1, dp[4] = 2, dp[5] = 3, dp[6] = dp[3] + 1 = 2, giving [0,1,2,1,2,3,2]. Coin 4: dp[4] = 1, dp[5] = 2, dp[6] = min(2, dp[2] + 1) = 2, giving [0,1,2,1,1,2,2]. The best is 3 + 3, so the answer is **2**",
+   "members": [
+    {
+     "title": "Minimum Number of Coins - Coin Change",
+     "level": 3,
+     "change": "Min version: infinity cells are turned into -1 at the end; the function takes the target first, then the coins.",
+     "approach": "Fill `dp[a]` with the fewest coins using `dp[a - c] + 1` for each coin, and answer -1 if the target stays infinite.",
+     "code": "def minCoins(value, coins):\n    INF = float(\"inf\")\n    dp = [0] + [INF] * value\n    for c in coins:\n        for a in range(c, value + 1):\n            dp[a] = min(dp[a], dp[a - c] + 1)\n    return dp[value] if dp[value] != INF else -1"
+    },
+    {
+     "title": "Coin Change Problem II",
+     "level": 3,
+     "change": "Count version: `dp[0] = 1`, add instead of min, and keep the coins in the outer loop so each combination is counted once.",
+     "approach": "Start with one way to make 0; for each coin add `dp[a - c]` to `dp[a]`, coins in the outer loop, and return `dp[sum]`.",
+     "code": "def count(coins, n, sum):\n    dp = [1] + [0] * sum\n    for c in coins:\n        for a in range(c, sum + 1):\n            dp[a] += dp[a - c]\n    return dp[sum]"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Order matters (1+2 and 2+1 count as different)",
+     "then": "Swap the loops: amounts outside, coins inside. Now each sequence is counted separately."
+    },
+    {
+     "if": "Each coin may be used at most once",
+     "then": "Run the amount loop downward (the subset-sum family)."
+    },
+    {
+     "if": "Find the maximum number of coins that make the amount",
+     "then": "Start unreachable cells at -infinity and use `max(dp[a], dp[a - c] + 1)`; -infinity at the end means impossible."
+    },
+    {
+     "if": "Print the coins used",
+     "then": "Store `last[a] = c` whenever a coin improves `dp[a]`. Walk back from the target: take `last[a]`, then go to `a - last[a]`."
+    },
+    {
+     "if": "Each coin has a limited number of copies",
+     "then": "It is bounded knapsack: process each coin as that many separate 0/1 items, or use a count array per coin."
+    },
+    {
+     "if": "The coins are a nice system such as 1, 5, 10, 25 and greedy is suggested",
+     "then": "Greedy only works for special coin systems. The DP is correct for every system, so use it unless the question promises a canonical one."
+    }
+   ],
+   "trap": "Greedy (always take the largest coin). With coins 1, 3, 4 and amount 6, greedy gives 4+1+1 (three coins) but 3+3 uses two. Also: forgetting to turn infinity into -1, and, when counting, putting the amount loop outside."
+  },
+  {
+   "id": "fam-dp2-6",
+   "title": "Multi-source BFS: the time equals the layer number",
+   "spot": "Look for \"every second / every minute, everything next to an infected thing also becomes infected\", or for cells that \"can walk off the boundary\". Several things start together, and the answer is a time, or a count of reached or unreached nodes.",
+   "definition": "BFS (breadth-first search) visits a graph in layers: the start nodes, then their neighbours, then the neighbours of those. The layer number is the shortest number of steps. \"Multi-source\" means you put ALL start nodes into the queue before you begin, so every source spreads at the same speed.",
+   "approach": [
+    "Decide what a node is (a device, or a grid cell) and what its neighbours are (edges, or the 4 cells up/down/left/right).",
+    "Pick the sources: the given devices, all cells with value 2, or every land cell on the border.",
+    "Put all sources in the queue with distance 0 and mark them as seen.",
+    "Pop a node. For each unseen neighbour set `dist = dist[node] + 1`, mark it seen and push it.",
+    "Read the answer from the distances: count nodes with distance k, take the largest distance, or count nodes that were never reached.",
+    "Check what is left over: a fresh orange never reached means -1; land never reached from the border is an enclave."
+   ],
+   "code": "from collections import deque\n\ndef bfs_levels(neighbors, sources):\n    dist = {s: 0 for s in sources}          # time each node is first reached\n    q = deque(sources)                      # ALL sources start in the queue\n    while q:\n        u = q.popleft()\n        for v in neighbors(u):\n            if v not in dist:               # first visit = shortest time\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return dist\n\nadj = {0: [1], 1: [0, 2], 2: [1, 3], 3: [2, 4], 4: [3]}\ndist = bfs_levels(lambda u: adj[u], [0, 4])\nprint([dist[i] for i in range(5)])          # [0, 1, 2, 1, 0]",
+   "code_note": "`neighbors(u)` is what changes with the problem (graph edges or grid directions) and `sources` is who starts. The `dist` dictionary doubles as the \"seen\" set.",
+   "example": "A line of devices 0-1-2-3-4 with sources 0 and 4. The queue starts as [0, 4]. Pop 0: reach 1 at time 1. Pop 4: reach 3 at time 1. Pop 1: reach 2 at time 2. Pop 3 and 2: nothing new. Times are [0, 1, 2, 1, 0]. The devices first reached at exactly t = 1 are devices 1 and 3, so the count is **2**",
+   "members": [
+    {
+     "title": "Signal Propagation at Time K",
+     "level": 4,
+     "change": "Neighbours come from an adjacency list built from the edge list; at the end count the devices whose distance is exactly k.",
+     "approach": "Build the adjacency list, start BFS from all sources together, and count the devices first reached at time exactly k.",
+     "code": "from collections import deque\n\ndef devicesAtTime(n, edges, sources, k):\n    adj = [[] for _ in range(n)]\n    for u, v in edges:\n        adj[u].append(v)\n        adj[v].append(u)\n    dist = [-1] * n\n    q = deque(sources)\n    for s in sources:\n        dist[s] = 0\n    while q:\n        u = q.popleft()\n        for v in adj[u]:\n            if dist[v] == -1:\n                dist[v] = dist[u] + 1\n                q.append(v)\n    return sum(1 for d in dist if d == k)"
+    },
+    {
+     "title": "Rotting Oranges",
+     "level": 3,
+     "change": "Cells are nodes, rotten oranges are the sources, the answer is the last layer's time, and any fresh orange left means -1.",
+     "approach": "Queue every rotten orange at time 0, rot neighbours layer by layer, return the last time, or -1 if a fresh one is left.",
+     "code": "from collections import deque\n\ndef orangesRotting(grid):\n    R, C = len(grid), len(grid[0])\n    g = [row[:] for row in grid]               # work on a copy\n    q, fresh = deque(), 0\n    for r in range(R):\n        for c in range(C):\n            if g[r][c] == 2:\n                q.append((r, c, 0))\n            elif g[r][c] == 1:\n                fresh += 1\n    time = 0\n    while q:\n        r, c, t = q.popleft()\n        time = t\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < R and 0 <= nc < C and g[nr][nc] == 1:\n                g[nr][nc] = 2\n                fresh -= 1\n                q.append((nr, nc, t + 1))\n    return time if fresh == 0 else -1"
+    },
+    {
+     "title": "Number of Enclaves",
+     "level": 3,
+     "change": "The sources are all land cells on the border; the answer counts land cells the flood never reached (no time is needed).",
+     "approach": "Start from every border land cell, flood through connected land, then count the land cells that were not reached.",
+     "code": "from collections import deque\n\ndef numEnclaves(grid):\n    R, C = len(grid), len(grid[0])\n    seen = [[False] * C for _ in range(R)]\n    q = deque()\n    for r in range(R):\n        for c in range(C):\n            if grid[r][c] == 1 and (r in (0, R - 1) or c in (0, C - 1)):\n                seen[r][c] = True\n                q.append((r, c))\n    while q:\n        r, c = q.popleft()\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] == 1 and not seen[nr][nc]:\n                seen[nr][nc] = True\n                q.append((nr, nc))\n    return sum(1 for r in range(R) for c in range(C) if grid[r][c] == 1 and not seen[r][c])"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Spread in 8 directions (or by knight moves)",
+     "then": "Only the neighbour list changes: add the extra (dr, dc) pairs."
+    },
+    {
+     "if": "Connections are one-way (directed)",
+     "then": "Add only `adj[u].append(v)`, not the reverse. The BFS is unchanged."
+    },
+    {
+     "if": "Count devices reached by time at most k, or find the time when everyone has the signal",
+     "then": "Count `0 <= dist <= k`, or take `max(dist)`; if any distance is still -1 the answer is \"never\"."
+    },
+    {
+     "if": "Some links take 2 seconds (weighted edges)",
+     "then": "Plain BFS is no longer correct. Use Dijkstra with a heap (next family), or 0-1 BFS with a deque when weights are only 0 or 1."
+    },
+    {
+     "if": "For each cell, find the distance to the nearest 0 (or nearest gate)",
+     "then": "Put all the 0 cells in the queue as sources and return the whole `dist` grid."
+    },
+    {
+     "if": "Flip every enclosed region (Surrounded Regions) or count closed islands",
+     "then": "Flood from the border exactly as in Enclaves; whatever the flood did not reach is enclosed."
+    }
+   ],
+   "trap": "Running a separate BFS from each source, or letting one source spread before the others are queued. All sources must be in the queue before the first pop. In Rotting Oranges also remember: no fresh orange at the start means 0, and fresh oranges left over mean -1."
+  },
+  {
+   "id": "fam-dp2-7",
+   "title": "Dijkstra on a grid when the path cost is not a plain sum",
+   "spot": "Look for \"minimum effort\" or \"minimise the maximum difference along the path\" on a grid where you move up, down, left or right. The cost depends on the heights, so a step is not worth 1.",
+   "definition": "Dijkstra's algorithm always expands the cell that is cheapest so far, using a priority queue (a heap that returns its smallest item first). For an ordinary shortest path the cost of a route is the sum of its steps. Here the cost of a route is its WORST single step, so you combine with `max` instead of `+`. Dijkstra still works, because extending a route never makes its cost smaller.",
+   "approach": [
+    "Nodes are cells, edges join the 4 neighbours, and the weight of an edge is the absolute height difference.",
+    "State: `best[r][c]` = lowest route cost known for that cell. Set `best[0][0] = 0`.",
+    "Keep a heap of (cost, row, col). Pop the cheapest entry; skip it if its cost is larger than `best` (a stale entry).",
+    "For each neighbour compute `new = combine(cost, weight)`. Here `combine` is `max`. If `new < best[neighbour]`, store it and push it.",
+    "Stop when you pop the bottom-right cell. Its cost is the answer.",
+    "For the sum-of-steps version only `combine` changes, to `+`."
+   ],
+   "code": "import heapq\n\ndef best_path(grid, combine):\n    R, C = len(grid), len(grid[0])\n    best = [[float(\"inf\")] * C for _ in range(R)]\n    best[0][0] = 0\n    heap = [(0, 0, 0)]                          # (cost so far, row, col)\n    while heap:\n        cost, r, c = heapq.heappop(heap)\n        if (r, c) == (R - 1, C - 1):\n            return cost\n        if cost > best[r][c]:\n            continue                            # stale entry\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < R and 0 <= nc < C:\n                new = combine(cost, abs(grid[nr][nc] - grid[r][c]))\n                if new < best[nr][nc]:\n                    best[nr][nc] = new\n                    heapq.heappush(heap, (new, nr, nc))\n\ng = [[5, 10], [8, 1]]\nprint(best_path(g, max), best_path(g, lambda a, b: a + b))   # 7 10",
+   "code_note": "`combine` is the only line that carries the meaning of \"cost\": `max` gives the least effort, `+` gives the least total climbing. The demo prints both.",
+   "example": "Grid [[5, 10], [8, 1]] with `max`. Start (0,0) cost 0. Pop it: down to 8 costs max(0, 3) = 3, right to 10 costs max(0, 5) = 5. Pop cost 3 at (1,0): reaching (1,1) costs max(3, 7) = 7. Pop cost 5 at (0,1): reaching (1,1) would cost max(5, 9) = 9, not better than 7. Pop (1,1) with cost 7, the target. The answer is **7**",
+   "members": [
+    {
+     "title": "Path with Least Effort",
+     "level": 4,
+     "change": "Use the template with `combine = max`, so a route costs its biggest single height difference.",
+     "approach": "Run Dijkstra on the grid where a route costs its largest height difference, and return the cost when the corner is popped.",
+     "code": "import heapq\n\ndef minimumEffortPath(heights):\n    R, C = len(heights), len(heights[0])\n    best = [[float(\"inf\")] * C for _ in range(R)]\n    best[0][0] = 0\n    heap = [(0, 0, 0)]\n    while heap:\n        eff, r, c = heapq.heappop(heap)\n        if (r, c) == (R - 1, C - 1):\n            return eff\n        if eff > best[r][c]:\n            continue\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < R and 0 <= nc < C:\n                new = max(eff, abs(heights[nr][nc] - heights[r][c]))\n                if new < best[nr][nc]:\n                    best[nr][nc] = new\n                    heapq.heappush(heap, (new, nr, nc))"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Minimise the total climbing (sum of differences)",
+     "then": "Change `combine` to `+`. The rest is ordinary Dijkstra."
+    },
+    {
+     "if": "Only going up costs anything",
+     "then": "Use the weight `max(0, grid[nr][nc] - grid[r][c])` instead of the absolute difference."
+    },
+    {
+     "if": "Moves in 8 directions, or some cells are blocked",
+     "then": "Add the diagonal pairs to the direction list, or skip a neighbour that is a wall."
+    },
+    {
+     "if": "Fewest steps among routes whose effort is at most E",
+     "then": "Plain BFS that refuses any step with difference above E. Distance now counts steps."
+    },
+    {
+     "if": "Solve it by binary search on the effort",
+     "then": "Binary search E from 0 to the largest height. For each E check by BFS or DFS if the corner is reachable. Total O(R*C*log H)."
+    },
+    {
+     "if": "The graph is given as weighted edges, not a grid",
+     "then": "Same loop. Neighbours come from an adjacency list of (node, weight) pairs."
+    }
+   ],
+   "trap": "Using BFS (it counts steps) or adding the differences. Effort is the biggest single step on the route, not the total. Also skip stale heap entries, or cells are processed many times and the code becomes slow."
+  },
+  {
+   "id": "fam-dp2-8",
+   "title": "Generate all answers by backtracking: choose, explore, undo",
+   "spot": "Look for \"generate all combinations\" or \"return all possible partitions\". The output is a list of answers, not one number, so every valid answer has to be built.",
+   "definition": "Backtracking builds an answer one piece at a time. After each piece it recurses to build the rest. When the answer is complete you save a copy, then you undo the last piece and try the next option. Pruning means cutting a branch the moment it can no longer become valid.",
+   "approach": [
+    "Decide what one piece is: one bracket, or one palindromic chunk of the string.",
+    "Decide what state tells you what is allowed next: the counts of opened and closed brackets, or the index where the next chunk starts.",
+    "Done test: brackets: 2n characters used. Partition: you reached the end of the string. Then save a COPY of the path.",
+    "Loop over the options and keep only those that leave the answer valid (closed < opened; the chunk is a palindrome).",
+    "Choose: append the piece. Explore: recurse. Un-choose: pop the piece.",
+    "Return the saved list. The count can be big (Catalan number for brackets, up to 2^(n-1) partitions), which is why n stays small."
+   ],
+   "code": "def backtrack(start, done, moves):\n    \"\"\"done(state): a full answer is built. moves(state): yields\n    (piece, next_state) pairs that keep the answer valid.\"\"\"\n    out, path = [], []\n    def go(state):\n        if done(state):\n            out.append(list(path))           # save a COPY\n            return\n        for piece, nxt in moves(state):\n            path.append(piece)               # choose\n            go(nxt)                          # explore\n            path.pop()                       # un-choose\n    go(start)\n    return out\n\nn = 2                                        # all valid bracket strings, state = (opened, closed)\ndef moves(st):\n    o, c = st\n    if o < n:\n        yield \"(\", (o + 1, c)\n    if c < o:\n        yield \")\", (o, c + 1)\nprint([\"\".join(p) for p in backtrack((0, 0), lambda st: st == (n, n), moves)])",
+   "code_note": "`moves` is the only problem-specific part: it yields the options that are still valid. `path.pop()` undoes the choice so the next option starts clean.",
+   "example": "Brackets with n = 2, state = (opened, closed). From (0,0) only \"(\" is allowed, giving (1,0). From there \"(\" gives (2,0), then only \")\" is allowed twice, reaching (2,2): save \"(())\". Undo back to (1,0) and take \")\" giving (1,1). Then \"(\" gives (2,1) and \")\" gives (2,2): save \"()()\". The result is **(()) and ()()**",
+   "members": [
+    {
+     "title": "Generate Parentheses",
+     "level": 3,
+     "change": "Pieces are \"(\" and \")\"; allow \"(\" while fewer than n are opened, and \")\" while closed is less than opened.",
+     "approach": "Build the string character by character; add \"(\" if you have opens left and \")\" if more are open than closed.",
+     "code": "def generateParenthesis(n):\n    out = []\n    def go(cur, opened, closed):\n        if len(cur) == 2 * n:\n            out.append(cur)\n            return\n        if opened < n:\n            go(cur + \"(\", opened + 1, closed)\n        if closed < opened:\n            go(cur + \")\", opened, closed + 1)\n    go(\"\", 0, 0)\n    return out"
+    },
+    {
+     "title": "Generate Parentheses - MidSem",
+     "level": 3,
+     "change": "Identical problem to the class version; the same function is the answer.",
+     "approach": "Same plan: add \"(\" while you have opens left, add \")\" only while more are open than closed, save at length 2n.",
+     "code": "def generateParenthesis(n):\n    out = []\n    def go(cur, opened, closed):\n        if len(cur) == 2 * n:\n            out.append(cur)\n            return\n        if opened < n:\n            go(cur + \"(\", opened + 1, closed)\n        if closed < opened:\n            go(cur + \")\", opened, closed + 1)\n    go(\"\", 0, 0)\n    return out"
+    },
+    {
+     "title": "Palindrome Partitioning",
+     "level": 3,
+     "change": "Pieces are palindromic substrings starting at the current index; the done test is reaching the end of the string.",
+     "approach": "From each start index try every end index; if the piece is a palindrome, take it and recurse on the rest.",
+     "code": "def partition(s):\n    out, path = [], []\n    def go(start):\n        if start == len(s):\n            out.append(path[:])\n            return\n        for end in range(start + 1, len(s) + 1):\n            piece = s[start:end]\n            if piece == piece[::-1]:\n                path.append(piece)\n                go(end)\n                path.pop()\n    go(0)\n    return out"
+    },
+    {
+     "title": "Palindrome Partitioning - MidSem",
+     "level": 4,
+     "change": "Same problem as the class version with |s| up to 16; the same function is the answer.",
+     "approach": "Same plan: from each start index take every palindromic piece, recurse on the remainder, and save a copy at the end.",
+     "code": "def partition(s):\n    out, path = [], []\n    def go(start):\n        if start == len(s):\n            out.append(path[:])\n            return\n        for end in range(start + 1, len(s) + 1):\n            piece = s[start:end]\n            if piece == piece[::-1]:\n                path.append(piece)\n                go(end)\n                path.pop()\n    go(0)\n    return out"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Three kinds of brackets ( ) [ ] { }",
+     "then": "Keep a stack of the open types. Allow a closer only if it matches the top of the stack, and keep the counts per type."
+    },
+    {
+     "if": "Only the NUMBER of valid strings is needed",
+     "then": "No generation needed: the Catalan numbers `C[n] = sum of C[i] * C[n-1-i]` count them with a small DP."
+    },
+    {
+     "if": "Minimum number of cuts so that every piece is a palindrome",
+     "then": "A different method: DP over prefixes, `cuts[i] = min(cuts[j] + 1)` over palindromes `s[j:i]`."
+    },
+    {
+     "if": "Each piece must have length at least 2, or there may be at most k pieces",
+     "then": "Add the condition inside the loop (check the piece length) or carry a counter in the state."
+    },
+    {
+     "if": "Subsets, permutations or combination sum",
+     "then": "Same skeleton: choose, explore, undo. Only `moves` and the done test change."
+    },
+    {
+     "if": "The string is long and the palindrome test is the bottleneck",
+     "then": "Precompute a table `is_pal[i][j]` once, then each check is a lookup."
+    }
+   ],
+   "trap": "Saving `path` itself instead of a copy (`path[:]`): every saved answer then changes when you pop later. Also forgetting `path.pop()`, and in brackets allowing \")\" when closed already equals opened."
+  },
+  {
+   "id": "fam-dp2-9",
+   "title": "Walk a tree in a fixed order with a stack (inorder)",
+   "spot": "Look for \"inorder traversal\", \"return the node values in order\" or a tree given as a \"level-order array\" with -1 for missing nodes.",
+   "definition": "A binary search tree (BST) keeps smaller values in the left subtree and larger values in the right subtree. Inorder traversal visits the left subtree, then the node, then the right subtree, so on a BST it lists the values in sorted order. A stack remembers the nodes you still have to come back to.",
+   "approach": [
+    "Start with `cur = root` and an empty stack.",
+    "While `cur` exists, push it and move to `cur.left`: go as far left as you can.",
+    "Pop the top node. It is the next smallest value, so add it to the answer.",
+    "Move to its right child and repeat from step 2.",
+    "Stop when `cur` is None and the stack is empty.",
+    "Why not plain recursion: a skewed tree of 10^4 nodes is 10^4 calls deep, and Python's default limit is about 1000."
+   ],
+   "code": "class Node:\n    def __init__(self, val, left=None, right=None):\n        self.val, self.left, self.right = val, left, right\n\ndef walk(root):\n    out, stack, cur = [], [], root\n    while cur or stack:\n        while cur:                   # go as far left as possible\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()\n        out.append(cur.val)          # the visit line: after the left side, before the right\n        cur = cur.right\n    return out\n\nprint(walk(Node(2, Node(1), Node(3))))   # [1, 2, 3]",
+   "code_note": "The `out.append(cur.val)` line is the visit. Where it sits decides the traversal order; the stack handling stays the same.",
+   "example": "Tree with root 2, left child 1, right child 3. Push 2, then 1 (no more left). Pop 1: answer [1]; its right is empty. Pop 2: answer [1, 2]; go right to 3. Push 3, pop 3: answer [1, 2, 3]. Stack empty and `cur` is None, so the answer is **[1, 2, 3]**",
+   "members": [
+    {
+     "title": "Inorder Traversal of Binary Search Tree",
+     "level": 2,
+     "change": "Exactly the template; nodes have `.val`, `.left`, `.right`, and the function returns the list.",
+     "approach": "Dive left pushing nodes, pop one and record its value, then continue from its right child until nothing is left.",
+     "code": "def inorderTraversal(root):\n    out, stack, cur = [], [], root\n    while cur or stack:\n        while cur:\n            stack.append(cur)\n            cur = cur.left\n        cur = stack.pop()\n        out.append(cur.val)\n        cur = cur.right\n    return out"
+    }
+   ],
+   "variations": [
+    {
+     "if": "Preorder or postorder instead of inorder",
+     "then": "Preorder: record the value when you push the node. Postorder: easiest with recursion (left, right, node) or two stacks."
+    },
+    {
+     "if": "Level-order (breadth-first) traversal",
+     "then": "Use a queue instead: pop the front, record it, append its children. No left-diving."
+    },
+    {
+     "if": "Find the k-th smallest value in the BST",
+     "then": "Run the same loop but count pops and stop at the k-th one."
+    },
+    {
+     "if": "Check whether a tree is a valid BST",
+     "then": "Walk inorder and check the values are strictly increasing."
+    },
+    {
+     "if": "Use O(1) extra space",
+     "then": "Morris traversal: temporarily link each node's predecessor back to it, so no stack is needed."
+    },
+    {
+     "if": "Build the tree from the level-order array with -1 for null",
+     "then": "Use a queue of parents: for each parent read the next two tokens as left and right child, skipping -1."
+    }
+   ],
+   "trap": "Recording the node when you push it (that is preorder, not inorder). The value is recorded when you pop. Also, a recursive version can hit Python's recursion limit on a 10^4-node skewed tree."
+  },
+  {
+   "id": "fam-dp2-10",
+   "title": "Convert a structure into another shape (matrix scan, heap repair)",
+   "spot": "Look for \"convert ... into ...\": adjacency matrix to edge list, or array to min-heap. A fixed rule says what a correct output looks like.",
+   "definition": "Sometimes the task is not to search but to rewrite the same data in another shape. An adjacency matrix stores a graph as an n by n grid where `mat[i][j] = 1` means an edge from i to j; an edge list stores each edge as a pair. A min-heap is an array where every parent is at most its children; with 0-indexed arrays the children of i are 2i+1 and 2i+2.",
+   "approach": [
+    "Write down the target shape and its rule: one edge for every 1 in the matrix; every parent at most its children in the heap.",
+    "Matrix to edge list: scan rows, then columns, and emit `[i, j]` whenever `mat[i][j]` is 1. The row-by-row scan gives the sorted order seen in the examples.",
+    "Array to heap: start at the last parent, index `n // 2 - 1`, and go down to index 0.",
+    "At each parent do a sift-down: compare with both children, swap with the smaller child if it is smaller than the parent, then continue from that child.",
+    "This bottom-up build costs O(n), cheaper than inserting n items one by one (O(n log n)).",
+    "Check the output against the rule (every parent at most its children) on a tiny input."
+   ],
+   "code": "def scan_edges(mat):                     # emit [i, j] for every 1 in the matrix\n    n = len(mat)\n    return [[i, j] for i in range(n) for j in range(n) if mat[i][j]]\n\ndef sift_down(a, i, n):                  # fix one parent, then follow the swap downward\n    while True:\n        small = i\n        for ch in (2 * i + 1, 2 * i + 2):\n            if ch < n and a[ch] < a[small]:\n                small = ch\n        if small == i:\n            return\n        a[i], a[small] = a[small], a[i]\n        i = small\n\ndef build_heap(a):\n    for i in range(len(a) // 2 - 1, -1, -1):   # last parent up to the root\n        sift_down(a, i, len(a))\n    return a\n\nprint(scan_edges([[0, 1], [0, 0]]), build_heap([5, 4, 3, 2, 1]))",
+   "code_note": "`scan_edges` is the matrix member and `build_heap` with `sift_down` is the heap member. The `if mat[i][j]` test and the `a[ch] < a[small]` comparison are the problem-specific rules.",
+   "example": "Heap from [5, 4, 3, 2, 1]. The last parent is index 1 (value 4) with children 2 and 1: the smaller child is 1, swap, giving [5, 1, 3, 2, 4]. Next the root 5 has children 1 and 3: swap with 1, giving [1, 5, 3, 2, 4]. Continue from index 1: its children are 2 and 4, swap with 2, giving [1, 2, 3, 5, 4]. Index 3 has no children, so the heap is **[1, 2, 3, 5, 4]**",
+   "members": [
+    {
+     "title": "Adjacency Matrix to Edge List",
+     "level": 2,
+     "change": "Directed graph, so scan the whole matrix (not just one triangle) and emit `[i, j]` for every 1, row by row.",
+     "approach": "Loop over every row i and column j, and append the pair [i, j] whenever the matrix has a 1 there.",
+     "code": "def convertToEdgeList(n, adjMat):\n    edges = []\n    for i in range(n):\n        for j in range(n):\n            if adjMat[i][j] == 1:\n                edges.append([i, j])\n    return edges"
+    },
+    {
+     "title": "Convert Array to Min Heap",
+     "level": 2,
+     "change": "Use the bottom-up sift-down build; the statement says \"inserting one by one\", but its second sample output matches this bottom-up method, not insertion.",
+     "approach": "From the last parent up to the root, sift each value down by swapping with its smaller child while that child is smaller.",
+     "code": "def convertToMinHeap(arr):\n    a = list(arr)\n    n = len(a)\n    for i in range(n // 2 - 1, -1, -1):\n        j = i\n        while True:\n            small = j\n            for ch in (2 * j + 1, 2 * j + 2):\n                if ch < n and a[ch] < a[small]:\n                    small = ch\n            if small == j:\n                break\n            a[j], a[small] = a[small], a[j]\n            j = small\n    return a"
+    }
+   ],
+   "variations": [
+    {
+     "if": "The graph is undirected",
+     "then": "Scan only `j > i` so every edge appears once (the matrix is symmetric)."
+    },
+    {
+     "if": "The matrix holds weights, with 0 meaning no edge",
+     "then": "Emit `[i, j, mat[i][j]]` whenever the entry is non-zero."
+    },
+    {
+     "if": "Go the other way: edge list to adjacency matrix or adjacency list",
+     "then": "Create an n by n matrix of zeros and set `mat[u][v] = 1` for each pair (and `mat[v][u]` if undirected). For a list, append v to `adj[u]`."
+    },
+    {
+     "if": "Check whether an array already is a min-heap",
+     "then": "For every index i from 1 to n-1, test `a[(i - 1) // 2] <= a[i]`. One failure means no."
+    },
+    {
+     "if": "Sort the array using the heap (heap sort)",
+     "then": "Build a max-heap, then repeatedly swap the root with the last unsorted item and sift down on the shorter range."
+    },
+    {
+     "if": "Insert one new value into a heap",
+     "then": "Append it at the end and sift UP: swap with the parent while it is smaller."
+    }
+   ],
+   "trap": "Using the wrong child indices: 0-indexed children are 2i+1 and 2i+2 (the 2i and 2i+1 rule is for 1-indexed arrays). In sift-down swap with the SMALLER child, and build the heap from the last parent up to the root, not from the root downward."
+  }
+ ]
+}

@@ -85,6 +85,9 @@ STOP_ORDER = [
     ('ch21', '21', 'Solved: backtracking', 'solved'),
     ('ch22', '22', 'Solved: graphs', 'solved'),
     ('ch23', '23', 'Solved: dynamic programming and leftovers', 'solved'),
+    ('ch24', '24', 'Solved: greedy', 'solved'),
+    ('ch25', '25', 'Solved: 1D DP, knapsack and the rest', 'solved'),
+    ('ch26', '26', 'Must-do: questions you should be able to solve', 'solved'),
 ]
 
 EXAM_ORDER = [
@@ -249,6 +252,9 @@ def rewrite_links_for_context(fragment_html, page_kind):
 
     def repl(m):
         target = m.group(1)
+        if '!' in target and target.split('!', 1)[0] in STOP_IDS:
+            sid, frag = target.split('!', 1)
+            return f'href="{"" if page_kind == "stop" else prefix + "stops/"}{sid}.html#{frag}"'
         if target in STOP_IDS:
             return f'href="{"" if page_kind == "stop" else prefix + "stops/"}{target}.html"'
         if target == 'ladder':
@@ -274,7 +280,7 @@ def build_top_bar_html(page_kind, active_num, active_title):
     <span class="stb-breadcrumb">/ [{active_num}] {htmllib.escape(active_title, quote=False)}</span>
   </div>
   <button type="button" id="cmdSearchBtn" class="stb-search-btn" title="Search stops, problems and templates (Ctrl or Cmd + K)" aria-keyshortcuts="Control+K Meta+K">
-    <span>Search 35 stops, 380 problems &amp; templates…</span>
+    <span>Search 38 stops, 380 problems &amp; templates…</span>
     <span class="stb-kbd">⌘K</span>
   </button>
   <div class="stb-actions">
@@ -402,7 +408,7 @@ def build_command_hub_html():
         ('Backtracking & Combinatorics', [('b5', '5.5'), ('ch6', '6')]),
         ('Graphs I & Graphs II (Topo, Shortest Paths, MST)', [('b6', '6.5'), ('ch7', '7'), ('b7', '7.5'), ('ch8', '8'), ('ch12', '12')]),
         ('Dynamic Programming, Greedy & Combined Bridges', [('b8', '8.5'), ('ch9', '9'), ('b9', '9.5'), ('ch10', '10'), ('ch11', '11'), ('ch15', '15'), ('b10', '10.5')]),
-        ('Contest Patterns & Solved Questions', [('ch19', '19'), ('ch20', '20'), ('ch21', '21'), ('ch22', '22'), ('ch23', '23')]),
+        ('Contest Patterns & Solved Questions', [('ch19', '19'), ('ch20', '20'), ('ch21', '21'), ('ch22', '22'), ('ch23', '23'), ('ch24', '24'), ('ch25', '25'), ('ch26', '26')]),
     ]
     title_map = {s[0]: s[2] for s in ALL_SECTIONS}
     rows_html = []
@@ -887,7 +893,7 @@ def main():
     # 2. Extract all 39 sections into src/stops/<id>.html
     os.makedirs(P('src', 'stops'), exist_ok=True)
     sections_map = extract_sections(base_html)
-    assert len(sections_map) == 44, f'Expected 44 sections, got {len(sections_map)}'
+    assert len(sections_map) == 47, f'Expected 47 sections, got {len(sections_map)}'
     for sid, sec_html in sections_map.items():
         open(P('src', 'stops', f'{sid}.html'), 'w', encoding='utf-8').write(sec_html + '\n')
 
@@ -942,7 +948,7 @@ def main():
     # 8. Write PWA manifest.json and sw.js
     write_pwa_files(static_names)
 
-    print(f'built multi-page site: 44 extracted stops in src/stops/, 35 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/sandbox.html ({n_cses} CSES problems), dist/data/*.json, dist/assets/*')
+    print(f'built multi-page site: 47 extracted stops in src/stops/, 38 dist/stops/*.html, 8 dist/exam/*.html, dist/hub.html, dist/index.html, dist/ladder.html, dist/sandbox.html ({n_cses} CSES problems), dist/data/*.json, dist/assets/*')
 
 
 if __name__ == '__main__':
