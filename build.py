@@ -80,7 +80,7 @@ def solved_stop(key, id_, num, title, meta, group, lead):
                 _fmt(m['title']), m['level'], _fmt(m['change']), same, c))
         var = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (_fmt(v['if']), _fmt(v['then'])) for v in f['variations'])
         out.append(
-            '<h3 id="%s">%s</h3>' % (f['id'], _fmt(f['title'])) +
+            '<div class="kicker">Family %d of %d</div><h3 id="%s">%s</h3>' % (n + 1, len(fam), f['id'], _fmt(f['title'])) +
             '<article class="sq fam" id="q-%s"><div class="sq-head"><div class="src">%d question%s in this family</div>'
             '<label class="sq-done"><input type="checkbox" data-sq="%s"><span>Got it</span></label></div>'
             '<p class="spot"><b>Spot it:</b> %s</p><p><b>What it is.</b> %s</p>'
@@ -108,11 +108,11 @@ ch15 = head('ch15', '15', 'Bridges: tools you know, combined', 'Dynamic programm
 ch16 = head('ch16', '16', 'Contest readiness', 'Foundations line · constraints, Python pitfalls, templates, interview, 3-hour mock', 'found') + T['ch16'] + '\n</section>'
 ch17 = head('ch17', '17', 'Appendix: beyond the outline', 'Foundations line · merge sort, amortised analysis, hashing, what comes next', 'found') + T['ch17'] + '\n</section>'
 ch18 = head('ch18', '18', 'Python toolkit: the standard library', 'Foundations line · sys, math, deque, Counter, heapq, bisect, itertools, functools', 'found') + T['ch18'] + '\n</section>'
-ch20 = solved_stop('trees', 'ch20', '20', 'Solved: sorting, trees and heaps', 'Sorting and trees line · every Quick Sort, BST, tree and heap question from your assignments', 'trees', 'Quick Sort, BST and heap questions are the easy and medium marks in every graded paper. Learn the base problem, then its variants.')
-ch21 = solved_stop('bt', 'ch21', '21', 'Solved: backtracking', 'Backtracking line · every backtracking question from your assignments', 'bt', 'Backtracking was graded in the Mid Sem and in a Lab contest. All of these are the same choose, explore, un-choose loop.')
-ch22 = solved_stop('graph', 'ch22', '22', 'Solved: graphs', 'Graphs line · every graph question from your assignments', 'graph', 'Graphs are the second most asked topic. These cover representation, traversal, shortest paths and ordering.')
-ch23 = solved_stop('dp', 'ch23', '23', 'Solved: dynamic programming and leftovers', 'Dynamic programming and greedy line · every DP question from your assignments', 'dp', 'Dynamic programming is the most asked topic. For each one, say the state, the transition and the base case before you code.')
-ch19 = head('ch19', '19', 'Exam patterns: what the assignments ask', 'Foundations line · topic frequency, graded papers, priority tiers', 'found') + T['ch19'] + '\n</section>'
+ch20 = solved_stop('trees', 'ch20', '20', 'Solved: sorting, trees and heaps', 'Contest patterns line · every Quick Sort, BST, tree and heap question from your assignments', 'solved', 'Quick Sort, BST and heap questions are the easy and medium marks in every graded paper. Learn the base problem, then its variants.')
+ch21 = solved_stop('bt', 'ch21', '21', 'Solved: backtracking', 'Contest patterns line · every backtracking question from your assignments', 'solved', 'Backtracking was graded in the Mid Sem and in a Lab contest. All of these are the same choose, explore, un-choose loop.')
+ch22 = solved_stop('graph', 'ch22', '22', 'Solved: graphs', 'Contest patterns line · every graph question from your assignments', 'solved', 'Graphs are the second most asked topic. These cover representation, traversal, shortest paths and ordering.')
+ch23 = solved_stop('dp', 'ch23', '23', 'Solved: dynamic programming and leftovers', 'Contest patterns line · every DP question from your assignments', 'solved', 'Dynamic programming is the most asked topic. For each one, say the state, the transition and the base case before you code.')
+ch19 = head('ch19', '19', 'Exam patterns: what the assignments ask', 'Contest patterns line · topic frequency, graded papers, priority tiers', 'solved') + T['ch19'] + '\n</section>'
 ladder = head('ladder', 'L', 'The Ladder', 'Practise at the edge of your ability', 'ladder') + T['ladder'] + '\n</section>'
 new_block = '\n\n'.join([
     '<!-- ===================================================== 11 -->', ch11,
@@ -195,6 +195,7 @@ H = H.replace('ch10:[870,60]};', 'ch10:[870,60],ch11:[60,148],ch12:[110,148],ch1
 css = '''
 /* ---------- patterns, ladder ---------- */
 [data-group=ladder]{--lc:var(--l-contest)}
+[data-group=solved]{--lc:var(--l-solved)}
 .pat-head{margin:38px 0 12px;padding:10px 14px;border-left:6px solid var(--lc);background:var(--surface-2);border-radius:0 10px 10px 0;font-size:21px}
 .xpbar{height:10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:2px 0}
 .xpbar i{display:block;height:100%;background:var(--l-contest);transition:width .4s}
@@ -246,7 +247,7 @@ css = '''
 i = H.index('</style>'); H = H[:i] + css + H[i + len('</style>'):]
 
 # ---------- JS
-H, _n = re.subn(r'const GROUPS = \[.*?\];', 'const GROUPS = [["found","Foundations"],["trees","Sorting and trees"],["bt","Backtracking"],["graph","Graphs"],["dp","Dynamic programming and greedy"],["ladder","The Ladder"],["exam","Exam prep"]];', H, count=1, flags=re.S)
+H, _n = re.subn(r'const GROUPS = \[.*?\];', 'const GROUPS = [["found","Foundations"],["trees","Sorting and trees"],["bt","Backtracking"],["graph","Graphs"],["dp","Dynamic programming and greedy"],["solved","Contest patterns and solved questions"],["ladder","The Ladder"],["exam","Exam prep"]];', H, count=1, flags=re.S)
 if _n != 1: raise SystemExit('patch "nav-groups": const GROUPS = [...] not found exactly once in nb.html (%d)' % _n)
 n_before = H.count('sec: k.startsWith("s") ? "ch" + k.slice(1) : k')
 H = H.replace('sec: k.startsWith("s") ? "ch" + k.slice(1) : k', 'sec: (window.SECMAP || {})[k] || (k.startsWith("s") ? "ch" + k.slice(1) : k)')

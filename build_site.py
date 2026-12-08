@@ -80,11 +80,11 @@ STOP_ORDER = [
     ('ch16', '16', 'Contest readiness', 'found'),
     ('ch17', '17', 'Appendix: beyond the outline', 'found'),
     ('ch18', '18', 'Python toolkit: the standard library', 'found'),
-    ('ch19', '19', 'Exam patterns: what the assignments ask', 'found'),
-    ('ch20', '20', 'Solved: sorting, trees and heaps', 'trees'),
-    ('ch21', '21', 'Solved: backtracking', 'bt'),
-    ('ch22', '22', 'Solved: graphs', 'graph'),
-    ('ch23', '23', 'Solved: dynamic programming and leftovers', 'dp'),
+    ('ch19', '19', 'Exam patterns: what the assignments ask', 'solved'),
+    ('ch20', '20', 'Solved: sorting, trees and heaps', 'solved'),
+    ('ch21', '21', 'Solved: backtracking', 'solved'),
+    ('ch22', '22', 'Solved: graphs', 'solved'),
+    ('ch23', '23', 'Solved: dynamic programming and leftovers', 'solved'),
 ]
 
 EXAM_ORDER = [
@@ -397,11 +397,12 @@ def build_stop_pager_html(active_id, page_kind):
 
 def build_command_hub_html():
     groups = [
-        ('Foundations & Contest Readiness', [('ch0', '0'), ('b0', '0.5'), ('ch1', '1'), ('b1', '1.5'), ('ch2', '2'), ('ch14', '14'), ('ch18', '18'), ('ch19', '19'), ('ch16', '16'), ('ch17', '17')]),
-        ('Sorting, Trees, Heaps & Monotonic', [('b2', '2.5'), ('ch3', '3'), ('b3', '3.5'), ('ch4', '4'), ('b4', '4.5'), ('ch5', '5'), ('ch13', '13'), ('ch20', '20')]),
-        ('Backtracking & Combinatorics', [('b5', '5.5'), ('ch6', '6'), ('ch21', '21')]),
-        ('Graphs I & Graphs II (Topo, Shortest Paths, MST)', [('b6', '6.5'), ('ch7', '7'), ('b7', '7.5'), ('ch8', '8'), ('ch12', '12'), ('ch22', '22')]),
-        ('Dynamic Programming, Greedy & Combined Bridges', [('b8', '8.5'), ('ch9', '9'), ('b9', '9.5'), ('ch10', '10'), ('ch11', '11'), ('ch15', '15'), ('b10', '10.5'), ('ch23', '23')]),
+        ('Foundations & Contest Readiness', [('ch0', '0'), ('b0', '0.5'), ('ch1', '1'), ('b1', '1.5'), ('ch2', '2'), ('ch14', '14'), ('ch18', '18'), ('ch16', '16'), ('ch17', '17')]),
+        ('Sorting, Trees, Heaps & Monotonic', [('b2', '2.5'), ('ch3', '3'), ('b3', '3.5'), ('ch4', '4'), ('b4', '4.5'), ('ch5', '5'), ('ch13', '13')]),
+        ('Backtracking & Combinatorics', [('b5', '5.5'), ('ch6', '6')]),
+        ('Graphs I & Graphs II (Topo, Shortest Paths, MST)', [('b6', '6.5'), ('ch7', '7'), ('b7', '7.5'), ('ch8', '8'), ('ch12', '12')]),
+        ('Dynamic Programming, Greedy & Combined Bridges', [('b8', '8.5'), ('ch9', '9'), ('b9', '9.5'), ('ch10', '10'), ('ch11', '11'), ('ch15', '15'), ('b10', '10.5')]),
+        ('Contest Patterns & Solved Questions', [('ch19', '19'), ('ch20', '20'), ('ch21', '21'), ('ch22', '22'), ('ch23', '23')]),
     ]
     title_map = {s[0]: s[2] for s in ALL_SECTIONS}
     rows_html = []

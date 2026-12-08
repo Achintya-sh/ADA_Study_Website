@@ -31,7 +31,7 @@ $("#themeBtn").addEventListener("click", () => {
 });
 
 /* ---------------- navigation + progress ---------------- */
-const GROUPS = [["found","Foundations"],["trees","Sorting and trees"],["bt","Backtracking"],["graph","Graphs"],["dp","Dynamic programming and greedy"],["ladder","The Ladder"],["exam","Exam prep"]];
+const GROUPS = [["found","Foundations"],["trees","Sorting and trees"],["bt","Backtracking"],["graph","Graphs"],["dp","Dynamic programming and greedy"],["solved","Contest patterns and solved questions"],["ladder","The Ladder"],["exam","Exam prep"]];
 const sections = $$("section.topic").sort((a, b) => (+a.dataset.order || 0) - (+b.dataset.order || 0));
 let done = new Set(store.get("ada-done", []));
 const nav = $("#navLines");
