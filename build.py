@@ -55,6 +55,32 @@ def _fmt(t):
 def _slug(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
+# ---- LeetCode companion: each Newton title -> its LeetCode problem, and the Ladder key that tick moves
+sys.path.insert(0, P('tools'))
+import ladder_data as _ladder_data
+LCM = json.load(open(P('src', 'data', 'solved', 'lc_map.json'), encoding='utf-8'))
+LADK = {r['k']: r for r in _ladder_data.load_ladder(ROOT)[0]}
+for _a, _b in LCM['ladmap'].items():
+    assert _b in LADK and _a not in LADK, ('ladmap', _a, _b)
+
+def lc_url(i):
+    return 'https://leetcode.com/problems/%s/' % LCM['problems'][str(i)]['s']
+
+def lc_name(i):
+    p = LCM['problems'][str(i)]
+    return '%s. %s' % (i, p['n'])
+
+def lc_a(i):
+    return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (lc_url(i), _html.escape(lc_name(i)))
+
+def lc_ladder(i, mapped=True):
+    """(ladder key, exact?) that ticking LeetCode problem i should also tick; (None, False) when the Ladder has nothing."""
+    k = str(i)
+    if k in LADK:
+        return k, True
+    m = LCM['ladmap'].get(k) if mapped else None
+    return (m, False) if m else (None, False)
+
 def must_stop(id_, num, title, meta, group, stops):
     """stops: list of (key, stop_id) whose fam_<key>.json hold the families."""
     where = {}
@@ -87,6 +113,7 @@ def must_stop(id_, num, title, meta, group, stops):
            '<p>These %d questions come straight from the priority tiers in <a href="#ch19">stop 19</a>. If you can solve all of them without looking, you have covered most of what your own assignments and contests asked. '
            'For each one you get the exact Newton title, a link, the family it belongs to, the approach in simple words, and a link to the full solution.</p>'
            '<p>Work in order: do Tier 1 first. Try the question, then open its solution only if you are stuck. Tick it when you can write it again from a blank page.</p>'
+           '<p>Most of these are LeetCode problems under a Newton title, so each row also gives the LeetCode version. <b>Ticking a question here also ticks the same problem, or its nearest match, on the <a href="#ladder">Ladder</a>, and ticking it on the Ladder ticks it here.</b> Questions with no LeetCode version, or none on the Ladder, are ticked here only. Each family in stops 20–25 also lists extra LeetCode problems to practise.</p>'
            '<p class="sq-prog" aria-live="polite"></p></div>'
            '<div class="box tip"><div class="lbl" data-ico="➕">About the Newton links</div><p>Every question below was an assignment or contest question on Newton School. The link opens the assignment that contains it; Newton has no direct per-question link, so the title is given exactly as it appears there, and you can search for it.</p></div>' % total]
     for tier in (1, 2, 3):
@@ -97,13 +124,28 @@ def must_stop(id_, num, title, meta, group, stops):
                 sid, fid, ftitle, appr = where[t]
                 lk = links[t]
                 qid = 'must-' + _slug(t)
+                lcm = LCM['by_title'].get(t)
+                if lcm:
+                    lkey, exact = lc_ladder(lcm['lc'])
+                    prem = ' · 🔒 premium' if LCM['problems'][str(lcm['lc'])]['p'] else ''
+                    if lkey is None:
+                        lad = 'Not on the Ladder'
+                    elif exact:
+                        lad = 'Ticks the same problem on the <a href="#ladder">Ladder</a>'
+                    else:
+                        lad = 'Ticks the nearest <a href="#ladder">Ladder</a> problem: %s' % _html.escape(LADK[lkey]['t'])
+                    lccell = '%s<br><span class="also">%s · %s%s<br>%s</span>' % (
+                        lc_a(lcm['lc']), 'Same problem' if lcm['k'] == 's' else 'Close match', LCM['problems'][str(lcm['lc'])]['d'], prem, lad)
+                else:
+                    lkey = None
+                    lccell = '<span class="also">No LeetCode version</span>'
                 rows.append(
-                    '<tr><td><label class="sq-done"><input type="checkbox" data-sq="%s" aria-label="Got it: %s"></label></td>'
+                    '<tr><td><label class="sq-done"><input type="checkbox" data-sq="%s"%s aria-label="Got it: %s"></label></td>'
                     '<td><b>%s</b><br><span class="also">Level %s · <a href="%s" target="_blank" rel="noopener">Open on Newton</a> · %s</span></td>'
-                    '<td><a href="#%s!%s">%s</a></td><td>%s</td><td><a href="#%s!sol-%s">Solution →</a></td></tr>' % (
-                        qid, _html.escape(t), _fmt(t), levels.get(t, '?'), _html.escape(lk['url']), _fmt(lk['title']),
-                        sid, fid, _fmt(ftitle), _fmt(appr), sid, _slug(t)))
-            out.append('<h4>%s</h4><div class="tbl-wrap"><table class="must"><tr><th>Done</th><th>Newton question (exact title)</th><th>Family</th><th>Approach in simple words</th><th>Solved</th></tr>%s</table></div>' % (_fmt(g['group']), ''.join(rows)))
+                    '<td>%s</td><td><a href="#%s!%s">%s</a></td><td>%s</td><td><a href="#%s!sol-%s">Solution →</a></td></tr>' % (
+                        qid, (' data-lad="%s"' % lkey) if lkey else '', _html.escape(t), _fmt(t), levels.get(t, '?'), _html.escape(lk['url']), _fmt(lk['title']),
+                        lccell, sid, fid, _fmt(ftitle), _fmt(appr), sid, _slug(t)))
+            out.append('<h4>%s</h4><div class="tbl-wrap"><table class="must"><tr><th>Done</th><th>Newton question (exact title)</th><th>LeetCode version</th><th>Family</th><th>Approach in simple words</th><th>Solved</th></tr>%s</table></div>' % (_fmt(g['group']), ''.join(rows)))
     out.append('</section>')
     return '\n'.join(out)
 
@@ -134,8 +176,17 @@ def solved_stop(key, id_, num, title, meta, group, lead):
             c = c.strip('\n')
             assert '</script>' not in c, m['title']
             same = '' if t == m['title'] else '<p class="also">Solved together with <b>%s</b>.</p>' % _fmt(t)
-            rows.append('<tr id="sol-%s"><td>%s</td><td>%s</td><td>%s<details><summary>Full solution</summary>%s<script type="text/plain" class="code">\n%s\n</script></details></td></tr>' % (
-                _slug(m['title']), _fmt(m['title']), m['level'], _fmt(m['change']), same, c))
+            lcm = LCM['by_title'].get(m['title'])
+            lccell = ('%s<br><span class="also">%s</span>' % (lc_a(lcm['lc']), 'Same problem' if lcm['k'] == 's' else 'Close match')) if lcm else '<span class="also">None</span>'
+            rows.append('<tr id="sol-%s"><td>%s</td><td>%s</td><td>%s</td><td>%s<details><summary>Full solution</summary>%s<script type="text/plain" class="code">\n%s\n</script></details></td></tr>' % (
+                _slug(m['title']), _fmt(m['title']), m['level'], lccell, _fmt(m['change']), same, c))
+        prac = []
+        for pr in LCM['practice'][f['id']]:
+            p = LCM['problems'][str(pr['lc'])]
+            pk = str(pr['lc']) if str(pr['lc']) in LADK else None
+            prac.append('<tr><td><label class="sq-done"><input type="checkbox" data-sq="lc-%d" data-lc="1"%s aria-label="Solved %s"></label></td><td>%s%s<br><span class="also">%s</span></td><td>%s</td><td>%s</td></tr>' % (
+                pr['lc'], (' data-lad="%s"' % pk) if pk else '', _html.escape(lc_name(pr['lc'])), lc_a(pr['lc']), ' 🔒' if p['p'] else '',
+                'On the Ladder: ticks there too' if pk else 'Not on the Ladder', p['d'], _html.escape(pr['why'])))
         var = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (_fmt(v['if']), _fmt(v['then'])) for v in f['variations'])
         out.append(
             '<div class="kicker">Family %d of %d</div><h3 id="%s">%s</h3>' % (n + 1, len(fam), f['id'], _fmt(f['title'])) +
@@ -145,13 +196,14 @@ def solved_stop(key, id_, num, title, meta, group, lead):
             '<div class="box idea"><div class="lbl" data-ico="🧭">The approach</div><ol>%s</ol></div>'
             '<p><b>Template.</b></p><script type="text/plain" class="code">\n%s\n</script><p>%s</p>'
             '<div class="box ex"><div class="lbl">Worked example</div><p>%s</p></div>'
-            '<h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>What changes</th></tr>%s</table></div>'
+            '<h4>Questions in this family</h4><div class="tbl-wrap"><table><tr><th>Question</th><th>Level</th><th>LeetCode</th><th>What changes</th></tr>%s</table></div>'
             '<h4>Variations to expect</h4><div class="tbl-wrap"><table><tr><th>If the statement says…</th><th>Then…</th></tr>%s</table></div>'
+            '<h4>More practice on LeetCode</h4><div class="tbl-wrap"><table class="lcprac"><tr><th>Done</th><th>Problem</th><th>Level</th><th>Why it fits this family</th></tr>%s</table></div>'
             '<div class="box trap"><div class="lbl" data-ico="⚠️">Trap</div><p>%s</p></div></article>' % (
                 f['id'], len(f['members']), '' if len(f['members']) == 1 else 's', f['id'],
                 _fmt(f['spot']), _fmt(f['definition']),
                 ''.join('<li>%s</li>' % _fmt(a) for a in f['approach']),
-                code, _fmt(f['code_note']), _fmt(f['example']), ''.join(rows), var, _fmt(f['trap'])))
+                code, _fmt(f['code_note']), _fmt(f['example']), ''.join(rows), var, ''.join(prac), _fmt(f['trap'])))
     out.append('</section>')
     return '\n'.join(out)
 
@@ -319,6 +371,10 @@ assert n_before == 1, n_before
 ew, lj = open(P('src', 'js', 'e_widgets.js'), encoding='utf-8').read(), open(P('src', 'js', 'ladder.js'), encoding='utf-8').read()
 sys.path.insert(0, P('src', 'data'))
 import exam_v4
+import endsem
+_es = json.dumps(endsem.DATA, ensure_ascii=False)
+assert '</script>' not in _es and lj.count('__ENDSEM_DATA__') == 1
+lj = lj.replace('__ENDSEM_DATA__', _es)
 cx = open(P('src', 'js', 'c_extra.js'), encoding='utf-8').read().replace('__V4_DATA__', json.dumps(exam_v4.DATA, ensure_ascii=False))
 cx += '\n' + open(P('src', 'js', 'srs.js'), encoding='utf-8').read()
 assert '</script>' not in cx

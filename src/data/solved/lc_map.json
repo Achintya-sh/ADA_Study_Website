@@ -1,0 +1,2518 @@
+{
+ "problems": {
+  "108": {
+   "n": "Convert Sorted Array to Binary Search Tree",
+   "s": "convert-sorted-array-to-binary-search-tree",
+   "d": "Easy",
+   "p": 0
+  },
+  "1382": {
+   "n": "Balance a Binary Search Tree",
+   "s": "balance-a-binary-search-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "105": {
+   "n": "Construct Binary Tree from Preorder and Inorder Traversal",
+   "s": "construct-binary-tree-from-preorder-and-inorder-traversal",
+   "d": "Medium",
+   "p": 0
+  },
+  "450": {
+   "n": "Delete Node in a BST",
+   "s": "delete-node-in-a-bst",
+   "d": "Medium",
+   "p": 0
+  },
+  "669": {
+   "n": "Trim a Binary Search Tree",
+   "s": "trim-a-binary-search-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "897": {
+   "n": "Increasing Order Search Tree",
+   "s": "increasing-order-search-tree",
+   "d": "Easy",
+   "p": 0
+  },
+  "230": {
+   "n": "Kth Smallest Element in a BST",
+   "s": "kth-smallest-element-in-a-bst",
+   "d": "Medium",
+   "p": 0
+  },
+  "94": {
+   "n": "Binary Tree Inorder Traversal",
+   "s": "binary-tree-inorder-traversal",
+   "d": "Easy",
+   "p": 0
+  },
+  "538": {
+   "n": "Convert BST to Greater Tree",
+   "s": "convert-bst-to-greater-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "98": {
+   "n": "Validate Binary Search Tree",
+   "s": "validate-binary-search-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "938": {
+   "n": "Range Sum of BST",
+   "s": "range-sum-of-bst",
+   "d": "Easy",
+   "p": 0
+  },
+  "285": {
+   "n": "Inorder Successor in BST",
+   "s": "inorder-successor-in-bst",
+   "d": "Medium",
+   "p": 1
+  },
+  "701": {
+   "n": "Insert into a Binary Search Tree",
+   "s": "insert-into-a-binary-search-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "700": {
+   "n": "Search in a Binary Search Tree",
+   "s": "search-in-a-binary-search-tree",
+   "d": "Easy",
+   "p": 0
+  },
+  "235": {
+   "n": "Lowest Common Ancestor of a Binary Search Tree",
+   "s": "lowest-common-ancestor-of-a-binary-search-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "110": {
+   "n": "Balanced Binary Tree",
+   "s": "balanced-binary-tree",
+   "d": "Easy",
+   "p": 0
+  },
+  "112": {
+   "n": "Path Sum",
+   "s": "path-sum",
+   "d": "Easy",
+   "p": 0
+  },
+  "104": {
+   "n": "Maximum Depth of Binary Tree",
+   "s": "maximum-depth-of-binary-tree",
+   "d": "Easy",
+   "p": 0
+  },
+  "199": {
+   "n": "Binary Tree Right Side View",
+   "s": "binary-tree-right-side-view",
+   "d": "Medium",
+   "p": 0
+  },
+  "1046": {
+   "n": "Last Stone Weight",
+   "s": "last-stone-weight",
+   "d": "Easy",
+   "p": 0
+  },
+  "2263": {
+   "n": "Make Array Non-decreasing or Non-increasing",
+   "s": "make-array-non-decreasing-or-non-increasing",
+   "d": "Hard",
+   "p": 1
+  },
+  "23": {
+   "n": "Merge k Sorted Lists",
+   "s": "merge-k-sorted-lists",
+   "d": "Hard",
+   "p": 0
+  },
+  "703": {
+   "n": "Kth Largest Element in a Stream",
+   "s": "kth-largest-element-in-a-stream",
+   "d": "Easy",
+   "p": 0
+  },
+  "295": {
+   "n": "Find Median from Data Stream",
+   "s": "find-median-from-data-stream",
+   "d": "Hard",
+   "p": 0
+  },
+  "857": {
+   "n": "Minimum Cost to Hire K Workers",
+   "s": "minimum-cost-to-hire-k-workers",
+   "d": "Hard",
+   "p": 0
+  },
+  "912": {
+   "n": "Sort an Array",
+   "s": "sort-an-array",
+   "d": "Medium",
+   "p": 0
+  },
+  "215": {
+   "n": "Kth Largest Element in an Array",
+   "s": "kth-largest-element-in-an-array",
+   "d": "Medium",
+   "p": 0
+  },
+  "46": {
+   "n": "Permutations",
+   "s": "permutations",
+   "d": "Medium",
+   "p": 0
+  },
+  "784": {
+   "n": "Letter Case Permutation",
+   "s": "letter-case-permutation",
+   "d": "Medium",
+   "p": 0
+  },
+  "2014": {
+   "n": "Longest Subsequence Repeated k Times",
+   "s": "longest-subsequence-repeated-k-times",
+   "d": "Hard",
+   "p": 0
+  },
+  "78": {
+   "n": "Subsets",
+   "s": "subsets",
+   "d": "Medium",
+   "p": 0
+  },
+  "90": {
+   "n": "Subsets II",
+   "s": "subsets-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "39": {
+   "n": "Combination Sum",
+   "s": "combination-sum",
+   "d": "Medium",
+   "p": 0
+  },
+  "216": {
+   "n": "Combination Sum III",
+   "s": "combination-sum-iii",
+   "d": "Medium",
+   "p": 0
+  },
+  "93": {
+   "n": "Restore IP Addresses",
+   "s": "restore-ip-addresses",
+   "d": "Medium",
+   "p": 0
+  },
+  "140": {
+   "n": "Word Break II",
+   "s": "word-break-ii",
+   "d": "Hard",
+   "p": 0
+  },
+  "79": {
+   "n": "Word Search",
+   "s": "word-search",
+   "d": "Medium",
+   "p": 0
+  },
+  "257": {
+   "n": "Binary Tree Paths",
+   "s": "binary-tree-paths",
+   "d": "Easy",
+   "p": 0
+  },
+  "51": {
+   "n": "N-Queens",
+   "s": "n-queens",
+   "d": "Hard",
+   "p": 0
+  },
+  "37": {
+   "n": "Sudoku Solver",
+   "s": "sudoku-solver",
+   "d": "Hard",
+   "p": 0
+  },
+  "1091": {
+   "n": "Shortest Path in Binary Matrix",
+   "s": "shortest-path-in-binary-matrix",
+   "d": "Medium",
+   "p": 0
+  },
+  "994": {
+   "n": "Rotting Oranges",
+   "s": "rotting-oranges",
+   "d": "Medium",
+   "p": 0
+  },
+  "323": {
+   "n": "Number of Connected Components in an Undirected Graph",
+   "s": "number-of-connected-components-in-an-undirected-graph",
+   "d": "Medium",
+   "p": 1
+  },
+  "547": {
+   "n": "Number of Provinces",
+   "s": "number-of-provinces",
+   "d": "Medium",
+   "p": 0
+  },
+  "200": {
+   "n": "Number of Islands",
+   "s": "number-of-islands",
+   "d": "Medium",
+   "p": 0
+  },
+  "733": {
+   "n": "Flood Fill",
+   "s": "flood-fill",
+   "d": "Easy",
+   "p": 0
+  },
+  "130": {
+   "n": "Surrounded Regions",
+   "s": "surrounded-regions",
+   "d": "Medium",
+   "p": 0
+  },
+  "684": {
+   "n": "Redundant Connection",
+   "s": "redundant-connection",
+   "d": "Medium",
+   "p": 0
+  },
+  "207": {
+   "n": "Course Schedule",
+   "s": "course-schedule",
+   "d": "Medium",
+   "p": 0
+  },
+  "210": {
+   "n": "Course Schedule II",
+   "s": "course-schedule-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "802": {
+   "n": "Find Eventual Safe States",
+   "s": "find-eventual-safe-states",
+   "d": "Medium",
+   "p": 0
+  },
+  "1462": {
+   "n": "Course Schedule IV",
+   "s": "course-schedule-iv",
+   "d": "Medium",
+   "p": 0
+  },
+  "269": {
+   "n": "Alien Dictionary",
+   "s": "alien-dictionary",
+   "d": "Hard",
+   "p": 1
+  },
+  "743": {
+   "n": "Network Delay Time",
+   "s": "network-delay-time",
+   "d": "Medium",
+   "p": 0
+  },
+  "64": {
+   "n": "Minimum Path Sum",
+   "s": "minimum-path-sum",
+   "d": "Medium",
+   "p": 0
+  },
+  "62": {
+   "n": "Unique Paths",
+   "s": "unique-paths",
+   "d": "Medium",
+   "p": 0
+  },
+  "63": {
+   "n": "Unique Paths II",
+   "s": "unique-paths-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "931": {
+   "n": "Minimum Falling Path Sum",
+   "s": "minimum-falling-path-sum",
+   "d": "Medium",
+   "p": 0
+  },
+  "120": {
+   "n": "Triangle",
+   "s": "triangle",
+   "d": "Medium",
+   "p": 0
+  },
+  "1143": {
+   "n": "Longest Common Subsequence",
+   "s": "longest-common-subsequence",
+   "d": "Medium",
+   "p": 0
+  },
+  "718": {
+   "n": "Maximum Length of Repeated Subarray",
+   "s": "maximum-length-of-repeated-subarray",
+   "d": "Medium",
+   "p": 0
+  },
+  "583": {
+   "n": "Delete Operation for Two Strings",
+   "s": "delete-operation-for-two-strings",
+   "d": "Medium",
+   "p": 0
+  },
+  "72": {
+   "n": "Edit Distance",
+   "s": "edit-distance",
+   "d": "Medium",
+   "p": 0
+  },
+  "712": {
+   "n": "Minimum ASCII Delete Sum for Two Strings",
+   "s": "minimum-ascii-delete-sum-for-two-strings",
+   "d": "Medium",
+   "p": 0
+  },
+  "115": {
+   "n": "Distinct Subsequences",
+   "s": "distinct-subsequences",
+   "d": "Hard",
+   "p": 0
+  },
+  "516": {
+   "n": "Longest Palindromic Subsequence",
+   "s": "longest-palindromic-subsequence",
+   "d": "Medium",
+   "p": 0
+  },
+  "1312": {
+   "n": "Minimum Insertion Steps to Make a String Palindrome",
+   "s": "minimum-insertion-steps-to-make-a-string-palindrome",
+   "d": "Hard",
+   "p": 0
+  },
+  "300": {
+   "n": "Longest Increasing Subsequence",
+   "s": "longest-increasing-subsequence",
+   "d": "Medium",
+   "p": 0
+  },
+  "673": {
+   "n": "Number of Longest Increasing Subsequence",
+   "s": "number-of-longest-increasing-subsequence",
+   "d": "Medium",
+   "p": 0
+  },
+  "368": {
+   "n": "Largest Divisible Subset",
+   "s": "largest-divisible-subset",
+   "d": "Medium",
+   "p": 0
+  },
+  "1671": {
+   "n": "Minimum Number of Removals to Make Mountain Array",
+   "s": "minimum-number-of-removals-to-make-mountain-array",
+   "d": "Hard",
+   "p": 0
+  },
+  "354": {
+   "n": "Russian Doll Envelopes",
+   "s": "russian-doll-envelopes",
+   "d": "Hard",
+   "p": 0
+  },
+  "123": {
+   "n": "Best Time to Buy and Sell Stock III",
+   "s": "best-time-to-buy-and-sell-stock-iii",
+   "d": "Hard",
+   "p": 0
+  },
+  "188": {
+   "n": "Best Time to Buy and Sell Stock IV",
+   "s": "best-time-to-buy-and-sell-stock-iv",
+   "d": "Hard",
+   "p": 0
+  },
+  "714": {
+   "n": "Best Time to Buy and Sell Stock with Transaction Fee",
+   "s": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+   "d": "Medium",
+   "p": 0
+  },
+  "309": {
+   "n": "Best Time to Buy and Sell Stock with Cooldown",
+   "s": "best-time-to-buy-and-sell-stock-with-cooldown",
+   "d": "Medium",
+   "p": 0
+  },
+  "435": {
+   "n": "Non-overlapping Intervals",
+   "s": "non-overlapping-intervals",
+   "d": "Medium",
+   "p": 0
+  },
+  "452": {
+   "n": "Minimum Number of Arrows to Burst Balloons",
+   "s": "minimum-number-of-arrows-to-burst-balloons",
+   "d": "Medium",
+   "p": 0
+  },
+  "56": {
+   "n": "Merge Intervals",
+   "s": "merge-intervals",
+   "d": "Medium",
+   "p": 0
+  },
+  "57": {
+   "n": "Insert Interval",
+   "s": "insert-interval",
+   "d": "Medium",
+   "p": 0
+  },
+  "2406": {
+   "n": "Divide Intervals Into Minimum Number of Groups",
+   "s": "divide-intervals-into-minimum-number-of-groups",
+   "d": "Medium",
+   "p": 0
+  },
+  "1353": {
+   "n": "Maximum Number of Events That Can Be Attended",
+   "s": "maximum-number-of-events-that-can-be-attended",
+   "d": "Medium",
+   "p": 0
+  },
+  "881": {
+   "n": "Boats to Save People",
+   "s": "boats-to-save-people",
+   "d": "Medium",
+   "p": 0
+  },
+  "948": {
+   "n": "Bag of Tokens",
+   "s": "bag-of-tokens",
+   "d": "Medium",
+   "p": 0
+  },
+  "2592": {
+   "n": "Maximize Greatness of an Array",
+   "s": "maximize-greatness-of-an-array",
+   "d": "Medium",
+   "p": 0
+  },
+  "3016": {
+   "n": "Minimum Number of Pushes to Type Word II",
+   "s": "minimum-number-of-pushes-to-type-word-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "135": {
+   "n": "Candy",
+   "s": "candy",
+   "d": "Hard",
+   "p": 0
+  },
+  "1526": {
+   "n": "Minimum Number of Increments on Subarrays to Form a Target Array",
+   "s": "minimum-number-of-increments-on-subarrays-to-form-a-target-array",
+   "d": "Hard",
+   "p": 0
+  },
+  "1529": {
+   "n": "Minimum Suffix Flips",
+   "s": "minimum-suffix-flips",
+   "d": "Medium",
+   "p": 0
+  },
+  "122": {
+   "n": "Best Time to Buy and Sell Stock II",
+   "s": "best-time-to-buy-and-sell-stock-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "121": {
+   "n": "Best Time to Buy and Sell Stock",
+   "s": "best-time-to-buy-and-sell-stock",
+   "d": "Easy",
+   "p": 0
+  },
+  "1996": {
+   "n": "The Number of Weak Characters in the Game",
+   "s": "the-number-of-weak-characters-in-the-game",
+   "d": "Medium",
+   "p": 0
+  },
+  "134": {
+   "n": "Gas Station",
+   "s": "gas-station",
+   "d": "Medium",
+   "p": 0
+  },
+  "1400": {
+   "n": "Construct K Palindrome Strings",
+   "s": "construct-k-palindrome-strings",
+   "d": "Medium",
+   "p": 0
+  },
+  "746": {
+   "n": "Min Cost Climbing Stairs",
+   "s": "min-cost-climbing-stairs",
+   "d": "Easy",
+   "p": 0
+  },
+  "1696": {
+   "n": "Jump Game VI",
+   "s": "jump-game-vi",
+   "d": "Medium",
+   "p": 0
+  },
+  "509": {
+   "n": "Fibonacci Number",
+   "s": "fibonacci-number",
+   "d": "Easy",
+   "p": 0
+  },
+  "1137": {
+   "n": "N-th Tribonacci Number",
+   "s": "n-th-tribonacci-number",
+   "d": "Easy",
+   "p": 0
+  },
+  "198": {
+   "n": "House Robber",
+   "s": "house-robber",
+   "d": "Medium",
+   "p": 0
+  },
+  "213": {
+   "n": "House Robber II",
+   "s": "house-robber-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "416": {
+   "n": "Partition Equal Subset Sum",
+   "s": "partition-equal-subset-sum",
+   "d": "Medium",
+   "p": 0
+  },
+  "494": {
+   "n": "Target Sum",
+   "s": "target-sum",
+   "d": "Medium",
+   "p": 0
+  },
+  "322": {
+   "n": "Coin Change",
+   "s": "coin-change",
+   "d": "Medium",
+   "p": 0
+  },
+  "518": {
+   "n": "Coin Change II",
+   "s": "coin-change-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "1020": {
+   "n": "Number of Enclaves",
+   "s": "number-of-enclaves",
+   "d": "Medium",
+   "p": 0
+  },
+  "1631": {
+   "n": "Path With Minimum Effort",
+   "s": "path-with-minimum-effort",
+   "d": "Medium",
+   "p": 0
+  },
+  "22": {
+   "n": "Generate Parentheses",
+   "s": "generate-parentheses",
+   "d": "Medium",
+   "p": 0
+  },
+  "131": {
+   "n": "Palindrome Partitioning",
+   "s": "palindrome-partitioning",
+   "d": "Medium",
+   "p": 0
+  },
+  "1710": {
+   "n": "Maximum Units on a Truck",
+   "s": "maximum-units-on-a-truck",
+   "d": "Easy",
+   "p": 0
+  },
+  "106": {
+   "n": "Construct Binary Tree from Inorder and Postorder Traversal",
+   "s": "construct-binary-tree-from-inorder-and-postorder-traversal",
+   "d": "Medium",
+   "p": 0
+  },
+  "654": {
+   "n": "Maximum Binary Tree",
+   "s": "maximum-binary-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "1008": {
+   "n": "Construct Binary Search Tree from Preorder Traversal",
+   "s": "construct-binary-search-tree-from-preorder-traversal",
+   "d": "Medium",
+   "p": 0
+  },
+  "530": {
+   "n": "Minimum Absolute Difference in BST",
+   "s": "minimum-absolute-difference-in-bst",
+   "d": "Easy",
+   "p": 0
+  },
+  "99": {
+   "n": "Recover Binary Search Tree",
+   "s": "recover-binary-search-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "173": {
+   "n": "Binary Search Tree Iterator",
+   "s": "binary-search-tree-iterator",
+   "d": "Medium",
+   "p": 0
+  },
+  "1448": {
+   "n": "Count Good Nodes in Binary Tree",
+   "s": "count-good-nodes-in-binary-tree",
+   "d": "Medium",
+   "p": 0
+  },
+  "270": {
+   "n": "Closest Binary Search Tree Value",
+   "s": "closest-binary-search-tree-value",
+   "d": "Easy",
+   "p": 1
+  },
+  "543": {
+   "n": "Diameter of Binary Tree",
+   "s": "diameter-of-binary-tree",
+   "d": "Easy",
+   "p": 0
+  },
+  "124": {
+   "n": "Binary Tree Maximum Path Sum",
+   "s": "binary-tree-maximum-path-sum",
+   "d": "Hard",
+   "p": 0
+  },
+  "113": {
+   "n": "Path Sum II",
+   "s": "path-sum-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "102": {
+   "n": "Binary Tree Level Order Traversal",
+   "s": "binary-tree-level-order-traversal",
+   "d": "Medium",
+   "p": 0
+  },
+  "111": {
+   "n": "Minimum Depth of Binary Tree",
+   "s": "minimum-depth-of-binary-tree",
+   "d": "Easy",
+   "p": 0
+  },
+  "515": {
+   "n": "Find Largest Value in Each Tree Row",
+   "s": "find-largest-value-in-each-tree-row",
+   "d": "Medium",
+   "p": 0
+  },
+  "1962": {
+   "n": "Remove Stones to Minimize the Total",
+   "s": "remove-stones-to-minimize-the-total",
+   "d": "Medium",
+   "p": 0
+  },
+  "2233": {
+   "n": "Maximum Product After K Increments",
+   "s": "maximum-product-after-k-increments",
+   "d": "Medium",
+   "p": 0
+  },
+  "1792": {
+   "n": "Maximum Average Pass Ratio",
+   "s": "maximum-average-pass-ratio",
+   "d": "Medium",
+   "p": 0
+  },
+  "347": {
+   "n": "Top K Frequent Elements",
+   "s": "top-k-frequent-elements",
+   "d": "Medium",
+   "p": 0
+  },
+  "480": {
+   "n": "Sliding Window Median",
+   "s": "sliding-window-median",
+   "d": "Hard",
+   "p": 0
+  },
+  "502": {
+   "n": "IPO",
+   "s": "ipo",
+   "d": "Hard",
+   "p": 0
+  },
+  "75": {
+   "n": "Sort Colors",
+   "s": "sort-colors",
+   "d": "Medium",
+   "p": 0
+  },
+  "973": {
+   "n": "K Closest Points to Origin",
+   "s": "k-closest-points-to-origin",
+   "d": "Medium",
+   "p": 0
+  },
+  "179": {
+   "n": "Largest Number",
+   "s": "largest-number",
+   "d": "Medium",
+   "p": 0
+  },
+  "47": {
+   "n": "Permutations II",
+   "s": "permutations-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "17": {
+   "n": "Letter Combinations of a Phone Number",
+   "s": "letter-combinations-of-a-phone-number",
+   "d": "Medium",
+   "p": 0
+  },
+  "40": {
+   "n": "Combination Sum II",
+   "s": "combination-sum-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "77": {
+   "n": "Combinations",
+   "s": "combinations",
+   "d": "Medium",
+   "p": 0
+  },
+  "139": {
+   "n": "Word Break",
+   "s": "word-break",
+   "d": "Medium",
+   "p": 0
+  },
+  "282": {
+   "n": "Expression Add Operators",
+   "s": "expression-add-operators",
+   "d": "Hard",
+   "p": 0
+  },
+  "1593": {
+   "n": "Split a String Into the Max Number of Unique Substrings",
+   "s": "split-a-string-into-the-max-number-of-unique-substrings",
+   "d": "Medium",
+   "p": 0
+  },
+  "1219": {
+   "n": "Path with Maximum Gold",
+   "s": "path-with-maximum-gold",
+   "d": "Medium",
+   "p": 0
+  },
+  "980": {
+   "n": "Unique Paths III",
+   "s": "unique-paths-iii",
+   "d": "Hard",
+   "p": 0
+  },
+  "212": {
+   "n": "Word Search II",
+   "s": "word-search-ii",
+   "d": "Hard",
+   "p": 0
+  },
+  "52": {
+   "n": "N-Queens II",
+   "s": "n-queens-ii",
+   "d": "Hard",
+   "p": 0
+  },
+  "698": {
+   "n": "Partition to K Equal Sum Subsets",
+   "s": "partition-to-k-equal-sum-subsets",
+   "d": "Medium",
+   "p": 0
+  },
+  "473": {
+   "n": "Matchsticks to Square",
+   "s": "matchsticks-to-square",
+   "d": "Medium",
+   "p": 0
+  },
+  "542": {
+   "n": "01 Matrix",
+   "s": "01-matrix",
+   "d": "Medium",
+   "p": 0
+  },
+  "1926": {
+   "n": "Nearest Exit from Entrance in Maze",
+   "s": "nearest-exit-from-entrance-in-maze",
+   "d": "Medium",
+   "p": 0
+  },
+  "752": {
+   "n": "Open the Lock",
+   "s": "open-the-lock",
+   "d": "Medium",
+   "p": 0
+  },
+  "1319": {
+   "n": "Number of Operations to Make Network Connected",
+   "s": "number-of-operations-to-make-network-connected",
+   "d": "Medium",
+   "p": 0
+  },
+  "2316": {
+   "n": "Count Unreachable Pairs of Nodes in an Undirected Graph",
+   "s": "count-unreachable-pairs-of-nodes-in-an-undirected-graph",
+   "d": "Medium",
+   "p": 0
+  },
+  "721": {
+   "n": "Accounts Merge",
+   "s": "accounts-merge",
+   "d": "Medium",
+   "p": 0
+  },
+  "695": {
+   "n": "Max Area of Island",
+   "s": "max-area-of-island",
+   "d": "Medium",
+   "p": 0
+  },
+  "1254": {
+   "n": "Number of Closed Islands",
+   "s": "number-of-closed-islands",
+   "d": "Medium",
+   "p": 0
+  },
+  "1905": {
+   "n": "Count Sub Islands",
+   "s": "count-sub-islands",
+   "d": "Medium",
+   "p": 0
+  },
+  "685": {
+   "n": "Redundant Connection II",
+   "s": "redundant-connection-ii",
+   "d": "Hard",
+   "p": 0
+  },
+  "2608": {
+   "n": "Shortest Cycle in a Graph",
+   "s": "shortest-cycle-in-a-graph",
+   "d": "Hard",
+   "p": 0
+  },
+  "261": {
+   "n": "Graph Valid Tree",
+   "s": "graph-valid-tree",
+   "d": "Medium",
+   "p": 1
+  },
+  "2115": {
+   "n": "Find All Possible Recipes from Given Supplies",
+   "s": "find-all-possible-recipes-from-given-supplies",
+   "d": "Medium",
+   "p": 0
+  },
+  "1857": {
+   "n": "Largest Color Value in a Directed Graph",
+   "s": "largest-color-value-in-a-directed-graph",
+   "d": "Hard",
+   "p": 0
+  },
+  "1136": {
+   "n": "Parallel Courses",
+   "s": "parallel-courses",
+   "d": "Medium",
+   "p": 1
+  },
+  "1334": {
+   "n": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+   "s": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+   "d": "Medium",
+   "p": 0
+  },
+  "1514": {
+   "n": "Path with Maximum Probability",
+   "s": "path-with-maximum-probability",
+   "d": "Medium",
+   "p": 0
+  },
+  "778": {
+   "n": "Swim in Rising Water",
+   "s": "swim-in-rising-water",
+   "d": "Hard",
+   "p": 0
+  },
+  "997": {
+   "n": "Find the Town Judge",
+   "s": "find-the-town-judge",
+   "d": "Easy",
+   "p": 0
+  },
+  "1791": {
+   "n": "Find Center of Star Graph",
+   "s": "find-center-of-star-graph",
+   "d": "Easy",
+   "p": 0
+  },
+  "1557": {
+   "n": "Minimum Number of Vertices to Reach All Nodes",
+   "s": "minimum-number-of-vertices-to-reach-all-nodes",
+   "d": "Medium",
+   "p": 0
+  },
+  "2360": {
+   "n": "Longest Cycle in a Graph",
+   "s": "longest-cycle-in-a-graph",
+   "d": "Hard",
+   "p": 0
+  },
+  "2127": {
+   "n": "Maximum Employees to Be Invited to a Meeting",
+   "s": "maximum-employees-to-be-invited-to-a-meeting",
+   "d": "Hard",
+   "p": 0
+  },
+  "221": {
+   "n": "Maximal Square",
+   "s": "maximal-square",
+   "d": "Medium",
+   "p": 0
+  },
+  "174": {
+   "n": "Dungeon Game",
+   "s": "dungeon-game",
+   "d": "Hard",
+   "p": 0
+  },
+  "1463": {
+   "n": "Cherry Pickup II",
+   "s": "cherry-pickup-ii",
+   "d": "Hard",
+   "p": 0
+  },
+  "1035": {
+   "n": "Uncrossed Lines",
+   "s": "uncrossed-lines",
+   "d": "Medium",
+   "p": 0
+  },
+  "1092": {
+   "n": "Shortest Common Supersequence",
+   "s": "shortest-common-supersequence",
+   "d": "Hard",
+   "p": 0
+  },
+  "97": {
+   "n": "Interleaving String",
+   "s": "interleaving-string",
+   "d": "Medium",
+   "p": 0
+  },
+  "44": {
+   "n": "Wildcard Matching",
+   "s": "wildcard-matching",
+   "d": "Hard",
+   "p": 0
+  },
+  "10": {
+   "n": "Regular Expression Matching",
+   "s": "regular-expression-matching",
+   "d": "Hard",
+   "p": 0
+  },
+  "647": {
+   "n": "Palindromic Substrings",
+   "s": "palindromic-substrings",
+   "d": "Medium",
+   "p": 0
+  },
+  "5": {
+   "n": "Longest Palindromic Substring",
+   "s": "longest-palindromic-substring",
+   "d": "Medium",
+   "p": 0
+  },
+  "132": {
+   "n": "Palindrome Partitioning II",
+   "s": "palindrome-partitioning-ii",
+   "d": "Hard",
+   "p": 0
+  },
+  "646": {
+   "n": "Maximum Length of Pair Chain",
+   "s": "maximum-length-of-pair-chain",
+   "d": "Medium",
+   "p": 0
+  },
+  "1048": {
+   "n": "Longest String Chain",
+   "s": "longest-string-chain",
+   "d": "Medium",
+   "p": 0
+  },
+  "1218": {
+   "n": "Longest Arithmetic Subsequence of Given Difference",
+   "s": "longest-arithmetic-subsequence-of-given-difference",
+   "d": "Medium",
+   "p": 0
+  },
+  "129": {
+   "n": "Sum Root to Leaf Numbers",
+   "s": "sum-root-to-leaf-numbers",
+   "d": "Medium",
+   "p": 0
+  },
+  "1026": {
+   "n": "Maximum Difference Between Node and Ancestor",
+   "s": "maximum-difference-between-node-and-ancestor",
+   "d": "Medium",
+   "p": 0
+  },
+  "1833": {
+   "n": "Maximum Ice Cream Bars",
+   "s": "maximum-ice-cream-bars",
+   "d": "Medium",
+   "p": 0
+  },
+  "2279": {
+   "n": "Maximum Bags With Full Capacity of Rocks",
+   "s": "maximum-bags-with-full-capacity-of-rocks",
+   "d": "Medium",
+   "p": 0
+  },
+  "1561": {
+   "n": "Maximum Number of Coins You Can Get",
+   "s": "maximum-number-of-coins-you-can-get",
+   "d": "Medium",
+   "p": 0
+  },
+  "1024": {
+   "n": "Video Stitching",
+   "s": "video-stitching",
+   "d": "Medium",
+   "p": 0
+  },
+  "763": {
+   "n": "Partition Labels",
+   "s": "partition-labels",
+   "d": "Medium",
+   "p": 0
+  },
+  "986": {
+   "n": "Interval List Intersections",
+   "s": "interval-list-intersections",
+   "d": "Medium",
+   "p": 0
+  },
+  "1109": {
+   "n": "Corporate Flight Bookings",
+   "s": "corporate-flight-bookings",
+   "d": "Medium",
+   "p": 0
+  },
+  "253": {
+   "n": "Meeting Rooms II",
+   "s": "meeting-rooms-ii",
+   "d": "Medium",
+   "p": 1
+  },
+  "455": {
+   "n": "Assign Cookies",
+   "s": "assign-cookies",
+   "d": "Easy",
+   "p": 0
+  },
+  "2410": {
+   "n": "Maximum Matching of Players With Trainers",
+   "s": "maximum-matching-of-players-with-trainers",
+   "d": "Medium",
+   "p": 0
+  },
+  "826": {
+   "n": "Most Profit Assigning Work",
+   "s": "most-profit-assigning-work",
+   "d": "Medium",
+   "p": 0
+  },
+  "1029": {
+   "n": "Two City Scheduling",
+   "s": "two-city-scheduling",
+   "d": "Medium",
+   "p": 0
+  },
+  "2611": {
+   "n": "Mice and Cheese",
+   "s": "mice-and-cheese",
+   "d": "Medium",
+   "p": 0
+  },
+  "55": {
+   "n": "Jump Game",
+   "s": "jump-game",
+   "d": "Medium",
+   "p": 0
+  },
+  "605": {
+   "n": "Can Place Flowers",
+   "s": "can-place-flowers",
+   "d": "Easy",
+   "p": 0
+  },
+  "945": {
+   "n": "Minimum Increment to Make Array Unique",
+   "s": "minimum-increment-to-make-array-unique",
+   "d": "Medium",
+   "p": 0
+  },
+  "53": {
+   "n": "Maximum Subarray",
+   "s": "maximum-subarray",
+   "d": "Medium",
+   "p": 0
+  },
+  "860": {
+   "n": "Lemonade Change",
+   "s": "lemonade-change",
+   "d": "Easy",
+   "p": 0
+  },
+  "70": {
+   "n": "Climbing Stairs",
+   "s": "climbing-stairs",
+   "d": "Easy",
+   "p": 0
+  },
+  "983": {
+   "n": "Minimum Cost For Tickets",
+   "s": "minimum-cost-for-tickets",
+   "d": "Medium",
+   "p": 0
+  },
+  "740": {
+   "n": "Delete and Earn",
+   "s": "delete-and-earn",
+   "d": "Medium",
+   "p": 0
+  },
+  "91": {
+   "n": "Decode Ways",
+   "s": "decode-ways",
+   "d": "Medium",
+   "p": 0
+  },
+  "2140": {
+   "n": "Solving Questions With Brainpower",
+   "s": "solving-questions-with-brainpower",
+   "d": "Medium",
+   "p": 0
+  },
+  "1049": {
+   "n": "Last Stone Weight II",
+   "s": "last-stone-weight-ii",
+   "d": "Medium",
+   "p": 0
+  },
+  "474": {
+   "n": "Ones and Zeroes",
+   "s": "ones-and-zeroes",
+   "d": "Medium",
+   "p": 0
+  },
+  "879": {
+   "n": "Profitable Schemes",
+   "s": "profitable-schemes",
+   "d": "Hard",
+   "p": 0
+  },
+  "2585": {
+   "n": "Number of Ways to Earn Points",
+   "s": "number-of-ways-to-earn-points",
+   "d": "Hard",
+   "p": 0
+  },
+  "1155": {
+   "n": "Number of Dice Rolls With Target Sum",
+   "s": "number-of-dice-rolls-with-target-sum",
+   "d": "Medium",
+   "p": 0
+  },
+  "377": {
+   "n": "Combination Sum IV",
+   "s": "combination-sum-iv",
+   "d": "Medium",
+   "p": 0
+  },
+  "279": {
+   "n": "Perfect Squares",
+   "s": "perfect-squares",
+   "d": "Medium",
+   "p": 0
+  },
+  "2466": {
+   "n": "Count Ways To Build Good Strings",
+   "s": "count-ways-to-build-good-strings",
+   "d": "Medium",
+   "p": 0
+  },
+  "1162": {
+   "n": "As Far from Land as Possible",
+   "s": "as-far-from-land-as-possible",
+   "d": "Medium",
+   "p": 0
+  },
+  "1765": {
+   "n": "Map of Highest Peak",
+   "s": "map-of-highest-peak",
+   "d": "Medium",
+   "p": 0
+  },
+  "2290": {
+   "n": "Minimum Obstacle Removal to Reach Corner",
+   "s": "minimum-obstacle-removal-to-reach-corner",
+   "d": "Hard",
+   "p": 0
+  },
+  "1368": {
+   "n": "Minimum Cost to Make at Least One Valid Path in a Grid",
+   "s": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+   "d": "Hard",
+   "p": 0
+  },
+  "301": {
+   "n": "Remove Invalid Parentheses",
+   "s": "remove-invalid-parentheses",
+   "d": "Hard",
+   "p": 0
+  },
+  "241": {
+   "n": "Different Ways to Add Parentheses",
+   "s": "different-ways-to-add-parentheses",
+   "d": "Medium",
+   "p": 0
+  },
+  "144": {
+   "n": "Binary Tree Preorder Traversal",
+   "s": "binary-tree-preorder-traversal",
+   "d": "Easy",
+   "p": 0
+  },
+  "145": {
+   "n": "Binary Tree Postorder Traversal",
+   "s": "binary-tree-postorder-traversal",
+   "d": "Easy",
+   "p": 0
+  }
+ },
+ "by_title": {
+  "Convert Sorted Array to Balanced BST": {
+   "lc": 108,
+   "k": "s"
+  },
+  "Create a Balanced BST from a Binary Tree (Partial)": {
+   "lc": 1382,
+   "k": "s"
+  },
+  "Construct a Binary Tree from Preorder and Inorder": {
+   "lc": 105,
+   "k": "s"
+  },
+  "Deleting a node with 1 or 0 child in BST": {
+   "lc": 450,
+   "k": "c"
+  },
+  "BST Deletion Using Inorder Predecessor": {
+   "lc": 450,
+   "k": "c"
+  },
+  "Delete Node in a BST": {
+   "lc": 450,
+   "k": "s"
+  },
+  "Delete K times in a BST": {
+   "lc": 450,
+   "k": "c"
+  },
+  "Trim a Binary Search Tree": {
+   "lc": 669,
+   "k": "s"
+  },
+  "Convert BST to a sorted linked list": {
+   "lc": 897,
+   "k": "c"
+  },
+  "Find the k'th smallest element in BST": {
+   "lc": 230,
+   "k": "s"
+  },
+  "Print BST in sorted order": {
+   "lc": 94,
+   "k": "c"
+  },
+  "Update keys in a BST": {
+   "lc": 538,
+   "k": "s"
+  },
+  "Check for BST": {
+   "lc": 98,
+   "k": "s"
+  },
+  "Validate BST (NOT Partial)": {
+   "lc": 98,
+   "k": "s"
+  },
+  "Range Sum of BST": {
+   "lc": 938,
+   "k": "s"
+  },
+  "Inorder Predecessor and Successor in BST": {
+   "lc": 285,
+   "k": "c"
+  },
+  "Insertion into BST": {
+   "lc": 701,
+   "k": "s"
+  },
+  "Searching a key in a Binary Search Tree": {
+   "lc": 700,
+   "k": "s"
+  },
+  "Book Searching": {
+   "lc": 700,
+   "k": "c"
+  },
+  "Lowest Common Ancestor in a BST": {
+   "lc": 235,
+   "k": "s"
+  },
+  "Is Height Balanced Binary Tree?": {
+   "lc": 110,
+   "k": "s"
+  },
+  "Target Sum In BT": {
+   "lc": 112,
+   "k": "s"
+  },
+  "Maximum Depth of BT": {
+   "lc": 104,
+   "k": "s"
+  },
+  "Right Side View of tree": {
+   "lc": 199,
+   "k": "s"
+  },
+  "Last Stone Weight": {
+   "lc": 1046,
+   "k": "s"
+  },
+  "Minimum operations to make array non-Increasing": {
+   "lc": 2263,
+   "k": "c"
+  },
+  "Merge K sorted array": {
+   "lc": 23,
+   "k": "c"
+  },
+  "Kth largest element in a stream": {
+   "lc": 703,
+   "k": "s"
+  },
+  "Sum of Kth Largest and Smallest in a Stream": {
+   "lc": 703,
+   "k": "c"
+  },
+  "Strange Prefix Median": {
+   "lc": 295,
+   "k": "c"
+  },
+  "Minimum Cost to Hire K Workers": {
+   "lc": 857,
+   "k": "s"
+  },
+  "Implementing Quick Sort": {
+   "lc": 912,
+   "k": "c"
+  },
+  "Quick Select (Kth Smallest)": {
+   "lc": 215,
+   "k": "c"
+  },
+  "Generate All Permutations": {
+   "lc": 46,
+   "k": "s"
+  },
+  "Possible Case Combinations of a String": {
+   "lc": 784,
+   "k": "s"
+  },
+  "Longest Subsequence Repeated k Times": {
+   "lc": 2014,
+   "k": "s"
+  },
+  "Find Subsets": {
+   "lc": 78,
+   "k": "s"
+  },
+  "Subsets (II)": {
+   "lc": 90,
+   "k": "s"
+  },
+  "Combination sums": {
+   "lc": 39,
+   "k": "c"
+  },
+  "Combination Sum III": {
+   "lc": 216,
+   "k": "s"
+  },
+  "Restore IP Address": {
+   "lc": 93,
+   "k": "s"
+  },
+  "Word Break II": {
+   "lc": 140,
+   "k": "s"
+  },
+  "Word Search": {
+   "lc": 79,
+   "k": "s"
+  },
+  "Print all root to leaf paths": {
+   "lc": 257,
+   "k": "s"
+  },
+  "N-Queens": {
+   "lc": 51,
+   "k": "s"
+  },
+  "Suduko Solver": {
+   "lc": 37,
+   "k": "s"
+  },
+  "Shortest Path In Binary Matrix": {
+   "lc": 1091,
+   "k": "s"
+  },
+  "Spread of Infection": {
+   "lc": 994,
+   "k": "c"
+  },
+  "Count connected components": {
+   "lc": 323,
+   "k": "s"
+  },
+  "Count Connected Groups": {
+   "lc": 547,
+   "k": "c"
+  },
+  "Count Graph Components (Partial)": {
+   "lc": 323,
+   "k": "c"
+  },
+  "Number of Islands (DFS)": {
+   "lc": 200,
+   "k": "s"
+  },
+  "Region Fill": {
+   "lc": 733,
+   "k": "s"
+  },
+  "Surrounded Regions": {
+   "lc": 130,
+   "k": "s"
+  },
+  "Detect cycle in an undirected graph": {
+   "lc": 684,
+   "k": "c"
+  },
+  "Detect cycle in a directed graph": {
+   "lc": 207,
+   "k": "c"
+  },
+  "Course Schedule II": {
+   "lc": 210,
+   "k": "s"
+  },
+  "Find Eventual Safe States": {
+   "lc": 802,
+   "k": "s"
+  },
+  "Course Schedule IV": {
+   "lc": 1462,
+   "k": "s"
+  },
+  "Alien Dictionary": {
+   "lc": 269,
+   "k": "s"
+  },
+  "Dijkstra's Algorithm": {
+   "lc": 743,
+   "k": "c"
+  },
+  "Minimum Path Sum": {
+   "lc": 64,
+   "k": "s"
+  },
+  "Unique Paths": {
+   "lc": 62,
+   "k": "s"
+  },
+  "Unique Paths with obstacles": {
+   "lc": 63,
+   "k": "s"
+  },
+  "Minimum Falling Path Sum": {
+   "lc": 931,
+   "k": "s"
+  },
+  "Triangle Path Sum": {
+   "lc": 120,
+   "k": "s"
+  },
+  "Longest Common Subsequences": {
+   "lc": 1143,
+   "k": "s"
+  },
+  "Print Longest Common Subsequences": {
+   "lc": 1143,
+   "k": "c"
+  },
+  "Find Longest common substring": {
+   "lc": 718,
+   "k": "c"
+  },
+  "Delete Operation for Two Strings": {
+   "lc": 583,
+   "k": "s"
+  },
+  "Edit Distance": {
+   "lc": 72,
+   "k": "s"
+  },
+  "Minimum ASCII Delete Sum for Two Strings": {
+   "lc": 712,
+   "k": "s"
+  },
+  "Distinct Subsequences": {
+   "lc": 115,
+   "k": "s"
+  },
+  "Longest Palindromic Subsequence": {
+   "lc": 516,
+   "k": "s"
+  },
+  "Minimum Insertion Steps to Make a String Palindrome": {
+   "lc": 1312,
+   "k": "s"
+  },
+  "Longest Increasing Subsequence": {
+   "lc": 300,
+   "k": "s"
+  },
+  "Print Longest Increasing Subsequence": {
+   "lc": 300,
+   "k": "c"
+  },
+  "Number Of Longest Increasing Subsequence": {
+   "lc": 673,
+   "k": "s"
+  },
+  "Largest Divisible Subset": {
+   "lc": 368,
+   "k": "s"
+  },
+  "Longest Bitonic Subsequence": {
+   "lc": 1671,
+   "k": "c"
+  },
+  "Russian Doll Envelopes": {
+   "lc": 354,
+   "k": "s"
+  },
+  "Best Time to Buy and Sell Stock III": {
+   "lc": 123,
+   "k": "s"
+  },
+  "Best Time to Buy and Sell Stock IV": {
+   "lc": 188,
+   "k": "s"
+  },
+  "Best Time to Buy and Sell Stock VI": {
+   "lc": 714,
+   "k": "s"
+  },
+  "Best Time to Buy and Sell Stock with Cooldown": {
+   "lc": 309,
+   "k": "s"
+  },
+  "Non-Overlapping Intervals": {
+   "lc": 435,
+   "k": "s"
+  },
+  "N meetings in one room": {
+   "lc": 435,
+   "k": "c"
+  },
+  "Minimum Number of Arrows required to Burst Balloons": {
+   "lc": 452,
+   "k": "s"
+  },
+  "Merging Intervals": {
+   "lc": 56,
+   "k": "s"
+  },
+  "Insert Interval": {
+   "lc": 57,
+   "k": "s"
+  },
+  "Minimum Platforms Required": {
+   "lc": 2406,
+   "k": "c"
+  },
+  "Maximum Number of Events That Can Be Attended": {
+   "lc": 1353,
+   "k": "s"
+  },
+  "Save People": {
+   "lc": 881,
+   "k": "s"
+  },
+  "Bag of Tokens": {
+   "lc": 948,
+   "k": "s"
+  },
+  "Maximize Greatness of an Array": {
+   "lc": 2592,
+   "k": "s"
+  },
+  "Minimum Number of Pushes to Type Word II": {
+   "lc": 3016,
+   "k": "s"
+  },
+  "Optimal Candy Allocation for Children": {
+   "lc": 135,
+   "k": "s"
+  },
+  "Minimum Number of Increments on Subarrays to Form a Target Array": {
+   "lc": 1526,
+   "k": "s"
+  },
+  "Minimum Suffix Flips": {
+   "lc": 1529,
+   "k": "s"
+  },
+  "Best Time to Buy and Sell Stock II": {
+   "lc": 122,
+   "k": "s"
+  },
+  "Best Time to Buy and Sell Stock": {
+   "lc": 121,
+   "k": "s"
+  },
+  "The Number of Weak Characters in the Game": {
+   "lc": 1996,
+   "k": "s"
+  },
+  "Gas Stations": {
+   "lc": 134,
+   "k": "s"
+  },
+  "Construct K Palindrome Strings": {
+   "lc": 1400,
+   "k": "s"
+  },
+  "Frog Jump (DP)": {
+   "lc": 746,
+   "k": "c"
+  },
+  "Frog Jump with k Distances (DP)": {
+   "lc": 1696,
+   "k": "c"
+  },
+  "Min Cost Climbing Stairs (DP)": {
+   "lc": 746,
+   "k": "s"
+  },
+  "Min Cost Climbing Stairs - MidSem": {
+   "lc": 746,
+   "k": "s"
+  },
+  "Calculate Fibonacci Number": {
+   "lc": 509,
+   "k": "s"
+  },
+  "Tribonacci Series": {
+   "lc": 1137,
+   "k": "s"
+  },
+  "House Robber (DP)": {
+   "lc": 198,
+   "k": "s"
+  },
+  "House Robber: Circular Street": {
+   "lc": 213,
+   "k": "s"
+  },
+  "Equal Sum Partition": {
+   "lc": 416,
+   "k": "s"
+  },
+  "Count Subsets with Sum K (DP)": {
+   "lc": 494,
+   "k": "c"
+  },
+  "Partitions with Given Difference": {
+   "lc": 494,
+   "k": "s"
+  },
+  "Minimum Number of Coins - Coin Change": {
+   "lc": 322,
+   "k": "s"
+  },
+  "Coin Change Problem II": {
+   "lc": 518,
+   "k": "s"
+  },
+  "Signal Propagation at Time K": {
+   "lc": 743,
+   "k": "c"
+  },
+  "Rotting Oranges": {
+   "lc": 994,
+   "k": "s"
+  },
+  "Number of Enclaves": {
+   "lc": 1020,
+   "k": "s"
+  },
+  "Path with Least Effort": {
+   "lc": 1631,
+   "k": "s"
+  },
+  "Generate Parentheses": {
+   "lc": 22,
+   "k": "s"
+  },
+  "Generate Parentheses - MidSem": {
+   "lc": 22,
+   "k": "s"
+  },
+  "Palindrome Partitioning": {
+   "lc": 131,
+   "k": "s"
+  },
+  "Palindrome Partitioning - MidSem": {
+   "lc": 131,
+   "k": "s"
+  },
+  "Inorder Traversal of Binary Search Tree": {
+   "lc": 94,
+   "k": "c"
+  },
+  "0/1 Knapsack": {
+   "lc": 416,
+   "k": "c"
+  },
+  "Unbounded Knapsack Problem": {
+   "lc": 322,
+   "k": "c"
+  },
+  "Fractional Knapsack": {
+   "lc": 1710,
+   "k": "c"
+  }
+ },
+ "ladmap": {
+  "57": "56",
+  "94": "173",
+  "104": "543",
+  "105": "1008",
+  "110": "543",
+  "112": "543",
+  "120": "931",
+  "123": "188",
+  "130": "1020",
+  "213": "198",
+  "269": "210",
+  "285": "235",
+  "323": "547",
+  "368": "300",
+  "700": "701",
+  "784": "78",
+  "857": "502",
+  "897": "230",
+  "938": "98",
+  "948": "881",
+  "1137": "70",
+  "1526": "135",
+  "1529": "135",
+  "1671": "300",
+  "1696": "239",
+  "2592": "2410"
+ },
+ "practice": {
+  "fam-trees-1": [
+   {
+    "lc": 106,
+    "why": "Same build, with inorder and postorder"
+   },
+   {
+    "lc": 654,
+    "why": "Root is the maximum, build both sides"
+   },
+   {
+    "lc": 1008,
+    "why": "Build a BST from preorder"
+   }
+  ],
+  "fam-trees-2": [
+   {
+    "lc": 701,
+    "why": "The insert that pairs with delete"
+   },
+   {
+    "lc": 1008,
+    "why": "Rebuild a BST from preorder with bounds"
+   },
+   {
+    "lc": 1382,
+    "why": "Flatten with inorder, then rebuild"
+   }
+  ],
+  "fam-trees-3": [
+   {
+    "lc": 530,
+    "why": "Neighbours in the inorder order"
+   },
+   {
+    "lc": 99,
+    "why": "Spot the two swapped values in inorder"
+   },
+   {
+    "lc": 173,
+    "why": "Inorder as a controlled stack"
+   }
+  ],
+  "fam-trees-4": [
+   {
+    "lc": 1008,
+    "why": "Carry an upper bound down"
+   },
+   {
+    "lc": 1448,
+    "why": "Carry the maximum so far down"
+   }
+  ],
+  "fam-trees-5": [
+   {
+    "lc": 270,
+    "why": "Closest value by walking one path"
+   },
+   {
+    "lc": 173,
+    "why": "Walk down with a stack"
+   },
+   {
+    "lc": 530,
+    "why": "Smallest gap between neighbours"
+   }
+  ],
+  "fam-trees-6": [
+   {
+    "lc": 543,
+    "why": "Combine the two child heights"
+   },
+   {
+    "lc": 124,
+    "why": "Combine child sums, keep a global best"
+   },
+   {
+    "lc": 113,
+    "why": "Root-to-leaf paths with a target"
+   }
+  ],
+  "fam-trees-7": [
+   {
+    "lc": 102,
+    "why": "Plain level order"
+   },
+   {
+    "lc": 111,
+    "why": "Stop at the first leaf level"
+   },
+   {
+    "lc": 515,
+    "why": "Largest value per level"
+   }
+  ],
+  "fam-trees-8": [
+   {
+    "lc": 215,
+    "why": "Heap or quickselect for the k-th largest"
+   },
+   {
+    "lc": 912,
+    "why": "Heap sort is the array-heap in action"
+   }
+  ],
+  "fam-trees-9": [
+   {
+    "lc": 1962,
+    "why": "Pop the largest, shrink it, push back"
+   },
+   {
+    "lc": 2233,
+    "why": "Pop the smallest, add one, push back"
+   },
+   {
+    "lc": 1792,
+    "why": "Always push to the best marginal gain"
+   }
+  ],
+  "fam-trees-10": [
+   {
+    "lc": 347,
+    "why": "Counter plus a size-k heap"
+   },
+   {
+    "lc": 480,
+    "why": "Two heaps with lazy deletion"
+   },
+   {
+    "lc": 502,
+    "why": "Sort by cost, max-heap on profit"
+   }
+  ],
+  "fam-trees-11": [
+   {
+    "lc": 75,
+    "why": "Three-way partition around a pivot"
+   },
+   {
+    "lc": 973,
+    "why": "Quickselect on distances"
+   },
+   {
+    "lc": 179,
+    "why": "Sort with a custom comparator"
+   }
+  ],
+  "fam-bt-1": [
+   {
+    "lc": 47,
+    "why": "Permutations with repeated values"
+   },
+   {
+    "lc": 17,
+    "why": "One slot per digit"
+   }
+  ],
+  "fam-bt-2": [
+   {
+    "lc": 40,
+    "why": "Combination sum, each number once"
+   },
+   {
+    "lc": 77,
+    "why": "Choose k numbers"
+   }
+  ],
+  "fam-bt-3": [
+   {
+    "lc": 139,
+    "why": "The yes/no version of Word Break II"
+   },
+   {
+    "lc": 282,
+    "why": "Cut digits, insert operators"
+   },
+   {
+    "lc": 1593,
+    "why": "Cut into the most unique pieces"
+   }
+  ],
+  "fam-bt-4": [
+   {
+    "lc": 1219,
+    "why": "Grid path with mark and unmark"
+   },
+   {
+    "lc": 980,
+    "why": "Visit every cell exactly once"
+   },
+   {
+    "lc": 212,
+    "why": "Word Search over many words"
+   }
+  ],
+  "fam-bt-5": [
+   {
+    "lc": 52,
+    "why": "N-Queens, count only"
+   },
+   {
+    "lc": 698,
+    "why": "Place items into k buckets"
+   },
+   {
+    "lc": 473,
+    "why": "Matchsticks into four sides"
+   }
+  ],
+  "fam-graph-1": [
+   {
+    "lc": 542,
+    "why": "Multi-source BFS from every zero"
+   },
+   {
+    "lc": 1926,
+    "why": "Nearest exit in a maze"
+   },
+   {
+    "lc": 752,
+    "why": "BFS over lock states"
+   }
+  ],
+  "fam-graph-2": [
+   {
+    "lc": 1319,
+    "why": "Count components to count spare cables"
+   },
+   {
+    "lc": 2316,
+    "why": "Component sizes give the pair count"
+   },
+   {
+    "lc": 721,
+    "why": "Union accounts that share an email"
+   }
+  ],
+  "fam-graph-3": [
+   {
+    "lc": 695,
+    "why": "Largest island by area"
+   },
+   {
+    "lc": 1254,
+    "why": "Islands not touching the border"
+   },
+   {
+    "lc": 1905,
+    "why": "Islands inside another grid"
+   }
+  ],
+  "fam-graph-4": [
+   {
+    "lc": 685,
+    "why": "Redundant edge in a directed graph"
+   },
+   {
+    "lc": 2608,
+    "why": "Shortest cycle with BFS"
+   },
+   {
+    "lc": 261,
+    "why": "A tree is a connected graph with no cycle"
+   }
+  ],
+  "fam-graph-5": [
+   {
+    "lc": 2115,
+    "why": "Topological order on recipes"
+   },
+   {
+    "lc": 1857,
+    "why": "DP on a DAG in topological order"
+   },
+   {
+    "lc": 1136,
+    "why": "Minimum semesters is the longest chain"
+   }
+  ],
+  "fam-graph-6": [
+   {
+    "lc": 1334,
+    "why": "Dijkstra from every city"
+   },
+   {
+    "lc": 1514,
+    "why": "Dijkstra with probabilities"
+   },
+   {
+    "lc": 778,
+    "why": "Minimise the maximum cell on the path"
+   }
+  ],
+  "fam-graph-7": [
+   {
+    "lc": 997,
+    "why": "Degrees tell you the judge"
+   },
+   {
+    "lc": 1791,
+    "why": "Degrees tell you the centre of a star"
+   },
+   {
+    "lc": 1557,
+    "why": "In-degree zero vertices"
+   }
+  ],
+  "fam-graph-8": [
+   {
+    "lc": 2360,
+    "why": "Longest cycle where every node has one out-edge"
+   },
+   {
+    "lc": 2127,
+    "why": "Chains and cycles in a functional graph"
+   }
+  ],
+  "fam-dp-1": [
+   {
+    "lc": 221,
+    "why": "Grid DP with a min of three neighbours"
+   },
+   {
+    "lc": 174,
+    "why": "Grid DP run backwards"
+   },
+   {
+    "lc": 1463,
+    "why": "Two walkers on the same grid"
+   }
+  ],
+  "fam-dp-2": [
+   {
+    "lc": 1035,
+    "why": "Uncrossed lines is LCS in disguise"
+   },
+   {
+    "lc": 1092,
+    "why": "Build the shortest common supersequence"
+   },
+   {
+    "lc": 97,
+    "why": "Interleave two strings"
+   }
+  ],
+  "fam-dp-3": [
+   {
+    "lc": 44,
+    "why": "Wildcard matching table"
+   },
+   {
+    "lc": 10,
+    "why": "Regular expression matching table"
+   }
+  ],
+  "fam-dp-4": [
+   {
+    "lc": 647,
+    "why": "Count palindromic substrings"
+   },
+   {
+    "lc": 5,
+    "why": "Longest palindromic substring"
+   },
+   {
+    "lc": 132,
+    "why": "Fewest cuts into palindromes"
+   }
+  ],
+  "fam-dp-5": [
+   {
+    "lc": 646,
+    "why": "Longest chain of pairs"
+   },
+   {
+    "lc": 1048,
+    "why": "Longest string chain"
+   },
+   {
+    "lc": 1218,
+    "why": "Longest arithmetic subsequence of a given step"
+   }
+  ],
+  "fam-dp-6": [
+   {
+    "lc": 121,
+    "why": "One transaction: the easy rung"
+   },
+   {
+    "lc": 122,
+    "why": "Unlimited transactions"
+   }
+  ],
+  "fam-dp-7": [
+   {
+    "lc": 129,
+    "why": "Carry the number built so far"
+   },
+   {
+    "lc": 1026,
+    "why": "Carry the min and max of ancestors"
+   },
+   {
+    "lc": 113,
+    "why": "Collect every path with a target sum"
+   }
+  ],
+  "fam-dp-8": [
+   {
+    "lc": 1833,
+    "why": "Sort the costs, buy the cheapest"
+   },
+   {
+    "lc": 2279,
+    "why": "Sort by remaining room"
+   },
+   {
+    "lc": 1561,
+    "why": "Sort, then take every second pile"
+   }
+  ],
+  "fam-greedy-1": [
+   {
+    "lc": 646,
+    "why": "Longest chain: sort by end"
+   },
+   {
+    "lc": 1024,
+    "why": "Fewest clips to cover a range"
+   },
+   {
+    "lc": 763,
+    "why": "Cut the string into the most parts"
+   }
+  ],
+  "fam-greedy-2": [
+   {
+    "lc": 986,
+    "why": "Intersect two sorted interval lists"
+   },
+   {
+    "lc": 1109,
+    "why": "Sweep bookings with a difference array"
+   },
+   {
+    "lc": 253,
+    "why": "Rooms needed at the same time"
+   }
+  ],
+  "fam-greedy-3": [
+   {
+    "lc": 455,
+    "why": "Sort both lists, match cookies"
+   },
+   {
+    "lc": 2410,
+    "why": "Match players to trainers"
+   },
+   {
+    "lc": 826,
+    "why": "Match workers to jobs by profit"
+   }
+  ],
+  "fam-greedy-4": [
+   {
+    "lc": 1029,
+    "why": "Send each person where the gap is biggest"
+   },
+   {
+    "lc": 2611,
+    "why": "Take by the biggest gain first"
+   }
+  ],
+  "fam-greedy-5": [
+   {
+    "lc": 55,
+    "why": "Track the farthest reachable index"
+   },
+   {
+    "lc": 605,
+    "why": "Look at each neighbour before planting"
+   },
+   {
+    "lc": 945,
+    "why": "Raise each value above its neighbour"
+   }
+  ],
+  "fam-greedy-6": [
+   {
+    "lc": 53,
+    "why": "Keep a running best, drop it when negative"
+   },
+   {
+    "lc": 860,
+    "why": "Keep the counts of bills as state"
+   },
+   {
+    "lc": 763,
+    "why": "Track the last index of each letter"
+   }
+  ],
+  "fam-dp2-1": [
+   {
+    "lc": 70,
+    "why": "The plain count of ways"
+   },
+   {
+    "lc": 983,
+    "why": "Cheapest passes over a calendar"
+   }
+  ],
+  "fam-dp2-2": [
+   {
+    "lc": 740,
+    "why": "Take or skip, like House Robber"
+   },
+   {
+    "lc": 91,
+    "why": "Decode ways uses the last two values"
+   },
+   {
+    "lc": 2140,
+    "why": "Solve or skip questions"
+   }
+  ],
+  "fam-dp2-3": [
+   {
+    "lc": 1049,
+    "why": "Split stones into two nearly equal sums"
+   },
+   {
+    "lc": 474,
+    "why": "Subset with two budgets"
+   }
+  ],
+  "fam-dp2-4": [
+   {
+    "lc": 879,
+    "why": "Knapsack with two limits"
+   },
+   {
+    "lc": 2585,
+    "why": "Bounded knapsack by counts"
+   },
+   {
+    "lc": 1155,
+    "why": "Count ways with a fixed number of items"
+   }
+  ],
+  "fam-dp2-5": [
+   {
+    "lc": 377,
+    "why": "Count ordered ways to a sum"
+   },
+   {
+    "lc": 279,
+    "why": "Fewest perfect squares"
+   },
+   {
+    "lc": 2466,
+    "why": "Count ways to build good strings"
+   }
+  ],
+  "fam-dp2-6": [
+   {
+    "lc": 542,
+    "why": "Distance to the nearest zero"
+   },
+   {
+    "lc": 1162,
+    "why": "As far from land as possible"
+   },
+   {
+    "lc": 1765,
+    "why": "Heights from water cells"
+   }
+  ],
+  "fam-dp2-7": [
+   {
+    "lc": 778,
+    "why": "Rising water as a minimax path"
+   },
+   {
+    "lc": 2290,
+    "why": "Fewest obstacles removed"
+   },
+   {
+    "lc": 1368,
+    "why": "Fewest sign changes on a grid"
+   }
+  ],
+  "fam-dp2-8": [
+   {
+    "lc": 17,
+    "why": "Generate all letter combinations"
+   },
+   {
+    "lc": 301,
+    "why": "Generate every valid string by removing brackets"
+   },
+   {
+    "lc": 241,
+    "why": "Generate every way to parenthesise"
+   }
+  ],
+  "fam-dp2-9": [
+   {
+    "lc": 173,
+    "why": "Inorder with a stack, one step at a time"
+   },
+   {
+    "lc": 144,
+    "why": "Preorder with a stack"
+   },
+   {
+    "lc": 145,
+    "why": "Postorder with a stack"
+   }
+  ],
+  "fam-dp2-10": [
+   {
+    "lc": 912,
+    "why": "Heap sort uses the repair idea"
+   },
+   {
+    "lc": 215,
+    "why": "Heap on top of an array"
+   }
+  ]
+ }
+}

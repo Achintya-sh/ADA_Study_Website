@@ -290,61 +290,139 @@
     'Summit S1 (1700 / 1900 / 2100)': ['698B', '472D', '1431G'], 'Summit S2': ['1594D', '730J', '1418D'], 'Summit S3': ['732D', '750D', '732E'],
     'Ego X1 (1900 / 2300 / 2500)': ['472D', '715B', '1368E'], 'Ego X2': ['730J', '723F', '1430G']
   };
-  /* ---- Mock End Sem: 3 hours, 15 questions across the whole syllabus ----
-     6 easy (≈CF ≤ 1100: bare basics), 5 medium (1200–1399), 4 hard-to-medium:
-     one 1400–1499, one 1500–1599, one 1600+, one more 1400+ (capped at 1800).
-     Each paper is generated from the Ladder with a fixed seed, so it stays the
-     same between visits; slots go to the least-used topic first. */
-  const END_N = 6, END_LEN = 180;
-  const END_NAMES = Array.from({ length: END_N }, (_, i) => `Mock End Sem ${i + 1} (3 h, 15 Q)`);
-  const END_BANDS = [
-    ['Hard', 1600, 1800, 1], ['Hard', 1500, 1599, 1], ['Hard', 1400, 1499, 1], ['Hard', 1400, 1800, 1],
-    ['Medium', 1200, 1399, 5], ['Easy', 0, 1100, 6]
-  ];
-  const endCache = {};
-  function endPaper(name) {
-    if (endCache[name]) return endCache[name];
-    let seed = (END_NAMES.indexOf(name) + 1) * 2654435761 >>> 0;
-    const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    const pool = LAD.filter(p => p.topic !== 'vault' && !p.orig);
-    const used = new Set(), topicUse = {}, out = [];
-    END_BANDS.forEach(([lvl, lo, hi, n]) => {
-      for (let j = 0; j < n; j++) {
-        const cand = pool.filter(p => !used.has(p.k) && eff(p) >= lo && eff(p) <= hi);
-        if (!cand.length) continue;
-        const min = Math.min(...cand.map(p => topicUse[p.topic] || 0));
-        const best = cand.filter(p => (topicUse[p.topic] || 0) === min);
-        const p = best[Math.floor(rnd() * best.length)];
-        used.add(p.k); topicUse[p.topic] = min + 1; out.push({ rid: p.k, p, lvl });
+  /* ---- Mock End Sem: the real paper's shape (8 Dec 2026), one 3-hour window ----
+     Section 1: 15 MCQs × 2 marks = 30. Section 2: 10 "complete the function" questions × 7 marks = 70.
+     Papers, answers and explanations come from src/data/endsem.py, where every computable answer is computed. */
+  const ENDSEM = __ENDSEM_DATA__;
+  function wEndSem(b) {
+    const D = ENDSEM, KEY = 'ada-mock-end', LKEY = 'ada-ladder-v2', MCQ = D.marks.mcq, COD = D.marks.coding, LEN = D.marks.minutes;
+    let st = ls2Get(KEY, null);
+    if (!st || typeof st !== 'object' || Array.isArray(st)) st = {};
+    st = Object.assign({ pick: D.papers[0].name, left: null, running: false, at: 0, ans: {}, sub: {}, res: {}, show: false }, st);
+    ['ans', 'sub', 'res'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
+    if (!D.papers.some(p => p.name === st.pick)) st.pick = D.papers[0].name;
+    const save = () => ls2Set(KEY, st);
+    const paper = () => D.papers.find(p => p.name === st.pick);
+    const sel = h('select', { 'aria-label': 'Paper' }, ...D.papers.map(p => h('option', { value: p.name, text: p.name, selected: p.name === st.pick })));
+    const clock = h('div', { style: 'font-family:var(--f-mono);font-size:34px;font-weight:700' });
+    const startBtn = btn('Start', () => toggle(), 'pri');
+    const scoreBox = h('div', { class: 'row' }), quizHost = h('div'), codeHost = h('div'), cap = h('p', { class: 'cap' });
+    let tick = null;
+    const remaining = () => st.left === null ? LEN * 60 : st.running ? Math.max(0, st.left - (Date.now() - st.at) / 1000) : st.left;
+    const fmt = s => { s = Math.ceil(s); return `${String(Math.floor(s / 3600))}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+    function paintClock() {
+      const r = remaining(); clock.textContent = fmt(r);
+      clock.style.color = r <= 0 ? 'var(--bad)' : r < 900 ? 'var(--warn)' : 'var(--ink)';
+      startBtn.textContent = st.running ? 'Pause' : st.left === null ? 'Start' : r <= 0 ? 'Time is up' : 'Resume';
+      startBtn.disabled = r <= 0;
+      if (r <= 0 && st.running) {
+        st.running = false; st.left = 0; clearInterval(tick); tick = null;
+        if (!st.sub[st.pick]) st.sub[st.pick] = 1;
+        save(); paint();
       }
-    });
-    // Repair pass: any syllabus topic still missing takes a slot from a topic used twice or more, within the same band.
-    const bandOf = x => END_BANDS.find(([l, lo, hi]) => l === x.lvl && eff(x.p) >= lo && eff(x.p) <= hi);
-    [...new Set(pool.map(p => p.topic))].filter(tp => !topicUse[tp]).forEach(tp => {
-      for (const x of out) {
-        if (topicUse[x.p.topic] < 2) continue;
-        const [, lo, hi] = bandOf(x);
-        const c = pool.filter(p => p.topic === tp && !used.has(p.k) && eff(p) >= lo && eff(p) <= hi);
-        if (!c.length) continue;
-        const p = c[Math.floor(rnd() * c.length)];
-        topicUse[x.p.topic]--; used.add(p.k); topicUse[tp] = 1; x.p = p; x.rid = p.k;
-        break;
+    }
+    function toggle() {
+      if (st.running) { st.left = remaining(); st.running = false; clearInterval(tick); tick = null; }
+      else { if (st.left === null) st.left = LEN * 60; st.at = Date.now(); st.running = true; tick = setInterval(paintClock, 500); }
+      save(); paintClock();
+    }
+    const quizMarks = () => { const P = paper(), a = st.ans[P.name] || {}; return P.mcq.reduce((s, q, i) => s + (a[i] === q.a ? MCQ : 0), 0); };
+    const codeMarks = () => { const P = paper(), r = st.res[P.name] || {}; return P.coding.reduce((s, c, i) => s + (r[i] === 2 ? COD : r[i] === 1 ? COD / 2 : 0), 0); };
+    function paintScore() {
+      const P = paper(), done = !!st.sub[P.name], q = quizMarks(), c = codeMarks();
+      scoreBox.innerHTML = '';
+      scoreBox.append(
+        h('div', { class: 'stat' }, 'Quiz ', h('b', {}, done ? `${q} / ${P.mcq.length * MCQ}` : 'not submitted')),
+        h('div', { class: 'stat' }, 'Coding ', h('b', {}, `${c} / ${P.coding.length * COD}`)),
+        h('div', { class: 'stat' }, 'Total ', h('b', {}, `${(done ? q : 0) + c} / 100`)),
+        h('div', { class: 'stat' }, 'Your real mock ', h('b', {}, `${D.real.mcq + D.real.coding} / 100`)));
+    }
+    function paintQuiz() {
+      const P = paper(), done = !!st.sub[P.name], a = st.ans[P.name] = st.ans[P.name] || {};
+      quizHost.innerHTML = '';
+      quizHost.append(h('h4', {}, `Section 1: Quiz (${P.mcq.length} questions, ${MCQ} marks each)`));
+      P.mcq.forEach((q, i) => {
+        const box = h('div', { class: 'es-q' + (done ? (a[i] === q.a ? ' ok' : ' bad') : '') });
+        box.append(h('div', { class: 'es-qh' }, h('b', {}, `Q${i + 1}`), h('span', { class: 'mini' }, q.slot)), h('p', {}, q.q));
+        if (q.code) box.append(h('pre', { class: 'es-code' }, q.code));
+        const opts = h('div', { class: 'es-opts' });
+        q.o.forEach((o, j) => {
+          const r = h('input', { type: 'radio', name: `es-${P.name}-${i}`, value: j });
+          r.checked = a[i] === j; r.disabled = done;
+          r.addEventListener('change', () => { a[i] = j; save(); paintCap(); });
+          const cls = done ? (j === q.a ? 'right' : j === a[i] ? 'wrong' : '') : '';
+          opts.append(h('label', { class: 'es-o ' + cls }, r, ' ', 'ABCD'[j] + '. ', o));
+        });
+        box.append(opts);
+        if (done) box.append(h('p', { class: 'mini es-why' }, (a[i] === q.a ? '✓ ' : a[i] == null ? 'Not answered. ' : '✗ ') + q.why));
+        quizHost.append(box);
+      });
+      quizHost.append(h('div', { class: 'row' }, done
+        ? btn('Retake this quiz', () => { if (confirm('Clear your quiz answers for ' + P.name + '?')) { st.ans[P.name] = {}; delete st.sub[P.name]; save(); paint(); } })
+        : btn('Submit quiz', () => { const n = Object.keys(a).length; if (n < P.mcq.length && !confirm(`${P.mcq.length - n} question(s) unanswered. Submit anyway?`)) return; st.sub[P.name] = 1; save(); paint(); }, 'pri')));
+    }
+    function tickLadder(lc) {
+      const k = String(lc); if (!seen.has(k)) return false;
+      const lad = ls2Get(LKEY, {}) || {}; if (lad[k]) return true;
+      lad[k] = Date.now(); ls2Set(LKEY, lad); window.dispatchEvent(new Event('ada-ladder-change')); return true;
+    }
+    const LV = [['0', 'Not solved (0)'], ['1', 'Some tests passed (≈' + COD / 2 + ')'], ['2', 'All tests passed (' + COD + ')']];
+    function paintCode() {
+      const P = paper(), r = st.res[P.name] = st.res[P.name] || {};
+      codeHost.innerHTML = '';
+      const show = h('input', { type: 'checkbox' }); show.checked = !!st.show;
+      show.addEventListener('change', () => { st.show = show.checked; save(); paintCode(); });
+      codeHost.append(h('h4', {}, `Section 2: Coding (${P.coding.length} questions, ${COD} marks each)`),
+        h('p', { class: 'mini' }, 'Solve each on LeetCode: write only the function, the way Newton’s driver code works. The Newton column names the question from your own assignments that is the same problem. ', h('label', {}, show, ' show how-to-solve links')));
+      const t = h('table', {}, h('tr', {}, h('th', {}, 'Q'), h('th', {}, 'Level'), h('th', {}, 'Problem'), h('th', {}, 'Same as on Newton'), h('th', {}, 'Result')));
+      P.coding.forEach((c, i) => {
+        const s = h('select', { 'aria-label': 'Result for ' + c.n }, ...LV.map(([v, l]) => h('option', { value: v, text: l, selected: String(r[i] || 0) === v })));
+        s.addEventListener('change', () => {
+          r[i] = +s.value; save();
+          const ticked = r[i] === 2 && tickLadder(c.lc);
+          paintScore(); paintCap(ticked ? `${c.lc}. ${c.n} is ticked on the Ladder too.` : '');
+        });
+        const how = st.show && c.how ? h('div', { class: 'mini' }, 'How to solve: ', h('a', { href: c.how.u }, c.how.t)) : '';
+        t.append(h('tr', {},
+          h('td', {}, 'Q' + (i + 1)), h('td', { class: 'n' }, String(c.lvl)),
+          h('td', {}, h('a', { href: c.u, target: '_blank', rel: 'noopener' }, `${c.lc}. ${c.n}`), h('div', { class: 'mini' }, `${c.slot} · LeetCode ${c.d}`), how),
+          h('td', {}, c.newton ? [h('span', {}, c.newton.t), ' ', h('a', { href: c.newton.u, target: '_blank', rel: 'noopener', class: 'mini' }, 'open')] : h('span', { class: 'mini' }, 'not in your assignments')),
+          h('td', {}, s)));
+      });
+      codeHost.append(h('div', { class: 'tw' }, t));
+    }
+    function paintCap(extra) {
+      const P = paper(), a = st.ans[P.name] || {}, r = st.res[P.name] || {};
+      const zero = P.coding.filter((c, i) => !r[i]).length, easy = P.coding.slice(0, 6).filter((c, i) => r[i] !== 2).length;
+      if (st.left === null && !Object.keys(a).length && !Object.keys(r).length) {
+        cap.textContent = 'Same shape as your real Mock End Sem: one 3-hour window, the quiz first (about 15 minutes), then 10 coding questions in rising difficulty. Every coding question is worth 7 marks, so clear Q1–Q6 before the hard ones. Press Start when you are ready; the timer keeps running if you reload.';
+        cap.className = 'cap'; return;
       }
-    });
-    out.sort((a, b) => eff(a.p) - eff(b.p));
-    return (endCache[name] = out);
+      cap.textContent = (extra ? extra + ' ' : '') + (easy ? `${easy} of the first six coding questions not fully solved: those are the cheapest 7 marks on the paper.` : 'The first six coding questions are all solved.') + ` ${zero} coding question${zero === 1 ? '' : 's'} at zero.`;
+      cap.className = 'cap' + (!easy ? ' good' : '');
+    }
+    function paint() { paintScore(); paintQuiz(); paintCode(); paintCap(); paintClock(); }
+    function reset() {
+      if (!confirm('Reset the timer, quiz answers and coding results for ' + st.pick + '?')) return;
+      clearInterval(tick); tick = null; st.left = null; st.running = false; st.ans[st.pick] = {}; delete st.sub[st.pick]; st.res[st.pick] = {}; save(); paint();
+    }
+    sel.addEventListener('change', () => { if (st.running) toggle(); st.pick = sel.value; st.left = null; save(); paint(); });
+    b.append(h('div', { class: 'row' }, h('label', {}, 'Paper: ', sel), clock, startBtn, btn('Reset', reset)), scoreBox, cap, quizHost, codeHost);
+    paint();
+    if (st.running) tick = setInterval(paintClock, 500);
   }
-  const isEnd = k => END_NAMES.includes(k);
+
 
   function wMock3(b) {
     const KEY = 'ada-mock3';
     let st = ls2Get(KEY, null);
-    if (!st || typeof st !== 'object' || !(MOCKS3[st.pick] || isEnd(st.pick))) st = { pick: Object.keys(MOCKS3)[0], len: 90, left: null, running: false, at: 0, res: {} };
+    if (!st || typeof st !== 'object' || !MOCKS3[st.pick]) st = { pick: Object.keys(MOCKS3)[0], len: 90, left: null, running: false, at: 0, res: Object.assign({}, st && st.res) };
     st.res = st.res || {};
+    if (![60, 75, 90, 120].includes(st.len)) st.len = 90;
     const byKey = id => LAD.find(p => p.k === 'cf:' + id);
-    const items = k => isEnd(k) ? endPaper(k) : MOCKS3[k].map((id, i) => ({ rid: id, p: byKey(id), lvl: 'Rung ' + (i + 1) }));
-    const sel = h('select', { 'aria-label': 'Mock' }, ...Object.keys(MOCKS3).concat(END_NAMES).map(k => h('option', { value: k, text: k, selected: k === st.pick })));
-    const lenSel = h('select', { 'aria-label': 'Length' }, ...[60, 75, 90, 120, END_LEN].map(m => h('option', { value: m, text: m === END_LEN ? '3 hours' : m + ' minutes', selected: m === st.len })));
+    const items = k => MOCKS3[k].map((id, i) => ({ rid: id, p: byKey(id), lvl: 'Rung ' + (i + 1) }));
+    const sel = h('select', { 'aria-label': 'Mock' }, ...Object.keys(MOCKS3).map(k => h('option', { value: k, text: k, selected: k === st.pick })));
+    const lenSel = h('select', { 'aria-label': 'Length' }, ...[60, 75, 90, 120].map(m => h('option', { value: m, text: m + ' minutes', selected: m === st.len })));
     const clock = h('div', { style: 'font-family:var(--f-mono);font-size:34px;font-weight:700' }), list = h('div'), cap = h('p', { class: 'cap' });
     const startBtn = btn('Start', () => toggle(), 'pri');
     let tick = null;
@@ -365,7 +443,7 @@
     }
     const LV = [['0', 'Nothing yet'], ['1', 'Brute force passed some tests'], ['2', 'Fully accepted']];
     function paint() {
-      const res = st.res[st.pick] || {}, end = isEnd(st.pick);
+      const res = st.res[st.pick] || {}, end = false;
       const t = h('table', {}, h('tr', {}, h('th', {}, end ? 'Q' : 'Rung'), h('th', {}, 'Rating'), h('th', {}, 'Problem'), h('th', {}, end ? 'Topic · pattern' : 'Topic'), h('th', {}, 'Result')));
       items(st.pick).forEach(({ rid: id, p, lvl }, i) => {
         if (!p) return;
@@ -380,14 +458,14 @@
     function score() {
       const ids = items(st.pick).map(x => x.rid), res = st.res[st.pick] || {}, n = ids.length;
       const full = ids.filter(id => res[id] === 2).length, zero = ids.filter(id => !res[id]).length;
-      if (!ids.some(id => res[id]) && st.left !== 0) { cap.textContent = isEnd(st.pick) ? `Mock End Sem: ${n} questions in 3 hours, easy first, spread over the whole syllabus. Skim them all, then press Start. The timer keeps running if you reload this page.` : 'Open all three problems, then press Start. The timer keeps running if you reload this page.'; cap.className = 'cap'; return; }
+      if (!ids.some(id => res[id]) && st.left !== 0) { cap.textContent = 'Open all three problems, then press Start. The timer keeps running if you reload this page.'; cap.className = 'cap'; return; }
       cap.textContent = `${full} of ${n} fully accepted, ${n - full - zero} with partial marks, ${zero} at zero.` + (zero === 0 ? ' Nothing left at zero: that is the habit the end-sem rewards.' : ' Every zero is a problem where a brute force was the missing step: write one for it now, untimed.');
       cap.className = 'cap' + (zero === 0 ? ' good' : '');
     }
     function reset() { clearInterval(tick); tick = null; st.left = null; st.running = false; st.res[st.pick] = {}; save(); paint(); }
     sel.addEventListener('change', () => {
       if (st.running) toggle(); st.pick = sel.value; st.left = null;
-      if (isEnd(st.pick)) st.len = END_LEN; else if (st.len === END_LEN) st.len = 90;
+      if (![60, 75, 90, 120].includes(st.len)) st.len = 90;
       lenSel.value = String(st.len); save(); paint();
     });
     lenSel.addEventListener('change', () => { st.len = +lenSel.value; if (!st.running) st.left = null; save(); paintClock(); });
@@ -395,7 +473,7 @@
     paint();
     if (st.running) tick = setInterval(paintClock, 500);
   }
-  Object.assign(WIDGETS, { ladder2: wLadder2, mock3: wMock3 });
+  Object.assign(WIDGETS, { ladder2: wLadder2, mock3: wMock3, endsem: wEndSem });
 
   /* ---- monotonic stack quiz and naming ---- */
   QUIZ.m13 = [

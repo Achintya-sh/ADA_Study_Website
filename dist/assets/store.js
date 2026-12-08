@@ -8,6 +8,7 @@
     'ada-mock',
     'ada-mock3',
     'ada-mock-lc',
+    'ada-mock-end',
     'ada-endsem-date',
     'ada-quick',
     'ada-theme2'
@@ -157,6 +158,9 @@
 
     var mockLc = safeParse(readRawKey('ada-mock-lc'), null);
     if (mockLc) data['ada-mock-lc'] = mockLc;
+
+    var mockEnd = safeParse(readRawKey('ada-mock-end'), null);
+    if (mockEnd) data['ada-mock-end'] = mockEnd;
 
     var endsem = readRawKey('ada-endsem-date');
     if (endsem) {
@@ -320,8 +324,8 @@
       writeKey('ada-ladder-star', curStar);
     }
 
-    // 5. Merge mock states (ada-mock3 and ada-mock-lc: keep max subtask score per problem in .res)
-    ['ada-mock3', 'ada-mock-lc'].forEach(function (mKey) {
+    // 5. Merge mock states (ada-mock3, ada-mock-lc and ada-mock-end: keep max subtask score per problem in .res)
+    ['ada-mock3', 'ada-mock-lc', 'ada-mock-end'].forEach(function (mKey) {
       var inMock = d[mKey];
       if (!inMock || typeof inMock !== 'object') return;
       var curMock = safeParse(readRawKey(mKey), null);
@@ -354,6 +358,17 @@
           });
         }
       });
+      if (mKey === 'ada-mock-end') {
+        // quiz answers and submitted flags: a paper this browser has not answered takes the imported answers
+        ['ans', 'sub'].forEach(function (f) {
+          if (!inMock[f] || typeof inMock[f] !== 'object') return;
+          curMock[f] = (curMock[f] && typeof curMock[f] === 'object') ? curMock[f] : {};
+          Object.keys(inMock[f]).forEach(function (paper) {
+            var c = curMock[f][paper];
+            if (c == null || (typeof c === 'object' && !Object.keys(c).length)) curMock[f][paper] = inMock[f][paper];
+          });
+        });
+      }
       writeKey(mKey, curMock);
     });
 

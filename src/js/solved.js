@@ -1,32 +1,59 @@
-/* ===== Solved questions: "Got it" ticks (localStorage ada-solved) ===== */
+/* ===== Solved questions: "Got it" ticks (localStorage ada-solved) =====
+   A tick that carries data-lad="<Ladder key>" has no copy of its own: it reads and writes the Ladder's
+   own store (ada-ladder-v2), so ticking a question here ticks the same or nearest problem on the Ladder
+   and the other way round. Ticks without data-lad (families, questions with no Ladder problem) stay in ada-solved. */
 (function () {
-  var K = 'ada-solved';
+  var K = 'ada-solved', LK = 'ada-ladder-v2';
   function load() { try { var a = JSON.parse(localStorage.getItem(K) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   function save(a) { try { localStorage.setItem(K, JSON.stringify(a)); } catch (e) {} }
+  function loadLad() { try { var o = JSON.parse(localStorage.getItem(LK) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } }
+  function saveLad(o) {
+    try { localStorage.setItem(LK, JSON.stringify(o)); } catch (e) {}
+    try { window.dispatchEvent(new Event('ada-ladder-change')); } catch (e) {}
+  }
   function progress() {
     document.querySelectorAll('.sq-prog').forEach(function (p) {
       var sec = p.closest('section');
       if (!sec) return;
-      var boxes = sec.querySelectorAll('input[data-sq]'), c = 0;
+      var boxes = sec.querySelectorAll('input[data-sq]:not([data-lc])'), c = 0;
       boxes.forEach(function (b) { if (b.checked) c++; });
       p.textContent = c + ' of ' + boxes.length + ' marked "Got it"';
     });
   }
+  function syncLad() {
+    var l = loadLad();
+    document.querySelectorAll('input[data-lad]').forEach(function (b) { b.checked = !!l[b.getAttribute('data-lad')]; });
+    progress();
+  }
   function init(root) {
     root = root || document;
-    var done = new Set(load());
+    var done = new Set(load()), lad = loadLad(), moved = false;
     root.querySelectorAll('input[data-sq]').forEach(function (cb) {
-      var id = cb.getAttribute('data-sq'), art = cb.closest('.sq');
-      cb.checked = done.has(id);
+      var id = cb.getAttribute('data-sq'), key = cb.getAttribute('data-lad'), head = cb.closest('.sq-head'), art = head ? head.closest('.sq') : null;
+      if (key) {
+        /* a tick saved before the link existed moves over to the Ladder */
+        if (done.has(id)) { if (!lad[key]) lad[key] = Date.now(); done.delete(id); moved = true; }
+        cb.checked = !!lad[key];
+      } else {
+        cb.checked = done.has(id);
+      }
       if (art) art.classList.toggle('done', cb.checked);
       cb.addEventListener('change', function () {
-        var s = new Set(load());
-        if (cb.checked) s.add(id); else s.delete(id);
-        save(Array.from(s));
+        if (key) {
+          var l = loadLad();
+          if (cb.checked) { if (!l[key]) l[key] = Date.now(); } else delete l[key];
+          saveLad(l);
+          syncLad();
+        } else {
+          var s = new Set(load());
+          if (cb.checked) s.add(id); else s.delete(id);
+          save(Array.from(s));
+        }
         if (art) art.classList.toggle('done', cb.checked);
         progress();
       });
     });
+    if (moved) { save(Array.from(done)); saveLad(lad); }
     progress();
   }
   window.__sqInit = init;
@@ -106,6 +133,11 @@
     if (d) d.open = true;
   }
   window.addEventListener('hashchange', openTarget);
-  function boot() { init(); scrollInit(); openTarget(); }
+  function boot() {
+    init(); scrollInit(); openTarget();
+    window.addEventListener('ada-ladder-change', syncLad);
+    window.addEventListener('ada-store-imported', syncLad);
+    window.addEventListener('storage', function (e) { if (e.key === LK || e.key === null) syncLad(); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
